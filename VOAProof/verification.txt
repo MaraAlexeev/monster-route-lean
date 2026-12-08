@@ -939,3 +939,29 @@ MonsterRoute.Periodic.current_coordinates {g : Aut (start 3)} (pos : 0 < orderOf
   ∃ p, (∀ (x : Curr), p x ∈ fixedCentralizer (currentAction g) ↔ x ∈ H) ∧ ∀ x ∈ H, p.symm ((currentAction g) (p x)) ∈ H
 Checking LatticeCartan
 'MonsterRoute.Periodic.lattice_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RootLines
+'MonsterRoute.Periodic.permutes_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RootIsometry
+'MonsterRoute.Periodic.root_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularCartan
+'MonsterRoute.Periodic.regular_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chamber
+'MonsterRoute.Periodic.chamber_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RootBlocks
+'MonsterRoute.Periodic.block_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RootReturn
+'MonsterRoute.Periodic.return_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurrentRoots
+'MonsterRoute.Periodic.current_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UnrestrictedOrder
+'MonsterRoute.Periodic.unrestricted_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OptimalRoute
+'MonsterRoute.Canonical.first_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.optimal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.least_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.sharp_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.sharp_route :
+  Path (startAt 3) [30, 2] moonPoint ∧ FinSym moonPoint ∧ IsLeast counts 3 ∧ IsLeast lengths 2 ∧ IsLeast orders (30, 2)
+'MonsterRoute.Canonical.route_of_identifications' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.route_of_identifications {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (id : QuietIdentifications) : Goal G

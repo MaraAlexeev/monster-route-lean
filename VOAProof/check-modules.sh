@@ -44,7 +44,8 @@ if [[ $mode != core ]]; then
     InvariantPairs OrbitPairs ShellAverage ShellRelation \
     PolynomialMoments ShortExpansion MixedMoments ShellPolynomial \
     NormalPair QuadraticPolynomial RaisePolynomial CompareShell MoonAttainment \
-    HomogeneousJordan FixedTorus StableCartan LieFlow CartanRegular CartanOrbit CartanConjugacy CurrentCartan LatticeCartan; do check "$m"; done
+    HomogeneousJordan FixedTorus StableCartan LieFlow CartanRegular CartanOrbit CartanConjugacy CurrentCartan LatticeCartan \
+    RootLines RootIsometry RegularCartan Chamber RootBlocks RootReturn CurrentRoots UnrestrictedOrder OptimalRoute; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"

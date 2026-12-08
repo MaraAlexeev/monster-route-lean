@@ -12,6 +12,8 @@ One astonishing candidate is the Monster, a finite group whose size takes 54 dig
 
 **Three copies. Two moves.** Lean has checked that starting with three copies of the eight-dimensional pattern called E₈, two moves can take us to Moonshine. One or two copies can never do it, even with unlimited moves. With three copies, one move is impossible.
 
+There is even a smallest pair of turns. Count how many repetitions of a symmetry it takes to get back to the identity. This number is its order. On any successful two-move route from three copies, the first order must be at least **30** and the second at least **2**. One route achieves both numbers together.
+
 Here is the surprise. Even if you take a long detour and end at some other candidate for finite symmetry, look back to the last stage whose first layer above the vacuum is occupied. The pieces in that layer are called currents. They generate continuous motions. Hidden in the multiplication at that stage is the answer to a problem about touching balls in 24 dimensions. You can recover all 196,560 directions of contact, including their angles. You can even recover the entire Leech lattice that gives rise to them.
 
 This explains why Conway’s geometry enters the story even if you never ask for a lattice along the way. The harder question is whether the multiplication at the **destination** is forced as well. That part of the Lean proof is open.
@@ -33,9 +35,9 @@ A shortest route is
 three copies of E₈  ── order 30 ──▶  Leech  ── order 2 ──▶  Moonshine
 ```
 
-**Both arrows are proved.** [The shortest walk](VOAProof/MoonAttainment.lean) is a theorem with no remaining hypotheses. The proof checks the cyclic constructions and verifies that all three theories qualify under the precise rules below.
+**Both arrows and all the minima are proved.** [The sharp route theorem](VOAProof/OptimalRoute.lean) has no remaining hypotheses. Lean checks the cyclic constructions and verifies that all three theories qualify under the precise rules below.
 
-**Lean proves two lower bounds.** One or two copies can never reach a finite automorphism group, however many moves are allowed. With three copies, one move cannot suffice. These statements quantify over every path in the graph defined here.
+**The numbers are forced as lower bounds.** One or two copies can never reach a finite automorphism group, however many moves are allowed. With three copies, one move cannot suffice. In every successful two-move walk from three copies, the first symmetry has order at least 30 and the second has order at least 2. The displayed walk attains both bounds together.
 
 **Every successful route from three copies passes through the Leech theory.** Follow the route to the last point with weight-one states, called currents. Lean identifies that point with the concrete Leech vertex operator algebra, preserving every product and the conformal vector. This holds even for routes with detours. Every subsequent point has the graded dimensions of Moonshine.
 
@@ -47,11 +49,11 @@ A way to picture the surprise is to imagine placing balls around one central bal
 
 Where does that number come from? At weight two there are 196,884 dimensions. Oscillations of the currents account for 24 + 300 of them. This leaves 196,560 dimensions. Counting dimensions alone would allow several states to have the same charge. The vertex product pairs opposite charges and lets us separate them. Lean constructs a basis with one ground state of each shortest charge.
 
-**The stronger claim is unfinished.** The shortest route exists. Whether every successful route from three copies ends at Moonshine, and whether 30 is optimal for an unrestricted first symmetry in a two-move route, are separate questions. Identifying the finite group with the independent rational Monster model also uses a separate build.
+**One distinction matters.** We know the smallest starting size, the shortest length and both smallest orders. We still need to identify the products at every possible finite destination. The identification of the constructed destination’s group with the independent rational Monster model uses a separate build.
 
 ## Read the theorem
 
-[MoonAttainment.lean](VOAProof/MoonAttainment.lean) proves `shortest_walk` and prints the hypotheses still present in `remaining_route`. [CanonicalRoute.lean](VOAProof/CanonicalRoute.lean) defines the full goal. The older configurable family is retained for auxiliary results.
+[OptimalRoute.lean](VOAProof/OptimalRoute.lean) proves `sharp_route` and prints the hypotheses still present in `route_of_identifications`. [CanonicalRoute.lean](VOAProof/CanonicalRoute.lean) defines the full goal. The older configurable family is retained for auxiliary results.
 
 | Lean result | What it says | Additional inputs |
 |---|---|---|
@@ -85,8 +87,8 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `sixth_membership`, `trace_zero` in [MoonAttainment](VOAProof/MoonAttainment.lean) | The weight-six relation holds and the energy trace vanishes | None |
 | `second_edge` in [MoonAttainment](VOAProof/MoonAttainment.lean) | Inversion gives an edge from Leech to Moonshine | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
-| `optimal_orders` | Every two-step solution passes through Leech and has orders at least 30 and 2 | Control of the action on simple root lines |
-| `remaining_route` | The full goal with an independently specified group | The two identifications, Lie coordinates and a group isomorphism |
+| `optimal_pair`, `sharp_route` in [OptimalRoute](VOAProof/OptimalRoute.lean) | Every two-step solution passes through Leech. The pair (30, 2) is least among **all** successful two-step order pairs | None |
+| `route_of_identifications` in [OptimalRoute](VOAProof/OptimalRoute.lean) | The full goal with an independently specified group | The two local Moonshine identifications and a group isomorphism |
 
 “None” means no additional classification or construction hypotheses. Statements about successful paths still require a path. [Path.record](VOAProof/CanonicalRoute.lean) records intermediate vertices, so the passage theorem can distinguish two walks with the same orders.
 
@@ -306,7 +308,7 @@ The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitra
 | `fromMoon` | The trichotomy and reverse fixed-algebra obstruction reduce this to the current-free Moonshine identification. |
 | `shiftAdmissible` | Proved. All 29 nonidentity powers, the Leech gluing maps and both endpoint memberships are checked. |
 | `inversionAdmissible` | Proved. The cyclic construction and both endpoint memberships are checked. |
-| `normalForm` | The order bound is proved for lattice characters. Cartan conjugacy is proved. The action on simple root lines still needs analysis. |
+| `normalForm` | The unrestricted order bound is proved directly. The proof follows one returning component and needs no prescribed coordinates on the others. |
 
 ## Putting a periodic symmetry in Lie coordinates
 
@@ -316,19 +318,36 @@ How can we move this Cartan to familiar coordinates? [CartanConjugacy](VOAProof/
 
 [CurrentCartan](VOAProof/CurrentCartan.lean) applies the theorem to three copies of E₈. [LatticeCartan](VOAProof/LatticeCartan.lean) checks that the standard lattice currents give a Cartan. This puts the symmetry in coordinates where it preserves the standard Cartan. It can still permute root spaces.
 
+## Why the first number is 30
+
+A symmetry can exchange whole copies of E₈. Even inside one copy it can move the roots. Why couldn’t either freedom buy a shorter period?
+
+[RegularCartan](VOAProof/RegularCartan.lean) finds a direction that the root permutation fixes and that is perpendicular to no root. To see why such a direction exists, average each coroot around its orbit. If a root missed every one of those averages, its root vector would commute with every fixed current. By our choice of Cartan the vector would then belong to the Cartan, which is impossible. An integral combination of the averages avoids all the finitely many forbidden hyperplanes at once.
+
+[RootBlocks](VOAProof/RootBlocks.lean) recovers the three copies from which roots have nonzero inner product. Follow one copy until it returns. Its returning symmetry preserves the direction just found. Use reflections to put that direction in the positive chamber. The images of the simple roots now have nonnegative integer coordinates.
+
+Here the Weyl vector $\rho$ does two jobs. Pairing with it adds the coordinates, so each image has pairing at least one. Since $\rho$ is itself a positive combination of simple roots, $\langle\rho,f\rho\rangle\geq\langle\rho,\rho\rangle$. The two vectors have the same length, so they coincide. The roots of height one must therefore permute among themselves. But the coefficients of $\rho$ in this basis are
+
+$$46,\quad68,\quad91,\quad135,\quad110,\quad84,\quad57,\quad29.$$
+
+They are all distinct. Each simple root must stay put. [Chamber](VOAProof/Chamber.lean) and [RootReturn](VOAProof/RootReturn.lean) prove this argument.
+
+Only scalar multipliers remain on the returning root lines. They multiply as a lattice character because adjacent root vectors have a nonzero bracket. A multiplier equal to one would let us sum opposite root vectors around the cycle to get two fixed currents with nonzero bracket. [UnrestrictedOrder](VOAProof/UnrestrictedOrder.lean) isolates that bracket in the original copy. The fixed currents commute, so every root must have nontrivial multiplier.
+
+Finally [Alcove](VOAProof/Alcove.lean) puts the character in the fundamental alcove. The eight simple labels and the distance from the highest-root wall are positive integers. They contribute to the period with coefficients $2,3,4,6,5,4,3,2$ and $1$. Even setting every label to one costs **30**. The constructed shift attains equality.
+
 The Jordan decomposition argument builds on Oliver Nash’s work in Mathlib’s *Weights.Killing*. The regular-element argument uses Mathlib’s formalization of Barnes’s lemma in *CartanExists*.
 
 ## What still needs proof
 
 - **Moonshine recognition.** Construct a conformal inclusion of Moonshine in each current-free successor of Leech or Moonshine. [Carnahan's work on orbifolds](https://arxiv.org/abs/1705.01281) is relevant background. For order two out of Leech, any such symmetry must negate every current. The zero modes then force it to exchange opposite charge spaces. LeanVOA’s rigidity of lifts identifies it with inversion up to conjugacy. This fixes the common subalgebra, leaving the extension to identify.
-- **Order optimality.** The arithmetic and the argument from simple root lines are checked. The permutation of root spaces after Cartan conjugacy still has to be controlled.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The optional local adapter has not been checked in this build.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 201 local modules with Lean 4.35.0-rc3. It printed 412 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 210 local modules with Lean 4.35.0-rc3. It printed 425 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

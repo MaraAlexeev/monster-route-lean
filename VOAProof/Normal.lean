@@ -111,16 +111,21 @@ theorem separated_axes {r : ℕ} (hr : 0 < r) (axis : Fin r → Fin 3) (inj : Fu
       different diff,different diff,zero_lie,lie_zero,add_zero,map_zero]
   · rw [different same,lie_zero,map_zero]
 
-theorem root_cycle_toral {g : Aut (start 3)} (pos : 0 < orderOf g) (c : RootCycle g) :
+/-- Only the return character and separation of the intermediate
+brackets matter. Transport within other components may change coordinates. -/
+theorem toral_of_return {g : Aut (start 3)} (pos : 0 < orderOf g)
+    (r : ℕ) (hr : 0 < r) (divides : r ∣ orderOf g) (i₀ : Fin 3)
+    (p : Curr ≃ₗ⁅ℂ⁆ Curr) (d : E →+ Additive ℂˣ)
+    (moves : ∀ a h, (act g ^ r) (p (vec i₀ a h)) =
+      ((d a).toMul : ℂ) • p (vec i₀ a h))
+    (sep : ∀ a h, Separated (act g) r (p (vec i₀ a h)) (p (vec i₀ (-a) (neg_root h)))) :
     ToralCycle g := by
-  obtain ⟨r,hr,axis,p,d,inj,divides,moves⟩ := c
   obtain ⟨k,hk⟩ := divides
   have pk : 0 < k := Nat.pos_of_ne_zero (fun z => pos.ne' (hk.trans (by rw [z,mul_zero])))
-  let o : Fin r := ⟨0,hr⟩
   have torsion (i) : (d (simple i)).toMul ^ k = 1 := by
-    let x := p (vec (axis o) (simple i) (data_simple i).1)
+    let x := p (vec i₀ (simple i) (data_simple i).1)
     let t := ((d (simple i)).toMul : ℂ)
-    have eig : (act g ^ r) x = t • x := (moves _ (data_simple i).1).2
+    have eig : (act g ^ r) x = t • x := moves _ (data_simple i).1
     have pow (m : ℕ) : ((act g ^ r)^m) x = t^m • x := by
       induction m with
       | zero => simp
@@ -139,11 +144,16 @@ theorem root_cycle_toral {g : Aut (start 3)} (pos : 0 < orderOf g) (c : RootCycl
   subst d
   refine ⟨r,k,w,z,hr,pk,by rw [hk],hz,?_⟩
   intro a h
-  obtain ⟨hu,eu⟩ := moves a h
-  obtain ⟨hv,ev⟩ := moves (-a) (neg_root h)
-  refine ⟨_,_,separated_axes hr axis inj p a h (act g) _ _ hu hv,eu,?_⟩
+  refine ⟨_,_,sep a h,moves a h,?_⟩
   rw [← map_neg]
-  exact ev
+  exact moves _ (neg_root h)
+
+theorem root_cycle_toral {g : Aut (start 3)} (pos : 0 < orderOf g) (c : RootCycle g) :
+    ToralCycle g := by
+  obtain ⟨r,hr,axis,p,d,inj,divides,moves⟩ := c
+  apply toral_of_return pos r hr divides (axis ⟨0,hr⟩) p d (fun a h => (moves a h).2)
+  exact fun a h => separated_axes hr axis inj p a h (act g) _ _
+    (moves a h).1 (moves _ (neg_root h)).1
 
 #print axioms root_cycle_toral
 end MonsterRoute
