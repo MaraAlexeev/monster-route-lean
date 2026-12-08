@@ -134,7 +134,11 @@ if [[ $mode != core ]]; then
     InvolutionDescent \
     InvolutionAscent \
     SparseCofinite \
-    MixedZhuOnly; do check "$m"; done
+    MixedZhuOnly \
+    VerticalSeries \
+    ReadDegree \
+    VerticalModes \
+    SectorReturns; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

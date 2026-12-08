@@ -124,4 +124,41 @@ The first nonzero term survives. Every term has the right phase and weight. Comm
 
 For a turn of order $2n$, take column $-1$ in multiplicative phase notation, that is, column $n$ in additive notation. In row $i$, $h-i/2$ is integral. Thus the vertical numerators $2(m+h-d-1)$ are integers of parity $i$. They decrease by two as $d$ grows. This gives the required truncation and support for candidate half-integral fields.
 
-This calculation checks one conformal identity and the allowed indices. To get the actual fields one must handle the coordinate changes on general descendants, fix the relative scalar factors and prove the identities for composing the vertical actions.
+## Why the two input sums cannot cancel
+
+A change of the three local coordinates acts at all three insertions. Write $D=L_{-1}$ and $H=L_1$. Keep the output translation above. For the inputs put $y_l=H^l y$ and $x_j=H^j x$. Write $S_{lj}(d)$ for the translated coefficient at output weight $d$ with these new inputs. Its horizontal numerator is $k+(l-j+d)n$, where $k/n=h-m-1$.
+
+Choose the half-turn $\exp(\pi i h)$. The proposed return at weight $d$ is
+
+$$
+B_d(y,x)=e^{\pi i h}\sum_{l,j\ge0}
+  \frac{(-1)^{l+j}}{l!\,j!}S_{lj}(d).
+$$
+
+Both sums stop. The ordinary weights are nonnegative and the twisted weights are bounded below. [DescendantSeries](VOAProof/DescendantSeries.lean) supplies bounds uniform on each pair of weights. [VerticalSeries](VOAProof/VerticalSeries.lean) proves that enlarging the bounds leaves the answer unchanged.
+
+Even though each summand comes from a nonzero series when its inputs survive, one still has to rule out cancellation in the sum. Here there is a simple way to distinguish the terms. Act on an entire sequence by
+
+$$
+(\mathcal H S)(d)=H S(d+1)-d S(d).
+$$
+
+The earlier recurrence makes $S_{lj}$ an eigenvector whenever it is nonzero. Its eigenvalue is $m-h-l+j$. Let $p$ be the last index with $H^p y\ne0$. The eigenvalue $m-h-p$ occurs **only at $(p,0)$** among the surviving terms. The original pairing theorem and output translation give $S_{p0}\ne0$ for $x\ne0$. A polynomial in $\mathcal H$ can kill every other eigenvalue and leave this one untouched. The entire sum therefore cannot vanish. [ExtremeDiagonal](VOAProof/ExtremeDiagonal.lean) proves this for every nonzero homogeneous pair in the prescribed phases.
+
+## Return modes on an actual row
+
+The weight $d$ term has mode index $r=m+h-d-1$. Denote the corresponding bilinear operation by $Z_r$. [AssembleModes](VOAProof/AssembleModes.lean) combines the separate weights into maps on the two direct sums. Given any positive denominator, one can read off all the modes on that grid. Large enough indices act by zero on any fixed input pair.
+
+[InsertionModes](VOAProof/InsertionModes.lean) moves the two conformal operators through the original pairing. [DescendantTranslation](VOAProof/DescendantTranslation.lean) sums the resulting identities. The sign change of the half-turn as $h$ increases by one is essential. [VerticalModes](VOAProof/VerticalModes.lean) proves the following equations, including the lowest degree.
+
+$$
+\begin{aligned}
+ Z_r(Dy,x)&=-r Z_{r-1}(y,x),\\
+ D Z_r(y,x)&=Z_r(Dy,x)+Z_r(y,Dx),\\
+ H Z_r(y,x)&=(2m-r-2)Z_{r+1}(y,x)+Z_r(Hy,x)+Z_r(y,Hx).
+\end{aligned}
+$$
+
+Together with the weight rule these are the Möbius covariance identities. The output lies in the required ordinary phase. The original denominator always detects every nonzero homogeneous pair. In the negative column of an even-order move the half-integral grid already suffices, with the parity computed above. [SectorReturns](VOAProof/SectorReturns.lean) derives these conclusions from the data of a realized sector.
+
+These operations return to the ordinary row. The choice of a half-turn fixes the signs in the displayed equations. We still need to relate the relative scalars in compositions, to construct the operations with other target rows and to verify their common identities.

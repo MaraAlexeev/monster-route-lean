@@ -2384,3 +2384,21 @@ Checking MixedZhuOnly
 'MonsterRoute.Canonical.Quartic.LineAndColumn.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Quartic.odd_from_zhu' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Quartic.three_from_zhu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VerticalSeries
+'MonsterRoute.PowerSectors.Desc.vertical_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.vertical_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.vertical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.vertical_dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.vertical_dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadDegree
+'MonsterRoute.PowerSectors.Desc.read_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.read_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VerticalModes
+'MonsterRoute.PowerSectors.Desc.mode_dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.mode_dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.mode_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SectorReturns
+'MonsterRoute.PowerSectors.Desc.sector_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.native_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.half_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
