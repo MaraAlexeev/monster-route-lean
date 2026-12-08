@@ -179,6 +179,13 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Core.fricke_current", "ExtensionData.auxiliary", "ExtensionData.destination"):
         if "MonsterRoute.Reflection." + name not in names:
             raise SystemExit(f"Missing reflection report for {name}")
+    for name in ("atom_profile", "moment_profile", "moment_sum", "repeat_limit", "term_sum",
+                 "lambert_limit", "thermal_limit", "reads.det", "dependent", "limits_proper",
+                 "repeats_reads", "coeff_convolution", "thermal_reads", "shifted_binomial",
+                 "bracket_expansion", "trace_pair", "recover", "Offset.choose", "comm_read", "ground",
+                 "halves", "circle_trace", "ward"):
+        if "MonsterRoute.Heat." + name not in names:
+            raise SystemExit(f"Missing twisted trace report for {name}")
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",
                  "pull", "restrict_surj", "MoonData.identifies", "inversion_neighbor", "shortest_endpoint"):
         if "MonsterRoute.DoubleCover." + name not in names:

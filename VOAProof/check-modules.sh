@@ -80,7 +80,9 @@ if [[ $mode != core ]]; then
     SeparateBlocks GroundAction GroundTrace TraceSeparation TraceTests GroundTransport MoonTraceTests FiniteTraces \
     CurrentReflection ChargeReflection ReflectedSector TwoCircles ReflectionRoute OppositeCurrents IsotropicLabels \
     OppositePartner NeutralPlane ChargeSymmetry ChargedCopies ChargedEnergy FrickeExtension \
-    GridPrimitive GridAssociator GridBraiding PeriodCorrection CocycleDescent GluePeriods ProjectiveFields GluedLocality GluedGrading GluedVOA CircleSummands GlueTrace GluedReflection GluingRoute; do check "$m"; done
+    GridPrimitive GridAssociator GridBraiding PeriodCorrection CocycleDescent GluePeriods ProjectiveFields GluedLocality GluedGrading GluedVOA CircleSummands GlueTrace GluedReflection GluingRoute \
+    HeatProfile ShiftedMoments LambertScale LambertLimit ThermalCoefficients SeriesReading FormalRows LimitRows RepeatSeries ThermalSeries FractionalBracket \
+    LevelCycle TraceDelay ShiftSides ModeTrace SideSeries CircleTrace Ward; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

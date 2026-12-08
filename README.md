@@ -43,6 +43,8 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 
 **How to make the multiplications agree.** Imagine walking east or north on squared paper. If both ways around each little square agree, can you choose the multiplication constants consistently, even when the labels repeat? [The gluing argument](Gluing.md) explains how Lean turns this observation into an algebra in which the mirror works. The individual operations used to build it still have to be found in the required cases.
 
+**Can two twists of the same symmetry really differ?** [What survives at high temperature](Traces.md) explains why the same equations govern every candidate, and how their coefficients forget the twist in a limit. This calculation is part of the effort to identify the remaining destinations.
+
 ## The mathematical question
 
 Start with copies of the E₈ lattice theory. At each move, choose a cyclic symmetry, keep the states it fixes and extend the theory using twisted states. How soon can all the continuous symmetries disappear, leaving a finite group?
@@ -592,7 +594,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 392 local modules with Lean 4.35.0-rc3. It printed 711 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 410 local modules with Lean 4.35.0-rc3. It printed 734 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

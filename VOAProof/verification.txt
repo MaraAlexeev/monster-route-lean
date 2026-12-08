@@ -1597,3 +1597,44 @@ Checking GluingRoute
 MonsterRoute.Canonical.full_of_fields {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (l : FrameIdentifications) (m : ∀ (K : ℕ), (∀ (d : ℤ), ↑K ≤ d → VnatVOA.grading d ≤ O₂ VnatVOA) → GluingCases K) :
   Goal G
+Checking HeatProfile
+'MonsterRoute.Heat.atom_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftedMoments
+'MonsterRoute.Heat.moment_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.moment_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LambertScale
+'MonsterRoute.Heat.repeat_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LambertLimit
+'MonsterRoute.Heat.term_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.lambert_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThermalCoefficients
+'MonsterRoute.Heat.thermal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeriesReading
+'MonsterRoute.Heat.reads.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FormalRows
+'MonsterRoute.Heat.dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LimitRows
+'MonsterRoute.Heat.limits_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RepeatSeries
+'MonsterRoute.Heat.repeats_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.coeff_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThermalSeries
+'MonsterRoute.Heat.thermal_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FractionalBracket
+'MonsterRoute.Heat.shifted_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.bracket_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LevelCycle
+'MonsterRoute.Heat.trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceDelay
+'MonsterRoute.Heat.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftSides
+'MonsterRoute.Heat.Offset.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ModeTrace
+'MonsterRoute.Heat.comm_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SideSeries
+'MonsterRoute.Heat.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CircleTrace
+'MonsterRoute.Heat.circle_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ward
+'MonsterRoute.Heat.ward' depends on axioms: [propext, Classical.choice, Quot.sound]

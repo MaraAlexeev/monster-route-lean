@@ -43,6 +43,12 @@ if [[ $mode != core ]]; then
     VOA.Moonshine.MoonshineLRCommutantFinal
     Mathlib.Algebra.MvPolynomial.Funext Mathlib.Tactic.Algebra.Basic
     Mathlib.Algebra.Category.Grp.Injective Mathlib.Algebra.Lie.Weights.Killing Mathlib.Algebra.Lie.CartanExists Mathlib.Analysis.Normed.Module.Connected Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv Mathlib.Analysis.SpecialFunctions.Exponential
+    Mathlib.NumberTheory.LSeries.HurwitzZetaValues Mathlib.Analysis.SpecialFunctions.ExpDeriv
+    Mathlib.Analysis.Normed.Group.Tannery Mathlib.RingTheory.PowerSeries.Basic
+    Mathlib.Analysis.Normed.Ring.InfiniteSum Mathlib.Analysis.Normed.Module.FiniteDimension
+    Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Determinant
+    Mathlib.LinearAlgebra.Matrix.Nondegenerate VOA.Modularity.ZhuNormalization
+    VOA.Modularity.ExpLogBinomial VOA.Modules.Translation
     VOA.Core.WeakAssoc VOA.Modules.Character VOA.Moonshine.TFormLattice VOA.Moonshine.SigmaExistGeneric)
 fi
 lake build "${targets[@]}"
