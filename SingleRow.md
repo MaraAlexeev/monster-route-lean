@@ -33,7 +33,7 @@ $$
 $$
 Translate the product $d_x d_z$ and compare coefficients in the independent basis. **Every occupied output** $w$ satisfies $r_b(w)=r_b(x)r_b(z)$. This obtains the needed balancing calculation using only the modular word.
 
-Apply this to $b=h$. Write $r=r_h$. Translation of the columns has exact order $n$, so the $r(x)$ are $n$th roots and have collective order $n$. Their image is closed under products because all products have an output. It is therefore all of $\mu_n$.
+Apply this to $b=h$. Write $r=r_h$. Translation of the columns has order $n$, so every $r(x)$ is an $n$th root. To see directly that every desired $n$th root $z$ occurs, take $F=\sum_j z^j S_{\bullet,jh}$. This is nonzero by column independence. The first-row entries on $H$ are constant, as shown below. Thus at any nonzero component the translation identity gives $r(x)F_x=z F_x$ by cyclic reindexing.
 
 The neutral labels are exactly $H$. Indeed $S_{h+y,0}=S_{y0}$ since the sum on $H$ at column zero is $s\ne0$ and translation acts there by a scalar. Thus $S_{0,jh}=S_{00}$ by transpose. The same transpose identity gives $\sum_j S_{x,jh}=s v_x$. But this sum is $S_{x0}\sum_j r(x)^{-j}$, nonzero exactly for $r(x)=1$.
 
@@ -48,4 +48,4 @@ $$
 $$
 The second assertion follows by pairing $nx$ with $x$ and using $r_h(x)=e(1/n)$. In particular when $t=0$ the very same labels have split fusion support, even for even $n$. The converse implication from vanishing carry would be false at even order.
 
-This gives the ordinary generator table with its required negative source eigenphase and positive mixed residue. It avoids identifying the twists of arbitrary products with categorical twists, finding the neutral labels by local induction after positivity, or assuming all the fusion rules as input. It still needs rationality, positivity, horizontal realization and the actual upstream imports. It supplies neither the generator twisted sample nor projective fields for the divisor and reflection extensions. Those remain separate obligations. This calculation is a paper argument awaiting review and formalization.
+This gives the ordinary generator table with its required negative source eigenphase and positive mixed residue. It avoids identifying the twists of arbitrary products with categorical twists, finding the neutral labels by local induction after positivity, or assuming all the fusion rules as input. It still needs rationality, positivity, horizontal realization and the actual upstream imports. It supplies neither the generator twisted sample nor projective fields for the divisor and reflection extensions. Those remain separate obligations. The paper argument, including the Fourier simplification, passed independent AI review. Formalization is in progress.
