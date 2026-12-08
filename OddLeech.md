@@ -47,3 +47,5 @@ The [verification record](VOAProof/leech-comparison-verification.txt) includes t
 ## Comparing individual phases
 
 [StripTransport](VOAProof/StripTransport.lean) shows how comparisons of phases multiply and preserve their orders. [StripSeed](VOAProof/StripSeed.lean) and [StripProduct](VOAProof/StripProduct.lean) turn a nonzero intertwiner with prescribed output phase into an invertible comparison. [TwistDenominator](VOAProof/TwistDenominator.lean) reduces the denominator of a twist when its order drops, preserving twisted Jacobi and simplicity. Constructing the initial intertwiner is still necessary.
+
+[Crossing](VOAProof/CoprimeCrossing.lean) gives a second way to finish the comparison. On the original Leech algebra, find two maps into the integral parts of the generator twists. They must intertwine the common algebra through mutually inverse identifications, and each must be nonzero on a specified ordinary phase. No output phase needs to be guessed. The theorem transfers the maps to the successors and identifies all their products. The two input maps remain to be constructed.

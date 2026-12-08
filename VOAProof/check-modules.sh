@@ -103,7 +103,8 @@ if [[ $mode != core ]]; then
     FrickeLaw \
     BranchDetection Nonextension \
     GeneratorSectors PowerSectors \
-    StripTransport StripSeed StripProduct TwistDenominator; do check "$m"; done
+    StripTransport StripSeed StripProduct TwistDenominator \
+    StripComparison SourceTower PowerSector CoprimeCrossing ChargedSectors; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

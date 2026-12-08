@@ -49,6 +49,8 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 
 **How many pieces are there?** Imagine putting the energies of a twist on a clock, with one whole unit taking you once around the dial. A symmetry of order $N$ allows $N$ positions relative to the bottom. [Every position occurs](Branches.md#how-many-pieces-are-there). Choose any nonzero vector at a position. The shared algebra alone can reach the entire piece at that position from that vector. What happens for a power of the symmetry? Two pieces can now share a clock position. [Measuring the phase](Branches.md#when-two-positions-on-the-clock-coincide) distinguishes them. Lean proves the full decomposition for each nonidentity power used in a move.
 
+**Can we multiply them?** [The square of sectors](ChargedSectors.md) shows which products we can already compute. Lean finds the two opposite ground states needed for the Moonshine reflection. Each has energy one after adding its proposed charge. Their product is among the missing ones.
+
 **How to make the multiplications agree.** Imagine walking east or north on squared paper. If both ways around each little square agree, can you choose the multiplication constants consistently, even when the labels repeat? [The gluing argument](Gluing.md) explains how Lean turns this observation into an algebra in which the mirror works. The individual operations used to build it still have to be found in the required cases.
 
 **How can one turn determine so much?** [What survives at high temperature](Traces.md) starts with a way of adding up round trips. Taking a limit makes the equations forget which symmetry we used. That lets us prove uniqueness for each one.
@@ -155,6 +157,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `move_does_not_extend` and `reflection_does_not_extend` in [Nonextension](VOAProof/Nonextension.lean) | The shared embedding cannot extend across the original theory. The symmetry produced by reflection cannot come from a symmetry of the original theory | A move from a simple source, or the indicated reflection data for a nonidentity twist |
 | `generator_sectors` and `inequivalent` in [GeneratorSectors](VOAProof/GeneratorSectors.lean) | The first twist splits into exactly $N$ nonzero, inequivalent simple pieces over the fixed algebra | Strongly rational source, symmetry of order $N$, irreducible lowest twist |
 | `sector_row` in [PowerSectors](VOAProof/PowerSectors.lean) | Each nonidentity power twist in a move splits into $n$ distinct simple pieces with weights $ij/n$ modulo integers. Column zero is exactly the selected image. | A simple source and the original sector data |
+| `opposite_grounds` in [ChargedSectors](VOAProof/ChargedSectors.lean) | Both proposed reflecting charges have a nonzero ground state in the correct phase and total energy one | A realized Fricke move from Moonshine |
 | `full_of_products` in [NoZero](VOAProof/NoZero.lean) | The full route follows from the group identification, the Leech sector identifications and compatible Moonshine products | All three inputs remain explicit |
 | `primitive_lattice_eigenvalue` in [ReturnCriterion](VOAProof/ReturnCriterion.lean) | Every primitive root of the full order occurs on the complexified Leech lattice for an isometry fixing no nonzero vector | None |
 | `returns_iff` in [ReturnCriterion](VOAProof/ReturnCriterion.lean) | At **any order**, a Moonshine move returns to Leech exactly when the first twist has a current. This can be read from the source alone | No assumption beyond the move and membership rules |
@@ -640,7 +643,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [combined verification record](VOAProof/verification.txt) covers 530 local modules with Lean 4.35.0-rc3. It printed 989 axiom lists. The record includes incremental checks. Five earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [combined verification record](VOAProof/verification.txt) covers 535 local modules with Lean 4.35.0-rc3. It printed 1002 axiom lists. The record includes incremental checks. Five earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

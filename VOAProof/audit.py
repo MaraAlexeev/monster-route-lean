@@ -288,6 +288,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("PowerSectors.sector_row", "PowerSectors.disjoint_phases",
                  "PowerSectors.phase_weight", "PowerSectors.selected_lift",
+                 "PowerSectors.opposite_grounds", "PowerSectors.integral_charge", "PowerSectors.column",
+                 "PowerSectors.across", "PowerSectors.down_span", "PowerSectors.detects_column",
+                 "PowerSectors.detects_ordinary", "Canonical.crossing_identifies",
                  "Products.Strip.identify", "Products.Transfer.strip", "Fractional.shrink_simple"):
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")

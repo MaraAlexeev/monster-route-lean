@@ -2122,3 +2122,21 @@ Checking StripProduct
 Checking TwistDenominator
 'MonsterRoute.Fractional.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fractional.shrink_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StripComparison
+'MonsterRoute.Products.FixedCopy.coprime_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourceTower
+'MonsterRoute.Canonical.source_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.insert_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSector
+'MonsterRoute.Canonical.power_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoprimeCrossing
+'MonsterRoute.Canonical.crossing_identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargedSectors
+'MonsterRoute.PowerSectors.integral_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.fricke_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.opposite_grounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.detects_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.detects_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.down_span' depends on axioms: [propext, Classical.choice, Quot.sound]
