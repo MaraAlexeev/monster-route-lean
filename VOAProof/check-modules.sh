@@ -575,7 +575,9 @@ if [[ $mode != core ]]; then
     CurrentFromExtensions \
     CubeLabel \
     CubeInversion \
-    LayerDecomposition; do check "$m"; done
+    LayerDecomposition \
+    SourceTrace \
+    CubeGrades; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

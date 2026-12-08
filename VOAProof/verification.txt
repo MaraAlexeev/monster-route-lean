@@ -3716,3 +3716,12 @@ Checking LayerDecomposition
 'MonsterRoute.Three.Layers.terms_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Three.single_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Three.Decomposition.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourceTrace
+'MonsterRoute.Three.include_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.SourceSum.formal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.SourceSum.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.source_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeGrades
+'MonsterRoute.Three.perpendicular3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.integral3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.finite3' depends on axioms: [propext, Classical.choice, Quot.sound]

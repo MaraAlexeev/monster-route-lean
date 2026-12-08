@@ -1240,6 +1240,12 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Three.Layers.terms_product","Three.single_sum","Three.Decomposition.realized"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.include_square","Three.SourceSum.formal","Three.SourceSum.read","Three.source_realized"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.perpendicular3","Three.integral3","Three.finite3"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
