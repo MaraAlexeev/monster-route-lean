@@ -3304,3 +3304,8 @@ Checking FrickePoles
 'MonsterRoute.Opposite.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Opposite.normalized_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Opposite.fricke_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortOpposite
+'MonsterRoute.Opposite.short_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.reads_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositeLive
+'MonsterRoute.Opposite.every_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

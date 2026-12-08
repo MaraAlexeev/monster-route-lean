@@ -455,7 +455,9 @@ if [[ $mode != core ]]; then
     DualSimple \
     InverseRows \
     OppositePole \
-    FrickePoles; do check "$m"; done
+    FrickePoles \
+    ShortOpposite \
+    OppositeLive; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

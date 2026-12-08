@@ -449,3 +449,9 @@ For the generator of a realized Fricke move from Moonshine, $w=1-1/n$. Give the 
 $$\frac{\mathbf 1}{z^2}+\frac{h_1\mathbf 1}{z},$$
 
 where $h_1$ denotes the first creation coefficient. Lean allows any linear placement of the output and applies the formula to the placed vacuum. The outstanding question is whether one can assemble all the charged products compatibly, with the required embeddings and exchange laws.
+
+## Can two nonzero opposite states have zero product?
+
+[Every pair has a nonzero coefficient](VOAProof/OppositeLive.lean), even for sums across phases and weights. Suppose every coefficient vanished on some nonzero pair. With one input held fixed, Jacobi makes the space of such partners stable under the common fixed algebra. We can separate weights there and apply $L_1$ until just before the vector vanishes. [Doing this on each side](VOAProof/ShortOpposite.lean) gives a pair of nonzero homogeneous vectors killed by $L_1$.
+
+Now the adjoint change of coordinate has only its first term, and the translation from exchanging the inputs pairs to zero in all positive orders. Vanishing would say that the inverse functional kills every single mode of every ordinary insertion on the first vector. Those vectors span its whole twisted row by twisted Jacobi and simplicity. This contradicts the choice of a nonzero inverse vector.
