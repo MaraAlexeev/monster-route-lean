@@ -537,3 +537,19 @@ The phase rule cancels the fractional part of the charge contribution. Thus $k$ 
 All four terms have nonnegative real part. At a fixed level $k$ the two charges are bounded, and $D$ is at most $k$. No oscillator of frequency above $k$ occurs and each remaining multiplicity is at most $k$. [OscillatorDegree](VOAProof/OscillatorDegree.lean) proves finiteness by recording just this finite array. For each possible array and charge the remaining row weight is fixed and its space is finite-dimensional. [RoomGrades](VOAProof/RoomGrades.lean) embeds the entire level into this finite product.
 
 At energy zero both charges vanish and the polynomial is constant. Only the neutral highest space remains. The action of the fixed conformal vector identifies its weight-zero part with the vacuum line in the fixed algebra. These conclusions require no extension of the multiplication.
+
+## The ordinary comparison also controls every column
+
+There is a direct link with [odd Leech recognition](OddLeech.md#one-tensor-theorem-would-cover-every-odd-order). Suppose the ordinary tensor correspondence holds for the common fixed algebra of a realized move. It supplies both original algebras with their multiplications and gives simple objects for the simple ordinary modules. To align the column labels we take an appropriate generator of the second cyclic group. This preserves its order and fixed space.
+
+[ColumnCorrespondence](VOAProof/ColumnCorrespondence.lean) then proves the joint Jacobi identities on **every column**, for the actual reconstructed operators. Applying the reverse construction gives a reverse cyclic move, with all powers accounted for. This argument needs the correspondence only over that one fixed algebra. A theorem giving it for all strongly finite algebras would therefore give reversal of every good cyclic move. Constructing the correspondence is still open.
+
+## The stress vector and the second input
+
+[RoomLaws](VOAProof/RoomLaws.lean) groups the exact charges into sectors by their finite labels. Their projections preserve energy, are mutually orthogonal and sum to the identity. Each current mode numbered $r$ changes energy by $-r$. The sum of the fixed stress vector and the two quadratic oscillator terms is neutral and has energy two. The theorem `Laws.conformal` uses these facts to construct the conformal data from the remaining field identities, including the Virasoro and translation identities.
+
+There is also a unique way to pass creation operators on the second input through a charged product, given its values on constant polynomials. Write $U_{c,r}$ for creation of color $c$ at frequency $r>0$ and $a_c$ for the corresponding charge of the first input. The current commutator requires
+
+$$J_k(x,U_{c,r}y)=U_{c,r}J_k(x,y)-a_c J_{k-r}(x,y).$$
+
+[RightOscillators](VOAProof/RightOscillators.lean) proves that these instructions commute. Removing the last oscillator in any order therefore gives the same result. The resulting bilinear modes preserve truncation and the weight rule. For a single monomial the last nonzero coefficient survives whenever the creation operators are injective. If the charge is nonzero, the second term moves that coefficient to a later mode where the first term vanishes.

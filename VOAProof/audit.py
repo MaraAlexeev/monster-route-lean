@@ -1075,6 +1075,15 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Oscillators.pure_grade","Oscillators.independent","Oscillators.internal_grade","Oscillators.live_box","Oscillators.negative_grade","Oscillators.finite_inside","Oscillators.finite_grade","Oscillators.neutral_grade","Oscillators.vacuum_line"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.grow_step","Oscillators.grow_induction","Oscillators.right_ground","Oscillators.right_create","Oscillators.right_unique","Oscillators.right_cut","Oscillators.right_grade","Oscillators.right_live"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.current_grade","Oscillators.sectors_sum","Oscillators.sector_off","Oscillators.sector_grade","Oscillators.stress_grade","Oscillators.stress_sector","Oscillators.fixed_unit","Oscillators.Laws.conformal","Oscillators.Laws.on_room"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Ordinary.Dictionary.all_arrows","OppositeTensor.Ordinary.Dictionary.all_simples","OppositeTensor.Ordinary.Dictionary.axis_of_extension","PowerSectors.Desc.ReturnGrid.reverse_every","PowerSectors.Desc.ReturnGrid.aligned_generator","PowerSectors.Desc.ReturnGrid.joint_from_tensor","PowerSectors.Desc.ReturnGrid.reverse_from_tensor"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

@@ -3492,3 +3492,34 @@ Checking RoomGrades
 'MonsterRoute.Oscillators.finite_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Oscillators.neutral_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Oscillators.vacuum_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RightOscillators
+'MonsterRoute.Oscillators.grow_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.grow_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.right_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.right_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.right_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.right_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.right_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.right_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RoomLaws
+'MonsterRoute.Oscillators.current_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.sectors_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.sector_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.sector_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.stress_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.stress_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.fixed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.Laws.conformal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.Laws.on_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColumnCorrespondence
+'MonsterRoute.OppositeTensor.Ordinary.Dictionary.all_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Dictionary.all_simples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Dictionary.axis_of_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.reverse_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.aligned_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.joint_from_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.reverse_from_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -520,7 +520,10 @@ if [[ $mode != core ]]; then
     AmbientAssociation \
     OrdinaryTensor \
     TensorRecognition \
-    RoomGrades; do check "$m"; done
+    RoomGrades \
+    RightOscillators \
+    RoomLaws \
+    ColumnCorrespondence; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
