@@ -872,3 +872,14 @@ Checking ShellAverage
 Checking ShellRelation
 'MonsterRoute.Canonical.ZhuTest.shell_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.ZhuTest.trace_from_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PolynomialMoments
+'MonsterRoute.Canonical.ZhuTest.polynomial_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortExpansion
+'MonsterRoute.Canonical.ZhuTest.shell_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedMoments
+'MonsterRoute.Canonical.ZhuTest.mix_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.mix_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.mix_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.mix_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShellPolynomial
+'MonsterRoute.Canonical.ZhuTest.shell_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]

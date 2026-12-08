@@ -283,6 +283,12 @@ $$
 
 The reason is that averaging commutes with every Virasoro operator. The right sides would disappear, leaving a combination of vacuum descendants in the span of the required Zhu relations. This argument bypasses the question about invariant primaries. The three equalities themselves still need verification inside the Leech theory.
 
+**The shortest-vector side is now computed in Lean.** [ShortExpansion](VOAProof/ShortExpansion.lean) shows that two equal charges cannot contribute below weight eight. The opposite charges contribute the even part of a Schur polynomial. [PolynomialMoments](VOAProof/PolynomialMoments.lean) extends the shell moments from lattice vectors to polynomial coordinates by interpolation on the Conway grid. [MixedMoments](VOAProof/MixedMoments.lean) separates the mixed terms by polarization. [ShellPolynomial](VOAProof/ShellPolynomial.lean) then evaluates all three averages $B_4,B_5,B_6$ in the actual lattice theory. For example, with $S_{rs}=\sum_a h_a(-r)h_a(-s)$ acting on the vacuum,
+
+$$B_4=S_{13}/18+S_{22}/48+S_{11}^2/312.$$
+
+This leaves the ordinary oscillator products, the Virasoro action and the comparison of coefficients.
+
 
 ## What happened to the original seven assumptions?
 
@@ -309,7 +315,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 183 local modules with Lean 4.35.0-rc3. It printed 373 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 187 local modules with Lean 4.35.0-rc3. It printed 380 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
