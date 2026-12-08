@@ -613,7 +613,8 @@ if [[ $mode != core ]]; then
     RowAxis \
     RowTranslate \
     RowPrimitive \
-    RowTrace; do check "$m"; done
+    RowTrace \
+    RowLabels; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

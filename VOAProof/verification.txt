@@ -3844,3 +3844,8 @@ Checking RowPrimitive
 Checking RowTrace
 'MonsterRoute.Fusion.source_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fusion.Pinned.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowLabels
+'MonsterRoute.Fusion.RowData.Axis.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.split' depends on axioms: [propext, Classical.choice, Quot.sound]
