@@ -3608,3 +3608,18 @@ Checking LambertCut
 Checking StripLift
 'MonsterRoute.Torsion.strip_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.strip_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LambertModel
+'MonsterRoute.Torsion.model_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.model_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.model_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LatticeModel
+'MonsterRoute.Torsion.off_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lattice_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.section_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ScalarCharacters
+'MonsterRoute.Torsion.scalar_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.scalar_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.scalar_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ModuleGrades
+'MonsterRoute.Torsion.Spectrum.grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.quiet_of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]

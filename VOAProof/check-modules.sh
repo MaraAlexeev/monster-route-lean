@@ -541,7 +541,11 @@ if [[ $mode != core ]]; then
     LambertLines \
     HorizontalLattice \
     LambertCut \
-    StripLift; do check "$m"; done
+    StripLift \
+    LambertModel \
+    LatticeModel \
+    ScalarCharacters \
+    ModuleGrades; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

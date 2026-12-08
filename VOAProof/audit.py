@@ -1138,6 +1138,18 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Torsion.strip_geom","Torsion.strip_lift"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.model_hol","Torsion.model_center","Torsion.model_moving"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.off_center","Torsion.lattice_model","Torsion.section_hol"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.scalar_hol","Torsion.scalar_T","Torsion.scalar_line"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.Spectrum.grades","Torsion.quiet_of_embedding"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
