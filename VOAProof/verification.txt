@@ -2271,3 +2271,11 @@ Checking MixedJacobi
 'MonsterRoute.PowerSectors.column_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.cut_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.paired_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedLevel
+'MonsterRoute.Canonical.Quartic.mixed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.mixed_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColumnFactor
+'MonsterRoute.Fractional.Column.Extension.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LineTurn
+'MonsterRoute.Fractional.Column.Line.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Column.normalizedLine' depends on axioms: [propext, Classical.choice, Quot.sound]

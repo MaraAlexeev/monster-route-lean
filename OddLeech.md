@@ -24,6 +24,8 @@ $$f(x+1/2)=1/4+f(2x)/2-f(x)$$
 
 then gives the formula after summation. For every odd order in this problem, the mixed weight is **exactly** $1-1/(2n)$. At order three this gives $5/6$. The key is to show that the integer $a$ exceeds $n$ by just one.
 
+There is also a state of weight one in every such mixed lowest model. [MixedLevel](VOAProof/MixedLevel.lean) finds the smallest positive angle in the product turn and uses a raising mode. This needs no mixed edge. Existence of the model is still a hypothesis.
+
 ### Why the excess is one
 
 A rotation on 24 currents has 24 eigenvalues. Integrality collects them into whole blocks of primitive roots of unity. A block of order $d$ uses $\varphi(d)$ dimensions. There are 137 ways to spend 24 dimensions using odd blocks of order greater than one. The [full period theorem](VOAProof/FullPeriod.lean) requires a block of order $n$ itself. This leaves 28.
@@ -110,3 +112,5 @@ Neither the required general cyclic construction nor the static test has been pr
 Suppose the mixed move has been constructed. Its dual involution is the half-period power. To recover the middle sector one can start with fields for a single column on which modes have integral or half-integral indices according to parity. The precise assumptions are in [HasColumn](VOAProof/HalfColumn.lean). The column must see the ordinary minus phase of the mixed turn and respect the common fixed action. The fields may satisfy the identities up to the specified scalar factors.
 
 [HalfFields](VOAProof/HalfFields.lean) absorbs the factors into the actions. [HalfGrading](VOAProof/HalfGrading.lean) then gives a twisted module. Pass to a [cyclic submodule](VOAProof/HalfCyclic.lean) and a [simple quotient](VOAProof/HalfQuotient.lean) retaining the required vector. [HalfSeed](VOAProof/HalfSeed.lean) identifies the part needed for the comparison. Thus one can prove recognition without constructing the entire reverse move. The forward move and the fields on this column are still needed.
+
+[ColumnFactor](VOAProof/ColumnFactor.lean) relates the scalar corrections for the acting algebra and its column. [LineTurn](VOAProof/LineTurn.lean) constructs the dual symmetry on a normalized cyclic line. A nonzero first block guarantees its exact order. These results handle normalization once the indicated graded fields have been supplied.
