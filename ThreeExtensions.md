@@ -47,11 +47,13 @@ On a small open disk with one fixed test basis the isometry depends holomorphica
 
 ## Which permutation?
 
-The integral weight slash action and spanning give $g^2=(gT)^3$, and $g^2$ commutes with $T$. Determinants give $\det g=1$. Write $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$.
+The integral weight slash action and spanning give $g^2=(gT)^3$, and $g^2$ commutes with $T$. Write $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$.
 
 If $c=0$, the horizontal labels $(0,j)$ are permuted. In particular $C_{00}=p^{-1}\sum_j F_{0j}$ is invariant under inversion on vacuum insertions. The character $\sum_j C_{0j}=F_{00}$ is invariant too. Thus the sum over $j\ne0$ is invariant. But every exponent in that sum is strictly positive by integrality, positivity and quietness. Its value at $2i$ is strictly smaller than its value at $i/2$. This excludes $c=0$ even at two and three.
 
-If $c\ne0$, commutation of $g^2$ with $T$ gives $\operatorname{tr}g=0$, hence $g^2=-I$. The matrix $h=gT$ is nonscalar and $h^3=-I$. Cayley–Hamilton gives $h^3=((\operatorname{tr}h)^2-1)h-(\operatorname{tr}h)I$. Thus $c=\operatorname{tr}h=1$, in all characteristics. Inverting the Fourier transform, the coefficient of $C_{00}(\tau)$ in $C_{ij}(-1/\tau)$ is $e(aij/p)/p$. At $\tau=it$, multiply by $\exp(-2\pi t)$ and let $t\to\infty$. Positivity and the unique vacuum force $a=0$. Hence $g=S$. Fourier inversion now gives precisely
+Now $c\ne0$. Commutation of $g^2$ with $T$ gives $c(a+d)=0$, so $d=-a$. Inverting the finite Fourier transform, the coefficient of $C_{00}(\tau)$ in $C_{ij}(-1/\tau)$ is $e((a/c)ij/p)$, with the quotient taken modulo $p$. Indeed only the label $(i,-ai/c)$ maps to the horizontal axis, and its trace contains the vacuum once. At $\tau=it$ multiply by $\exp(-2\pi t)$ and let $t\to\infty$. The left side is positive and the unique vacuum gives this unit complex number as its limit. Thus $a=d=0$.
+
+Finally apply $(gT)^3=g^2$ to $(1,0)$. The two results are $(bc^2,bc(b+c))$ and $(bc,0)$. Since $bc\ne0$, we get $c=1$ and $b=-1$, also at two. Hence $g=S$. Fourier inversion now gives precisely
 
 $$
 C_{ij}(-1/\tau)=p^{-1}\sum_{k,l}e(-(il+jk)/p)C_{kl}(\tau).
