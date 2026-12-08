@@ -549,7 +549,9 @@ if [[ $mode != core ]]; then
     QuietPrime \
     HolomorphicInversion \
     ReflectingWeight \
-    ModuleCharacters; do check "$m"; done
+    ModuleCharacters \
+    ThreeForms \
+    ThreeLabels; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

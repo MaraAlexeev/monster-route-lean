@@ -1162,6 +1162,12 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Torsion.module_sum","Torsion.module_series","Torsion.Spectrum.series"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.Tests.linear"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.coordinates","Three.determine"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

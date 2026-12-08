@@ -3638,3 +3638,8 @@ Checking ModuleCharacters
 'MonsterRoute.Torsion.module_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.module_series' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.Spectrum.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeForms
+'MonsterRoute.Three.Tests.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeLabels
+'MonsterRoute.Three.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.determine' depends on axioms: [propext, Classical.choice, Quot.sound]
