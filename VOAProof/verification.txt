@@ -3810,3 +3810,10 @@ Checking LogRestriction
 'MonsterRoute.LogRestriction.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking LogPoints
 'MonsterRoute.LogRestriction.point_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GaloisProjection
+'MonsterRoute.OppositeTensor.Grade.fixed_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.move_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GaloisPieces
+'MonsterRoute.OppositeTensor.Grade.Cyclic.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.Cyclic.split' depends on axioms: [propext, Classical.choice, Quot.sound]

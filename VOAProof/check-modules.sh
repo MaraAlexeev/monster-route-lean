@@ -603,7 +603,9 @@ if [[ $mode != core ]]; then
     PositiveInduction \
     LogImages \
     LogRestriction \
-    LogPoints; do check "$m"; done
+    LogPoints \
+    GaloisProjection \
+    GaloisPieces; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
