@@ -60,7 +60,10 @@ if [[ $mode != core ]]; then
     FractionalDegree FractionalIterate TwistTuple TwistSeparation BottomReadings TwistDescent TwistBound FiniteTargets \
     SectorGap EigenFrame TwistEnergy TwistRaise EnergyBounds OppositePhase \
     TurnTest ExactSpectrum LeechEnergy CurrentTrace PrimePhases PrimeEnergy PrimeLevels \
-    SharedReading ReadingRigidity ZeroReading TwistReading CoefficientRoute; do check "$m"; done
+    SharedReading ReadingRigidity ZeroReading TwistReading CoefficientRoute \
+    ReverseIterate RelativeEnergy RelativeLevel CurrentShift GroundPropagation ChargePair \
+    InvariantCharges CurrentDescent InvariantWords SeparateFamilies ChargeCharacters \
+    RotationFamily TwistOrbit ChooseTwist OrbitRoute; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

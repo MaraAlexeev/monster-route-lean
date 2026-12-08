@@ -1208,6 +1208,44 @@ Checking CoefficientRoute
 'MonsterRoute.Canonical.full_of_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.full_of_readings {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (h : ReadingCases) :
   Goal G
+Checking ReverseIterate
+'MonsterRoute.Fractional.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RelativeEnergy
+'MonsterRoute.Fractional.relative_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RelativeLevel
+'MonsterRoute.Fractional.relative_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurrentShift
+'MonsterRoute.Fractional.shift_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.read_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundPropagation
+'MonsterRoute.Fractional.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargePair
+'MonsterRoute.Fractional.pair_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InvariantCharges
+'MonsterRoute.Fractional.invariant_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurrentDescent
+'MonsterRoute.Fractional.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InvariantWords
+'MonsterRoute.Fractional.invariant_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeparateFamilies
+'MonsterRoute.Fractional.separate_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargeCharacters
+'MonsterRoute.Fractional.coin_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.rotation_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RotationFamily
+'MonsterRoute.Fractional.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistOrbit
+'MonsterRoute.Fractional.orbit_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.one_destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChooseTwist
+'MonsterRoute.Fractional.choose_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitRoute
+'MonsterRoute.Canonical.one_reading_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.one_construction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.orbit_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.orbit_reduction : FurtherNeighbors ↔ OrbitCases
+MonsterRoute.Canonical.full_of_orbits {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (h : OrbitCases) : Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

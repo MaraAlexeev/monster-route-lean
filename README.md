@@ -22,6 +22,8 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Where could a different answer first appear?** After that last Leech stage, look for the first destination different from Moonshine. The step just before it must start at Leech or Moonshine. Lean proves that even if we allow every possible turn at either starting point, there are only finitely many destinations without currents, up to renaming. We know one member of this finite set. We still need to show it is the only one.
 
+**One turn, one destination.** At the Leech stage, choose the exact symmetry to use. There appears to be another choice, namely which twisted pieces to build from it. Lean now proves that if one construction removes the currents, all successful constructions for that same symmetry agree, down to the multiplication. The puzzle is whether *different* turns can lead to different places.
+
 **Five primes.** Imagine setting 24 clocks, one for each direction in the Leech theory. Each hand turns through its own fraction of a circle. Those fractions tell you exactly which energy levels will be occupied in the new twisted piece. If the hands all return together for the first time after a prime number of turns, only **2, 3, 5, 7 or 13** can lead to a theory without currents. The reason is that the nontrivial fractions have to occur equally often, and there are only 24 clocks to share between them.
 
 <details>
@@ -100,6 +102,8 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `leech_spectrum` in [LeechEnergy](VOAProof/LeechEnergy.lean) | Every current-free Leech move passes the rotation test. The energy bound is sharp exactly at order two | None |
 | `prime_reduction`, `prime_levels` in [PrimeEnergy](VOAProof/PrimeEnergy.lean) and [PrimeLevels](VOAProof/PrimeLevels.lean) | Five possible prime orders. The eligible generator twist has every level strictly above one on the fractional grid and no others | None |
 | `reading_reduction` in [CoefficientRoute](VOAProof/CoefficientRoute.lean) | Recognition is equivalent to matching a single matrix coefficient as a function of the fixed state. In the prime Leech cases one can work at weight two | None |
+| `one_destination` in [TwistOrbit](VOAProof/TwistOrbit.lean) | Once a Leech symmetry gives a current-free target, all its targets are isomorphic | None |
+| `choose_twist`, `orbit_reduction` in [ChooseTwist](VOAProof/ChooseTwist.lean) and [OrbitRoute](VOAProof/OrbitRoute.lean) | For each such symmetry one can choose any irreducible lowest-weight twist for the comparison with Moonshine | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
 | `optimal_pair`, `sharp_route` in [OptimalRoute](VOAProof/OptimalRoute.lean) | Every two-step solution passes through Leech. The pair (30, 2) is least among **all** successful two-step order pairs | None |
 | `inversion_unique` in [InversionUnique](VOAProof/InversionUnique.lean) | Every eligible irreducible inversion twist is isomorphic to the explicit one, including all fractional fields | None |
@@ -460,7 +464,25 @@ $$u\longmapsto f\big(u_{b-1}x\big).$$
 
 Why does that work? Project each functional to weight $d$. Now every other mode has zero reading by degree. Take the [span of pairs](VOAProof/SharedReading.lean) obtained by applying corresponding modes to the two vectors. Jacobi makes this span stable under further fixed modes. If it contained a nonzero pair $(0,t)$, simplicity of the phase would give $(0,y)$, contradicting the common reading and its normalization. So the span gives a [well-defined linear map](VOAProof/ReadingRigidity.lean). It intertwines the fixed algebra, and cyclic rigidity recovers all the multiplication.
 
-The precise remaining comparison is [ReadingCases](VOAProof/CoefficientRoute.lean). It includes the fixed-algebra identifications. Their existence and the matching of these functions remain to be proved.
+### Why one Leech symmetry has at most one current-free destination
+
+Fix a Leech symmetry $g$ that gives a current-free target. It fixes no nonzero current. Write $\Lambda$ for the Leech lattice and use $g$ also for its action on charges. The quotient
+
+$$A=\Lambda/(g-1)\Lambda$$
+
+is [finite](VOAProof/ChargeCharacters.lean). A character $\chi$ of $A$ multiplies the states of charge $a$ by $\chi([a])$. This change of coordinates commutes with $g$. Given two irreducible lowest-weight twists, apply all these changes to each of them. **The two families have a member in common up to isomorphism.**
+
+Here is the argument. In each original twist choose a ground vector $x$ and a functional that reads $1$ on $x$ and vanishes at other energies. Carry both along with every change of coordinates.
+
+1. **Average a reading over the characters.** For a state of charge $a$, each reading of a mode on $x$ picks up a factor $\chi([a])$. Unless $a$ belongs to $(g-1)\Lambda$, the sum vanishes by character orthogonality.
+2. **Compare the surviving charges.** Write $E_a$ for the bare state of charge $a$. The leading term of $E_a E_{-a}$ is a nonzero multiple of the vacuum. The [propagation argument](VOAProof/ChargePair.lean) implies that the tuple of vacuum readings lies in the line spanned by the readings of the product of the two ground operators. Thus these product readings agree and are nonzero. Replacing $a$ in the first factor by $ga$ changes its ground operator by a common scalar, by the twisted mode support rule. Taking the leading term again gives agreement at charge $ga-a$. [Removing oscillators](VOAProof/InvariantWords.lean) extends agreement to all states in that charge space.
+3. **Separate the families.** If they were disjoint up to isomorphism, [simultaneous irreducibility and Jacobi](VOAProof/SeparateFamilies.lean) would give a linear combination of single modes returning every chosen vector in the first family and killing every chosen vector in the second. The sums of the readings would be $|A|$ and zero. Steps 1 and 2 [prove they are equal](VOAProof/RotationFamily.lean). Repetitions within a family cause no difficulty.
+
+The main point in step 2 is why the ground product controls the leading term. Test a linear relation among the ground readings. Call a vector invisible if every mode of the first field on it satisfies that relation. The current commutator makes invisibility stable under creation operators. Applying lowering operators to the second field gives earlier levels. The [energy identity modulo the invisible subspace](VOAProof/RelativeLevel.lean) then propagates invisibility to every level. [Twisted Jacobi](VOAProof/ReverseIterate.lean) transfers the relation from ordered products to their iterates.
+
+Changing coordinates only relabels the common fixed algebra. [Cyclic rigidity](VOAProof/TwistOrbit.lean) now identifies the targets. The argument allows a change of coordinates on the source when matching twists.
+
+The remaining comparison is [OrbitCases](VOAProof/OrbitRoute.lean). For each relevant Leech symmetry that occurs, choose **one** irreducible lowest-weight twist. It need not have been used to build a target. Find a copy of the fixed algebra in Moonshine and match the normalized reading as a function of all homogeneous fixed states. Alternatively, exhibit one construction of Moonshine using that symmetry. The comparison for turns starting at Moonshine still ranges over realized generator twists.
 
 ## What still needs proof
 
@@ -471,7 +493,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 272 local modules with Lean 4.35.0-rc3. It printed 539 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 287 local modules with Lean 4.35.0-rc3. It printed 560 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

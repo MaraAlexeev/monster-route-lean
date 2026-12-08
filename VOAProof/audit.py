@@ -95,6 +95,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "leech_frame", "leech_spectrum", "spectrum_reduction", "trace_integral", "phase_trace",
                  "prime_energy", "prime_reduction", "unit_phase", "prime_levels", "prime_two",
                  "reading_iff", "leech_coefficient", "reading_reduction", "full_of_readings",
+                 "one_reading_iff", "one_construction_iff", "orbit_reduction", "full_of_orbits",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
                  "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",
@@ -123,7 +124,11 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "lift_weight", "no_massless", "eigenframe", "contraction", "highest_energy",
                  "energy_formula", "raise", "balance", "ceiling", "square_on_currents",
                  "opposite_phase", "lowering_sum", "avoids", "gap_of_unit", "generator_gap",
-                 "turn_test", "spectrum", "gap_iff", "equal_mult"):
+                 "turn_test", "spectrum", "gap_iff", "equal_mult",
+                 "iterate", "relative_pair", "relative_level", "shift_comm", "read_negative",
+                 "propagate", "pair_lead", "invariant_charge", "strip", "invariant_word",
+                 "separate_families", "coin_finite", "rotation_comm", "balanced",
+                 "orbit_meets", "one_destination", "choose_twist"):
         if "MonsterRoute.Fractional." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",
