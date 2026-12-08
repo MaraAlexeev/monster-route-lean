@@ -600,7 +600,9 @@ if [[ $mode != core ]]; then
     GradeContract \
     GradeVacuum \
     GradeHorizontal \
-    PositiveInduction; do check "$m"; done
+    PositiveInduction \
+    LogImages \
+    LogRestriction; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

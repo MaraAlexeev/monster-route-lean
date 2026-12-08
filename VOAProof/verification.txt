@@ -3803,3 +3803,8 @@ Checking GradeHorizontal
 Checking PositiveInduction
 'MonsterRoute.WeightTransfer.nice_source' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.WeightTransfer.nice_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogImages
+'MonsterRoute.LogRestriction.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.LogRestriction.quotient_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogRestriction
+'MonsterRoute.LogRestriction.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
