@@ -99,6 +99,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `spectrum` in [ExactSpectrum](VOAProof/ExactSpectrum.lean) | All occupied weights of a fixed-point-free twist in the abelian rank-24 case | An eigenframe and a lowest weight on the fractional grid |
 | `leech_spectrum` in [LeechEnergy](VOAProof/LeechEnergy.lean) | Every current-free Leech move passes the rotation test. The energy bound is sharp exactly at order two | None |
 | `prime_reduction`, `prime_levels` in [PrimeEnergy](VOAProof/PrimeEnergy.lean) and [PrimeLevels](VOAProof/PrimeLevels.lean) | Five possible prime orders. The eligible generator twist has every level strictly above one on the fractional grid and no others | None |
+| `reading_reduction` in [CoefficientRoute](VOAProof/CoefficientRoute.lean) | Recognition is equivalent to matching a single matrix coefficient as a function of the fixed state. In the prime Leech cases one can work at weight two | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
 | `optimal_pair`, `sharp_route` in [OptimalRoute](VOAProof/OptimalRoute.lean) | Every two-step solution passes through Leech. The pair (30, 2) is least among **all** successful two-step order pairs | None |
 | `inversion_unique` in [InversionUnique](VOAProof/InversionUnique.lean) | Every eligible irreducible inversion twist is isomorphic to the explicit one, including all fractional fields | None |
@@ -449,6 +450,18 @@ $$1+1/p,\quad 1+2/p,\quad 1+3/p,\quad\ldots$$
 
 For example, an order-three turn has twelve directions of each nontrivial phase. It starts at $4/3$ and reaches weight two after two increments of $1/3$. These calculations constrain a possible Leech turn. They do not construct its extension or identify its multiplication with Moonshine.
 
+## How little of the multiplication would identify Moonshine?
+
+Take any realized generator twist. Choose **one** nonzero vector $x$ of integral weight $d$, and a linear functional $f$ with $f(x)=1$. In the prime Leech cases one may always take $d=2$. For every homogeneous fixed state $u$ of weight $b$, record the scalar
+
+$$u\longmapsto f\big(u_{b-1}x\big).$$
+
+[Lean proves an equivalence](VOAProof/TwistReading.lean). The destination is Moonshine exactly when the fixed algebra can be identified with the fixed algebra of a cyclic symmetry there, with a vector $y$ of the same weight in a primitive phase and a normalized functional giving the same readings. The test concerns one function on the whole fixed algebra. Evaluating it at a single state would be insufficient.
+
+Why does that work? Project each functional to weight $d$. Now every other mode has zero reading by degree. Take the [span of pairs](VOAProof/SharedReading.lean) obtained by applying corresponding modes to the two vectors. Jacobi makes this span stable under further fixed modes. If it contained a nonzero pair $(0,t)$, simplicity of the phase would give $(0,y)$, contradicting the common reading and its normalization. So the span gives a [well-defined linear map](VOAProof/ReadingRigidity.lean). It intertwines the fixed algebra, and cyclic rigidity recovers all the multiplication.
+
+The precise remaining comparison is [ReadingCases](VOAProof/CoefficientRoute.lean). It includes the fixed-algebra identifications. Their existence and the matching of these functions remain to be proved.
+
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** Identify each current-free successor of Leech of order at least three and each current-free successor of Moonshine. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
@@ -458,7 +471,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 267 local modules with Lean 4.35.0-rc3. It printed 532 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 272 local modules with Lean 4.35.0-rc3. It printed 539 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

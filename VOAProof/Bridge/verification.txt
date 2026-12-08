@@ -1184,6 +1184,30 @@ MonsterRoute.Canonical.prime_levels {p : ℕ} {g : Aut leechVOA} (hp : Nat.Prime
   (free : FreeCurrents g) {M : Type} [AddCommGroup M] [Module ℂ M] (T : TwistedModule g p M) (el : eligibleFirst T)
   (w : ℂ) : T.weight w ≠ ⊥ ↔ ∃ k, w = 1 + (↑k + 1) / ↑p
 'MonsterRoute.Canonical.prime_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharedReading
+'MonsterRoute.Products.FixedCopy.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadingRigidity
+'MonsterRoute.Products.FixedCopy.compare_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ZeroReading
+'MonsterRoute.Products.FixedCopy.same_coefficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Products.FixedCopy.same_coefficient_iff {A B C : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B]
+  [Module ℂ B] [AddCommGroup C] [Module ℂ C] {V : VertexOperatorAlgebra A} {W : VertexOperatorAlgebra B}
+  {R : VertexOperatorAlgebra C} {g : Aut V} {n : ℕ} {a : ℂ} (I : FixedCopy R g) (v : StronglyRational V)
+  (w : StronglyRational W) (hn : 1 < n) (per : g ^ n = 1) (pr : IsPrimitiveRoot a n) {x : A} {d : ℤ} (hx : x ∈ part g a)
+  (grade : x ∈ V.grading d) (f : A →ₗ[ℂ] ℂ) (norm : f x = 1) :
+  I.SameCoefficient W n a x d f ↔ ∃ j, Function.Bijective ⇑j.f
+Checking TwistReading
+'MonsterRoute.Canonical.reading_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.reading_iff {A M : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup M] [Module ℂ M]
+  {V : VertexOperatorAlgebra A} {g : Aut V} {n : ℕ} (T : TwistedModule g n M) {Y : Obj} (hy : Good Y)
+  (use : usesFirst T Y) {d : ℤ} {x : M} (hx : x ∈ T.weight ↑d) (f : M →ₗ[ℂ] ℂ) (norm : f x = 1) :
+  readInMoon T d x f ↔ point Y = moonPoint
+Checking CoefficientRoute
+'MonsterRoute.Canonical.leech_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.reading_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_readings {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (h : ReadingCases) :
+  Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

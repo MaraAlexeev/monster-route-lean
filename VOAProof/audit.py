@@ -94,6 +94,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "finite_candidates", "candidates_eq", "full_of_singleton",
                  "leech_frame", "leech_spectrum", "spectrum_reduction", "trace_integral", "phase_trace",
                  "prime_energy", "prime_reduction", "unit_phase", "prime_levels", "prime_two",
+                 "reading_iff", "leech_coefficient", "reading_reduction", "full_of_readings",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
                  "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",
@@ -113,6 +114,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in "homogeneous_jordan centralizer_semisimple fixed_semisimple centralizer_comm stable_cartan orbit_neighborhood cartan_as_engel regular_cartan regular_connected local_conjugate cartan_conjugacy current_cartan current_coordinates lattice_cartan permutes_lines root_isometry regular_weight chamber_rigid block_perm return_pow current_roots unrestricted_order".split():
         if "MonsterRoute.Periodic." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("vertical", "compare_readings", "same_coefficient_iff"):
+        if "MonsterRoute.Products.FixedCopy." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("shifts", "above", "finite_iterate", "stable", "separate", "detect", "lower",
                  "bound", "uniform", "same_target", "finite_targets",
