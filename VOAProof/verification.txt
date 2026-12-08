@@ -1,0 +1,270 @@
+Local endpoint build, 7 December 2026
+LeanVOA v1.1
+Reproduce with ./verify.sh /path/to/Lean_VOA endpoint. Three modules added during the build were compiled separately in the same fresh directory. Their compiler output follows the main report.
+The optional WithCFSG.lean was not checked locally.
+
+Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+Checking Route
+'Route.regular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.first_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.cycle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.shortest_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lattice
+'Shift.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.finite_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.no_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Powers
+'MonsterRoute.copies_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.copies_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.e8_power_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Start
+'MonsterRoute.charge_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extension
+'MonsterRoute.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.nontrivial_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.fixed_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.order_two_negates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Currents
+'MonsterRoute.finite_semisimple_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.finite_implies_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fixed
+'MonsterRoute.semisimple_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.periodic_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LatticeAut
+'MonsterRoute.lattice_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.lattice_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.leech_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.leech_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.start_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.inversion_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Distinguish
+'MonsterRoute.start_noncomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.leech_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reduction
+'MonsterRoute.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.reduce_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Alcove
+'MonsterRoute.Alcove.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Alcove.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftAut
+'MonsterRoute.diagonal_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.shift_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.shift_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Regular
+'MonsterRoute.Alcove.regular_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cycles
+'MonsterRoute.fixed_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.cycle_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Neighbour
+'MonsterRoute.Neighbour.rootless' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftLattice
+'MonsterRoute.Neighbour.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.no_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dual
+'MonsterRoute.Neighbour.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SelfDual
+SelfDual.lean:15:22: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+'MonsterRoute.Neighbour.selfDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.leech_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Factor
+'MonsterRoute.Inclusion.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftStep
+'MonsterRoute.Neighbour.fixedInShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Certificate
+'MonsterRoute.Certificate.image_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gram
+'MonsterRoute.extend_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Identify
+'MonsterRoute.Neighbour.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.shiftEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Isometry
+'MonsterRoute.Neighbour.leechIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.isometry_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.voa_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sectors
+'MonsterRoute.Neighbour.all_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.unique_gluing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Characters
+'MonsterRoute.exact_character_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.character_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Normal
+'MonsterRoute.root_cycle_toral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Frontier
+'MonsterRoute.leech_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.discharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transport
+'MonsterRoute.Inclusion.push_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reverse
+'MonsterRoute.Neighbour.leech_dual_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.leech_dual_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Separation
+'MonsterRoute.Neighbour.shift_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InvolutionMaps
+'MonsterRoute.involution_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicSectors
+CyclicSectors.lean:35:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CyclicSectors.lean:36:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MonsterRoute.SectorData.canonical_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoonshineStep
+'MonsterRoute.inversionEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.moon_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.inversion_on_currents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistedLowering
+TwistedLowering.lean:28:20: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+TwistedLowering.lean:63:20: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+'MonsterRoute.Twist.ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistedSimple
+TwistedSimple.lean:71:20: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+'MonsterRoute.Twist.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistedWeights
+'MonsterRoute.Twist.ground_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Twist.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Twist.integral_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Inversion
+'MonsterRoute.sign_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.inversion_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boundary
+'MonsterRoute.Boundary.no_universal_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Boundary.duplicate_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Endpoint
+'MonsterRoute.constructed_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.route_with_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.constructed_chain :
+  (start 3).centralCharge = 24 ∧
+    leechVOA.centralCharge = 24 ∧
+      VnatVOA.centralCharge = 24 ∧
+        orderOf principalShift = 30 ∧
+          Nonempty (ExtendsFixed principalShift leechVOA) ∧
+            orderOf leechTheta = 2 ∧
+              Nonempty (ExtendsFixed leechTheta VnatVOA) ∧
+                Infinite (Aut (start 3)) ∧ Infinite (Aut leechVOA) ∧ VnatVOA.grading 1 = ⊥ ∧ Finite (Aut VnatVOA)
+MonsterRoute.exact_character_minimum :
+  IsLeast {n | ∃ d, 0 < orderOf (charG d) ∧ n = orderOf (charG d) ∧ Nonempty (ExtendsFixed (charG d) leechVOA)} 30
+MonsterRoute.Neighbour.isometry_form (x y : Neighbour.lattice.carrier) :
+  (leech.form (Neighbour.leechIsometry x)) (Neighbour.leechIsometry y) = (Neighbour.lattice.form x) y
+MonsterRoute.Neighbour.voa_bijective : Function.Bijective ⇑Neighbour.intoLeech.f
+MonsterRoute.Neighbour.unique_gluing (U : Submodule ℤ triple.carrier) (base : ∀ (x : ↥Neighbour.K), 30 • ↑x ∈ U)
+  (sectors : ∀ v ∈ U, ∃ x k, Neighbour.num x k = v) (first : ∃ a, Neighbour.num a 1 ∈ U)
+  (ev : ∀ v ∈ U, 1800 ∣ (Neighbour.F v) v) : U = Neighbour.N
+MonsterRoute.route_with_group {T G : Type} [Group G] (d : Family T (pack VnatVOA)) (h : Frontier d inversionEmbedding)
+  (iso : Nonempty (G ≃* Aut VnatVOA)) : Optimum d G
+structure MonsterRoute.Frontier {T : Type} {M : Obj} (d : Family T M) (inv : ExtendsFixed leechTheta M.V) : Prop
+number of parameters: 4
+fields:
+  MonsterRoute.Frontier.low : ∀ (x : T), d.charge x = 8 ∨ d.charge x = 16 → LatticeModel (d.obj x)
+  MonsterRoute.Frontier.split : Split d
+  MonsterRoute.Frontier.fromLeech : ∀ {n : ℕ} {y : T}, d.step d.leech n y → (d.obj y).quiet → y = d.moon
+  MonsterRoute.Frontier.fromMoon : ∀ {n : ℕ} {y : T}, d.step d.moon n y → y = d.leech ∨ y = d.moon
+  MonsterRoute.Frontier.shiftAdmissible : d.allowed (pack (start 3)) (pack leechVOA) principalShift
+      Neighbour.shiftEmbedding
+  MonsterRoute.Frontier.inversionAdmissible : d.allowed (pack leechVOA) M leechTheta inv
+  MonsterRoute.Frontier.normalForm : ∀ (g : Aut (start 3)),
+      0 < orderOf g → ∀ (a : ExtendsFixed g leechVOA), (∃ d, g = charG d) ∨ RootCycle g
+constructor:
+  MonsterRoute.Frontier.mk {T : Type} {M : Obj} {d : Family T M} {inv : ExtendsFixed leechTheta M.V}
+    (low : ∀ (x : T), d.charge x = 8 ∨ d.charge x = 16 → LatticeModel (d.obj x)) (split : Split d)
+    (fromLeech : ∀ {n : ℕ} {y : T}, d.step d.leech n y → (d.obj y).quiet → y = d.moon)
+    (fromMoon : ∀ {n : ℕ} {y : T}, d.step d.moon n y → y = d.leech ∨ y = d.moon)
+    (shiftAdmissible : d.allowed (pack (start 3)) (pack leechVOA) principalShift Neighbour.shiftEmbedding)
+    (inversionAdmissible : d.allowed (pack leechVOA) M leechTheta inv)
+    (normalForm :
+      ∀ (g : Aut (start 3)), 0 < orderOf g → ∀ (a : ExtendsFixed g leechVOA), (∃ d, g = charG d) ∨ RootCycle g) :
+    Frontier d inv
+Checking Recognition
+Recognition.lean:113:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MonsterRoute.recognizes_of_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.route_of_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.explicit_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.frontier_of_recognition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.route_of_recognition' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.explicit_extensions :
+  orderOf principalShift = 30 ∧
+    SharedFixed shiftEmbedding ∧
+      orderOf leechTheta = 2 ∧
+        SharedFixed inversionEmbedding ∧
+          InvolutionConstruction leechTheta inversionEmbedding ∧
+            Module.finrank ℂ ↥(VnatVOA.grading 2) = 196884 ∧ Finite (Aut VnatVOA)
+MonsterRoute.route_of_recognition {T : Type} (d : Family T (pack VnatVOA)) {G : Type} [Group G] (r : Recognizes d)
+  (c : ClassificationInputs d) (iso : Nonempty (G ≃* Aut VnatVOA)) : Optimum d G
+def MonsterRoute.Recognizes : {T : Type} → Family T (pack VnatVOA) → Prop :=
+fun {T} d =>
+  ∀ (x y : T) (g : Aut (d.obj x).V) (e : ExtendsFixed g (d.obj y).V),
+    1 < orderOf g → SharedFixed e → (orderOf g = 2 → InvolutionConstruction g e) → d.allowed (d.obj x) (d.obj y) g e
+structure MonsterRoute.ClassificationInputs {T : Type} (d : Family T (pack VnatVOA)) : Prop
+number of parameters: 2
+fields:
+  MonsterRoute.ClassificationInputs.low : ∀ (x : T), d.charge x = 8 ∨ d.charge x = 16 → LatticeModel (d.obj x)
+  MonsterRoute.ClassificationInputs.split : Split d
+  MonsterRoute.ClassificationInputs.fromLeech : ∀ {n : ℕ} {y : T}, d.step d.leech n y → (d.obj y).quiet → y = d.moon
+  MonsterRoute.ClassificationInputs.fromMoon : ∀ {n : ℕ} {y : T}, d.step d.moon n y → y = d.leech ∨ y = d.moon
+  MonsterRoute.ClassificationInputs.normalForm : ∀ (g : Aut (start 3)),
+      0 < orderOf g → ∀ (a : ExtendsFixed g leechVOA), (∃ c, g = charG c) ∨ RootCycle g
+constructor:
+  MonsterRoute.ClassificationInputs.mk {T : Type} {d : Family T (pack VnatVOA)}
+    (low : ∀ (x : T), d.charge x = 8 ∨ d.charge x = 16 → LatticeModel (d.obj x)) (split : Split d)
+    (fromLeech : ∀ {n : ℕ} {y : T}, d.step d.leech n y → (d.obj y).quiet → y = d.moon)
+    (fromMoon : ∀ {n : ℕ} {y : T}, d.step d.moon n y → y = d.leech ∨ y = d.moon)
+    (normalForm :
+      ∀ (g : Aut (start 3)), 0 < orderOf g → ∀ (a : ExtendsFixed g leechVOA), (∃ c, g = charG c) ∨ RootCycle g) :
+    ClassificationInputs d
+
+Additional modules checked in the same fresh build directory
+Checking SimpleRoots
+'MonsterRoute.root_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.extend_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.cycle_from_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StartSemisimple
+StartSemisimple.lean:131:15: warning: This simp argument is unused:
+  ite_eq_left rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'MonsterRoute.triple_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.no_direct_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Additional modules checked in the same fresh build directory
+Checking Distance
+'MonsterRoute.reverse_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.from_moon_of_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.distance_to_moon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.middle_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.distance_to_moon :
+  Chain sharedSteps (pack (start 3)) [30, 2] (pack VnatVOA) ∧
+    ∀ (a : Allowed) (m : ℕ) (orders : List ℕ),
+      Chain a (pack (start m)) orders (pack VnatVOA) → m = 3 ∧ 2 ≤ orders.length
+MonsterRoute.no_direct_quiet {A : Type} [AddCommGroup A] [Module ℂ A] {W : VertexOperatorAlgebra A} {g : Aut (start 3)}
+  (pos : 0 < orderOf g) (e : ExtendsFixed g W) : W.grading 1 ≠ ⊥
+MonsterRoute.cycle_from_lines (g : Aut (start 3)) (r : ℕ) (hr : 0 < r) (axis : Fin r → Fin 3) (p : Curr ≃ₗ⁅ℂ⁆ Curr)
+  (inj : Function.Injective axis) (divides : r ∣ orderOf g)
+  (moves :
+    ∀ (a : Alcove.E) (ha : (Alcove.B a) a = 2) (j : Fin r),
+      (act g ^ ↑j) (p (vec (axis ⟨0, hr⟩) a ha)) = p (vec (axis j) a ha))
+  (lines : SimpleReturn (axis ⟨0, hr⟩) (currentAction (g ^ r)) p) : RootCycle g

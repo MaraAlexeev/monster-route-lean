@@ -1,0 +1,7 @@
+.DS_Store
+.lake/
+Lean_VOA/
+*.olean*
+*.ilean
+*.trace
+__pycache__/

@@ -1,0 +1,12 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lean Route.lean
+'Route.regular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.first_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.cycle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.shortest_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j1 Lattice.lean
+'Shift.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.finite_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.no_roots' depends on axioms: [propext, Classical.choice, Quot.sound]

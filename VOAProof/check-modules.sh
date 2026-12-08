@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Internal driver. Run under lake env from the upstream workspace.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+out=${1:?}; mode=${2:?}
+mkdir -p "$out"
+out=$(cd "$out" && pwd)
+compiler="$(lean --print-prefix)/bin/lean"
+"$compiler" --version | tee "$out/report.txt"
+grep -q 'version 4.35.0-rc3,' "$out/report.txt" || { echo 'Expected LeanVOA v1.1 toolchain' >&2; exit 1; }
+export LEAN_PATH="$out:$LEAN_PATH"
+check() {
+  local name=$1
+  echo "Checking $name" | tee -a "$out/report.txt"
+  "$compiler" -j1 -o "$out/$name.olean" "$name.lean" 2>&1 | tee -a "$out/report.txt"
+}
+cd "$here/.."
+check Route
+check Lattice
+cd "$here"
+for m in Powers Start Extension Currents Fixed LatticeAut Distinguish Reduction Alcove ShiftAut \
+  Regular Cycles Neighbour ShiftLattice Dual SelfDual Factor ShiftStep Certificate Gram Identify \
+  Isometry Sectors Characters Normal Frontier Transport Reverse Separation InvolutionMaps CyclicSectors SimpleRoots StartSemisimple; do check "$m"; done
+if [[ $mode != core ]]; then
+  for m in MoonshineStep TwistedLowering TwistedSimple TwistedWeights Inversion Boundary Endpoint Recognition Distance; do check "$m"; done
+fi
+if [[ $mode == cfsg ]]; then check WithCFSG; fi
+if grep -Eq 'sorryAx|ofReduceBool|ofReduceNat|declaration uses .sorry.' "$out/report.txt"; then
+  echo 'Unexpected proof dependency. Inspect the report.' >&2; exit 1
+fi
+echo "Finished $mode. Report and compiled modules are in $out"

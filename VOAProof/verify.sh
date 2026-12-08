@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Run from any directory. The upstream checkout supplies the compiler and dependencies.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+voa=$(cd "${1:?Supply the path to Lean_VOA v1.1}" && pwd)
+mode=${2:-endpoint}
+case "$mode" in core|endpoint|cfsg) ;; *) echo "Expected core, endpoint or cfsg" >&2; exit 2;; esac
+cd "$voa"
+export LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-3}
+targets=(VOA.Core.SimpleImage VOA.Core.DeformationLiftedModes VOA.Core.ScreeningKernel
+  VOA.Core.GriessAutomorphism VOA.Modularity.Twisted VOA.Foundations.CartanLattices
+  VOA.Foundations.LatticeCocycle VOA.Examples.LatticeGenInstance VOA.Moonshine.LatticeMorphRigid
+  VOA.AffineGeneral.LatticeV1Simple VOA.Moonshine.PlusWeightOne VOA.Moonshine.TrialityTheta VOA.Moonshine.SigmaExistGeneric)
+if [[ $mode != core ]]; then
+  targets+=(VOA.Classification.COne.LatticeSimple VOA.Moonshine.AutFaithfulVnat VOA.Moonshine.MoonshineLRFiniteAut)
+fi
+lake build "${targets[@]}"
+if [[ $mode == cfsg ]]; then
+  cd MoonshineCFSG
+  lake build MoonshineCFSG.MoonshineLRCFSGBridge
+fi
+out=$(mktemp -d "${TMPDIR:-/tmp}/monster-check.XXXXXXXX")
+lake env bash "$here/check-modules.sh" "$out" "$mode"
