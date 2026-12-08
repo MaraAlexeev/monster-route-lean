@@ -43,7 +43,8 @@ if [[ $mode != core ]]; then
     VirasoroSix FixedSix MoonPrimary PrimaryDescent OrbitSix NeutralSix LineTrace TraceRoute \
     InvariantPairs OrbitPairs ShellAverage ShellRelation \
     PolynomialMoments ShortExpansion MixedMoments ShellPolynomial \
-    NormalPair QuadraticPolynomial RaisePolynomial CompareShell MoonAttainment; do check "$m"; done
+    NormalPair QuadraticPolynomial RaisePolynomial CompareShell MoonAttainment \
+    HomogeneousJordan FixedTorus StableCartan LieFlow CartanRegular CartanOrbit CartanConjugacy CurrentCartan LatticeCartan; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"

@@ -85,7 +85,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `sixth_membership`, `trace_zero` in [MoonAttainment](VOAProof/MoonAttainment.lean) | The weight-six relation holds and the energy trace vanishes | None |
 | `second_edge` in [MoonAttainment](VOAProof/MoonAttainment.lean) | Inversion gives an edge from Leech to Moonshine | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
-| `optimal_orders` | Every two-step solution passes through Leech and has orders at least 30 and 2 | Lie conjugacy |
+| `optimal_orders` | Every two-step solution passes through Leech and has orders at least 30 and 2 | Control of the action on simple root lines |
 | `remaining_route` | The full goal with an independently specified group | The two identifications, Lie coordinates and a group isomorphism |
 
 “None” means no additional classification or construction hypotheses. Statements about successful paths still require a path. [Path.record](VOAProof/CanonicalRoute.lean) records intermediate vertices, so the passage theorem can distinguish two walks with the same orders.
@@ -306,19 +306,29 @@ The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitra
 | `fromMoon` | The trichotomy and reverse fixed-algebra obstruction reduce this to the current-free Moonshine identification. |
 | `shiftAdmissible` | Proved. All 29 nonidentity powers, the Leech gluing maps and both endpoint memberships are checked. |
 | `inversionAdmissible` | Proved. The cyclic construction and both endpoint memberships are checked. |
-| `normalForm` | The order bound is proved for lattice characters. The reduction of arbitrary relevant actions to root coordinates remains. |
+| `normalForm` | The order bound is proved for lattice characters. Cartan conjugacy is proved. The action on simple root lines still needs analysis. |
+
+## Putting a periodic symmetry in Lie coordinates
+
+A possible first move to Leech fixes a commuting family of currents. Take all currents commuting with that family. [StableCartan](VOAProof/StableCartan.lean) proves that they form a Cartan subalgebra preserved by the original symmetry. The key observation is that opposite cyclic degrees pair under the Killing form. [FixedTorus](VOAProof/FixedTorus.lean) uses this to eliminate the nilpotent part of each homogeneous element. Repeated bracketing then gives a short induction on the cyclic degree.
+
+How can we move this Cartan to familiar coordinates? [CartanConjugacy](VOAProof/CartanConjugacy.lean) proves conjugacy for finite-dimensional complex Lie algebras with nondegenerate Killing form. Join two regular points by a complex line. Only finitely many points of that line can fail to be regular, since a single polynomial detects failure. Removing finitely many points leaves the line connected. [LieFlow](VOAProof/LieFlow.lean) and [CartanOrbit](VOAProof/CartanOrbit.lean) use the inverse function theorem to show that the conjugacy class is locally constant along the remaining line. Hence it is constant. The proof also shows that every Cartan occurs this way.
+
+[CurrentCartan](VOAProof/CurrentCartan.lean) applies the theorem to three copies of E₈. [LatticeCartan](VOAProof/LatticeCartan.lean) checks that the standard lattice currents give a Cartan. This puts the symmetry in coordinates where it preserves the standard Cartan. It can still permute root spaces.
+
+The Jordan decomposition argument builds on Oliver Nash’s work in Mathlib’s *Weights.Killing*. The regular-element argument uses Mathlib’s formalization of Barnes’s lemma in *CartanExists*.
 
 ## What still needs proof
 
 - **Moonshine recognition.** Construct a conformal inclusion of Moonshine in each current-free successor of Leech or Moonshine. [Carnahan's work on orbifolds](https://arxiv.org/abs/1705.01281) is relevant background. For order two out of Leech, any such symmetry must negate every current. The zero modes then force it to exchange opposite charge spaces. LeanVOA’s rigidity of lifts identifies it with inversion up to conjugacy. This fixes the common subalgebra, leaving the extension to identify.
-- **Order optimality.** The arithmetic and the argument from simple root lines are checked. Putting an arbitrary relevant automorphism into the required Lie coordinates remains open.
+- **Order optimality.** The arithmetic and the argument from simple root lines are checked. The permutation of root spaces after Cartan conjugacy still has to be controlled.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The optional local adapter has not been checked in this build.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 192 local modules with Lean 4.35.0-rc3. It printed 398 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 201 local modules with Lean 4.35.0-rc3. It printed 412 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

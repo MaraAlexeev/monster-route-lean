@@ -100,6 +100,9 @@ if mode in {"endpoint", "cfsg"}:
                  "Frame.leech_isometry"):
         if "MonsterRoute.Canonical." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in "homogeneous_jordan centralizer_semisimple fixed_semisimple centralizer_comm stable_cartan orbit_neighborhood cartan_as_engel regular_cartan regular_connected local_conjugate cartan_conjugacy current_cartan current_coordinates lattice_cartan".split():
+        if "MonsterRoute.Periodic." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     for name in ("Regular.alternating", "Test.jacobi", "uniform", "odd_bound",
                  "finite_rows", "row_bound", "fixed_cofinite"):
         if "MonsterRoute.Parity." + name not in names:

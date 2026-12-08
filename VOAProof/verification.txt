@@ -913,3 +913,29 @@ MonsterRoute.Canonical.shortest_walk :
     FinSym moonPoint ∧ IsLeast counts 3 ∧ IsLeast lengths 2 ∧ IsLeast characterOrders (30, 2)
 MonsterRoute.Canonical.remaining_route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (id : QuietIdentifications) (coords : Coordinates) : Goal G
+Checking HomogeneousJordan
+'MonsterRoute.Periodic.homogeneous_jordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedTorus
+'MonsterRoute.Periodic.centralizer_semisimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Periodic.fixed_semisimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableCartan
+'MonsterRoute.Periodic.centralizer_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Periodic.stable_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LieFlow
+'MonsterRoute.Periodic.orbit_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CartanRegular
+'MonsterRoute.Periodic.cartan_as_engel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Periodic.regular_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Periodic.regular_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CartanOrbit
+'MonsterRoute.Periodic.local_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CartanConjugacy
+'MonsterRoute.Periodic.cartan_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurrentCartan
+'MonsterRoute.Periodic.current_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Periodic.current_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Periodic.current_coordinates {g : Aut (start 3)} (pos : 0 < orderOf g) (e : ExtendsFixed g leechVOA)
+  (H : LieSubalgebra ℂ Curr) [H.IsCartanSubalgebra] :
+  ∃ p, (∀ (x : Curr), p x ∈ fixedCentralizer (currentAction g) ↔ x ∈ H) ∧ ∀ x ∈ H, p.symm ((currentAction g) (p x)) ∈ H
+Checking LatticeCartan
+'MonsterRoute.Periodic.lattice_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]

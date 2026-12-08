@@ -38,7 +38,8 @@ if [[ $mode != core ]]; then
     VOA.Moonshine.AutFaithfulAssembly VOA.Moonshine.FrameCount VOA.Moonshine.ZhuGenLattice
     VOA.Classification.COne.PlusTwistCharacters
     VOA.Moonshine.MoonshineLRCommutantFinal
-    Mathlib.Algebra.MvPolynomial.Funext Mathlib.Tactic.Algebra.Basic)
+    Mathlib.Algebra.MvPolynomial.Funext Mathlib.Tactic.Algebra.Basic
+    Mathlib.Algebra.Lie.Weights.Killing Mathlib.Algebra.Lie.CartanExists Mathlib.Analysis.Normed.Module.Connected Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv Mathlib.Analysis.SpecialFunctions.Exponential)
 fi
 lake build "${targets[@]}"
 if [[ $mode == cfsg ]]; then
