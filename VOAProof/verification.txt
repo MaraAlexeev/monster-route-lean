@@ -3705,3 +3705,6 @@ Checking CubePermutation
 Checking CurrentFromExtensions
 'MonsterRoute.Three.derived_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Three.current_from_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeLabel
+'MonsterRoute.Three.mixed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.Cube.label' depends on axioms: [propext, Classical.choice, Quot.sound]

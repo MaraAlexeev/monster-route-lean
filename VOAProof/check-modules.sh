@@ -572,7 +572,8 @@ if [[ $mode != core ]]; then
     ThreeExtensions \
     CubeKernel \
     CubePermutation \
-    CurrentFromExtensions; do check "$m"; done
+    CurrentFromExtensions \
+    CubeLabel; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
