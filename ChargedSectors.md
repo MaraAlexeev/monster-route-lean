@@ -455,3 +455,19 @@ where $h_1$ denotes the first creation coefficient. Lean allows any linear place
 [Every pair has a nonzero coefficient](VOAProof/OppositeLive.lean), even for sums across phases and weights. Suppose every coefficient vanished on some nonzero pair. With one input held fixed, Jacobi makes the space of such partners stable under the common fixed algebra. We can separate weights there and apply $L_1$ until just before the vector vanishes. [Doing this on each side](VOAProof/ShortOpposite.lean) gives a pair of nonzero homogeneous vectors killed by $L_1$.
 
 Now the adjoint change of coordinate has only its first term, and the translation from exchanging the inputs pairs to zero in all positive orders. Vanishing would say that the inverse functional kills every single mode of every ordinary insertion on the first vector. Those vectors span its whole twisted row by twisted Jacobi and simplicity. This contradicts the choice of a nonzero inverse vector.
+
+## Fixing the scale against the shared column
+
+The construction of the opposite product used an isomorphism from the inverse row to the dual. Multiplying that isomorphism by a nonzero scalar changes the product. The destination already has a multiplication. Can we make the two choices agree on their overlap?
+
+Let $H$ take the neutral column of the first row back to the destination $W$, killing the other columns. Let $P$ place the opposite phase of $W$ into the inverse row, and let $Q$ be the invariant form of $W$. We want a dual identification $D$ satisfying
+
+$$\langle D(Pw),x\rangle=Q(w,Hx)$$
+
+for every $w$ and $x$. The right side defines a map of modules over the common fixed algebra. [PullPair](VOAProof/PullPair.lean) proves this by pulling a finite sum of weight functionals back along $H$ and commuting that pullback with the inverted modes.
+
+Start with any identification. The new map, transported through its inverse, could in principle land anywhere in the inverse row. But each phase of that row occurs just once as a simple module over the common algebra. [CellScalar](VOAProof/CellScalar.lean) projects the map to each phase. All the wrong projections vanish. On the right phase, take an eigenvector in one finite weight space. Its fixed-algebra modes span the phase, so the same scalar works everywhere.
+
+The scalar is nonzero. Choose a homogeneous vector surviving $H$, take a functional detecting its image, represent it by the invariant form of $W$, and average into the opposite phase. The value is unchanged. [AlignColumn](VOAProof/AlignColumn.lean) now gives the desired $D$.
+
+[ExtendOpposite](VOAProof/ExtendOpposite.lean) checks what this means after exchanging the inputs. Projection commutes with every translation term. In the adjoint formula the displayed pairing identifies each term of the finite descendant sum. The exchanged product therefore agrees coefficient by coefficient with the return operator built from $H$. A single normalization serves the entire row.

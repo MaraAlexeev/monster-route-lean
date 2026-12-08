@@ -471,7 +471,10 @@ if [[ $mode != core ]]; then
     OrdinaryReading \
     GroundFromUnit \
     PairedAxes \
-    KnownPower; do check "$m"; done
+    KnownPower \
+    Calibrate \
+    AlignColumn \
+    ExtendOpposite; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

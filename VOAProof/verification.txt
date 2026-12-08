@@ -3336,3 +3336,9 @@ Checking PairedAxes
 'MonsterRoute.OppositeTensor.Phases.integral_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking KnownPower
 'MonsterRoute.OppositeTensor.Phases.Axis.known_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Calibrate
+'MonsterRoute.Opposite.calibrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AlignColumn
+'MonsterRoute.Opposite.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExtendOpposite
+'MonsterRoute.Opposite.extension_value' depends on axioms: [propext, Classical.choice, Quot.sound]

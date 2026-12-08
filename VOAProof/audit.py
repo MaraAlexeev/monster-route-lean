@@ -982,6 +982,15 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ['OppositeTensor.Phases.Axis.read_at', 'RowSum.weak', 'RowSum.Ground.stress', 'RowSum.Ground.embeddings', 'RowSum.Ground.supplied', 'Canonical.Quartic.reading', 'RowSum.ground_of_unit', 'OppositeTensor.Phases.transverse_of_pair', 'OppositeTensor.Phases.integral_all', 'OppositeTensor.Phases.Axis.known_pair']:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.calibrate"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.aligned"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.extension_value"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
