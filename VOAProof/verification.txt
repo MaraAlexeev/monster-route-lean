@@ -675,3 +675,24 @@ fun G [Group G] =>
     (∀ (m : ℕ) (ns : List ℕ) (y : Point), 0 < m → Path (startAt m) ns y → FinSym y → 3 ≤ m) ∧
       (∀ (ns : List ℕ) (y : Point), Path (startAt 3) ns y → FinSym y → y = moonPoint ∧ HasGroup y G ∧ 2 ≤ ns.length) ∧
         ∀ (a b : ℕ) (x y : Point), Edge (startAt 3) a x → Edge x b y → FinSym y → x = leechPoint ∧ 30 ≤ a ∧ 2 ≤ b
+Checking BottomModes
+'MonsterRoute.Canonical.ZhuTest.bottom_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftBottom
+'MonsterRoute.Canonical.ZhuTest.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ZhuCopies
+'MonsterRoute.Canonical.ZhuTest.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteZhu
+'MonsterRoute.Canonical.ZhuTest.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ZhuDimension
+'MonsterRoute.Canonical.ZhuTest.dimension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoonZhu
+'MonsterRoute.Canonical.moon_finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.moon_finite_test :
+  ∃ N,
+    (∀ (n : ℤ), ↑N ≤ n → VnatVOA.grading n ≤ O₂ VnatVOA) ∧
+      ((∀ (n : ℤ), 0 < n → n < ↑N → VnatVOA.grading n ≤ O VnatVOA) → ModuleInputs)
+'MonsterRoute.Canonical.moon_of_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.route_of_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.route_of_dimension {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (d : Module.finrank ℂ (A VnatVOA) = 1) (shift : ShiftSectors) (id : QuietIdentifications) (coords : Coordinates) :
+  Goal G

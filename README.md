@@ -154,6 +154,16 @@ The proof specializes [Miyamoto’s cyclic orbifold argument](https://arxiv.org/
 3. Here is the short linear algebra step. Translation of the first input implies that multiplying column *n* by *n* preserves the row space. If a column survives, evaluation there, followed by a suitable scalar functional, is a [dual eigenvector](VOAProof/RowSupport.lean) with eigenvalue *n*. Only finitely many columns can survive.
 4. [Average the right factor](VOAProof/FixedCofinite.lean) to return to products inside the fixed algebra. This proves C₂-cofiniteness there. For Moonshine, project single products onto the [twisted summand](VOAProof/MoonSummand.lean). Simplicity forces this summand to be irreducible over the fixed algebra, so LeanVOA’s proof of Buhl’s spanning theorem applies. The two finite quotients together surject onto the Moonshine quotient.
 
+## One algebra controls both remaining membership questions
+
+[MoonZhu](VOAProof/MoonZhu.lean) gives another way to finish this part of the proof. It suffices to show that Moonshine’s **Zhu algebra has dimension one**. This is a different quotient from C₂. Finiteness alone gives no such dimension calculation.
+
+Here is why one dimension would be enough. The vacuum survives in Zhu’s algebra, and every positive-weight class would have to vanish, as one sees by acting on the vacuum. On the bottom of any weak module, all positive-weight zero modes would then act by zero. [Translation](VOAProof/BottomModes.lean) preserves this bottom but raises energy by one. Since the energy operator is zero there, translation must kill every bottom vector. Each nonzero such vector generates a copy of the original theory.
+
+The delicate point is splitting extensions. Quotient an admissible module by the sum of all its vacuum copies. [Lift a bottom vector](VOAProof/LiftBottom.lean) and subtract the positive-energy part of the error using the inverse energy operator on that part. Every lowering mode of the corrected lift would have negative energy inside a sum of vacuum copies. It must vanish. The lift is itself a bottom vector and so was already in that sum. [Induction on the admissible level](VOAProof/ZhuCopies.lean) finishes the argument, even for infinite-dimensional levels.
+
+The [finite test](VOAProof/FiniteZhu.lean) only requires vanishing in positive weights below a C₂ cutoff. Higher weights follow by taking the leading term of each Zhu circle product. This proves existence of a finite range, without computing its endpoint or establishing the vanishing for Moonshine.
+
 ## What happened to the original seven assumptions?
 
 The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitrary permissions. [Boundary](VOAProof/Boundary.lean) gives counterexamples to that version. Here is how each issue is handled in the fixed graph.
@@ -180,7 +190,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 126 local modules with Lean 4.35.0-rc3. It printed 267 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 132 local modules with Lean 4.35.0-rc3. It printed 275 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
