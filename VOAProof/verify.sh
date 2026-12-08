@@ -22,6 +22,10 @@ if [[ $mode != core ]]; then
     VOA.Modularity.BlockGrowth VOA.Modularity.SqGradedBlock VOA.Modularity.ZhuRecursionClose
     Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula Mathlib.Algebra.Lie.LieTheorem
     Mathlib.Algebra.Lie.CartanCriterion Mathlib.Algebra.Lie.Weights.Linear VOA.Classification.COne.LatticeReconstruction VOA.Moonshine.AutLeechSpan
+    VOA.Modules.ZhuVermaAnArchZeroModeLaw VOA.Modules.ZhuVermaAnArchVModQuot
+    VOA.Modules.FiniteGenerationProof VOA.Modularity.C2GradedVanishing VOA.Modules.PoissonDescent
+    VOA.Core.DeformationGraded VOA.Moonshine.SigmaExistZhu VOA.Huang.BuhlSpanningMain
+    Mathlib.RingTheory.TensorProduct.Finite Mathlib.LinearAlgebra.Eigenspace.Minpoly
     Mathlib.RingTheory.MvPolynomial.Homogeneous Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
     Mathlib.RingTheory.MvPolynomial.EulerIdentity)
 fi

@@ -1,3 +1,4 @@
+import LeechCofinite
 import ConcreteLattice
 import Membership
 import Isometry
@@ -41,18 +42,25 @@ theorem leech_good : Good (pack leechVOA) := by
   obtain ⟨r,h⟩ := unimodular_modules leech leech_even leech_posDef dual
   exact ⟨leech_strongFinite.vacuum_ne_zero,⟨leech_strongFinite,r⟩,h⟩
 
+theorem plus_cofinite : C2Cofinite leechVOAPlus :=
+  leech_fixed_cofinite leech_good.2.1
+
+theorem moon_cofinite : C2Cofinite VnatVOA :=
+  moon_of_fixed plus_cofinite
+
 structure ModuleInputs : Prop where
-  moonC2 : C2Cofinite VnatVOA
   moonRat : AdmissiblyRational VnatVOA
   moonHol : Holomorphic VnatVOA
 
 theorem ModuleInputs.moon (h : ModuleInputs) : Good (pack VnatVOA) :=
-  ⟨VnatVOA_vacuum_ne_zero,⟨⟨VnatVOA_isSimple,moon_selfDual,h.moonC2⟩,h.moonRat⟩,h.moonHol⟩
+  ⟨VnatVOA_vacuum_ne_zero,⟨⟨VnatVOA_isSimple,moon_selfDual,moon_cofinite⟩,h.moonRat⟩,h.moonHol⟩
 
 theorem ModuleInputs.inversion (h : ModuleInputs) : Edge leechPoint 2 moonPoint :=
   inversion_edge leech_good h.moon
 
 #print axioms initial_good
 #print axioms leech_good
+#print axioms plus_cofinite
+#print axioms moon_cofinite
 #print axioms ModuleInputs.inversion
 end MonsterRoute.Canonical

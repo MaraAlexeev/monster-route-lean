@@ -489,9 +489,32 @@ Checking LatticeCopies
 'MonsterRoute.Canonical.LatticeData.module_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ConcreteLattice
 'MonsterRoute.Canonical.unimodular_modules' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FactorialSequences
+'MonsterRoute.Parity.Regular.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddFunctional
+'MonsterRoute.Parity.Test.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ParityQuotient
+Checking OddTorsion
+'MonsterRoute.Parity.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddBound
+'MonsterRoute.Parity.odd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairSequences
+Checking FiniteRows
+'MonsterRoute.Parity.finite_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowSupport
+'MonsterRoute.Parity.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedCofinite
+'MonsterRoute.Parity.fixed_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoonSummand
+'MonsterRoute.Canonical.twisted_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.moon_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LeechCofinite
+'MonsterRoute.Canonical.leech_fixed_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking RouteMembers
 'MonsterRoute.Canonical.initial_good' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.leech_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.plus_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.moon_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.ModuleInputs.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking QuietInversion
 'MonsterRoute.Canonical.inversion_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -611,12 +634,11 @@ MonsterRoute.Canonical.route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut Vn
 structure MonsterRoute.Canonical.ModuleInputs : Prop
 number of parameters: 0
 fields:
-  MonsterRoute.Canonical.ModuleInputs.moonC2 : C2Cofinite VnatVOA
   MonsterRoute.Canonical.ModuleInputs.moonRat : AdmissiblyRational VnatVOA
   MonsterRoute.Canonical.ModuleInputs.moonHol : Holomorphic VnatVOA
 constructor:
-  MonsterRoute.Canonical.ModuleInputs.mk (moonC2 : C2Cofinite VnatVOA) (moonRat : AdmissiblyRational VnatVOA)
-    (moonHol : Holomorphic VnatVOA) : ModuleInputs
+  MonsterRoute.Canonical.ModuleInputs.mk (moonRat : AdmissiblyRational VnatVOA) (moonHol : Holomorphic VnatVOA) :
+    ModuleInputs
 def MonsterRoute.Canonical.ShiftSectors : Prop :=
 ∃ ζ, IsPrimitiveRoot ζ 30 ∧ ∀ (i : ℕ), 0 < i → i < 30 → Sector 30 i shiftEmbedding leechDual (ζ ^ i)
 def MonsterRoute.Canonical.LeechRecognition : Prop :=

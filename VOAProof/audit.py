@@ -33,6 +33,7 @@ if mode in {"endpoint", "cfsg"}:
                  "character_first_order", "least_character_orders", "forced_passage",
                  "Frame.sugawara", "Frame.shell_basis", "shortest_count", "Frame.lattice_geometry",
                  "highest_line", "charge_isometry", "common_passage", "forced_leech", "abelian_unique", "recognize_leech", "classify_currents",
+                 "twisted_irreducible", "moon_of_fixed", "leech_fixed_cofinite", "plus_cofinite", "moon_cofinite",
                  "initial_good", "leech_good", "middle_leech", "inversion_forced", "contains_plus", "two_step_plus", "unimodular_modules",
                  "LatticeData.module_properties", "LatticeData.spectrum", "LatticeData.highest_basis",
                  "shift_of_fock", "Copies.holomorphic", "Copies.rational", "joint_decompose", "oscillator_span",
@@ -44,6 +45,10 @@ if mode in {"endpoint", "cfsg"}:
                  "Kissing.golay_unique", "leech_shell", "leech_unique", "kissing_unique",
                  "Frame.leech_isometry"):
         if "MonsterRoute.Canonical." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("Regular.alternating", "Test.jacobi", "uniform", "odd_bound",
+                 "finite_rows", "row_bound", "fixed_cofinite"):
+        if "MonsterRoute.Parity." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("lift_fixed", "rotation_on_weight", "lift_equivariant", "selected_of_support"):
         if "MonsterRoute.Neighbour." + name not in names:

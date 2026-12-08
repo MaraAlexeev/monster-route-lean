@@ -14,7 +14,7 @@ three copies of E₈  ── order 30 ──▶  Leech  ── order 2 ──▶
 
 **Every successful route from three copies passes through the Leech theory.** Follow the route to the last point with weight-one states, called currents. Lean identifies that point with the concrete Leech vertex operator algebra, preserving every product and the conformal vector. This holds even for routes with detours. Every subsequent point has the graded dimensions of Moonshine.
 
-**Both lattice theories qualify.** Lean checks all the membership conditions for the Leech theory and for any number of copies of E₈. The proof works for every positive definite even lattice with a perfect integral pairing. Only Moonshine still needs membership proofs.
+**Both lattice theories qualify.** Lean checks all the membership conditions for the Leech theory and for any number of copies of E₈. The proof works for every positive definite even lattice with a perfect integral pairing. For Moonshine, Lean now proves simplicity, self-duality and C₂-cofiniteness. Two representation properties remain.
 
 **The Leech lattice is forced.** Lean constructs a lattice from the charges of that last theory and proves it is isometric to the Leech lattice. In particular its **196,560 shortest vectors** are arranged in exactly the Leech kissing configuration. The proof recovers a coordinate system, then a binary code, then the whole lattice.
 
@@ -35,6 +35,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `abelian_unique` | Any two qualifying theories at central charge 24 with 24 commuting currents are conformally isomorphic | None |
 | `forced_leech` | Identifies the common point with the concrete Leech theory | None |
 | `initial_good`, `leech_good` in [RouteMembers](VOAProof/RouteMembers.lean) | Every E₈ power and the concrete Leech theory belong to the graph | None |
+| `plus_cofinite`, `moon_cofinite` in [RouteMembers](VOAProof/RouteMembers.lean) | The fixed algebra of Leech inversion and Moonshine are both C₂-cofinite | None |
 | `classify_currents` | At charge 24 a member has semisimple currents, is Leech, or has no currents | None |
 | `middle_leech` | In any two-step solution from three copies, the middle theory is Leech | None |
 | `two_step_plus` and [QuietInversion](VOAProof/QuietInversion.lean) | If the second move has order two, its symmetry is conjugate to inversion and the endpoint contains the same fixed algebra as Moonshine | None |
@@ -142,6 +143,17 @@ Two spanning arguments make this work for every admissible representation.
 
 [VacuumCopies](VOAProof/VacuumCopies.lean) deduces complete reducibility and uniqueness of the irreducible ordinary representation. [ConcreteLattice](VOAProof/ConcreteLattice.lean) verifies the identities on LeanVOA’s fields. [RouteMembers](VOAProof/RouteMembers.lean) supplies the two integral pairings from the explicit E₈ dual weights and the isometry from the order-30 neighbour to Leech.
 
+## Why a finite quotient survives inversion
+
+The Leech theory has infinitely many states. There is a useful way to ask how many survive once we discard products of the form *a*₍₋₂₎*b* and their linear combinations. The space we discard is called C₂. For Leech, the quotient is finite dimensional. Passing to the states fixed by inversion poses a problem. A product of two odd states can be fixed even though neither factor is available in the smaller algebra.
+
+The proof specializes [Miyamoto’s cyclic orbifold argument](https://arxiv.org/abs/1306.5031). Two Leech currents can be scaled so their mode-one product is the vacuum and their higher products vanish. This one pair suffices.
+
+1. Allow a fixed left factor and either parity on the right, at every mode at most −2. In the resulting quotient, [Jacobi and skew symmetry](VOAProof/OddFunctional.lean) give a parity constraint. After multiplying by a shifted factorial, the same sequence must be polynomial and alternating polynomial. Its even and odd subsequences force it to vanish. [Projecting by weight](VOAProof/OddTorsion.lean) then shows that repeated translation eventually kills each odd state. Ambient C₂-cofiniteness gives a [uniform cutoff](VOAProof/OddBound.lean) above which all odd states disappear.
+2. For two odd inputs, write down their products in a row, indexed by output weight *n*. Jacobi reduces either input while keeping the whole row. [Only finitely many rows are needed](VOAProof/FiniteRows.lean) to span all of them.
+3. Here is the short linear algebra step. Translation of the first input implies that multiplying column *n* by *n* preserves the row space. If a column survives, evaluation there, followed by a suitable scalar functional, is a [dual eigenvector](VOAProof/RowSupport.lean) with eigenvalue *n*. Only finitely many columns can survive.
+4. [Average the right factor](VOAProof/FixedCofinite.lean) to return to products inside the fixed algebra. This proves C₂-cofiniteness there. For Moonshine, project single products onto the [twisted summand](VOAProof/MoonSummand.lean). Simplicity forces this summand to be irreducible over the fixed algebra, so LeanVOA’s proof of Buhl’s spanning theorem applies. The two finite quotients together surject onto the Moonshine quotient.
+
 ## What happened to the original seven assumptions?
 
 The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitrary permissions. [Boundary](VOAProof/Boundary.lean) gives counterexamples to that version. Here is how each issue is handled in the fixed graph.
@@ -158,7 +170,7 @@ The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitra
 
 ## What still needs proof
 
-- **Moonshine membership.** Simplicity and self-duality are checked. The three fields of [`ModuleInputs`](VOAProof/RouteMembers.lean) are C₂-cofiniteness, admissible rationality and holomorphicity of Moonshine.
+- **Moonshine membership.** Simplicity, self-duality and C₂-cofiniteness are checked. The two fields of [`ModuleInputs`](VOAProof/RouteMembers.lean) are admissible rationality and holomorphicity of Moonshine.
 - **Order 30.** [ShiftWeights](VOAProof/ShiftWeights.lean) proves positivity in all 29 shifted cosets, occurrence of every dual eigenvalue and the integral selection rule for generators. It gives an explicit counterexample to taking every integral state for composite order. [ShiftLift](VOAProof/ShiftLift.lean) constructs the lift on the full lattice state space. In sector *i*, put *j* = 30 − *i*. On momentum *x* the exponent of its phase is ⟨ρ, *x*⟩ + 31*j* modulo 30. Its fixed space is exactly the gluing condition. [ShiftSelection](VOAProof/ShiftSelection.lean) derives equivariance from twisted Jacobi and the shifted current zero mode. [FockCriterion](VOAProof/FockCriterion.lean) spells out what still needs constructing and checking, including the irreducible twisted fields, their weight and charge actions, and the maps from Leech.
 - **Moonshine recognition.** Construct a conformal inclusion of Moonshine in each current-free successor of Leech or Moonshine. [Carnahan's work on orbifolds](https://arxiv.org/abs/1705.01281) is relevant background. For order two out of Leech, any such symmetry must negate every current. The zero modes then force it to exchange opposite charge spaces. LeanVOA’s rigidity of lifts identifies it with inversion up to conjugacy. This fixes the common subalgebra, leaving the extension to identify.
 - **Order optimality.** The arithmetic and the argument from simple root lines are checked. Putting an arbitrary relevant automorphism into the required Lie coordinates remains open.
@@ -168,7 +180,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 115 local modules with Lean 4.35.0-rc3. It printed 255 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 126 local modules with Lean 4.35.0-rc3. It printed 267 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
@@ -178,7 +190,7 @@ git clone --depth 1 --branch v1.1 https://github.com/Fedor-Popov/Lean_VOA.git
 ./VOAProof/verify.sh ./Lean_VOA endpoint
 ```
 
-The build uses the upstream toolchain and can take substantial time and disk space. The separate `cfsg` mode is much larger.
+The build uses the upstream toolchain and can take substantial time and disk space. The separate `cfsg` mode is much larger. Use a case-sensitive filesystem for the pinned CFSG checkout. In commit `5437cdc3`, the Baby Monster certificates distinguish `Fu/data/W.bin` from `w.bin` and `Max2/data/R4.bin` from `r4.bin`. On a case-insensitive volume the local build attempt kept the lowercase blobs in place, extracted the uppercase blobs with `git show HEAD:<path>` under distinct names, and changed the corresponding file references in `Fu/Data0.lean` and `Max2/Data2.lean`. No certificate contents were changed. This workaround is confined to the external checkout.
 
 ## Acknowledgments
 

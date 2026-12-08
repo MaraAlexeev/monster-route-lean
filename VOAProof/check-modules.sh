@@ -29,7 +29,9 @@ if [[ $mode != core ]]; then
     Quintic Divergence ShellMoments ShortGeneration KissingFace KissingAxes AxisCoordinates ShellPerfect \
     IntegralCoordinates BinaryShadow CodeBridge WeightTable Dodecad Pentagons Biplane Design Labels GolayUnique LeechUnique \
     LeadingAlgebra CocycleSplit NormalizeLines ChargeRecursion OscillatorSpan MatchedCurrents ParallelStates PairingMatch Reconstruction \
-    VacuumCopies ModuleVacuum JointSpectrum ModuleOscillators IntegralSpectrum HighestCharge LatticeCopies ConcreteLattice RouteMembers QuietInversion ShiftLift ShiftSelection FockCriterion CanonicalRoute; do check "$m"; done
+    VacuumCopies ModuleVacuum JointSpectrum ModuleOscillators IntegralSpectrum HighestCharge LatticeCopies ConcreteLattice \
+    FactorialSequences OddFunctional ParityQuotient OddTorsion OddBound PairSequences FiniteRows RowSupport FixedCofinite MoonSummand LeechCofinite \
+    RouteMembers QuietInversion ShiftLift ShiftSelection FockCriterion CanonicalRoute; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"
