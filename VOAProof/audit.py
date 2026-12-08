@@ -375,6 +375,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.Desc.alongForm","PowerSectors.Desc.sourceForm"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ['finite_quiet_strong', 'Canonical.ZhuTest.bottom_translation', 'Canonical.ZhuTest.lift', 'Canonical.ZhuTest.both', 'Canonical.ZhuTest.silent_derivative', 'Canonical.ZhuTest.faithful_current', 'Canonical.ZhuTest.silent_vanish', 'Canonical.ZhuTest.Neutral.decreases', 'Canonical.ZhuTest.Neutral.regular', 'Canonical.ZhuTest.Neutral.all_classes', 'Canonical.ZhuTest.projected', 'Canonical.ZhuTest.test_neutral', 'Canonical.Quartic.LineAndColumn.regular_from_returns', 'Canonical.Quartic.LineAndColumn.compare_returns', 'Canonical.Quartic.odd_from_returns', 'Canonical.Quartic.three_from_returns', 'Fractional.Column.OldReturns.criterion', 'Fractional.Column.OldReturns.unique', 'Fractional.Column.OldReturns.detect_grades', 'Fractional.Column.OldReturns.separate_weight', 'Fractional.Column.OldReturns.of_weight', 'Canonical.ZhuTest.neutral_cut', 'Canonical.Quartic.LineAndColumn.return_window']:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

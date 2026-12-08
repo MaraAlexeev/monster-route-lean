@@ -39,7 +39,13 @@ theorem bottom_zero (h : Vanishes V) {x : M} (hx : x ∈ Omega T) {k : ℤ} (pos
 theorem bottom_energy (h : Vanishes V) {x : M} (hx : x ∈ Omega T) : H x = 0 :=
   bottom_zero T h hx (by decide : (0:ℤ) < 2) V.conformal_mem
 
-theorem bottom_translation (h : Vanishes V) {x : M} (hx : x ∈ Omega T) : D x = 0 := by
+theorem energy_of_stress (stress : V.conformalVector ∈ O V) {x : M} (hx : x ∈ Omega T) : H x = 0 := by
+  have e := O_annihilates_Omega T stress hx
+  rw [oLevW_homogeneous T 0 V.conformal_mem,add_zero] at e
+  exact e
+
+theorem translation_of_zero (stress : V.conformalVector ∈ O V) {x : M} (hx : x ∈ Omega T)
+    (zero : ∀ k : ℤ, 0 < k → ∀ u ∈ V.grading k, mode (T.YM u) (k-1) x = 0) : D x = 0 := by
   have m : D x ∈ Omega T := by
     intro k u hu i le
     have e := commute T V.conformalVector u i x
@@ -52,12 +58,16 @@ theorem bottom_translation (h : Vanishes V) {x : M} (hx : x ∈ Omega T) : D x =
       · rw [V.positivity _ neg,Submodule.mem_bot] at hu
         simp [hu]
       · simp
-      · rw [bottom_zero T h hx pos hu,smul_zero]
+      · rw [zero _ pos _ hu,smul_zero]
     rw [z,zero_sub,neg_eq_zero] at e
     exact e
   have a := energy T V.conformal_mem 0 x
-  rw [bottom_energy T h m,bottom_energy T h hx,map_zero,add_zero] at a
+  rw [energy_of_stress T stress m,energy_of_stress T stress hx,map_zero,add_zero] at a
   simpa using a.symm
+
+theorem bottom_translation (h : Vanishes V) {x : M} (hx : x ∈ Omega T) : D x = 0 :=
+  translation_of_zero T (h 2 (by decide) V.conformal_mem) hx
+    (fun _ p _ m => bottom_zero T h hx p m)
 
 #print axioms bottom_translation
 end MonsterRoute.Canonical.ZhuTest

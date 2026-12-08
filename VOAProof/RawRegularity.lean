@@ -15,7 +15,7 @@ set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
 variable {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
 
-theorem simple_of_vanish (vac : V.vacuum ≠ 0) (van : Vanishes V) : V.IsSimple := by
+theorem simple_of_stress (vac : V.vacuum ≠ 0) (stress : V.conformalVector ∈ O V) : V.IsSimple := by
   classical
   refine ⟨fun e => vac (e.le (show V.vacuum ∈ (⊤ : Submodule ℂ A) from trivial)),fun I ideal => ?_⟩
   by_cases top : I = ⊤
@@ -40,11 +40,14 @@ theorem simple_of_vanish (vac : V.vacuum ≠ 0) (van : Vanishes V) : V.IsSimple 
       have low : x ∈ Omega (adjointWeakModule V) := by
         intro k u hu i le
         exact ih _ (by omega) _ (ideal u x i hx) (V.smul_mem_grading hu m i)
-      have eq : V.smul V.conformalVector 1 x = 0 := bottom_energy _ van low
+      have eq : V.smul V.conformalVector 1 x = 0 := energy_of_stress _ stress low
       have t : V.smul V.conformalVector 1 x = (d:ℂ) • x := V.L_zero_grading _ m
       exact (smul_eq_zero.mp (t.symm.trans eq)).resolve_left (Int.cast_ne_zero.mpr pos.ne')
   have gr : I = ⨆ d : ℤ, I ⊓ V.grading d := QuotVOA.isGradedIdeal_of_isIdeal ideal
   exact bot_unique (gr.le.trans (iSup_le (fun d x hx => all (d.toNat+1) d (by omega) x hx.1 hx.2)))
+
+theorem simple_of_vanish (vac : V.vacuum ≠ 0) (van : Vanishes V) : V.IsSimple :=
+  simple_of_stress vac (van 2 (by decide) V.conformal_mem)
 
 variable {N : ℕ} [NeZero N] {D : Gluing.Fields (ZMod N) A} (C : Gluing.Conformal D)
 

@@ -60,7 +60,8 @@ theorem negative {x : M} (hx : x ∈ generated T) {d : ℤ} (neg : d < 0)
   have dis := (End.eigenspaces_iSupIndep H).disjoint_biSup bad
   exact (Submodule.disjoint_def.mp dis) x (End.mem_eigenspace_iff.mpr e) (spectrum T hx).1
 
-theorem lift (h : Vanishes V) (x : M)
+theorem lift_of_bottom (stress : V.conformalVector ∈ O V)
+    (bottom : Omega T ≤ generated T) (x : M)
     (lo : ∀ k u, u ∈ V.grading k → ∀ i, k ≤ i → mode (T.YM u) i x ∈ generated T) :
     x ∈ generated T := by
   let S := copiesSub T
@@ -71,7 +72,7 @@ theorem lift (h : Vanishes V) (x : M)
     rw [show Q = T.quotient S from rfl,WeakModule.quotient_act_mk]
     exact (Submodule.Quotient.mk_eq_zero S.carrier).mpr (lo k u hu i le)
   have hx : H x ∈ generated T := by
-    have e := bottom_energy Q h bot
+    have e := energy_of_stress Q stress bot
     change (T.quotient S).act V.conformalVector 1 (Submodule.Quotient.mk x) = 0 at e
     rw [WeakModule.quotient_act_mk] at e
     exact (Submodule.Quotient.mk_eq_zero S.carrier).mp e
@@ -86,9 +87,14 @@ theorem lift (h : Vanishes V) (x : M)
         show mode (T.YM u) i v = 0 from ModuleVacuum.regular (T := T) (x := v) hv u i nn,add_zero]
     · rw [map_sub]
       exact (generated T).sub_mem (lo k u hu i le) (stable u i hy)
-  have w := ModuleVacuum.mem (T := T) (x := x-y)
-    (bottom_translation T h b)
+  have w := bottom b
   simpa using (generated T).add_mem w hy
+
+theorem lift (h : Vanishes V) (x : M)
+    (lo : ∀ k u, u ∈ V.grading k → ∀ i, k ≤ i → mode (T.YM u) i x ∈ generated T) :
+    x ∈ generated T :=
+  lift_of_bottom T (h 2 (by decide) V.conformal_mem)
+    (fun _ hx => ModuleVacuum.mem (bottom_translation T h hx)) x lo
 
 #print axioms lift
 end MonsterRoute.Canonical.ZhuTest

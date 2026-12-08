@@ -2414,3 +2414,37 @@ Checking HorizontalOperator
 Checking RestrictedForm
 'MonsterRoute.PowerSectors.Desc.alongForm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.sourceForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DerivativeResidue
+'MonsterRoute.Canonical.ZhuTest.silent_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoHiddenCurrent
+'MonsterRoute.Canonical.ZhuTest.faithful_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.silent_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ActivePhases
+'MonsterRoute.Canonical.ZhuTest.Neutral.decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NeutralRegularity
+'MonsterRoute.Canonical.ZhuTest.Neutral.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.Neutral.all_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReturnCircles
+'MonsterRoute.Canonical.ZhuTest.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.test_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedNeutral
+'MonsterRoute.Canonical.Quartic.LineAndColumn.regular_from_returns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.Canonical.Quartic.LineAndColumn.compare_returns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.Canonical.Quartic.odd_from_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_from_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OldReturns
+'MonsterRoute.Fractional.Column.OldReturns.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Column.OldReturns.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradedReturns
+'MonsterRoute.Fractional.Column.OldReturns.detect_grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeightReturns
+'MonsterRoute.Fractional.Column.OldReturns.separate_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Column.OldReturns.of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NeutralWindow
+'MonsterRoute.Canonical.ZhuTest.neutral_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedWindow
+'MonsterRoute.Canonical.Quartic.LineAndColumn.return_window' depends on axioms: [propext, Classical.choice, Quot.sound]

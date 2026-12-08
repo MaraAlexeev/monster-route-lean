@@ -142,7 +142,18 @@ if [[ $mode != core ]]; then
     FixedPowerModule \
     ColumnHom \
     HorizontalOperator \
-    RestrictedForm; do check "$m"; done
+    RestrictedForm \
+    DerivativeResidue \
+    NoHiddenCurrent \
+    ActivePhases \
+    NeutralRegularity \
+    ReturnCircles \
+    MixedNeutral \
+    OldReturns \
+    GradedReturns \
+    WeightReturns \
+    NeutralWindow \
+    MixedWindow; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

@@ -22,12 +22,12 @@ private theorem no_weyl_pair {A : Type} [AddCommGroup A] [Module ℂ A]
 
 variable {A : Type} [AddCommGroup A] [Module ℂ A] (V : VertexOperatorAlgebra A)
 
-theorem current_trace_contradiction (cof : C2Cofinite V) (vac : V.vacuum ≠ 0)
-    (h : A) (norm : V.smul h 1 h = V.vacuum) (zero : ∀ x, V.smul h 0 x = 0) : False := by
+theorem current_pair_contradiction (cof : C2Cofinite V) (vac : V.vacuum ≠ 0)
+    (h b : A) (norm : V.smul h 1 b = V.vacuum) (zero : ∀ x, V.smul h 0 x = 0) : False := by
   have : FiniteDimensional ℂ (A₂ V) := cof
   have : Nontrivial (A₂ V) := QuasiLisseSl2.A₂_nontrivial V vac
   let d := mode (V.Y h) 1
-  let m := mode (V.Y h) (-1)
+  let m := mode (V.Y b) (-1)
   have deriv (u v : A) (n : ℤ) : d (V.smul u n v) = V.smul u n (d v) + V.smul (d u) n v := by
     have t := VHat.mode_commutator_vec V h u v 1 n
     have vanish (j : ℤ) (ne : j ≠ 1) :
@@ -51,13 +51,17 @@ theorem current_trace_contradiction (cof : C2Cofinite V) (vac : V.vacuum ≠ 0)
     exact (O₂ V).add_mem (Submodule.subset_span ⟨u,d v,rfl⟩)
       (Submodule.subset_span ⟨d u,v,rfl⟩)
   have mult : O₂ V ≤ Submodule.comap m (O₂ V) :=
-    fun _ hx => poissonMul_mem_O₂_right V h hx
+    fun _ hx => poissonMul_mem_O₂_right V b hx
   apply no_weyl_pair ((O₂ V).mapQ (O₂ V) d stable) ((O₂ V).mapQ (O₂ V) m mult)
   apply LinearMap.ext
   intro q
   obtain ⟨x,rfl⟩ := (O₂ V).mkQ_surjective q
-  change mk₂ V (d (V.smul h (-1) x)) = mk₂ V (V.smul h (-1) (d x)) + mk₂ V x
-  rw [deriv,show d h = V.vacuum from norm,PreVertexAlgebra.smul_vacuum_left,ite_eq_left rfl,map_add]
+  change mk₂ V (d (V.smul b (-1) x)) = mk₂ V (V.smul b (-1) (d x)) + mk₂ V x
+  rw [deriv,show d b = V.vacuum from norm,PreVertexAlgebra.smul_vacuum_left,ite_eq_left rfl,map_add]
+
+theorem current_trace_contradiction (cof : C2Cofinite V) (vac : V.vacuum ≠ 0)
+    (h : A) (norm : V.smul h 1 h = V.vacuum) (zero : ∀ x, V.smul h 0 x = 0) : False :=
+  current_pair_contradiction V cof vac h h norm zero
 
 theorem finite_quiet_strong (sr : StronglyRational V) (fin : Finite (Aut V)) :
     V.grading 1 = ⊥ := by
