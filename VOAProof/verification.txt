@@ -987,3 +987,40 @@ Checking InversionRecognition
 'MonsterRoute.DoubleCover.shortest_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.DoubleCover.shortest_endpoint (unique : InversionUnique) {a : ℕ} {x y : Point} (s : Edge (startAt 3) a x)
   (t : Edge x 2 y) (fin : FinSym y) : y = moonPoint
+Checking TwistDegree
+'MonsterRoute.Twist.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Twist.energy_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistWeights
+'MonsterRoute.Twist.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Twist.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistRelation
+'MonsterRoute.Twist.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Twist.Relation.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundWords
+'MonsterRoute.Twist.Relation.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundCosets
+'MonsterRoute.Twist.Relation.same_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundRead
+'MonsterRoute.Twist.decode_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundTransfer
+'MonsterRoute.Twist.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistIterate
+'MonsterRoute.Twist.finite_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointSpan
+'MonsterRoute.Twist.stable_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointSimple
+'MonsterRoute.Twist.inseparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundLift
+'MonsterRoute.Twist.lift_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InversionUnique
+'MonsterRoute.Canonical.sharp_destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.sharp_destination (y : Point) : Path (startAt 3) [30, 2] y ∧ FinSym y ↔ y = moonPoint
+'MonsterRoute.Canonical.full_of_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_neighbors {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (h : FurtherNeighbors) : Goal G
+'MonsterRoute.Twist.inversion_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.inversion_unique_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.optimal_destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.optimal_destination {a : ℕ} {x y : Point} (s : Edge (startAt 3) a x) (t : Edge x 2 y)
+  (fin : FinSym y) : 30 ≤ a ∧ x = leechPoint ∧ y = moonPoint
+'MonsterRoute.Canonical.optimal_group' depends on axioms: [propext, Classical.choice, Quot.sound]

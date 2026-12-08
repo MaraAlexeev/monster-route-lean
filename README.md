@@ -16,7 +16,7 @@ There is even a smallest pair of turns. Count how many repetitions of a symmetry
 
 Here is the surprise. Even if you take a long detour and end at some other candidate for finite symmetry, look back to the last stage whose first layer above the vacuum is occupied. The pieces in that layer are called currents. They generate continuous motions. Hidden in the multiplication at that stage is the answer to a problem about touching balls in 24 dimensions. You can recover all 196,560 directions of contact, including their angles. You can even recover the entire Leech lattice that gives rise to them.
 
-This explains why Conway’s geometry enters the story even if you never ask for a lattice along the way. The harder question is whether the multiplication at the **destination** is forced as well. That part of the Lean proof is open.
+**At those smallest orders the destination is forced.** Anyone who follows the rules, uses three copies, takes turns of orders 30 and 2, and succeeds in eliminating continuous symmetry must arrive at Moonshine. They might give the pieces different names, but there is a way to match them that preserves every multiplication. The question that remains is whether a more complicated route can ever lead somewhere else.
 
 <details>
 <summary>Why is counting the pieces at the destination insufficient?</summary>
@@ -49,11 +49,11 @@ A way to picture the surprise is to imagine placing balls around one central bal
 
 Where does that number come from? At weight two there are 196,884 dimensions. Oscillations of the currents account for 24 + 300 of them. This leaves 196,560 dimensions. Counting dimensions alone would allow several states to have the same charge. The vertex product pairs opposite charges and lets us separate them. Lean constructs a basis with one ground state of each shortest charge.
 
-**One distinction matters.** We know the smallest starting size, the shortest length and both smallest orders. We still need to identify the products at every possible finite destination. The identification of the constructed destination’s group with the independent rational Monster model uses a separate build.
+**Uniqueness at the minimum.** [The destination theorem](VOAProof/InversionUnique.lean) proves more than uniqueness at (30, 2). The first order can be arbitrary. As long as the second order is two, any successful two-move walk from three copies passes through Leech and ends at Moonshine. The statement identifies the theories up to conformal isomorphism. It does not assert uniqueness of the individual automorphisms. Identifying the resulting group with an independent rational Monster model uses a separate build.
 
 ## Read the theorem
 
-[OptimalRoute.lean](VOAProof/OptimalRoute.lean) proves `sharp_route` and prints the hypotheses still present in `route_of_identifications`. [CanonicalRoute.lean](VOAProof/CanonicalRoute.lean) defines the full goal. The older configurable family is retained for auxiliary results.
+[OptimalRoute.lean](VOAProof/OptimalRoute.lean) proves the minima. [InversionUnique.lean](VOAProof/InversionUnique.lean) proves the destination theorem and prints the hypotheses still present in `full_of_neighbors`. [CanonicalRoute.lean](VOAProof/CanonicalRoute.lean) defines the full goal. The older configurable family is retained for auxiliary results.
 
 | Lean result | What it says | Additional inputs |
 |---|---|---|
@@ -88,7 +88,9 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `second_edge` in [MoonAttainment](VOAProof/MoonAttainment.lean) | Inversion gives an edge from Leech to Moonshine | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
 | `optimal_pair`, `sharp_route` in [OptimalRoute](VOAProof/OptimalRoute.lean) | Every two-step solution passes through Leech. The pair (30, 2) is least among **all** successful two-step order pairs | None |
-| `route_of_identifications` in [OptimalRoute](VOAProof/OptimalRoute.lean) | The full goal with an independently specified group | The two local Moonshine identifications and a group isomorphism |
+| `inversion_unique` in [InversionUnique](VOAProof/InversionUnique.lean) | Every eligible irreducible inversion twist is isomorphic to the explicit one, including all fractional fields | None |
+| `optimal_destination`, `sharp_destination` | Every successful pair ending in order two gives Moonshine. In particular the finite destination at (30, 2) is unique | None |
+| `full_of_neighbors` | The full goal with an independently specified group | Higher-order current-free neighbors of Leech, current-free neighbors of Moonshine, and a group isomorphism |
 
 “None” means no additional classification or construction hypotheses. Statements about successful paths still require a path. [Path.record](VOAProof/CanonicalRoute.lean) records intermediate vertices, so the passage theorem can distinguish two walks with the same orders.
 
@@ -304,7 +306,7 @@ The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitra
 |---|---|
 | `low` | The needed obstruction is proved directly at charges 8 and 16. This bypasses full low-charge lattice classification. |
 | `split` | Proved. The abelian case is the concrete Leech theory. |
-| `fromLeech` | A current-free successor has the full Moonshine character. Identifying its products remains. |
+| `fromLeech` | The order-two case is proved. Every current-free successor has the full Moonshine character. Identifying its products for larger orders remains. |
 | `fromMoon` | The trichotomy and reverse fixed-algebra obstruction reduce this to the current-free Moonshine identification. |
 | `shiftAdmissible` | Proved. All 29 nonidentity powers, the Leech gluing maps and both endpoint memberships are checked. |
 | `inversionAdmissible` | Proved. The cyclic construction and both endpoint memberships are checked. |
@@ -346,18 +348,30 @@ Every successful two-move walk whose second symmetry has order two reaches the s
 
 Pair an odd-odd product with an even test state. Invariance moves one odd factor across the pairing, and skew symmetry lets the even state act first. Thus the single ratio determines the discrepancy in every odd-odd product. Taking a square root removes it.
 
-[InversionRecognition](VOAProof/InversionRecognition.lean) applies this theorem to arbitrary representatives of an edge. Its remaining hypothesis, `InversionUnique`, concerns only the irreducible inversion-twisted modules of the source. It asks for no knowledge of the multiplication at the destination. Even proving this hypothesis would cover only order two out of Leech.
+[InversionRecognition](VOAProof/InversionRecognition.lean) applies this theorem to arbitrary representatives of an edge. This leaves a question purely about the source. Is there any freedom in the irreducible twisted module from which we take the new states?
+
+## Why there is only one inversion twist
+
+The lowest energy space in the explicit construction has dimension 4,096. Imagine a second candidate whose lowest energy and dimension are both unknown. Run the same calculation on the two spaces together. We will show that **every linear relation** among the operators observed at the bottom of the known module also holds at the bottom of the candidate.
+
+1. **Start half a step too high.** In the [twisted Jacobi identity](VOAProof/TwistRelation.lean), choose the first index half a step above the one that preserves energy. On a lowest energy state both ordered products vanish. The other side of the identity now gives a useful recurrence.
+2. **Remove oscillators.** Taking a current as the first field lets us strip off one creation operator. [GroundWords](VOAProof/GroundWords.lean) proves by induction that the bottom action of every state of charge $a$ lies on the line of the bare exponential $e^a$. The proportionality holds simultaneously in both modules.
+3. **Fold the lattice modulo two.** Use $e^a-e^{-a}$ against $e^b$ in the same identity. The two output charges are $b+a$ and $b-a$. At the leading index for the shorter charge, all its higher terms vanish. The other terms lie on the line for the longer charge. Hence the two lines coincide. [GroundCosets](VOAProof/GroundCosets.lean) makes this comparison precise.
+4. **Read the answer in the known module.** There are $2^{24}$ residue classes. The known ground operators give a basis of the full matrix algebra, which has dimension $4096^2=2^{24}$. The explicit normalization on each line now determines a [linear transfer](VOAProof/GroundTransfer.lean) from known operators to candidate operators.
+5. **Lift from the bottom to the entire module.** Act simultaneously on a basis of the known ground space and one nonzero candidate ground vector. [Twisted associativity](VOAProof/JointSpan.lean) reduces any sequence of actions to a linear combination of single modes on this tuple. The transfer prevents such a combination from killing the entire known basis while returning the candidate vector unchanged. [JointSimple](VOAProof/JointSimple.lean) turns this inability to separate the modules into an isomorphism. Keep a tuple with as few nonzero known coordinates as possible while its candidate coordinate is nonzero. Any surviving known coordinate determines the candidate coordinate by minimality. Simplicity makes that correspondence bijective.
+
+This proves [uniqueness of the twist and the optimal destination](VOAProof/InversionUnique.lean). In particular the proof never assumes that the candidate ground space has dimension 4,096.
 
 ## What still needs proof
 
-- **Moonshine recognition.** Construct a conformal inclusion of Moonshine in each current-free successor of Leech or Moonshine. [Carnahan's work on orbifolds](https://arxiv.org/abs/1705.01281) is relevant background. For order two out of Leech, any such symmetry must negate every current. The zero modes then force it to exchange opposite charge spaces. LeanVOA’s rigidity of lifts identifies it with inversion up to conjugacy. The extension argument above reduces this case to the twisted module.
+- **Moonshine recognition beyond the optimum.** Identify each current-free successor of Leech of order at least three and each current-free successor of Moonshine. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The optional local adapter has not been checked in this build.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 217 local modules with Lean 4.35.0-rc3. It printed 434 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 229 local modules with Lean 4.35.0-rc3. It printed 454 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

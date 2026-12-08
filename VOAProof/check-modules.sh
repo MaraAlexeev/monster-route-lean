@@ -46,7 +46,8 @@ if [[ $mode != core ]]; then
     NormalPair QuadraticPolynomial RaisePolynomial CompareShell MoonAttainment \
     HomogeneousJordan FixedTorus StableCartan LieFlow CartanRegular CartanOrbit CartanConjugacy CurrentCartan LatticeCartan \
     RootLines RootIsometry RegularCartan Chamber RootBlocks RootReturn CurrentRoots UnrestrictedOrder OptimalRoute \
-    DoubleCover OddPair OddProduct DoubleRigidity PullTwist MoonDouble InversionRecognition; do check "$m"; done
+    DoubleCover OddPair OddProduct DoubleRigidity PullTwist MoonDouble InversionRecognition \
+    TwistDegree TwistWeights TwistRelation GroundWords GroundCosets GroundRead GroundTransfer TwistIterate JointSpan JointSimple GroundLift InversionUnique; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"

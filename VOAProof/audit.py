@@ -84,6 +84,7 @@ if mode in {"endpoint", "cfsg"}:
                  "ZhuTest.moon_two",
                  "moon_modules", "moon_rational", "moon_holomorphic", "moon_good",
                  "second_edge", "shortest_walk", "remaining_route",
+                 "inversion_unique_neighbor", "optimal_destination", "sharp_destination", "optimal_group", "full_of_neighbors",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
                  "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",
@@ -107,6 +108,11 @@ if mode in {"endpoint", "cfsg"}:
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",
                  "pull", "restrict_surj", "MoonData.identifies", "inversion_neighbor", "shortest_endpoint"):
         if "MonsterRoute.DoubleCover." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("translated", "energy_comm", "shifts", "above", "relation", "Relation.reduce",
+                 "Relation.charge", "Relation.same_coset", "decode_charge", "transfer",
+                 "finite_iterate", "stable_span", "inseparable", "lift_ground", "inversion_unique"):
+        if "MonsterRoute.Twist." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("Regular.alternating", "Test.jacobi", "uniform", "odd_bound",
                  "finite_rows", "row_bound", "fixed_cofinite"):

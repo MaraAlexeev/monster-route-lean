@@ -39,7 +39,8 @@ if [[ $mode != core ]]; then
     VOA.Classification.COne.PlusTwistCharacters
     VOA.Moonshine.MoonshineLRCommutantFinal
     Mathlib.Algebra.MvPolynomial.Funext Mathlib.Tactic.Algebra.Basic
-    Mathlib.Algebra.Lie.Weights.Killing Mathlib.Algebra.Lie.CartanExists Mathlib.Analysis.Normed.Module.Connected Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv Mathlib.Analysis.SpecialFunctions.Exponential)
+    Mathlib.Algebra.Lie.Weights.Killing Mathlib.Algebra.Lie.CartanExists Mathlib.Analysis.Normed.Module.Connected Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv Mathlib.Analysis.SpecialFunctions.Exponential
+    VOA.Core.WeakAssoc VOA.Modules.Character VOA.Moonshine.TFormLattice VOA.Moonshine.SigmaExistGeneric)
 fi
 lake build "${targets[@]}"
 if [[ $mode == cfsg ]]; then
