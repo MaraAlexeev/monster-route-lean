@@ -4,7 +4,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 voa=$(cd "${1:?Supply the path to Lean_VOA v1.1}" && pwd)
 mode=${2:-endpoint}
-case "$mode" in core|endpoint|cfsg) ;; *) echo "Expected core, endpoint or cfsg" >&2; exit 2;; esac
+case "$mode" in core|endpoint|mirror|cfsg) ;; *) echo "Expected core, endpoint, mirror or cfsg" >&2; exit 2;; esac
 cd "$voa"
 export LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-3}
 targets=(VOA.Core.SimpleImage VOA.Core.DeformationLiftedModes VOA.Core.ScreeningKernel
@@ -43,9 +43,15 @@ if [[ $mode != core ]]; then
     VOA.Core.WeakAssoc VOA.Modules.Character VOA.Moonshine.TFormLattice VOA.Moonshine.SigmaExistGeneric)
 fi
 lake build "${targets[@]}"
-if [[ $mode == cfsg ]]; then
-  cd MoonshineCFSG
-  lake build MoonshineCFSG.MoonshineLRCFSGBridge
-fi
 out=$(mktemp -d "${TMPDIR:-/tmp}/monster-check.XXXXXXXX")
+if [[ $mode == mirror || $mode == cfsg ]]; then
+  python3 MoonshineCFSG/check_mirror.py
+  cd MoonshineCFSG
+  python3 "$here/Bridge/stage.py" "$PWD/MoonshineCFSG" "$out/src"
+  if [[ $mode == cfsg ]]; then
+    lake build MoonshineCFSG.MoonshineLRCFSGBridge
+  else
+    lake build MoonshineCFSG.MoonshineLRMonsterHeadline
+  fi
+fi
 lake env bash "$here/check-modules.sh" "$out" "$mode"

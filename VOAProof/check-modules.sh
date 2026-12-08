@@ -14,10 +14,16 @@ check() {
   echo "Checking $name" | tee -a "$out/report.txt"
   "$compiler" -j1 -o "$out/$name.olean" "$name.lean" 2>&1 | tee -a "$out/report.txt"
 }
-cd "$here/.."
+root="$here/.."
+local_src="$here"
+if [[ $mode == mirror || $mode == cfsg ]]; then
+  root="$out/src"
+  local_src="$root"
+fi
+cd "$root"
 check Route
 check Lattice
-cd "$here"
+cd "$local_src"
 for m in Powers Start Extension Currents Fixed LatticeAut Distinguish Reduction Alcove ShiftAut \
   Regular Cycles Neighbour ShiftLattice Dual SelfDual Factor ShiftStep Certificate Gram Identify \
   Isometry Sectors Characters Normal Frontier Transport Reverse Separation InvolutionMaps CyclicSectors SimpleRoots StartSemisimple; do check "$m"; done
@@ -50,6 +56,7 @@ if [[ $mode != core ]]; then
     TwistDegree TwistWeights TwistRelation GroundWords GroundCosets GroundRead GroundTransfer TwistIterate JointSpan JointSimple GroundLift InversionUnique \
     LeechAction LeechPeriod LeechLifts MoveCoordinates FiniteSources; do check "$m"; done
 fi
+if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"
 echo "Finished $mode. Report and compiled modules are in $out"

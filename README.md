@@ -377,7 +377,7 @@ Although Leech has infinitely many continuous symmetries, only **finitely many c
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** Identify each current-free successor of Leech of order at least three and each current-free successor of Moonshine. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
-- **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The optional local adapter has not been checked in this build.
+- **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The [checked group comparison](VOAProof/Bridge/WithGeneration.lean) proves the sharp route with this group under one precise hypothesis. The visible subgroup together with triality must generate the rational Griess group. The upstream bridge supplies that theorem. The final [local import](VOAProof/WithCFSG.lean) of its proof remains unverified here.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
@@ -392,6 +392,8 @@ git clone --depth 1 --branch v1.1 https://github.com/Fedor-Popov/Lean_VOA.git
 (cd Lean_VOA && lake exe cache get)
 ./VOAProof/verify.sh ./Lean_VOA endpoint
 ```
+
+For the [second checked build](VOAProof/Bridge/verification.txt), replace `endpoint` by `mirror`. This checks the same proofs alongside the rational group comparison. LeanVOA maintains two copies of some Griess modules. The [staging script](VOAProof/Bridge/stage.py) redirects three imports in temporary copies so the two proofs share the very same types. The verification record combines compiler output from the main pass and supplementary modules in dependency order. The audit checks coverage across the combined record.
 
 The build uses the upstream toolchain and can take substantial time and disk space. The separate `cfsg` mode is much larger. Use a case-sensitive filesystem for the pinned CFSG checkout. In commit `5437cdc3`, the Baby Monster certificates distinguish `Fu/data/W.bin` from `w.bin` and `Max2/data/R4.bin` from `r4.bin`. On a case-insensitive volume the local build attempt kept the lowercase blobs in place, extracted the uppercase blobs with `git show HEAD:<path>` under distinct names, and changed the corresponding file references in `Fu/Data0.lean` and `Max2/Data2.lean`. No certificate contents were changed. This workaround is confined to the external checkout. Some upstream certificate readers resolve data paths from the working directory. If running the bridge from `MoonshineCFSG`, make the dependency’s `CFSG` and `Certificates` directories visible there under those names. Relative symlinks to `../.lake/packages/cfsg/CFSG` and `../.lake/packages/cfsg/Certificates` work in the v1.1 layout.
 

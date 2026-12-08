@@ -1,6 +1,6 @@
 # Earlier construction and comparison results
 
-> Start with the [current proof](../README.md) and [MoonAttainment](MoonAttainment.lean). The fixed graph now has an unconditional shortest-walk theorem. The configurable family and its hypotheses below describe the earlier framework.
+> Start with the [current proof](../README.md), [the unique optimal destination](InversionUnique.lean) and [the finite reduction](FiniteSources.lean). The fixed graph has an unconditional shortest-walk theorem. The configurable family and its hypotheses below describe the earlier framework.
 
 This directory extends the two standard-library files one level up. It uses the actual lattice and Moonshine vertex operator algebras (VOAs) of [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1).
 
@@ -72,7 +72,7 @@ With these hypotheses, Lean derives the original successive minima (3 copies, 2 
 
 ## Monster identification
 
-The standard build takes the named group equivalence as an explicit argument to `route_with_group`. The separate [upstream CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) supplies `monsterEquivAutVnat'` for the rational Griess model of the Monster. [WithCFSG](WithCFSG.lean) is an optional adapter to that result. **I did not locally build the CFSG dependency or check this adapter.** That build alone would leave the classification and recognition questions open. The bare existence of the Monster is a different theorem from this optimization problem.
+The standard build takes the named group equivalence as an explicit argument to `route_with_group`. The separate [upstream CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) supplies `monsterEquivAutVnat'` for the rational Griess model of the Monster. [WithCFSG](WithCFSG.lean) is an optional adapter to that result. The [mirror build](Bridge/verification.txt) checks the sharp route with the rational group under its generation hypothesis. The full CFSG dependency and final adapter have yet to pass local verification. That build alone would leave the remaining recognition questions open. The bare existence of the Monster is a different theorem from this optimization problem.
 
 ## Reproduce
 
@@ -84,8 +84,10 @@ git clone --depth 1 --branch v1.1 https://github.com/Fedor-Popov/Lean_VOA.git
 ./verify.sh ./Lean_VOA endpoint
 ```
 
-The optional Python search needs Python 3.8 or later. The script uses the upstream Lean 4.35.0-rc3 compiler, including for the parent files. It compiles local modules into a fresh temporary directory and prints its location. Use `core` for the development through the lattice and abstract reduction without the large Moonshine endpoint imports. Use `cfsg` for the optional full group bridge. The latter pulls in the separate upstream CFSG dependency, which the upstream README estimates at roughly 20,000 modules. Allow substantial disk, memory and build time. The archive contains sources and verification output and excludes external dependencies.
+The optional Python search needs Python 3.8 or later. The script uses the upstream Lean 4.35.0-rc3 compiler, including for the parent files. It compiles local modules into a fresh temporary directory and prints its location. Use `core` for the development through the lattice and abstract reduction without the large Moonshine endpoint imports. Use `mirror` for the checked comparison with the rational model and `cfsg` for the optional full group bridge. See the parent README for filesystem requirements. The latter pulls in the separate upstream CFSG dependency, which the upstream README estimates at roughly 20,000 modules. Allow substantial disk, memory and build time. The archive contains sources and verification output and excludes external dependencies.
 
 See [verification.txt](verification.txt) for local checks. The standard foundations reported are propositional extensionality, classical choice and quotient soundness. Explicit hypotheses appear in theorem types and do not appear in the axiom list. In particular, inspect `Frontier` alongside `route_with_group`, and `SectorTheory` and `ClassificationInputs` alongside `route_of_sectors`.
 
 The optional CFSG target adds `chain_with_monster`, which combines the two fixed-algebra inclusions with the named group and the dimension 196884 of the Moonshine weight-two space. The further theorem `route_with_monster` still takes `Frontier` as an argument.
+
+For the fixed graph the corresponding optional theorems are `sharp_with_monster` and `canonical_route_with_monster`. Only the latter requires `FurtherNeighbors`.

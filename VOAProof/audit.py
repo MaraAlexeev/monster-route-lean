@@ -21,9 +21,11 @@ for name, deps in entries:
 checked = re.findall(r"^Checking (\w+)$", report, re.M)
 if not entries or not checked or len(checked) != len(set(checked)):
     raise SystemExit("Missing checks or duplicate module names")
-if mode in {"endpoint", "cfsg"}:
+if mode in {"endpoint", "mirror", "cfsg"}:
     expected = {p.stem for d in (here, here.parent) for p in d.glob("*.lean")}
-    if mode == "endpoint":
+    if mode in {"mirror", "cfsg"}:
+        expected.add("WithGeneration")
+    if mode != "cfsg":
         expected.remove("WithCFSG")
     if expected != set(checked):
         raise SystemExit(f"Module coverage mismatch {expected ^ set(checked)}")
@@ -136,6 +138,12 @@ if mode in {"endpoint", "cfsg"}:
                  "Li.jacobi", "Li.shift_sectors"):
         if "MonsterRoute.Neighbour." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    if mode in {"mirror", "cfsg"}:
+        for name in ("sharp_of_generation", "full_of_generation"):
+            if "MonsterRoute.Canonical." + name not in names:
+                raise SystemExit(f"Missing group adapter report for {name}")
+    if mode == "cfsg" and "MonsterRoute.sharp_with_monster" not in names:
+        raise SystemExit("Missing sharp Monster theorem in the CFSG report")
     if mode == "cfsg" and "MonsterRoute.canonical_route_with_monster" not in names:
         raise SystemExit("Missing named Monster theorem in the CFSG report")
 print(f"Checked {len(checked)} modules and {len(entries)} printed axiom lists ({mode}).")
