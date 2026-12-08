@@ -1,0 +1,58 @@
+# Inversion from three holomorphic extensions
+
+*Private alternative for formalization. This argument needs independent review.*
+
+The main [paper](PaperProof.md) uses the published split $S$ matrix. This note derives that matrix at prime order from less modular theory. It trades the Verlinde formula and categorical normalization for three applications of the **same isotropic extension theorem** already needed for subdivision and reflection. This is potentially useful in Lean because the holomorphic one-point transformation is available. It leaves the construction of the extensions open in Lean.
+
+Let $p$ be prime, $D=\mathbb F_p^2$, and $U$ a strongly rational VOA of central charge 24. Suppose its inequivalent simple modules $W_{ij}$ exhaust the simples, have the split fusion rules and weight residues $ij/p$, and only the vacuum has lowest weight zero. All the other lowest weights are positive. Assume the untwisted axis is quiet, as it is in §6. Write $C_{ij}(v,\tau)$ for the ordinary one-point traces with the $-1$ shift and put
+
+$$
+F_{ab}(v,\tau)=\sum_j e(bj/p)C_{aj}(v,\tau),\qquad e(t)=\exp(2\pi i t).
+$$
+
+Use row vectors $x=(a,b)$. Translation acts on these labels by right multiplication by $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, by the weight residues alone. We prove that inversion acts by $S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+
+## Three invariant forms
+
+For $r=2,3$ the tensor power $U^{\otimes r}$ has the product grid, with weight residues given by the sum. The tensor checks are those of §4 of the paper. In particular a tensor simple has positive lowest weight whenever one factor is nonvacuum. For a subspace $B\subseteq\mathbb F_p^r$ use the support
+
+$$
+\{(a,j):a\in B,\ j\in B^\perp\},
+$$
+
+where orthogonality here uses the dot product. This subgroup is isotropic and has size $p^r$, so it is its own orthogonal complement. [EMS, Theorem 4.2](https://arxiv.org/pdf/1507.08142#page=11) supplies a strongly rational holomorphic extension on this support.
+
+The trace on the extension of a pure tensor insertion is the sum of the products of the corresponding traces. For ordinary homogeneous insertions only terms preserving each separate grade can contribute to a trace, so each factor must act by its zero mode. Extend by linearity. The square grading adds on pure tensors since the inclusions are conformal.
+
+For square-homogeneous $v$ of weight $k$ put $G(v,\tau)=\tau^{-k}F(v,-1/\tau)$. Zhu's theorem ([EMS, Theorem 2.1](https://arxiv.org/pdf/1507.08142#page=4)) on each **holomorphic extension** has scalar 1 for inversion. Evaluate the vacuum trace at $i$, which is fixed and gives a strictly positive character. Thus the trace sum above is unchanged on replacing every $F$ by $G$.
+
+Explicitly the trace sum is
+$$
+|B|^{-1}\sum_{a,b\in B}\prod_{s=1}^r F_{a_s b_s}(v_s,\tau)
+$$
+by character orthogonality. Take respectively the diagonal line in two variables, the diagonal line in three, and the plane $a_3=a_1+a_2$ in three. After clearing the factors $|B|$, the invariant forms on the three independent test vectors $f,g,h$ are
+
+$$
+\sum_x f_xg_x,\qquad \sum_x f_xg_xh_x,\qquad
+\sum_{x,y} f_xg_yh_{x+y}.
+$$
+
+## Why the transformation is linear on the labels
+
+Near the cusp the $F(v,\tau)$ span $\mathbb C^D$ as square-homogeneous $v$ varies. Indeed the simple tops are inequivalent simple modules for the semisimple Zhu algebra. Lift their central idempotents to $U$. Divide each row of the trace matrix by its leading power of $q$. Its limit at $i\infty$ on these lifts is diagonal with nonzero dimensions. Decompose the lifts into finitely many square weights and use the invertible finite Fourier transform. This argument needs insertions because ordinary characters can coincide.
+
+The first invariant form gives a unique isometry taking each $F(v,\tau)$ to $G(v,\tau)$. To see this, use a basis of test columns. The images have the same nonsingular Gram matrix and the pairings determine the image of every other column. The second form then implies that this isometry preserves pointwise multiplication. It permutes the primitive idempotents. The third form, tested on those idempotents, says that the permutation preserves addition. At prime order it is linear on $D$.
+
+On a small open disk with one fixed test basis the isometry depends holomorphically on $\tau$, hence is a constant permutation. By the identity theorem there is a single $g\in\mathrm{GL}_2(\mathbb F_p)$ such that $G_x(v,\tau)=F_{xg}(v,\tau)$ everywhere. One-point holomorphy follows from Zhu for $U$. We used no transformation law for its individual modules.
+
+## Which permutation?
+
+The integral weight slash action and spanning give $g^2=(gT)^3$, and $g^2$ commutes with $T$. Determinants give $\det g=1$. Write $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$.
+
+If $c=0$, the horizontal labels $(0,j)$ are permuted. In particular $C_{00}=p^{-1}\sum_j F_{0j}$ is invariant under inversion on vacuum insertions. The character $\sum_j C_{0j}=F_{00}$ is invariant too. Thus the sum over $j\ne0$ is invariant. But every exponent in that sum is strictly positive by integrality, positivity and quietness. Its value at $2i$ is strictly smaller than its value at $i/2$. This excludes $c=0$ even at two and three.
+
+If $c\ne0$, commutation of $g^2$ with $T$ gives $\operatorname{tr}g=0$, hence $g^2=-I$. The matrix $h=gT$ is nonscalar and $h^3=-I$. Cayley–Hamilton gives $h^3=((\operatorname{tr}h)^2-1)h-(\operatorname{tr}h)I$. Thus $c=\operatorname{tr}h=1$, in all characteristics. Inverting the Fourier transform, the coefficient of $C_{00}(\tau)$ in $C_{ij}(-1/\tau)$ is $e(aij/p)/p$. At $\tau=it$, multiply by $\exp(-2\pi t)$ and let $t\to\infty$. Positivity and the unique vacuum force $a=0$. Hence $g=S$. Fourier inversion now gives precisely
+
+$$
+C_{ij}(-1/\tau)=p^{-1}\sum_{k,l}e(-(il+jk)/p)C_{kl}(\tau).
+$$
