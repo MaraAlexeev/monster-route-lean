@@ -3750,3 +3750,6 @@ Checking PinnedGrid
 Checking FusionLines
 'MonsterRoute.Fusion.Pinned.fusion_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fusion.dimension_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisModular
+'MonsterRoute.Fusion.Pinned.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.Pinned.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]

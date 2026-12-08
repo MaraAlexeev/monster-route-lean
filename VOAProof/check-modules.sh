@@ -584,7 +584,8 @@ if [[ $mode != core ]]; then
     TensorCube \
     CubeSelection \
     PinnedGrid \
-    FusionLines; do check "$m"; done
+    FusionLines \
+    AxisModular; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
