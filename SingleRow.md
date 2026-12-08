@@ -1,0 +1,49 @@
+# The cyclic table from a single row
+
+Private paper argument for the ordinary part of [the cyclic table](CyclicTable.md). Once positivity is available, a single holomorphic source row determines all the fusion rules and all the residues, up to the usual choice of a generator. The same argument works for composite orders. In particular it can supply both the preliminary generator table and its later split support implication, with **the same labels**.
+
+### Precise starting point
+
+Work on the canonical fixed algebra $U=V^g$, with $V$ good and $g$ of order $n>1$. Take a complete irredundant finite family of ordinary simple $U$-modules, vacuum $0$. Assume $U$ strongly rational with positive nonvacuum spectrum. The latter is given in the preliminary prime test and still needs proof for admissible actions. Use the actual one-point insertion representation on this family. Write $e(x)=\exp(2\pi i x)$, $T_{aa}=T_{00}t_a$ with $t_a=e(h_a)$ for lowest weight $h_a$.
+
+* Use the three [Huang inputs](FusionMatrix.md) with the same hypotheses, now before any group structure on the labels. Strong rationality and positivity give Nice. In the row convention $N_a(b,c)$ counts channels $ab\to c$. We have $e_0N_a=e_a$ for coordinate rows, $N_a(b,0)=\delta_{b,a^*}$, and $S$ simultaneously diagonalizes the $N_a$. Here $a^*$ is the contragredient by the [vacuum calculation](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Huang/VerlindeVacuumFusion.lean#L249), so $t_{a^*}=t_a$. The [ordinary finiteness theorem](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Huang/FusionProductFiniteness.lean#L81) applies to this complete irreducible family over a strongly rational base. This matters when inferring absence of intertwiners from zero natural finrank.
+* The source restricts to distinct simples $H=\{0,h,\ldots,(n-1)h\}$, with $jh$ the $e(-j/n)$ eigenspace, acting in fusion by permutations with cyclic multiplication on $H$. This **horizontal** input still needs its concrete realization. See [GaloisAxis](GaloisAxis.md) for the tensor inverses. The unit is simple, so those inverses imply simplicity. The occupied eigenspaces are inequivalent by the ordinary fixed-algebra decomposition. Injecting ordinary intertwiners into maps out of the logarithmic tensor product bounds every horizontal product by the single simple obtained by translation. Nonvanishing also follows from the fusion identities below. All $t_b=1$ for $b\in H$.
+* Write $v$ for the indicator row of $H$. Then $vS=s v$ for some $s\ne0$. Indeed the sum of the restricted insertion traces is the source trace, since the embedding is conformal and the decomposition has multiplicity one. The source has just one simple and hence scalar inversion. Independence uses **all** insertions. This requires neither a specific central charge nor distinct uninserted characters.
+
+### The calculation
+
+The commuting $N_a$ span their own commutant. A commuting matrix is determined by its vacuum row since all rows are obtained by applying $e_0N_a$. In particular
+$N_aN_b=\sum_c N_a(b,c)N_c$.
+Thus these are the multiplication matrices of a commutative associative based ring. Vacuum pairing is symmetric, hence $*$ is involutive. Pairing the two associations of a triple product against the vacuum gives
+$N_a(b,c)=N_a(c^*,b^*)$.
+Every product is nonzero since $aa^*$ contains the unit and coefficients are nonnegative.
+
+Set $K=TST$. The modular word $KS=ST^{-1}$ puts $K$ in the commutant. Consequently $K_{ab}=K_{b^*a^*}$ as well, and the same holds for $S$. Each $S_{0y}$ is nonzero since otherwise the whole column vanishes by the eigenvector identity. The functions
+$$
+d_a(y)=S_{ay}/S_{0y}
+$$
+are linearly independent and $d_a d_b=\sum_c N_a(b,c)d_c$. Also $S_{a0}\ne0$ by the transpose identity.
+
+Here is the useful observation. For **any** invertible label $b$, write $b+x$ for translation. The permutation $N_b$ commutes with $K$, so $K_{b+x,b+y}=K_{xy}$. In the numerator and denominator of $d_x(b+y)$, translating the row too multiplies both $S$ entries by the same nonzero eigenvalue. Dividing the two $K$ identities therefore gives
+$$
+ d_x(b+y)=r_b(x)^{-1}d_x(y),\qquad
+ r_b(x)=\frac{t_{b+x}}{t_b t_x}.
+$$
+Translate the product $d_x d_z$ and compare coefficients in the independent basis. **Every occupied output** $w$ satisfies $r_b(w)=r_b(x)r_b(z)$. This obtains the needed balancing calculation using only the modular word.
+
+Apply this to $b=h$. Write $r=r_h$. Translation of the columns has exact order $n$, so the $r(x)$ are $n$th roots and have collective order $n$. Their image is closed under products because all products have an output. It is therefore all of $\mu_n$.
+
+The neutral labels are exactly $H$. Indeed $S_{h+y,0}=S_{y0}$ since the sum on $H$ at column zero is $s\ne0$ and translation acts there by a scalar. Thus $S_{0,jh}=S_{00}$ by transpose. The same transpose identity gives $\sum_j S_{x,jh}=s v_x$. But this sum is $S_{x0}\sum_j r(x)^{-j}$, nonzero exactly for $r(x)=1$.
+
+Choose $x$ with $r(x)=e(1/n)$. Its horizontal translates are distinct since their twists differ by successive factors $e(1/n)$. The product $xx^*$ is neutral. Its coefficient at $jh$ is the vacuum coefficient of $((-jh)+x)x^*$, one for $j=0$ and zero otherwise. Thus $xx^*=1$. Multiplication by $x$ permutes the basis since it and its inverse have nonnegative integer matrices. Translating any label by a suitable power of $-x$ now takes it into $H$. The labels form an abelian group, and every product has exactly its group sum with coefficient one.
+
+### Recovering the exact preliminary labels
+
+Apply the observation again, now with arbitrary $b$. The ratio $r_b(a)$ is bilinear by multiplicativity and symmetry. Since $t_{-x}=t_x$, evaluating at $-x$ gives $r_x(x)=t_x^2$. Hence $t_{ix}=t_x^{i^2}$. As $nx\in H$, $t_x^{n^2}=1$. Translate $x$ horizontally to put $t_x=e(t/n^2)$ with $0\le t<n$. For $0\le i,j<n$ use $L(i,j)=ix+jh$. These labels are bijective by the grade and horizontal enumeration. Then
+$$
+ h_{L(i,j)}\equiv i^2 t/n^2+ij/n\pmod{\mathbb Z},
+ \qquad nx=2t h.
+$$
+The second assertion follows by pairing $nx$ with $x$ and using $r_h(x)=e(1/n)$. In particular when $t=0$ the very same labels have split fusion support, even for even $n$. The converse implication from vanishing carry would be false at even order.
+
+This gives the ordinary generator table with its required negative source eigenphase and positive mixed residue. It avoids identifying the twists of arbitrary products with categorical twists, finding the neutral labels by local induction after positivity, or assuming all the fusion rules as input. It still needs rationality, positivity, horizontal realization and the actual upstream imports. It supplies neither the generator twisted sample nor projective fields for the divisor and reflection extensions. Those remain separate obligations. This calculation is a paper argument awaiting review and formalization.
