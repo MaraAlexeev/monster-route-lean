@@ -713,6 +713,24 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Fractional.Native.project","Fractional.Native.one_of_identity"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ReturnGrid.Column.ordered_iff","PowerSectors.Desc.ReturnGrid.reverse_of_ordered"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ReturnGrid.Column.projected_iff"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Canonical.Quartic.ordered_middle"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fractional.Jet.flip_three"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fractional.Residue.translated","Fractional.Residue.slide"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fractional.Residue.nested","Fractional.Residue.reverse_wrap"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

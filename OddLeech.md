@@ -138,3 +138,5 @@ For the order-six comparison, [OpenSquare](VOAProof/OpenSquare.lean) separates t
 [MiddleColumn](VOAProof/MiddleColumn.lean) gives a direct use of the general return construction here. Suppose the forward move of order $2n$ for the product of the odd turn and inversion has been realized. Its projections determine a rectangular array with $2n$ columns, including explicit candidates for multiplication in each column.
 
 Only column $n$ is needed for this comparison. If its fields satisfy twisted Jacobi, Lean constructs the reverse middle sector with the required identification of the common algebra. The earlier recognition theorem then identifies the quiet successor with Moonshine. The forward mixed move and the multiplication identity in this one column remain to be established.
+
+[OrderedMiddle](VOAProof/OrderedMiddle.lean) reduces this last identity to the ordered comparison described in [One order of multiplication](ChargedSectors.md#one-order-of-multiplication).

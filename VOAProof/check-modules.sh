@@ -283,7 +283,13 @@ if [[ $mode != core ]]; then
     NativeAssoc \
     NativeWeak \
     FinishJets \
-    ObserveJacobi; do check "$m"; done
+    ObserveJacobi \
+    OrderedColumn \
+    OrderedTerminal \
+    OrderedMiddle \
+    FlipJets \
+    SlideResidue \
+    ResidueBounds; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
