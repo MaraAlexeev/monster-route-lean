@@ -525,7 +525,8 @@ if [[ $mode != core ]]; then
     RoomLaws \
     ColumnCorrespondence \
     ChargedPairs \
-    NormalOscillators; do check "$m"; done
+    NormalOscillators \
+    PrimeRays; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

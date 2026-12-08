@@ -3538,3 +3538,7 @@ Checking NormalOscillators
 'MonsterRoute.Oscillators.Sides.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Oscillators.Sides.extend_create' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Oscillators.Sides.extend_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeRays
+'MonsterRoute.Torsion.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.no_deeper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.polar_part' depends on axioms: [propext, Classical.choice, Quot.sound]
