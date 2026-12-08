@@ -3834,3 +3834,10 @@ Checking RegularUnit
 Checking RowAxis
 'MonsterRoute.Fusion.RowData.Axis.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fusion.RowData.Axis.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowTranslate
+'MonsterRoute.Fusion.RowData.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Translation.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Translation.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowPrimitive
+'MonsterRoute.Fusion.RowData.Translation.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
