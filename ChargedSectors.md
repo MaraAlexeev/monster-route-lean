@@ -354,3 +354,25 @@ $$2d-L-2-k'=2a-\ell-2-k.$$
 The signs agree as well. [ExchangeFixed](VOAProof/ExchangeFixed.lean) finishes the comparison. Every sum truncates on the states involved.
 
 This calculation uses the specified outgoing and return intertwiners. Identifying the decoded interior action with these operators and treating an arbitrary starting row require further arguments.
+
+## Removing all four quasi-primary restrictions
+
+[DescendantPair](VOAProof/DescendantPair.lean) proves the same identity with **arbitrary homogeneous states in the four prescribed phases**. The bound $k\ge a+c$ is unchanged. This uniformity matters because the decoder uses many collision orders and output degrees.
+
+Write $D=L_{-1}$ and $H=L_1$. Every positive-weight state splits into a quasi-primary state and $D$ of a state one weight lower, provided $H$ kills weight one. Strong rationality supplies this last fact. [Average the splitting](VOAProof/PhaseInduction.lean) over the cyclic symmetry. Both pieces then lie in the required phase, since the averaging map commutes with every Virasoro mode.
+
+Let $E(\ell,p,k)$ denote the difference of the two readings. Differentiating the first insertion changes the difference to
+
+$$-\ell E(\ell-1,p,k)-kE(\ell,p-1,k-1).$$
+
+Differentiating the second changes it to
+
+$$\ell E(\ell-1,p,k)-(p-k)E(\ell,p-1,k).$$
+
+[PairTranslation](VOAProof/PairTranslation.lean) proves these identities by shifting the index of a finite binomial sum. In the only term that decreases $k$, the first state also has weight one lower. So the bound still holds. This proves the formula for all inserted states.
+
+Next move $D$ off the incoming state. [Translation covariance](VOAProof/TotalTranslation.lean) moves it onto the two insertions and leaves an $H$ on the testing state. We have kept the testing state quasi-primary until now, so that last term vanishes.
+
+Finally move $D$ off the testing state. Adjointness puts $H$ on the result. Commuting it through either reading gives seven terms. Three have $H$ on one of the other states. Two involve their insertion weights, and two involve their derivatives. In the iterate, the first coordinate is the second coordinate plus the separation, so its square contributes three terms. The [finite Pascal expansions](VOAProof/WardJets.lean) turn them into the same expression as in the ordered product. Each term still meets the cutoff. [TestTranslation](VOAProof/TestTranslation.lean) therefore closes the fourth induction.
+
+The proof uses only finite expansions. [PairVector](VOAProof/PairVector.lean) removes the testing state by nondegeneracy at the right weight and phase.

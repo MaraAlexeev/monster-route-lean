@@ -386,7 +386,9 @@ if [[ $mode != core ]]; then
     FusedStress \
     TotalTranslation \
     TestTranslation \
-    SourcePair; do check "$m"; done
+    SourcePair \
+    DescendantPair \
+    DecodePair; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
