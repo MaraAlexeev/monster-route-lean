@@ -1,5 +1,7 @@
 # Recovering the entire cyclic table from the source
 
+After positivity the [single row calculation](SingleRow.md) offers a shorter treatment of grading, type and support from the actual horizontal row. The earlier arguments below also explain the pre-positivity work that this shortcut still needs.
+
 Private argument for review. The shortest published route in [PaperProof](PaperProof.md) still invokes EMS §5 directly. The reason to open that theorem here is to isolate a reusable formal proof. A single associativity identity on four factors leads to the simple currents. The same free module construction then gives both the ordinary comparison and the required twists. No counting of quantum dimensions, classification of twisted characters or prior table of simple objects is needed.
 
 ## Inputs and conventions
