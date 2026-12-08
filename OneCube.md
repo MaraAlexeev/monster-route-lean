@@ -48,6 +48,17 @@ The [exact finite check](Energy/cube.py) expands the tensor in the opposite dire
 
 One can also work in the span of pairs $(F,G)$ at each point. The test identities extend by linearity in each argument. Take pairs $(e_x,h_x)$. Testing in the last two slots on $h_y,h_0$ reads off each coefficient of a linear combination of the $h_x$, so they form a basis. As above they have disjoint supports and hence are permuted coordinate vectors with scalar factors. The same tests determine every paired column. This is the version used in the formal argument.
 
+## The cube is itself an ordinary cyclic move
+
+For an actual prime edge there is a second way to supply exactly this extension. This matters if the available construction is restricted to cyclic orbifolds. Write $Y=\bigoplus_k W_{k0}$ for the other endpoint. Use EMS generators $g$ on $V$ and $h$ on $Y$, acting on the two axes by $\zeta^j$ and $\zeta^k$ respectively. In the library convention use their inverses. The dual twist for $h^a$ restricts to $\bigoplus_k W_{ka}$ by [EMS, discussion after Theorem 5.16](https://arxiv.org/pdf/1507.08142#page=21).
+
+Take the order-$p$ diagonal action $g\otimes g\otimes h$ on the strongly rational holomorphic product $V\otimes V\otimes Y$. The order is exact already on the first copy. For power $a$ the twist is the external tensor of the three irreducible twists by [Barron–Dong–Mason, §6, Lemma 6.1](https://arxiv.org/pdf/math/9803118#page=28). The automorphisms have finite order. Ordinary irreducibility here implies weak irreducibility since any submodule is stable under the diagonalizable energy operator, so its homogeneous projections lie in it by polynomial interpolation. The tensor has finite grades and a lower bound by the separate gradings. Twisted uniqueness identifies it. Its restriction has the summands
+$$
+W_{ai}\otimes W_{aj}\otimes W_{ka},\qquad
+\text{weight residue } a(i+j+k)/p .
+$$
+For $a\ne0$ positivity is immediate, the spectrum is in $\frac1p\mathbb Z$, and the entire integral part is cut out by $i+j+k=0$. At $a=0$ the fixed space is cut out by exactly the same equation on the eigenvalues. The other untwisted eigenspaces have positive bottoms by CFT type. Thus the product action has type zero, and the ordinary cyclic construction supplies the required holomorphic cube with the right restriction. In particular, **existence of this one cyclic move**, together with the displayed twist identifications, suffices. A definition specifying which moves are allowed alone cannot guarantee that existence.
+
 ## What this saves
 
 This needs just the original source and one holomorphic tensor cube, including their grade decompositions. The cube has central charge 72. This is a conditional argument for deriving the analytic law without a formal Verlinde theorem. On paper EMS already proves the law. Invoking EMS to justify the availability of the cube makes no claim of an independent proof of the EMS construction. In Lean the first missing construction on this route is still the actual split module theory and extension with the indicated summands. The checked work for the three-support route supplies the analysis after the common permutation has been recovered.
