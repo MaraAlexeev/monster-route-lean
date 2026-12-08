@@ -2,7 +2,7 @@
 
 *In memory of John Horton Conway.*
 
-**Private research draft.** The [paper proof](PaperProof.md) treats the minimum and detours separately. It uses published theorems. The [residue proof in Lean](Residues.md) checks the modular calculation under explicit hypotheses. The full detour theorem remains conditional in Lean.
+**Private research draft.** The [paper proof](PaperProof.md) treats the minimum and detours separately. It uses published theorems. The [residue proof in Lean](Residues.md) gives the weight needed for reflection on ordinary modules, assuming the split spectrum, normalized inversion and the stated conditions on the base and axes. The full detour theorem remains conditional in Lean.
 
 [The question](#the-mathematical-question) · [What still needs proof](#what-still-needs-proof) · [Verification](#reproduce)
 
@@ -698,7 +698,7 @@ All times are Eastern Standard Time (UTC−5). Elapsed time includes pauses and 
 |---|---|
 | First research question | December 7, 2026 at 21:24:21 |
 | Lean formalization requested | December 7, 2026 at 21:35:10 |
-| Latest proof commit covered by this acknowledgment, `f3b0cdc` | December 8, 2026 at 16:27:47 |
+| Latest proof commit covered by this acknowledgment, `58124c5` | December 8, 2026 at 16:36:29 |
 | Completion date | The project is ongoing |
-| Elapsed from the first question through that commit | **19 hours, 3 minutes, 26 seconds** |
+| Elapsed from the first question through that commit | **19 hours, 12 minutes, 8 seconds** |
 | Total elapsed time at completion | Pending |

@@ -2,6 +2,14 @@
 
 The [paper proof](PaperProof.md#6-prime-moves-between-quiet-theories) pairs each twisted trace with a value of the Weierstrass function. If we use just one average over all generators, we lose the ability to bound one specified twisted row. Lean keeps one equation for every unit.
 
+## The result on ordinary modules
+
+[PrimeCurrent](VOAProof/PrimeCurrent.lean) gives the precise weight required for the reflection. The degree $1-1/p$ part of $W_{1,-1}$ is nonzero. [ReflectingWeight](VOAProof/ReflectingWeight.lean) gives its dimension, one. These are the weight spaces of the given family of LeanVOA ordinary lowest-weight modules over the fixed algebra.
+
+The algebra must be $C_2$-cofinite of central charge 24. The modules must have the split weight residues, positivity off the vacuum, vacuum dimension one and no currents on either axis. The sole modular assumption is the normalized inversion law on their ordinary characters. [ModuleCharacters](VOAProof/ModuleCharacters.lean) proves convergence from LeanVOA’s growth theorem by specializing to the vacuum insertion. It reindexes from each module’s own lowest weight to the common denominator and identifies the sums with LeanVOA’s `qEvalAt`.
+
+The [main paper](PaperProof.md) uses published theorems to obtain these inputs. In Lean we still have to supply them on a suitable family for each actual prime move.
+
 ## From modular transformations to an equation
 
 [SplitFourier](VOAProof/SplitFourier.lean) converts the split character matrices to permutations of the two trace labels. [TorsionPairing](VOAProof/TorsionPairing.lean) shows that pairing two arrays with these transformation laws gives a holomorphic function of weight two on the upper half-plane.
@@ -25,5 +33,9 @@ For a moving point the two progressions begin at $u$ and $p-u$. The constant can
 [PrimeCharacterDepth](VOAProof/PrimeCharacterDepth.lean) proves equality of opposite multiplicities by applying inversion twice. [ScalarCharacters](VOAProof/ScalarCharacters.lean) derives holomorphy and horizontal convergence from scalar convergence and obtains translation directly from the weight residues. [ModuleGrades](VOAProof/ModuleGrades.lean) reads the coefficients as dimensions of ordinary weight spaces. A conformal embedding into a quiet endpoint forces the corresponding axis to be quiet.
 
 [QuietPrime](VOAProof/QuietPrime.lean) assembles the analytic argument. Its theorem `quiet_prime` has no auxiliary torsion hypothesis. It takes the character data and modular laws as explicit inputs. The [three-extension argument](ThreeExtensions.md) is a paper route to the missing normalized inversion law.
+
+## An alternative to assuming the inversion law
+
+[HolomorphicInversion](VOAProof/HolomorphicInversion.lean) verifies the holomorphic one-point transformation at any central charge and square weight. [ThreeForms](VOAProof/ThreeForms.lean) and [ThreeSpan](VOAProof/ThreeSpan.lean) recover an additive permutation from the three invariant forms and separating tests. [ThreeLabels](VOAProof/ThreeLabels.lean) determines its matrix once two entries are known. [ThreeNormalize](VOAProof/ThreeNormalize.lean) shows how a vacuum limit and horizontal comparison determine those entries. [RecoverSplit](VOAProof/RecoverSplit.lean) converts the label law back to normalized inversion.
 
 These are individually checked modules. Their printed axiom lists are in the [verification record](VOAProof/verification.txt). Axioms and theorem hypotheses answer different questions. The check does not by itself construct an orbifold, its modular representation, or its extension fields.
