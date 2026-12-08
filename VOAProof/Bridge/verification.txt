@@ -1551,6 +1551,52 @@ MonsterRoute.Reflection.ExtensionData.destination {A : Type} [AddCommGroup A] [M
   {s : Sample g (orderOf g)} (T : ExtensionData h k s) (q : V.grading 1 = ⊥) (pos : 0 < orderOf g)
   (fricke : s.w = 1 - 1 / ↑(orderOf g)) {Y : Obj} (use : usesFirst s.twist Y) (hy : StronglyRational Y.V)
   (hv : StronglyRational V) : ∃ j, Function.Bijective ⇑j.f
+Checking GridPrimitive
+'MonsterRoute.Gluing.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridAssociator
+'MonsterRoute.Gluing.Associator.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridBraiding
+'MonsterRoute.Gluing.Braiding.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PeriodCorrection
+'MonsterRoute.Gluing.Periods.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CocycleDescent
+'MonsterRoute.Gluing.Cocycle.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GluePeriods
+'MonsterRoute.Gluing.normalize_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.normalize_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProjectiveFields
+'MonsterRoute.Gluing.cancel_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Fields.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Fields.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GluedLocality
+'MonsterRoute.Gluing.Fields.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GluedGrading
+'MonsterRoute.Gluing.Conformal.truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GluedVOA
+'MonsterRoute.Gluing.Conformal.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.circle_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.cyclic_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Gluing.circle_extension {A : Type} [AddCommGroup A] [Module ℂ A] {n : ℕ} [Fintype ↥(Reflection.glue n)]
+  (hn : 1 < n) {D : Fields (↥(Reflection.glue n)) A} (C : Conformal D)
+  (iso : ∀ (x : ↥(Reflection.glue n)), D.P.O x x = 0) : ∃ V, C.Extends V
+Checking CircleSummands
+'MonsterRoute.Gluing.Summands.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Summands.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GlueTrace
+'MonsterRoute.Gluing.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.build_from_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GluedReflection
+'MonsterRoute.Gluing.Summands.root_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Summands.auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Summands.destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GluingRoute
+'MonsterRoute.Canonical.use_of_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.auxiliary_of_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.references_of_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_fields {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : FrameIdentifications) (m : ∀ (K : ℕ), (∀ (d : ℤ), ↑K ≤ d → VnatVOA.grading d ≤ O₂ VnatVOA) → GluingCases K) :
+  Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

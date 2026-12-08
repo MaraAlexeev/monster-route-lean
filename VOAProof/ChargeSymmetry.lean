@@ -20,17 +20,10 @@ structure Axes (h k : W.grading 1) : Prop where
   kk : W.smul k 1 k ≠ 0
   charges : Submodule.span ℂ {x | Charged h k x} = ⊤
 
-theorem Core.reflection (D : Core h k R) (quiet : R.grading 1 = ⊥)
-    (axes : Axes h k) (e : W.grading 1) (ne : e ≠ 0)
-    (he : ⁅h,e⁆ = (2:ℂ) • e) (ke : ⁅k,e⁆ = 0) :
+theorem Core.with_roots (D : Core h k R)
+    (roots : ∃ r : Roots W, r.h = h.val ∧ r.k = k.val) :
     ∃ (r : Roots W) (N : Neutral r R), r.h = h.val ∧ r.k = k.val ∧ N.put = D.put := by
-  obtain ⟨f,hf,kf,pair⟩ := opposite_partner axes.regular h k e axes.charges ne he ke
-  let p : Plane W :=
-    ⟨h,k,e,f,he,hf,ke,kf,D.plane quiet axes.regular axes.commute axes.cross axes.hh axes.kk,
-      axes.cross,axes.kk,pair⟩
-  obtain ⟨r,rh,rk⟩ := p.roots
-  change r.h = h.val at rh
-  change r.k = k.val at rk
+  obtain ⟨r,rh,rk⟩ := roots
   have peak (x) : r.Peak 0 0 x ↔ HighestAt h k 0 0 x := by rw [Roots.Peak,rh,rk]; rfl
   obtain ⟨q,inv⟩ := D.put.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.mpr D.inj)
   have left (u) : q (D.put u) = u := LinearMap.congr_fun inv u
@@ -40,6 +33,19 @@ theorem Core.reflection (D : Core h k R) (quiet : R.grading 1 = ⊥)
   let N : Neutral r R := ⟨D.put,q,left,right,
     fun u => (peak _).mpr ((D.image _).mpr ⟨u,rfl⟩),D.vacuum,D.product,by rw [rh,rk]; exact D.stress⟩
   exact ⟨r,N,rh,rk,rfl⟩
+
+theorem Core.reflection (D : Core h k R) (quiet : R.grading 1 = ⊥)
+    (axes : Axes h k) (e : W.grading 1) (ne : e ≠ 0)
+    (he : ⁅h,e⁆ = (2:ℂ) • e) (ke : ⁅k,e⁆ = 0) :
+    ∃ (r : Roots W) (N : Neutral r R), r.h = h.val ∧ r.k = k.val ∧ N.put = D.put := by
+  obtain ⟨f,hf,kf,pair⟩ := opposite_partner axes.regular h k e axes.charges ne he ke
+  let p : Plane W :=
+    ⟨h,k,e,f,he,hf,ke,kf,D.plane quiet axes.commute axes.cross axes.hh axes.kk,
+      axes.cross,axes.kk,pair⟩
+  obtain ⟨r,rh,rk⟩ := p.roots
+  change r.h = h.val at rh
+  change r.k = k.val at rk
+  exact D.with_roots ⟨r,rh,rk⟩
 
 /-- With charges written as differences and sums, reflection interchanges
 the two indices. The very same change of fixed coordinates works for all

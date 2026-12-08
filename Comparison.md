@@ -14,7 +14,7 @@ The prettiest case uses a mirror. Two pieces we want to compare seem to live in 
 
 ## What this argument assumes
 
-We use the classical cyclic orbifold and Moonshine theorems cited below, with the usual identifications of the Leech lattice theory and the Frenkel–Lepowsky–Meurman Moonshine theory. We explain how those results would finish the route under the [specific edge definition](VOAProof/Orbifolds.lean). Using the paper results with the concrete LeanVOA models requires a translation. In particular one must identify the lattice cocycle conventions, the inversion construction of Moonshine and the twisted fields. We treat those identifications and the classical extension theorems as **external mathematical inputs**. The [formal endpoint](VOAProof/ReflectionRoute.lean) displays its hypotheses.
+We use the classical cyclic orbifold and Moonshine theorems cited below, with the usual identifications of the Leech lattice theory and the Frenkel–Lepowsky–Meurman Moonshine theory. We explain how those results would finish the route under the [specific edge definition](VOAProof/Orbifolds.lean). Using the paper results with the concrete LeanVOA models requires a translation. In particular one must identify the lattice cocycle conventions, the inversion construction of Moonshine and the twisted fields. We treat those identifications and the classical extension theorems as **external mathematical inputs**. The [formal endpoint](VOAProof/GluingRoute.lean) displays its hypotheses.
 
 Let $V$ be the source of an actual move, let $g$ generate its cyclic group of order $n$, and put $U=V^{\langle g\rangle}$. We only need the two cases where $V$ is Leech or Moonshine. Both have central charge 24. Write $Y$ for the proposed destination.
 
@@ -92,6 +92,10 @@ This is exactly the desired comparison if we embed the fixed algebra in Moonshin
 
 [FrickeExtension](VOAProof/FrickeExtension.lean) puts the steps together. Its conclusion is a bijection preserving the conformal vector and every product between the proposed destination and the original theory. Its input includes the Fricke weight, an ambient strongly rational algebra with two commuting orthogonal currents and a charge decomposition, the fixed algebra as the neutral highest space, and the individual charged copies with their specified actions. The proof constructs the reflecting currents and the comparison. The existence of that ambient algebra with those copies remains an input.
 
+### Constructing the ambient algebra
+
+There is a second formal route through this argument. [How to make the multiplications agree](Gluing.md) proves the scalar normalization theorem directly on the two-circle subgroup. Starting with the individual projective fields, their compatibility laws and the specified summands, Lean constructs $E$, proves locality and carries out the reflection. For this version it suffices to supply an opposite state with nonzero second pole. Strong rationality of $E$ drops out entirely.
+
 ## Returning to the route
 
 With the cited orbifold results and model identifications, every current-free step from Leech leads to Moonshine, and every current-free step from Moonshine stays there. Now follow any successful route from three copies of $E_8$. The [forced passage theorem](VOAProof/CanonicalRoute.lean) puts Leech at its last stage with currents. Induction over the remaining steps gives Moonshine at the end. This reasoning only concerns the stated routes. It makes no classification claim about unrelated holomorphic theories with no currents.
@@ -100,4 +104,4 @@ With the cited orbifold results and model identifications, every current-free st
 
 [ReflectionRoute](VOAProof/ReflectionRoute.lean) exposes the outstanding inputs. On the Leech side we need the first-sector identifications supplied on paper by Carnahan. On the Moonshine side we need reference models covering the [finite trace comparisons](VOAProof/FiniteTraces.lean). A Leech placement handles the non-Fricke direction. The auxiliary extension above handles the Fricke direction. The theorem on paper about uniqueness of twisted modules would let one use a single reference per turn. The formal trace test also allows several.
 
-Lean does **not** yet construct these reference models in general. In particular, the integer identities for two circles do not construct the isotropic extension or prove the compatibility of its fields. The identification with the named rational Monster additionally uses the separate [group bridge](VOAProof/WithCFSG.lean). See the [verification status](README.md#what-still-needs-proof) before quoting any result as machine checked.
+Lean does **not** yet construct these reference models in general. The [gluing theorem](VOAProof/GluingRoute.lean) constructs the extension once the projective fields are given. Their existence, the specified summands and the Fricke weight still need to be proved in the relevant cases. The identification with the named rational Monster additionally uses the separate [group bridge](VOAProof/WithCFSG.lean). See the [verification status](README.md#what-still-needs-proof) before quoting any result as machine checked.

@@ -114,6 +114,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Quartic.neighbors_of_frames", "Quartic.full_of_frames", "Quartic.unit_grid",
                  "Quartic.consecutive", "Quartic.integral_levels", "Quartic.at_two_iff",
                  "fits_of_auxiliary", "moon_of_references", "full_of_references",
+                 "use_of_same", "auxiliary_of_fields", "references_of_fields", "full_of_fields",
                  "moon_tests_iff", "moon_cutoff", "Quartic.grid_iff", "Quartic.full_of_grid",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
@@ -162,6 +163,14 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "target_tests", "common_cutoff", "trace_transport", "finite_classification"):
         if "MonsterRoute.Fractional." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("primitive", "Associator.normalize", "Braiding.normalize", "Periods.integrate",
+                 "Cocycle.normalize", "normalize_glue", "normalize_cycle", "cancel_exchange",
+                 "Fields.neutral", "Fields.product", "Fields.locality", "Conformal.truncated",
+                 "Conformal.build", "circle_extension", "cyclic_extension", "Summands.core",
+                 "Summands.copies", "trace_zero", "build_from_trace", "Summands.root_pair",
+                 "Summands.auxiliary", "Summands.destination"):
+        if "MonsterRoute.Gluing." + name not in names:
+            raise SystemExit(f"Missing gluing report for {name}")
     for name in ("Roots.flip_h", "Roots.flip_k", "Roots.peak_flip", "Neutral.symmetry",
                  "place_by_reflection", "isotropic", "shifted_value", "selects", "current_weight",
                  "Plane.bracket", "Plane.roots", "glue_isotropic", "glue_selects",

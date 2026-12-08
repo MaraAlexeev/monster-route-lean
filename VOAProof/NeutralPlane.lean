@@ -66,30 +66,41 @@ private theorem highest_zero (x : W.grading 1) (a : ⁅h,x⁆ = 0) (b : ⁅k,x�
   exact ⟨t h,t k⟩
 
 
+private theorem multiple (u x : W.grading 1) (nz : W.smul u 1 u ≠ 0) :
+    ∃ a : ℂ, W.smul u 1 x = a • W.smul u 1 u := by
+  have m (y : W.grading 1) : W.smul u 1 y ∈ W.grading 0 :=
+    W.smul_mem_grading u.property y.property 1
+  simp only [W.vacuum_grade,Submodule.mem_span_singleton] at m
+  obtain ⟨a,ha⟩ := m x
+  obtain ⟨b,hb⟩ := m u
+  have ne : b ≠ 0 := by
+    intro z
+    exact nz (by rw [← hb,z,zero_smul])
+  exact ⟨a/b,by rw [← ha,← hb,smul_smul,div_mul_cancel₀ _ ne]⟩
+
 /-- Subtract the two components measured by second poles. The remainder
 has no positive modes and hence vanishes in the neutral theory. -/
-theorem Core.plane (D : Core h k R) (quiet : R.grading 1 = ⊥) (sr : StronglyRational W)
+theorem Core.plane (D : Core h k R) (quiet : R.grading 1 = ⊥)
     (comm : ⁅h,k⁆ = 0) (cross : W.smul h 1 k = 0)
     (hh : W.smul h 1 h ≠ 0) (kk : W.smul k 1 k ≠ 0)
     (x : W.grading 1) (hx : ⁅h,x⁆ = 0) (kx : ⁅k,x⁆ = 0) :
     ∃ a b : ℂ, x = a • h + b • k := by
-  obtain ⟨p,pair,sym,_⟩ := pairing_exists W sr
-  rw [pair] at cross hh kk
-  have hk := (smul_eq_zero.mp cross).resolve_right sr.toStronglyFinite.vacuum_ne_zero
-  have kh := (sym k h).trans hk
-  have hn : p h h ≠ 0 := fun e => hh (by rw [e,zero_smul])
-  have kn : p k k ≠ 0 := fun e => kk (by rw [e,zero_smul])
-  let a := p h x / p h h
-  let b := p k x / p k k
+  obtain ⟨a,ha⟩ := multiple h x hh
+  obtain ⟨b,hb⟩ := multiple k x kk
+  have kh := (W.oneMode_symm_grading1 k.property h.property).trans cross
   let y := x - (a • h + b • k)
   refine ⟨a,b,sub_eq_zero.mp (D.no_current quiet y (highest_zero y ?_ ?_ ?_ ?_))⟩
   · simp [y,lie_sub,lie_add,lie_smul,hx,comm]
   · have t : ⁅k,h⁆ = 0 := by rw [← lie_skew,comm,neg_zero]
     simp [y,lie_sub,lie_add,lie_smul,kx,t]
-  · rw [pair]
-    simp [y,hk,smul_eq_mul,a,div_mul_cancel₀ _ hn]
-  · rw [pair]
-    simp [y,kh,smul_eq_mul,b,div_mul_cancel₀ _ kn]
+  · change W.smul h 1 (x.val - (a • h.val + b • k.val)) = 0
+    rw [sub_eq_add_neg,← neg_one_smul ℂ (a • h.val + b • k.val),
+      W.smul_add_right,W.smul_smul_right,W.smul_add_right,W.smul_smul_right,W.smul_smul_right,
+      cross,smul_zero,add_zero,neg_one_smul,ha,add_neg_cancel]
+  · change W.smul k 1 (x.val - (a • h.val + b • k.val)) = 0
+    rw [sub_eq_add_neg,← neg_one_smul ℂ (a • h.val + b • k.val),
+      W.smul_add_right,W.smul_smul_right,W.smul_add_right,W.smul_smul_right,W.smul_smul_right,
+      kh,smul_zero,zero_add,neg_one_smul,hb,add_neg_cancel]
 
 #print axioms Core.no_current
 #print axioms Core.plane

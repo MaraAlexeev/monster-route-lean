@@ -41,6 +41,8 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 
 **How the published mathematics fits together.** [Why one sector is enough](Comparison.md) follows the argument beyond the shortest route. It starts with a mirror that exchanges two pieces of Moonshine. The article distinguishes the steps checked here from the classical orbifold results still needed in Lean.
 
+**How to make the multiplications agree.** Imagine walking east or north on squared paper. If both ways around each little square agree, can you choose the multiplication constants consistently, even when the labels repeat? [The gluing argument](Gluing.md) explains how Lean turns this observation into an algebra in which the mirror works. The individual operations used to build it still have to be found in the required cases.
+
 ## The mathematical question
 
 Start with copies of the E₈ lattice theory. At each move, choose a cyclic symmetry, keep the states it fixes and extend the theory using twisted states. How soon can all the continuous symmetries disappear, leaving a finite group?
@@ -118,6 +120,10 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `glue_isotropic`, `glue_selects` in [IsotropicLabels](VOAProof/IsotropicLabels.lean) | The two extra lattice directions give an isotropic subgroup and isolate the desired sectors | None |
 | `place_by_reflection` in [ReflectedSector](VOAProof/ReflectedSector.lean) | Reflection matches the twisted sector with an ordinary one, including the change of fixed coordinates | The ambient VOA, currents and charged spaces |
 | `ExtensionData.destination` in [FrickeExtension](VOAProof/FrickeExtension.lean) | A Fricke turn returns to the original theory up to conformal isomorphism | Strong rationality, no source currents, the Fricke ground weight and the specified summands in an auxiliary extension |
+| `Cocycle.normalize` in [CocycleDescent](VOAProof/CocycleDescent.lean) | Scalar normalization on a grid modulo two independent periods, for arbitrary abelian coefficients | Normalized pentagon and hexagon laws and trivial diagonal |
+| `build_from_trace` in [GlueTrace](VOAProof/GlueTrace.lean) | Construct an ordinary VOA on the two-circle subgroup, preserving every neutral field | Integral projective fields with the conformal data and the quadratic trace law |
+| `Summands.destination` in [GluedReflection](VOAProof/GluedReflection.lean) | Glue and reflect to identify a Fricke destination | The stated projective fields and summands, Fricke weight and source and destination conditions |
+| `full_of_fields` in [GluingRoute](VOAProof/GluingRoute.lean) | The full route using gluing, with no assumed auxiliary VOA | Group comparison, Leech identifications, and reference fields or Leech placements for Moonshine |
 | `full_of_references` in [ReflectionRoute](VOAProof/ReflectionRoute.lean) | The full route, using the auxiliary construction | The group comparison, Leech identifications and Moonshine reference models |
 | `class_destination` in [LatticeTurns](VOAProof/LatticeTurns.lean) | One move that removes the currents determines the destination for its entire algebraic conjugacy class on the Leech lattice | None |
 | `sign_cubic`, `sign_destination` in [SignExclusion](VOAProof/SignExclusion.lean) and [SignRoute](VOAProof/SignRoute.lean) | Every admissible move using the defining Moonshine sign involution or a conjugate returns to Leech | None |
@@ -579,13 +585,14 @@ For a Moonshine turn outside the sign class, [MoonTests](VOAProof/MoonTraceTests
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** [GridRoute](VOAProof/GridRoute.lean) separates the two questions. For each realized Leech turn of order 3 through 78 in the finite list of representatives, find the fixed algebra inside Moonshine and match one weight-two matrix coefficient on all its homogeneous states. For Moonshine itself, identify each current-free successor outside the sign conjugacy class. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) are relevant to the first question. Lean proves the [numerical conditions](Energy/README.md) and shows that one matching first sector per applicable class suffices. The sector identifications themselves still need proofs.
+- **The reflection construction.** [GluingRoute](VOAProof/GluingRoute.lean) gives one sufficient way to handle the Moonshine comparisons. For each required trace vector, provide a Leech placement or the Fricke weight and compatible projective fields with the specified summands. Lean now constructs the ambient algebra from those fields. Producing them in the relevant cases remains open here.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The [checked group comparison](VOAProof/Bridge/WithGeneration.lean) proves the sharp route with this group under one precise hypothesis. The visible subgroup together with triality must generate the rational Griess group. The upstream bridge supplies that theorem. The final [local import](VOAProof/WithCFSG.lean) of its proof remains unverified here.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 378 local modules with Lean 4.35.0-rc3. It printed 685 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 392 local modules with Lean 4.35.0-rc3. It printed 711 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

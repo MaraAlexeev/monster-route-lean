@@ -79,7 +79,8 @@ if [[ $mode != core ]]; then
     FrameEnergySum FrameCondition UnitGrid GridRoute \
     SeparateBlocks GroundAction GroundTrace TraceSeparation TraceTests GroundTransport MoonTraceTests FiniteTraces \
     CurrentReflection ChargeReflection ReflectedSector TwoCircles ReflectionRoute OppositeCurrents IsotropicLabels \
-    OppositePartner NeutralPlane ChargeSymmetry ChargedCopies ChargedEnergy FrickeExtension; do check "$m"; done
+    OppositePartner NeutralPlane ChargeSymmetry ChargedCopies ChargedEnergy FrickeExtension \
+    GridPrimitive GridAssociator GridBraiding PeriodCorrection CocycleDescent GluePeriods ProjectiveFields GluedLocality GluedGrading GluedVOA CircleSummands GlueTrace GluedReflection GluingRoute; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

@@ -43,11 +43,10 @@ structure Copies (D : Core h k (fixedTheory g)) (s : Sample g (orderOf g)) (a : 
 
 variable {s : Sample g (orderOf g)} {a : ℂ} {D : Core h k (fixedTheory g)}
 
-theorem Copies.auxiliary (T : Copies D s a) (pr : IsPrimitiveRoot a (orderOf g))
-    (q : V.grading 1 = ⊥) (axes : Axes h k) (e : W.grading 1) (ne : e ≠ 0)
-    (he : ⁅h,e⁆ = (2:ℂ) • e) (ke : ⁅k,e⁆ = 0)
+theorem Copies.from_roots (T : Copies D s a) (pr : IsPrimitiveRoot a (orderOf g))
+    (roots : ∃ r : Roots W, r.h = h.val ∧ r.k = k.val)
     {Y : Obj} (use : usesFirst s.twist Y) : Auxiliary s := by
-  obtain ⟨r,N,rh,rk,eq⟩ := D.reflection (fixed_quiet q) axes e ne he ke
+  obtain ⟨r,N,rh,rk,eq⟩ := D.with_roots roots
   have peak (i j x) : r.Peak i j x ↔ HighestAt h k i j x := by rw [Roots.Peak,rh,rk]; rfl
   let f := T.ordinary.comp (part g a).subtype
   have inj : LinearMap.ker f = ⊥ := LinearMap.ker_eq_bot'.mpr fun x m =>
@@ -74,6 +73,13 @@ theorem Copies.auxiliary (T : Copies D s a) (pr : IsPrimitiveRoot a (orderOf g))
     exact into _
   · intro u i x hx
     rw [eq,T.fields u i x hx]
+
+theorem Copies.auxiliary (T : Copies D s a) (pr : IsPrimitiveRoot a (orderOf g))
+    (q : V.grading 1 = ⊥) (axes : Axes h k) (e : W.grading 1) (ne : e ≠ 0)
+    (he : ⁅h,e⁆ = (2:ℂ) • e) (ke : ⁅k,e⁆ = 0)
+    {Y : Obj} (use : usesFirst s.twist Y) : Auxiliary s := by
+  obtain ⟨r,_,rh,rk,_⟩ := D.reflection (fixed_quiet q) axes e ne he ke
+  exact T.from_roots pr ⟨r,rh,rk⟩ use
 
 #print axioms fixed_quiet
 #print axioms Copies.auxiliary
