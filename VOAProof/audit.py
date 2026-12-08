@@ -1360,6 +1360,12 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Fusion.RowHuang.huang","Fusion.Pinned.rows"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.live","Fusion.RowData.horizontal"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.Axis.normal","Fusion.RowData.Axis.table"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

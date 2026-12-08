@@ -615,7 +615,9 @@ if [[ $mode != core ]]; then
     RowPrimitive \
     RowTrace \
     RowLabels \
-    RowPinned; do check "$m"; done
+    RowPinned \
+    RowHorizontal \
+    RowNormal; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
