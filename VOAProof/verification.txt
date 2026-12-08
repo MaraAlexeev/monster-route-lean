@@ -2281,3 +2281,9 @@ Checking ColumnFactor
 Checking LineTurn
 'MonsterRoute.Fractional.Column.Line.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fractional.Column.normalizedLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrderChange
+'MonsterRoute.PowerSectors.reverse_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.half_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.translated_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.translated_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.translated_ward' depends on axioms: [propext, Classical.choice, Quot.sound]

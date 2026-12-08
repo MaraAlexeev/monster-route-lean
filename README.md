@@ -634,7 +634,7 @@ There is a stronger result for every source in this graph. The finite list of tr
 
 For every realized Fricke move, [two leading coefficients](ChargedSectors.md#two-leading-terms-suffice) of the known operations take a lowest vector back to the vacuum. Lean also checks why the added oscillator terms leave both coefficients unchanged. This gives the pairing needed for reflection once the common fields realize these actions and satisfy the grading and exchange conditions.
 
-The [three-point construction](ChargedSectors.md#reading-a-product-in-a-third-direction) uses the invariant forms to read the known products in another direction. Lean constructs the coefficients on every twist row and proves uniqueness, nonvanishing for each nonzero input pair, a recurrence between consecutive weights and [Jacobi even when both ordinary insertions move](ChargedSectors.md#both-ordinary-insertions-can-move). The identity acts within one twist row. Products between different twist rows remain open.
+The [three-point construction](ChargedSectors.md#reading-a-product-in-a-third-direction) uses the invariant forms to read the known products in another direction. Lean constructs the coefficients on every twist row and proves uniqueness, nonvanishing for each nonzero input pair, a recurrence between consecutive weights and [Jacobi even when both ordinary insertions move](ChargedSectors.md#both-ordinary-insertions-can-move). The identity acts within one twist row. The [change of order](ChargedSectors.md#changing-the-order-of-the-insertions) also gives the required lowering recurrence and half-integral indices. Products between different twist rows remain open.
 
 ## A shared algebra for odd Leech turns
 
@@ -650,7 +650,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [combined verification record](VOAProof/verification.txt) covers 564 local modules with Lean 4.35.0-rc3. It printed 1083 axiom lists. The record includes incremental checks. Five earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [combined verification record](VOAProof/verification.txt) covers 565 local modules with Lean 4.35.0-rc3. It printed 1088 axiom lists. The record includes incremental checks. Five earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

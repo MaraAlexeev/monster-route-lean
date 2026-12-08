@@ -105,3 +105,23 @@ There is a stronger identity in the same file. Fix a twist row and take a state 
 The theorem `moving_jacobi` proves the exact binomial identity relating all three readings. It allows every supported fractional numerator, including those outside the integral modes. Phase conservation puts each final vector in column zero, so one can invert the actual sector projection and pair with $y$. Applying this linear functional to twisted Jacobi gives the result. The theorem `numerator_cut` verifies the existence of the common finite cutoff.
 
 This handles two moving **ordinary** insertions on the same twist row. The missing compositions involve actions between different twist rows. For example, in the [Leech comparison](OddLeech.md#how-little-of-the-reverse-construction-is-needed), the negative phase would receive outputs from the middle column. One must transform the insertion coordinates before using these tensors there. For inputs of weights $m,h$ and output weight $d$, the half-integral mode would have numerator $2(m+h-d-1)$. The horizontal test numerator $k$ in the defining equation has a different meaning.
+
+## Changing the order of the insertions
+
+The [order calculation](VOAProof/OrderChange.lean) addresses the mismatch of indices. Fix homogeneous inputs of weights $h$ in the twist row and $m$ on the destination side. For ordinary output weight $d$, the degree rule singles out the horizontal numerator
+
+$$k_d=n(h-m-1)+nd.$$
+
+The constant term $n(h-m-1)$ is an integer because at least one reading is nonzero. Write $f_d=C_{k_d,d}(y,x)$. Its lowering rule is
+
+$$L_1 f_d=(m-h-d+1)f_{d-1}.$$
+
+The sign of the degree term matters. In the opposite order, the rule expected for two quasi-primary inputs is $L_1 b_d=(m-h+d-1)b_{d-1}$. The output translation gives exactly this change. Define
+
+$$b_d=\sum_{j=0}^{d}\frac{L_{-1}^j}{j!} f_{d-j}.$$
+
+The first nonzero term survives. Every term has the right phase and weight. Commuting $L_1$ through the powers of $L_{-1}$ contributes the correction that reverses the sign of the degree term. Lean proves this for the actual three-point tensors in `reverse_series`.
+
+For a turn of order $2n$, take column $-1$ in multiplicative phase notation, that is, column $n$ in additive notation. In row $i$, $h-i/2$ is integral. Thus the vertical numerators $2(m+h-d-1)$ are integers of parity $i$. They decrease by two as $d$ grows. This gives the required truncation and support for candidate half-integral fields.
+
+This calculation checks one conformal identity and the allowed indices. To get the actual fields one must handle the coordinate changes on general descendants, fix the relative scalar factors and prove the identities for composing the vertical actions.

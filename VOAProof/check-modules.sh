@@ -112,7 +112,8 @@ if [[ $mode != core ]]; then
     LeadingReturn PrimeFrameMove \
     HalfJacobi HalfFields HalfQuotient HalfCyclic HalfGrading HalfSeed HalfColumn \
     ThreePoint \
-    MixedJacobi MixedLevel ColumnFactor LineTurn; do check "$m"; done
+    MixedJacobi MixedLevel ColumnFactor LineTurn \
+    OrderChange; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
