@@ -3285,3 +3285,10 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 'MonsterRoute.Canonical.Quartic.three_from_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CyclicQuotient
 'MonsterRoute.Fractional.CyclicQuotient.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositeGrading
+'MonsterRoute.Opposite.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DualTwist
+'MonsterRoute.Opposite.dualTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DualSimple
+'MonsterRoute.Opposite.dual_simple' depends on axioms: [propext, Classical.choice, Quot.sound]

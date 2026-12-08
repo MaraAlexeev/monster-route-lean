@@ -449,7 +449,10 @@ if [[ $mode != core ]]; then
     PullAxis \
     Exhaustion \
     TransverseRoute \
-    CyclicQuotient; do check "$m"; done
+    CyclicQuotient \
+    OppositeGrading \
+    DualTwist \
+    DualSimple; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

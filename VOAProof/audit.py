@@ -946,6 +946,15 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ['OppositeTensor.Phases.Axis.aligns', 'OppositeTensor.Phases.Axis.induce', 'Canonical.ZhuTest.vacuum_regular', 'Products.product_of_iterate', 'Products.iterate_of_product', 'Products.Clifford.Translations.atom', 'Products.Clifford.Graded.atom', 'Products.Clifford.Atom.simple', 'Products.Clifford.Graded.link', 'Products.Clifford.Graded.regular', 'Fractional.Column.Line.graded', 'OppositeTensor.SimpleScalars.Pair.period', 'OppositeTensor.Phases.primitive_pair', 'OppositeTensor.Phases.hits_unit', 'Canonical.Quartic.Reading.regular', 'Canonical.Quartic.Reading.compare_orbit', 'OppositeTensor.Phases.Axis.CentralFields.weak', 'OppositeTensor.Phases.Axis.CentralFields.has_vacuum', 'OppositeTensor.OrdinaryComparison.linked', 'OppositeTensor.Phases.pull_onto', 'OppositeTensor.OrdinaryComparison.exhausts', 'OppositeTensor.OrdinaryComparison.integral_orbit', 'Canonical.Quartic.odd_from_transverse', 'Canonical.Quartic.three_from_transverse', 'Fractional.CyclicQuotient.sample']:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.truncation","Opposite.energy"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.dualTwist"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.dual_simple"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
