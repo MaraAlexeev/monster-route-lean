@@ -213,7 +213,12 @@ if [[ $mode != core ]]; then
     BoundedPair \
     DecodeReturn \
     InteriorBlock \
-    ZeroTwist; do check "$m"; done
+    ZeroTwist \
+    InteriorModes \
+    AxisGrid \
+    ProjectedReturns \
+    FirstColumn \
+    CrossBinomial; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

@@ -2607,3 +2607,16 @@ Checking InteriorBlock
 'MonsterRoute.PowerSectors.Desc.Reader.block_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ZeroTwist
 'MonsterRoute.PowerSectors.Desc.zeroTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InteriorModes
+'MonsterRoute.PowerSectors.Desc.Reader.interior_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.Reader.interior_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.Reader.interior_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisGrid
+'MonsterRoute.PowerSectors.Desc.RowProducts.axis_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProjectedReturns
+'MonsterRoute.PowerSectors.Desc.RowProducts.project_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstColumn
+'MonsterRoute.PowerSectors.Desc.first_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.first_column_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossBinomial
+'MonsterRoute.PowerSectors.Desc.reverse_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
