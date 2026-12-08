@@ -3651,3 +3651,5 @@ Checking PrimeCurrent
 Checking RecoverSplit
 'MonsterRoute.Torsion.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.sum_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeNormalize
+'MonsterRoute.Three.from_axis' depends on axioms: [propext, Classical.choice, Quot.sound]

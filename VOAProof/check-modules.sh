@@ -554,7 +554,8 @@ if [[ $mode != core ]]; then
     ThreeLabels \
     ThreeSpan \
     PrimeCurrent \
-    RecoverSplit; do check "$m"; done
+    RecoverSplit \
+    ThreeNormalize; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
