@@ -656,6 +656,18 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.Desc.ReturnGrid.Column.spin","PowerSectors.Desc.ReturnGrid.Column.implement"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ReturnGrid.Column.selected"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ReturnGrid.lowest"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ReturnGrid.Column.projection_action"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ReturnGrid.Column.reverse_sector","PowerSectors.Desc.ReturnGrid.reverse_reduction"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

@@ -2743,3 +2743,16 @@ Checking SimpleColumn
 Checking ColumnRotation
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SelectColumn
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColumnSpectrum
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BackProjection
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.projection_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking ReverseColumns
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.reverse_sector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.reverse_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

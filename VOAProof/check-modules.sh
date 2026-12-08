@@ -264,7 +264,11 @@ if [[ $mode != core ]]; then
     ExactReturns \
     IsolateRow \
     SimpleColumn \
-    ColumnRotation; do check "$m"; done
+    ColumnRotation \
+    SelectColumn \
+    ColumnSpectrum \
+    BackProjection \
+    ReverseColumns; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

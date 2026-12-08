@@ -49,9 +49,12 @@ structure ReturnGrid (e : ExtendsFixed g W) (n : ℕ) where
 def PositiveRows (T : ReturnGrid e n) : Prop :=
   ∀ i : Fin n, i.val ≠ 0 → 0 < (T.rows i).X.w.re
 
-theorem positive_rows (sv : StronglyRational V) (sw : StronglyRational W)
-    (cy : Cyclic n e) : ∃ T : ReturnGrid e n, PositiveRows T := by
-  obtain ⟨hn,ord,z,c,pr,oz,fx,edges⟩ := cy
+theorem labelled_rows (sv : StronglyRational V) (sw : StronglyRational W)
+    (hn : 1 < n) (ord : orderOf g = n) {c : ℂ}
+    (pr : IsPrimitiveRoot c n) (oz : orderOf z = n)
+    (fx : ∀ u, z u = u ↔ u ∈ LinearMap.range e.f)
+    (edges : ∀ i : ℕ, 0 < i → i < n → Sector n i e z (c^i)) :
+    ∃ T : ReturnGrid e n, PositiveRows T ∧ T.z = z ∧ T.a = c := by
   have pos : 0 < n := by omega
   have per : g^n = 1 := by rw [← ord,pow_orderOf_eq_one]
   have pz : z^n = 1 := by rw [← oz,pow_orderOf_eq_one]
@@ -59,7 +62,7 @@ theorem positive_rows (sv : StronglyRational V) (sw : StronglyRational W)
   obtain ⟨Q,iq,rq,nw⟩ := DoubleCover.normalized sw
   suffices rows : ∀ i, ∃ R : Prepared e z c F Q pos per i, i.val ≠ 0 → 0 < R.X.w.re by
     choose rs h using rows
-    exact ⟨⟨pos,per,z,c,pr,oz,fx,sw.simple,F,Q,rs⟩,h⟩
+    exact ⟨⟨pos,per,z,c,pr,oz,fx,sw.simple,F,Q,rs⟩,h,rfl,rfl⟩
   rintro ⟨i,lt⟩
   have nb := pow_ne_zero i (pr.ne_zero pos.ne')
   have rb : (c^i)^n = 1 := by rw [pow_right_comm,pr.pow_eq_one,one_pow]
@@ -76,6 +79,12 @@ theorem positive_rows (sv : StronglyRational V) (sw : StronglyRational W)
   obtain ⟨data,Z,law⟩ := products_of_maps sw iv rd iq rq (nv.trans nw.symm)
     pos per pz nb rb fx row im act ph inj
   exact ⟨⟨X,R,L,data,Z,law,positive.le,fun eq => (hi eq).elim⟩,fun _ => positive⟩
+
+theorem positive_rows (sv : StronglyRational V) (sw : StronglyRational W)
+    (cy : Cyclic n e) : ∃ T : ReturnGrid e n, PositiveRows T := by
+  obtain ⟨hn,ord,z,c,pr,oz,fx,edges⟩ := cy
+  obtain ⟨T,h,_,_⟩ := labelled_rows sv sw hn ord pr oz fx edges
+  exact ⟨T,h⟩
 
 theorem all_rows (sv : StronglyRational V) (sw : StronglyRational W)
     (cy : Cyclic n e) : Nonempty (ReturnGrid e n) :=

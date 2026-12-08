@@ -271,3 +271,13 @@ In a nonzero stable subspace choose a vector occupying as few rows as possible. 
 If two rows survive, one coordinate is therefore a linear function of the other. Acting by fixed states preserves the support and the relation between those two coordinates. But the two rows are twists by different powers. [Branch detection](VOAProof/BranchDetection.lean) distinguishes the powers even from the fixed coefficients at a single vector. This contradiction [isolates one row](VOAProof/IsolateRow.lean).
 
 To reach any other row, choose a nonzero state of the charge difference. It has a nonzero mode on our vector. Indeed, [the states whose every mode kills a given vector](VOAProof/FaithfulVector.lean) form an ideal by twisted Jacobi. For a nonzero vector this ideal omits the vacuum, so simplicity makes it zero. The nonzero result occupies only the requested row. The fixed modes generate its whole cell. Thus the stable subspace contains every cell.
+
+## Reversing a cyclic move
+
+[ReverseColumns](VOAProof/ReverseColumns.lean) proves a conditional converse to a realized cyclic move between strongly rational theories. Given the forward move, Lean constructs the columns and their fields. If the joint Jacobi equations hold on each nontrivial column, there is a reverse move of the same order. One can retain the specified dual generator throughout.
+
+Here are the remaining details of the implication. The [weight calculation](VOAProof/ColumnSpectrum.lean) gives a positive lowest weight on the required grid in every nontrivial column. Weight zero could only come from the original row, and there it belongs to the vacuum phase. The [projection](VOAProof/BackProjection.lean) averages onto the appropriate ordinary phase and lifts it through the vacuum map.
+
+The [dual lift](VOAProof/ColumnRotation.lean) multiplies each row by its charge. The power belonging to the column acts by conformal rotation. Its underlying lift fixes precisely row zero. At a generator, an inverse exponent modulo the order shows that every integral weight is fixed by the lift. This proves both clauses of the [selection rule](VOAProof/SelectColumn.lean), including the one for powers of smaller order.
+
+The direction of the implication matters. A reverse move obtained this way returns to the original theory. Identifying a different, independently given successor is an additional comparison problem.
