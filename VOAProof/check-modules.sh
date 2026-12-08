@@ -120,7 +120,8 @@ if [[ $mode != core ]]; then
     DescendantSeries \
     InsertionModes \
     ShiftSummation \
-    MovingTranslation; do check "$m"; done
+    MovingTranslation \
+    ExtremeDiagonal; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
