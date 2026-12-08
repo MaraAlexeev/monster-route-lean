@@ -3790,3 +3790,6 @@ Checking PositiveRestriction
 'MonsterRoute.WeightTransfer.translation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.WeightTransfer.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.WeightTransfer.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PositivePower
+'MonsterRoute.Fractional.pad_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.positive_power' depends on axioms: [propext, Classical.choice, Quot.sound]

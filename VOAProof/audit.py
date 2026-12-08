@@ -1300,6 +1300,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["WeightTransfer.translation_zero","WeightTransfer.vacuum","WeightTransfer.restrict"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fractional.pad_sample","Fractional.positive_power"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
