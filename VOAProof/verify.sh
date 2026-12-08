@@ -76,6 +76,7 @@ if [[ $mode != core ]]; then
     VOA.Moonshine.LatticeTwistedScalar
     VOA.Modules.ContragredientClose
     VOA.Modules.OrdSubmodule
+    VOA.Moonshine.VnatAxiomsVir
     VOA.Core.WeakAssoc VOA.Modules.Character VOA.Moonshine.TFormLattice VOA.Moonshine.SigmaExistGeneric)
 fi
 lake build "${targets[@]}"

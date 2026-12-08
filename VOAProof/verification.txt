@@ -3311,12 +3311,6 @@ Checking AxisWeights
 'MonsterRoute.OppositeTensor.Phases.Axis.weight_char' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Phases.Axis.integral_only' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking MarkedAxis
-MarkedAxis.lean:29:0: warning: automatically included section variable(s) unused in theorem `MonsterRoute.OppositeTensor.Phases.Axis.align_at`:
-  [Abelian C]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Abelian C] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 'MonsterRoute.OppositeTensor.Phases.Axis.read_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking EnlargeTwist
 'MonsterRoute.Fractional.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3326,3 +3320,19 @@ Checking PullPair
 Checking CellScalar
 'MonsterRoute.Opposite.project_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Opposite.cell_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinarySum
+'MonsterRoute.RowSum.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryGrades
+'MonsterRoute.RowSum.Ground.stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryPlacement
+'MonsterRoute.RowSum.Ground.embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.RowSum.Ground.supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryReading
+'MonsterRoute.Canonical.Quartic.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundFromUnit
+'MonsterRoute.RowSum.ground_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedAxes
+'MonsterRoute.OppositeTensor.Phases.transverse_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.integral_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KnownPower
+'MonsterRoute.OppositeTensor.Phases.Axis.known_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

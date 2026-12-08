@@ -26,6 +26,7 @@ def Marked (B : Axis A a R H) (g : Aut H) : Prop :=
 variable (mark : B.Marked g) (F : Orbit A a R)
 
 include mark in
+omit [Abelian C] in
 theorem align_at (t : F.char 1 = ((Fractional.root N)^k)⁻¹) : B.Aligned F (g^k) N := by
   intro j u h i ne
   rw [← Fractional.phase_eq,mem] at h

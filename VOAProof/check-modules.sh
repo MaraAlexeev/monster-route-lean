@@ -464,7 +464,14 @@ if [[ $mode != core ]]; then
     MarkedAxis \
     EnlargeTwist \
     PullPair \
-    CellScalar; do check "$m"; done
+    CellScalar \
+    OrdinarySum \
+    OrdinaryGrades \
+    OrdinaryPlacement \
+    OrdinaryReading \
+    GroundFromUnit \
+    PairedAxes \
+    KnownPower; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
