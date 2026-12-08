@@ -14,7 +14,7 @@ three copies of E₈  ── order 30 ──▶  Leech  ── order 2 ──▶
 
 **Every successful route from three copies passes through the Leech theory.** Follow the route to the last point with weight-one states, called currents. Lean identifies that point with the concrete Leech vertex operator algebra, preserving every product and the conformal vector. This holds even for routes with detours. Every subsequent point has the graded dimensions of Moonshine.
 
-**Both lattice theories qualify.** Lean checks all the membership conditions for the Leech theory and for any number of copies of E₈. The proof works for every positive definite even lattice with a perfect integral pairing. For Moonshine, Lean now proves simplicity, self-duality and C₂-cofiniteness. Two representation properties remain.
+**Both lattice theories qualify.** Lean checks all the membership conditions for the Leech theory and for any number of copies of E₈. The proof works for every positive definite even lattice with a perfect integral pairing. For Moonshine, Lean now proves simplicity, self-duality and C₂-cofiniteness. Two representation properties remain. Lean reduces both to a question about weight two alone.
 
 **The Leech lattice is forced.** Lean constructs a lattice from the charges of that last theory and proves it is isometric to the Leech lattice. In particular its **196,560 shortest vectors** are arranged in exactly the Leech kissing configuration. The proof recovers a coordinate system, then a binary code, then the whole lattice.
 
@@ -36,6 +36,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `forced_leech` | Identifies the common point with the concrete Leech theory | None |
 | `initial_good`, `leech_good` in [RouteMembers](VOAProof/RouteMembers.lean) | Every E₈ power and the concrete Leech theory belong to the graph | None |
 | `plus_cofinite`, `moon_cofinite` in [RouteMembers](VOAProof/RouteMembers.lean) | The fixed algebra of Leech inversion and Moonshine are both C₂-cofinite | None |
+| `dimension_two_iff`, `moon_of_two` in [WeightTwoTest](VOAProof/WeightTwoTest.lean) | The Zhu algebra is one-dimensional exactly when every weight-two class vanishes. Either condition implies both remaining membership properties | The implication and equivalence are unconditional. The vanishing is open here |
 | `classify_currents` | At charge 24 a member has semisimple currents, is Leech, or has no currents | None |
 | `middle_leech` | In any two-step solution from three copies, the middle theory is Leech | None |
 | `two_step_plus` and [QuietInversion](VOAProof/QuietInversion.lean) | If the second move has order two, its symmetry is conjugate to inversion and the endpoint contains the same fixed algebra as Moonshine | None |
@@ -164,6 +165,20 @@ The delicate point is splitting extensions. Quotient an admissible module by the
 
 The [finite test](VOAProof/FiniteZhu.lean) only requires vanishing in positive weights below a C₂ cutoff. Higher weights follow by taking the leading term of each Zhu circle product. This proves existence of a finite range, without computing its endpoint or establishing the vanishing for Moonshine.
 
+### Three integers and Conway’s triality
+
+For Moonshine we can say exactly which grade to check. [WeightTwoTest](VOAProof/WeightTwoTest.lean) proves
+
+$$\dim A(V^\natural)=1 \quad\Longleftrightarrow\quad (V^\natural)_2\subseteq O(V^\natural).$$
+
+Here $A(V)=V/O(V)$ is Zhu’s algebra. The right side asks whether every one of the 196,884 independent weight-two states becomes zero in this quotient. This is the remaining calculation in this approach. Each of the following steps is checked.
+
+* LeanVOA proves that weight two generates the Zhu algebra of a particular frame subalgebra, usually written $V_0^+$. If all weight-two classes die in Moonshine, every conformal copy of that subalgebra has [only scalar image](VOAProof/ZhuFrames.lean) in Moonshine’s Zhu algebra.
+* To cover the Leech part, use Conway’s order-three coordinate change $\xi$. In the first column of the Miracle Octad Generator, write the four entries as $a,b,c,d$. The top entries for $x,\xi x,\xi^2 x$ are $a$, $(-a+b+c+d)/2$ and $(-a-b-c-d)/2$. They are integers and add to zero. At least one is even. That is exactly the membership test for the frame sublattice. Applying the observation to each charge shows that [three copies suffice](VOAProof/FrameCover.lean).
+* [Triality](VOAProof/TrialityCover.lean) moves one half of the twisted summand into the Leech part. An extraspecial group element exchanges the halves. Thus conformal copies of the Leech part span Moonshine. Only the vacuum class survives under the weight-two hypothesis.
+
+The converse follows by evaluating zero modes on the vacuum. The main route theorem still displays the two representation properties separately. The alternative `route_of_two` shows precisely where the single weight-two hypothesis can replace them.
+
 ## What happened to the original seven assumptions?
 
 The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitrary permissions. [Boundary](VOAProof/Boundary.lean) gives counterexamples to that version. Here is how each issue is handled in the fixed graph.
@@ -190,7 +205,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 132 local modules with Lean 4.35.0-rc3. It printed 275 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 136 local modules with Lean 4.35.0-rc3. It printed 281 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

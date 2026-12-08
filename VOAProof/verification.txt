@@ -696,3 +696,18 @@ MonsterRoute.Canonical.moon_finite_test :
 MonsterRoute.Canonical.route_of_dimension {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (d : Module.finrank ℂ (A VnatVOA) = 1) (shift : ShiftSectors) (id : QuietIdentifications) (coords : Coordinates) :
   Goal G
+Checking ZhuFrames
+'MonsterRoute.Canonical.ZhuTest.frame_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TrialityCover
+TrialityCover.lean:27:22: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+'MonsterRoute.Canonical.ZhuTest.triality_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrameCover
+'MonsterRoute.Canonical.ZhuTest.lattice_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeightTwoTest
+'MonsterRoute.Canonical.ZhuTest.dimension_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.ZhuTest.dimension_two_iff : Module.finrank ℂ (A VnatVOA) = 1 ↔ Two
+'MonsterRoute.Canonical.ZhuTest.moon_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.ZhuTest.moon_of_two (h : VnatVOA.grading 2 ≤ O VnatVOA) : ModuleInputs
+'MonsterRoute.Canonical.ZhuTest.route_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.ZhuTest.route_of_two {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (h : VnatVOA.grading 2 ≤ O VnatVOA) (shift : ShiftSectors) (id : QuietIdentifications) (coords : Coordinates) : Goal G

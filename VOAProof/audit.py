@@ -34,6 +34,8 @@ if mode in {"endpoint", "cfsg"}:
                  "Frame.sugawara", "Frame.shell_basis", "shortest_count", "Frame.lattice_geometry",
                  "highest_line", "charge_isometry", "common_passage", "forced_leech", "abelian_unique", "recognize_leech", "classify_currents",
                  "twisted_irreducible", "moon_of_fixed", "leech_fixed_cofinite", "plus_cofinite", "moon_cofinite",
+                 "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
+                 "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",
                  "ZhuTest.bottom_translation", "ZhuTest.lift", "ZhuTest.both", "ZhuTest.finite_test",
                  "ZhuTest.dimension_iff", "moon_finite_test", "moon_of_dimension", "route_of_dimension",
                  "initial_good", "leech_good", "middle_leech", "inversion_forced", "contains_plus", "two_step_plus", "unimodular_modules",
