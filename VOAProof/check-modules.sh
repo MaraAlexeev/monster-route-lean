@@ -228,7 +228,25 @@ if [[ $mode != core ]]; then
     FixedTest \
     InteriorFixed \
     OriginalRow \
-    AllRows; do check "$m"; done
+    AllRows \
+    StaticWindow \
+    QuietWindow \
+    OpenSquare \
+    ExponentialTail \
+    TailBinomial \
+    TailOrders \
+    TailIterate \
+    TailSkew \
+    TailPhases \
+    TailControl \
+    TailFinite \
+    TailGeneration \
+    MovingBound \
+    CyclicRows \
+    PrimeDescent \
+    FixedRestriction \
+    CyclicDescent \
+    SquareWindow; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

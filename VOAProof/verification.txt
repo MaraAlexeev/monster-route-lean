@@ -2643,3 +2643,43 @@ Checking OriginalRow
 'MonsterRoute.PowerSectors.Desc.original_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking AllRows
 'MonsterRoute.PowerSectors.Desc.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StaticWindow
+'MonsterRoute.Canonical.Static.Data.Realized.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuietWindow
+'MonsterRoute.Canonical.Quartic.quiet_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OpenSquare
+'MonsterRoute.Seeds.Six.split_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExponentialTail
+'MonsterRoute.CyclicFinite.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailBinomial
+'MonsterRoute.CyclicFinite.vanish_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailOrders
+'MonsterRoute.CyclicFinite.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailIterate
+'MonsterRoute.CyclicFinite.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailSkew
+'MonsterRoute.CyclicFinite.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailPhases
+'MonsterRoute.CyclicFinite.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailControl
+'MonsterRoute.CyclicFinite.torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailFinite
+'MonsterRoute.CyclicFinite.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailGeneration
+'MonsterRoute.CyclicFinite.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MovingBound
+'MonsterRoute.CyclicFinite.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicRows
+'MonsterRoute.CyclicFinite.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeDescent
+'MonsterRoute.CyclicFinite.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedRestriction
+'MonsterRoute.CyclicFinite.simple_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicDescent
+'MonsterRoute.CyclicFinite.strong_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SquareWindow
+'MonsterRoute.Seeds.Six.square_window' depends on axioms: [propext, Classical.choice, Quot.sound]
