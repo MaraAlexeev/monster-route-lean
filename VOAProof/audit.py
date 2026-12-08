@@ -1042,6 +1042,18 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Oscillators.ordinary_at","Oscillators.twisted_at"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.neutral_at","Oscillators.moving_at","Oscillators.axis_read"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.insert_action","Oscillators.insert_peak"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.neutral_exists","Oscillators.OnRoom.placed_grade"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.finite_words","Oscillators.degree_add"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

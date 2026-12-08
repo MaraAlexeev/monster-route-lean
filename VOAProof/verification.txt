@@ -3408,3 +3408,16 @@ Checking GridSpace
 Checking GridPlacement
 'MonsterRoute.Oscillators.ordinary_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Oscillators.twisted_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NeutralPlacement
+'MonsterRoute.Oscillators.neutral_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.moving_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.axis_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowPlacement
+'MonsterRoute.Oscillators.insert_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.insert_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RoomConditions
+'MonsterRoute.Oscillators.neutral_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.OnRoom.placed_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OscillatorDegree
+'MonsterRoute.Oscillators.finite_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.degree_add' depends on axioms: [propext, Classical.choice, Quot.sound]

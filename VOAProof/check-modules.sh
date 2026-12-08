@@ -498,7 +498,11 @@ if [[ $mode != core ]]; then
     ExactMomenta \
     OrdinaryRecognition \
     GridSpace \
-    GridPlacement; do check "$m"; done
+    GridPlacement \
+    NeutralPlacement \
+    RowPlacement \
+    RoomConditions \
+    OscillatorDegree; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
