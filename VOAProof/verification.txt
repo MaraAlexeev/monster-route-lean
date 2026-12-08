@@ -2641,3 +2641,5 @@ Checking InteriorFixed
 Checking OriginalRow
 'MonsterRoute.PowerSectors.Desc.original_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.original_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AllRows
+'MonsterRoute.PowerSectors.Desc.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
