@@ -3653,3 +3653,12 @@ Checking RecoverSplit
 'MonsterRoute.Torsion.sum_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ThreeNormalize
 'MonsterRoute.Three.from_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeRelations
+'MonsterRoute.Three.TestLaw.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisHeat
+'MonsterRoute.Torsion.heat_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.vacuum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeSupports
+'MonsterRoute.Three.pair_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.point_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.graph_table' depends on axioms: [propext, Classical.choice, Quot.sound]

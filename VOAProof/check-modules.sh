@@ -555,7 +555,10 @@ if [[ $mode != core ]]; then
     ThreeSpan \
     PrimeCurrent \
     RecoverSplit \
-    ThreeNormalize; do check "$m"; done
+    ThreeNormalize \
+    ThreeRelations \
+    AxisHeat \
+    ThreeSupports; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
