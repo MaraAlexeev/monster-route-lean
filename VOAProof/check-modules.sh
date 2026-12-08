@@ -40,7 +40,8 @@ if [[ $mode != core ]]; then
     ShiftCreation ShiftIterate IntegralShift ShiftInterpolationNodes ShiftPolynomial ShiftBounds \
     ShiftIdentity ShiftEigenspaces FractionalJacobi ShiftJacobi ConstructedMoves ExplicitRoute \
     PositiveTrace GradedZhu LeechLines TraceFrame TraceCriterion SixthRelation RationalEnergy FrameEnergy \
-    VirasoroSix FixedSix MoonPrimary PrimaryDescent OrbitSix NeutralSix LineTrace TraceRoute; do check "$m"; done
+    VirasoroSix FixedSix MoonPrimary PrimaryDescent OrbitSix NeutralSix LineTrace TraceRoute \
+    InvariantPairs OrbitPairs ShellAverage ShellRelation; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"

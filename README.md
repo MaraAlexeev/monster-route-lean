@@ -78,6 +78,8 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `exact_character_minimum` in [Characters](VOAProof/Characters.lean) | Among lattice characters with the Leech fixed-algebra embedding, 30 is the minimum | None |
 | `attainment` in [ConstructedMoves](VOAProof/ConstructedMoves.lean) | Three copies and two moves suffice. Among solutions beginning with a lattice character, (30, 2) is componentwise least | Moonshine membership |
 | `trace_iff_dimension` in [TraceRoute](VOAProof/TraceRoute.lean) | The energy trace vanishes exactly when Moonshine’s Zhu algebra has dimension one | None |
+| `difference_zero` in [ShellAverage](VOAProof/ShellAverage.lean) | The two orbit averages agree after the conformal correction, in every weight | None |
+| `trace_from_shell` in [ShellRelation](VOAProof/ShellRelation.lean) | Zero energy trace | Three explicit Leech identities |
 | `attain_of_trace` in [TraceRoute](VOAProof/TraceRoute.lean) | The same three minima | Zero energy trace |
 | `attain_of_two` in [ExplicitRoute](VOAProof/ExplicitRoute.lean) | The same three minima | Vanishing in Zhu’s algebra at weight two |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
@@ -254,6 +256,34 @@ Average the products of this pair over the finite automorphism group. [PrimaryDe
 
 [NeutralSix](VOAProof/NeutralSix.lean) proves a restriction on any such invariant. One sign symmetry removes the twisted states. Other signs force the lattice charge to be twice a lattice vector. A nonzero doubled charge costs at least eight units of weight. Through weight seven, only oscillations of charge zero survive. Excluding the remaining invariant primaries is still open in this development.
 
+### Comparing two averages
+
+There is a more direct way to reach the weight-six identity. Imagine adding up the contributions of the shortest Leech vectors, then doing the same with pairs of ordinary oscillations. These look like quite different ways of sampling Moonshine. After averaging over symmetries, they agree up to an explicit correction for the conformal vector.
+
+Here is the precise comparison. Write $u[k]v$ here for the ordinary mode $u_kv$, put $k=3-n$, and write $q_{ab}=h_a(-1)h_b(-1)\mathbf1$ in an orthonormal frame. Let $B_n$ be the mean of $x[k]x/(x,x)$ over the 98,280 shortest lines, with $x=e^\alpha+e^{-\alpha}$. Form
+
+$$
+K_n=\frac12\sum_{a,b} q_{ab}[k]q_{ab}
+-\frac{1}{12}\omega[k]\omega-299B_n.
+$$
+
+**Lean proves that the group average of $K_n$ is zero for every $n$.** The proof uses LeanVOA’s rational commutant theorem. [InvariantPairs](VOAProof/InvariantPairs.lean) extends it to complex, vector-valued pairings. [OrbitPairs](VOAProof/OrbitPairs.lean) applies this to averaged modes. Only the ordinary pairing and the product of the two pairings with $\omega$ can contribute. The 300 quadratic states include one conformal direction of squared length 12. Removing it leaves 299, which explains both constants. [ShellAverage](VOAProof/ShellAverage.lean) checks the cancellation.
+
+Let $D_n$ denote the explicit vacuum descendant in [VirasoroSix](VOAProof/VirasoroSix.lean) divided by 196,883. [ShellRelation](VOAProof/ShellRelation.lean) proves that the following three equalities would settle the trace question.
+
+$$
+B_4-D_4=K_4/21229,\qquad B_5-D_5=K_5/21229,
+$$
+
+$$
+B_6-D_6=-\frac{11}{36049}K_6
++\frac{2304}{58868017}L_{-2}K_4
++\frac{192}{4528309}L_{-1}^2K_4.
+$$
+
+The reason is that averaging commutes with every Virasoro operator. The right sides would disappear, leaving a combination of vacuum descendants in the span of the required Zhu relations. This argument bypasses the question about invariant primaries. The three equalities themselves still need verification inside the Leech theory.
+
+
 ## What happened to the original seven assumptions?
 
 The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitrary permissions. [Boundary](VOAProof/Boundary.lean) gives counterexamples to that version. Here is how each issue is handled in the fixed graph.
@@ -279,7 +309,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 179 local modules with Lean 4.35.0-rc3. It printed 367 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 183 local modules with Lean 4.35.0-rc3. It printed 373 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

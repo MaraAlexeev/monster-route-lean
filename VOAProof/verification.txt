@@ -862,3 +862,13 @@ MonsterRoute.Canonical.ZhuTest.attain_of_trace (h : energyTrace = 0) :
 'MonsterRoute.Canonical.ZhuTest.route_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.ZhuTest.route_of_trace {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (h : energyTrace = 0) (id : QuietIdentifications) (coords : Coordinates) : Goal G
+Checking InvariantPairs
+'MonsterRoute.Canonical.ZhuTest.invariant_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitPairs
+'MonsterRoute.Canonical.ZhuTest.mean_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShellAverage
+'MonsterRoute.Canonical.ZhuTest.leech_lines_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.difference_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShellRelation
+'MonsterRoute.Canonical.ZhuTest.shell_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.trace_from_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
