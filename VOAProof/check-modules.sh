@@ -109,7 +109,8 @@ if [[ $mode != core ]]; then
     AxisLocality \
     OddOrders \
     ReverseHalf ReverseRoute MixedAdmissible PlusRelations PlusModules PlusTest OddOrbifold PlusRoute \
-    LeadingReturn PrimeFrameMove; do check "$m"; done
+    LeadingReturn PrimeFrameMove \
+    HalfJacobi HalfFields HalfQuotient HalfCyclic HalfGrading HalfSeed HalfColumn; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

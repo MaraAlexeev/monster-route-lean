@@ -104,3 +104,9 @@ Neither the required general cyclic construction nor the static test has been pr
 ### Prime orders
 
 [PrimeFrameMove](VOAProof/PrimeFrameMove.lean) proves that at odd prime order the frame condition forces the absence of fixed currents and gives admissibility. Every good move for such a turn is current-free. Given cyclic construction at $p$ and $2p$, the theorem supplies the actual first-sector witness requested in the frame identification problem. This last assertion needs the two constructions. At order three they are the constructions at three and six.
+
+### How little of the reverse construction is needed
+
+Suppose the mixed move has been constructed. Its dual involution is the half-period power. To recover the middle sector one can start with fields for a single column on which modes have integral or half-integral indices according to parity. The precise assumptions are in [HasColumn](VOAProof/HalfColumn.lean). The column must see the ordinary minus phase of the mixed turn and respect the common fixed action. The fields may satisfy the identities up to the specified scalar factors.
+
+[HalfFields](VOAProof/HalfFields.lean) absorbs the factors into the actions. [HalfGrading](VOAProof/HalfGrading.lean) then gives a twisted module. Pass to a [cyclic submodule](VOAProof/HalfCyclic.lean) and a [simple quotient](VOAProof/HalfQuotient.lean) retaining the required vector. [HalfSeed](VOAProof/HalfSeed.lean) identifies the part needed for the comparison. Thus one can prove recognition without constructing the entire reverse move. The forward move and the fields on this column are still needed.
