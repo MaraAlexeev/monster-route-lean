@@ -578,7 +578,9 @@ if [[ $mode != core ]]; then
     LayerDecomposition \
     SourceTrace \
     CubeGrades \
-    FusionShift; do check "$m"; done
+    FusionShift \
+    GradedCube \
+    FusionEntry; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
