@@ -3753,3 +3753,11 @@ Checking FusionLines
 Checking AxisModular
 'MonsterRoute.Fusion.Pinned.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fusion.Pinned.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NaturalGrade
+'MonsterRoute.OppositeTensor.Grade.grade_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.grade_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeTensor
+'MonsterRoute.OppositeTensor.Grade.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.induced' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -585,7 +585,9 @@ if [[ $mode != core ]]; then
     CubeSelection \
     PinnedGrid \
     FusionLines \
-    AxisModular; do check "$m"; done
+    AxisModular \
+    NaturalGrade \
+    GradeTensor; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
