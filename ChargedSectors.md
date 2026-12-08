@@ -52,3 +52,14 @@ The corrected algebra then has a normalized invariant form. Its radical is stabl
 One can try to take the path entirely along the known products. Move across the first twisted row into column zero. Then use the destination algebra to reach the vacuum. The extra oscillators complicate this argument. The theorem `return_by_axes` handles them whenever each charged coefficient is a nonzero multiple of the required bare coefficient plus contributions from strictly higher mode indices, acted on by operators preserving the relevant subspaces. At sufficiently high indices the bare coefficients vanish. Descending induction therefore recovers them all.
 
 The resulting route, `full_of_path_products`, asks for the projective fields, the three tests, the placements of the required pieces and the path and grading conditions above. It also retains the Leech identifications and the group comparison. The path argument removes the need to supply the opposite current and its pairing separately.
+
+## Two leading terms suffice
+
+[LeadingReturn](VOAProof/LeadingReturn.lean) proves a stronger fact about the two known products. For **every realized Fricke move**, two single modes take the chosen lowest vector to the vacuum. At each step we can use the first nonzero coefficient of the series. This matters because the charge construction adds a series starting with the identity.
+
+1. Start with a nonzero lowest vector $x$ in the generator twist. Acting by ordinary states of inverse phase spans column zero. Choose a homogeneous state $u$ with a nonzero action there. Truncation gives a largest numerator $k$ with $u_{k/n}x$ nonzero. This vector comes from a homogeneous state $w$ of the destination.
+2. By simplicity, acting on $w$ by destination states of inverse phase spans the fixed space. Project to weight zero. Some homogeneous $v$ has a mode with nonzero vacuum coefficient. Since both inputs are homogeneous, the whole output is a multiple of the vacuum. Rescale $v$ to make it the vacuum. Every higher mode vanishes by positivity.
+
+The theorem `fricke_return` proves this without any extra assumption about multiplication. Now let $d,m,t$ be the weights of $u,w,v$. The charged indices are $d-m$ and $t+m+1$. Indeed $k=n(d-m)-1$, and the two charge inner products are $-1/n$ and $-2$. The positive-degree oscillator terms would use strictly higher bare mode indices. Every such term vanishes.
+
+The theorem `dressed_journey` checks the two resulting coefficients, allowing arbitrary creation operators in the exponential recursion. Finally `charged_return` proves the path condition of the invariant-form argument whenever the ambient fields restrict to these charged actions up to nonzero scalars. It needs no separate assumption on oscillator stability. Constructing compatible fields on the entire space remains open.

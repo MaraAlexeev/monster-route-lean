@@ -2227,3 +2227,17 @@ Checking OddOrbifold
 Checking PlusRoute
 'MonsterRoute.Canonical.Quartic.plus_of_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Quartic.forward_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LeadingReturn
+'MonsterRoute.PowerSectors.vacuum_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.first_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.journey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.fricke_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.charged_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.finite_dressing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.dressed_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.dressed_journey' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeFrameMove
+'MonsterRoute.Canonical.Quartic.prime_sample_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_frame_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.prime_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.prime_frame_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

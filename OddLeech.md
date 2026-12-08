@@ -100,3 +100,7 @@ The proof first detects currents by [comparing the two energies](VOAProof/MixedC
 * **Work inside the fixed algebra of Leech inversion.** A forward mixed move supplies this algebra as the full fixed space of an involution on the quiet destination. Its complement starts in weight two. [PlusTest](VOAProof/PlusTest.lean) gives a finite test on the lowest spaces, and [PlusRoute](VOAProof/PlusRoute.lean) proves recognition given the test and the forward construction.
 
 Neither the required general cyclic construction nor the static test has been proved here. A [separate argument](VOAProof/MixedExchange.lean) constructs both crossing maps if the charged comparison is available.
+
+### Prime orders
+
+[PrimeFrameMove](VOAProof/PrimeFrameMove.lean) proves that at odd prime order the frame condition forces the absence of fixed currents and gives admissibility. Every good move for such a turn is current-free. Given cyclic construction at $p$ and $2p$, the theorem supplies the actual first-sector witness requested in the frame identification problem. This last assertion needs the two constructions. At order three they are the constructions at three and six.
