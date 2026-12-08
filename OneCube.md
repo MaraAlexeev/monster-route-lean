@@ -62,3 +62,7 @@ For $a\ne0$ positivity is immediate, the spectrum is in $\frac1p\mathbb Z$, and 
 ## What this saves
 
 This needs just the original source and one holomorphic tensor cube, including their grade decompositions. The cube has central charge 72. This is a conditional argument for deriving the analytic law without a formal Verlinde theorem. On paper EMS already proves the law. Invoking EMS to justify the availability of the cube makes no claim of an independent proof of the EMS construction. In Lean the first missing construction on this route is still the actual split module theory and extension with the indicated summands. The checked work for the three-support route supplies the analysis after the common permutation has been recovered.
+
+## Checked application
+
+[TensorCube](VOAProof/TensorCube.lean) derives the reflecting line from the stated cube and actual source data. [CubeSelection](VOAProof/CubeSelection.lean) checks the integral support calculation on occupied weights. The separate [joint check](QuietChecks/QuietEdge.lean) uses these same labels through the mirror argument. The actual cube and the mirror extension with its ordinary module remain inputs.
