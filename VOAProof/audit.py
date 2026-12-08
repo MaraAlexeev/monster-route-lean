@@ -96,6 +96,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "prime_energy", "prime_reduction", "unit_phase", "prime_levels", "prime_two",
                  "reading_iff", "leech_coefficient", "reading_reduction", "full_of_readings",
                  "one_reading_iff", "one_construction_iff", "orbit_reduction", "full_of_orbits",
+                 "candidate_dims", "candidate_table_iff", "table_reduction", "finite_window", "full_of_tables",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
                  "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",
@@ -118,6 +119,10 @@ if mode in {"endpoint", "mirror", "cfsg"}:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("vertical", "compare_readings", "same_coefficient_iff"):
         if "MonsterRoute.Products.FixedCopy." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("expand", "commute", "Seeds.negative", "Seeds.closed", "Seeds.identify",
+                 "cut_exists", "Table.identify", "table_iff"):
+        if "MonsterRoute.Tables." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("shifts", "above", "finite_iterate", "stable", "separate", "detect", "lower",
                  "bound", "uniform", "same_target", "finite_targets",

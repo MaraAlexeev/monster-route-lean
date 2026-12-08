@@ -26,6 +26,8 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Five primes.** Imagine setting 24 clocks, one for each direction in the Leech theory. Each hand turns through its own fraction of a circle. Those fractions tell you exactly which energy levels will be occupied in the new twisted piece. If the hands all return together for the first time after a prime number of turns, only **2, 3, 5, 7 or 13** can lead to a theory without currents. The reason is that the nontrivial fractions have to occur equally often, and there are only 24 clocks to share between them.
 
+**How much do we have to check?** Each theory has infinitely many layers. Yet there is a single finite stopping point that works for every candidate. Match the pieces in the first few layers and check certain entries of their multiplication tables. If they agree far enough, the laws of multiplication force the match to extend forever. We have proved the stopping point exists. We still have to find the matches.
+
 <details>
 <summary>Why is counting the pieces at the destination insufficient?</summary>
 
@@ -102,6 +104,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `leech_spectrum` in [LeechEnergy](VOAProof/LeechEnergy.lean) | Every current-free Leech move passes the rotation test. The energy bound is sharp exactly at order two | None |
 | `prime_reduction`, `prime_levels` in [PrimeEnergy](VOAProof/PrimeEnergy.lean) and [PrimeLevels](VOAProof/PrimeLevels.lean) | Five possible prime orders. The eligible generator twist has every level strictly above one on the fractional grid and no others | None |
 | `reading_reduction` in [CoefficientRoute](VOAProof/CoefficientRoute.lean) | Recognition is equivalent to matching a single matrix coefficient as a function of the fixed state. In the prime Leech cases one can work at weight two | None |
+| `table_iff`, `finite_window` in [TableCriterion](VOAProof/TableCriterion.lean) and [TableRoute](VOAProof/TableRoute.lean) | One finite range of products suffices to identify any candidate. The cutoff depends only on Moonshine | None |
 | `one_destination` in [TwistOrbit](VOAProof/TwistOrbit.lean) | Once a Leech symmetry gives a current-free target, all its targets are isomorphic | None |
 | `choose_twist`, `orbit_reduction` in [ChooseTwist](VOAProof/ChooseTwist.lean) and [OrbitRoute](VOAProof/OrbitRoute.lean) | For each such symmetry one can choose any irreducible lowest-weight twist for the comparison with Moonshine | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
@@ -484,6 +487,29 @@ Changing coordinates only relabels the common fixed algebra. [Cyclic rigidity](V
 
 The remaining comparison is [OrbitCases](VOAProof/OrbitRoute.lean). For each relevant Leech symmetry that occurs, choose **one** irreducible lowest-weight twist. It need not have been used to build a target. Find a copy of the fixed algebra in Moonshine and match the normalized reading as a function of all homogeneous fixed states. Alternatively, exhibit one construction of Moonshine using that symmetry. The comparison for turns starting at Moonshine still ranges over realized generator twists.
 
+### How far up the multiplication table must we look?
+
+Here is a second approach to recognition that applies to both kinds of turn. It uses a finite amount of multiplication data in each candidate. It does not require finding a fixed algebra in Moonshine.
+
+**Finite comparison theorem.** Let $V$ and $W$ be strongly rational theories with equal dimensions in each weight. Take $d\ge 2$ such that every state of $V$ above weight $d$ belongs to $C_2(V)$, the span of the products $a_{-2}b$. Then $V$ and $W$ are isomorphic exactly when the following [finite table](VOAProof/FiniteTable.lean) can be filled in.
+
+Choose linear maps from the weight spaces of $V$ to the corresponding spaces of $W$ through weight $2d-1$. Match the vacuum and conformal vector. Check two kinds of entries on homogeneous basis vectors $a,b$ of weights $i,j$.
+
+| Product to preserve | Range to check |
+|---|---|
+| $a_k b$ | $i,j\le d$ and $0\le k<i+j$ |
+| $a_{-2}b$ | $d<i+j+1<2d$ |
+
+Even invertibility follows. In Lean each row is expressed as the graph of a map. It suffices to require that rows cover the source through weight $d$. The second line of the table then forces coverage in the higher rows.
+
+*Proof.* Pair states of weights at most $d$ with their proposed images. Form linear combinations and close the pairs under negative modes. The $C_2$ condition gives every first coordinate by induction. Through weight $2d-1$ that induction can use the table itself. Thus the singular products of the starting pairs also lie in the span. This explains the upper limit, since two inputs of weight $d$ can produce weight $2d-1$ at mode zero.
+
+[Jacobi propagates closure](VOAProof/TableClosure.lean) to all modes. Induct on the sum of the two input weights. When the first input is a negative product, expand the iterate. When the second is a negative product, commute the mode through it. In either case the products still to be checked have smaller total input weight. Multiplication by the vacuum at mode $-1$ can be removed before doing this.
+
+Only the paired vacuum survives at weight zero. The states paired with zero form an ideal on the first side. Simplicity forces it to vanish, since it lacks the vacuum. Now compare dimensions in each weight. The paired space projects onto the first side and injects into the second, so both projections are bijective. This gives the [full conformal isomorphism](VOAProof/TableGraph.lean).
+
+Apply this with Moonshine on the first side. Its proved $C_2$-cofiniteness supplies one common $d$, and the character calculation supplies the dimensions. [Lean proves](VOAProof/TableRoute.lean) that the remaining recognition assertion is equivalent to filling the tables for the finite set of candidates. Neither an explicit numerical cutoff nor an enumeration of that set is supplied by the finiteness proof.
+
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** Identify each current-free successor of Leech of order at least three and each current-free successor of Moonshine. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
@@ -493,7 +519,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 287 local modules with Lean 4.35.0-rc3. It printed 560 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 294 local modules with Lean 4.35.0-rc3. It printed 573 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

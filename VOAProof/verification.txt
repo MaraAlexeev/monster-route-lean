@@ -1246,3 +1246,30 @@ Checking OrbitRoute
 'MonsterRoute.Canonical.full_of_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.orbit_reduction : FurtherNeighbors ↔ OrbitCases
 MonsterRoute.Canonical.full_of_orbits {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (h : OrbitCases) : Goal G
+Checking TableJacobi
+'MonsterRoute.Tables.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Tables.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TableWords
+'MonsterRoute.Tables.Seeds.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TableClosure
+'MonsterRoute.Tables.Seeds.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TableGraph
+'MonsterRoute.Tables.Seeds.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteTable
+'MonsterRoute.Tables.cut_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Tables.Table.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TableCriterion
+'MonsterRoute.Tables.table_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Tables.table_iff {A B : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+  {V : VertexOperatorAlgebra A} {W : VertexOperatorAlgebra B} {d : ℤ} (c : Cut V d) (v : StronglyRational V)
+  (w : StronglyRational W) (dim : ∀ (i : ℤ), finrank ℂ ↥(V.grading i) = finrank ℂ ↥(W.grading i)) :
+  Nonempty (Table V W d) ↔ ∃ j, Function.Bijective ⇑j.f
+Checking TableRoute
+'MonsterRoute.Canonical.candidate_dims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.candidate_table_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.table_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.finite_window : candidates.Finite ∧ ∃ d, Cut VnatVOA d ∧ (FurtherNeighbors ↔ TableCases d)
+MonsterRoute.Canonical.full_of_tables {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) {d : ℤ}
+  (cut : Cut VnatVOA d) (h : TableCases d) : Goal G

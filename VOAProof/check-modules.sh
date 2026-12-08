@@ -63,7 +63,8 @@ if [[ $mode != core ]]; then
     SharedReading ReadingRigidity ZeroReading TwistReading CoefficientRoute \
     ReverseIterate RelativeEnergy RelativeLevel CurrentShift GroundPropagation ChargePair \
     InvariantCharges CurrentDescent InvariantWords SeparateFamilies ChargeCharacters \
-    RotationFamily TwistOrbit ChooseTwist OrbitRoute; do check "$m"; done
+    RotationFamily TwistOrbit ChooseTwist OrbitRoute \
+    TableJacobi TableWords TableClosure TableGraph FiniteTable TableCriterion TableRoute; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
