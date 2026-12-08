@@ -26,7 +26,7 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Five primes.** Imagine setting 24 clocks, one for each direction in the Leech theory. Each hand turns through its own fraction of a circle. Those fractions tell you exactly which energy levels will be occupied in the new twisted piece. If the hands all return together for the first time after a prime number of turns, only **2, 3, 5, 7 or 13** can lead to a theory without currents. The reason is that the nontrivial fractions have to occur equally often, and there are only 24 clocks to share between them.
 
-**Why the touching balls matter again.** Could the new energy levels start below one and simply jump over it? A [short argument with a reproducible calculation](Energy/README.md) rules this out for Leech moves that remove the currents. The key is a polynomial that can never be negative on the allowed angles between two touching directions. This argument is separate from the Lean verification below.
+**Why the touching balls matter again.** Could the new energy levels start below one and simply jump over it? A [short argument with a reproducible calculation](Energy/README.md) rules this out for Leech moves that remove the currents. The key is a polynomial that can never be negative on the allowed angles between two touching directions. Lean verifies the geometric inequality and [its expression in terms of the angles](VOAProof/AngleObstruction.lean). The finite enumeration still uses a separate Python calculation.
 
 **A way back.** Moonshine remembers which pieces were added in the last step of its construction. It has a symmetry that changes the signs of just those pieces. If you can make a move using that symmetry, the continuous motions have to come back, and you land at Leech. A small cubic equation forces this conclusion.
 
@@ -108,6 +108,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `leech_spectrum` in [LeechEnergy](VOAProof/LeechEnergy.lean) | Every current-free Leech move passes the rotation test. The energy bound is sharp exactly at order two | None |
 | `prime_reduction`, `prime_levels` in [PrimeEnergy](VOAProof/PrimeEnergy.lean) and [PrimeLevels](VOAProof/PrimeLevels.lean) | Five possible prime orders. The eligible generator twist has every level strictly above one on the fractional grid and no others | None |
 | `reading_reduction` in [CoefficientRoute](VOAProof/CoefficientRoute.lean) | Recognition is equivalent to matching a single matrix coefficient as a function of the fixed state. In the prime Leech cases one can work at weight two | None |
+| `quartic_bound`, `quiet_angles` in [QuarticBound](VOAProof/QuarticBound.lean) and [AngleObstruction](VOAProof/AngleObstruction.lean) | A fourth-degree trace inequality holds for every signed power of the lattice turn | None |
 | `class_destination` in [LatticeTurns](VOAProof/LatticeTurns.lean) | One move that removes the currents determines the destination for its entire algebraic conjugacy class on the Leech lattice | None |
 | `sign_cubic`, `sign_destination` in [SignExclusion](VOAProof/SignExclusion.lean) and [SignRoute](VOAProof/SignRoute.lean) | Every admissible move using the defining Moonshine sign involution or a conjugate returns to Leech | None |
 | `table_iff`, `finite_window` in [TableCriterion](VOAProof/TableCriterion.lean) and [TableRoute](VOAProof/TableRoute.lean) | One finite range of products suffices to identify any candidate. The cutoff depends only on Moonshine | None |
@@ -560,7 +561,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 310 local modules with Lean 4.35.0-rc3. It printed 602 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 318 local modules with Lean 4.35.0-rc3. It printed 611 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

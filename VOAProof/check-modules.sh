@@ -67,7 +67,8 @@ if [[ $mode != core ]]; then
     TableJacobi TableWords TableClosure TableGraph FiniteTable TableCriterion TableRoute \
     SignReading EvenReading OddReading SignEnergy MoonPairing SpinTrace TraceAverage \
     SignOperator TraceShell SignExclusion SignRoute \
-    GeneratorPower ChangeGenerator RationalTurns LatticeTurns ClassRoute; do check "$m"; done
+    GeneratorPower ChangeGenerator RationalTurns LatticeTurns ClassRoute \
+    QuadraticDiff QuadraticContract QuadraticPowers QuarticTrace QuarticShell QuarticBound ShellCoordinates AngleObstruction; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

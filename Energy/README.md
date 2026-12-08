@@ -44,6 +44,12 @@ near zero. Read off the first four derivatives. In particular every signed power
 
 $$D_4\,\mathbb E[P(t)]=M_4-210M_3+11760M_2-174720M_1\geq0.$$
 
+### What Lean checks here
+
+The [Lean proof of the moments](../VOAProof/QuarticShell.lean) gives a second derivation without integration. Apply the differential operator $\sum A_{ij}\partial_i\partial_j$ repeatedly to the directional moment identities of the shell. On one side each pair of derivatives reads off a quadratic form. On the other side it either closes a matrix product into a trace or joins two shorter products. Four applications give the displayed fourth moment.
+
+[The resulting inequality](../VOAProof/QuarticBound.lean) uses one vector from each antipodal pair and the matrix $(b+b^{-1})/2$ acting on vectors of length two. This accounts for the different numerical factors. In fact Lean proves the shell sum is a nonnegative integer. [Transport to the 24 angles](../VOAProof/AngleObstruction.lean) then gives the test for every signed power, together with the energy and missing-level constraints. The enumeration below remains outside that theorem.
+
 ## The finite argument
 
 By [the lattice action and period results](../VOAProof/LeechLifts.lean), the turn induces a fixed-point-free integral isometry $g$ of the same order $n$. Its characteristic polynomial is a product of cyclotomic polynomials $\Phi_d$, with $d>1$. The degrees $\varphi(d)$ add to 24, and the least common multiple of the block orders is $n$. No block is missed by searching through $2\cdot24^2$. Indeed $\varphi(p^a)^2/p^a=p^{a-2}(p-1)^2$ is at least one except at $p^a=2$, where it is one half.

@@ -1331,6 +1331,28 @@ Checking ClassRoute
 MonsterRoute.Canonical.class_reduction : FurtherNeighbors ↔ ∃ L M, L.Finite ∧ M.Finite ∧ Covers L M
 MonsterRoute.Canonical.full_of_classes {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) {L : Set (Aut leechVOA)}
   {M : Set (Aut VnatVOA)} (c : Covers L M) : Goal G
+Checking QuadraticDiff
+Checking QuadraticContract
+'MonsterRoute.Canonical.Quartic.lap_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.cross_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuadraticPowers
+Checking QuarticTrace
+'MonsterRoute.Canonical.Quartic.radial4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuarticShell
+'MonsterRoute.Canonical.Quartic.shell_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuarticBound
+'MonsterRoute.Canonical.Quartic.quartic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Quartic.quartic_bound (b : leech.carrier →ₗ[ℤ] leech.carrier)
+  (iso : ∀ (x : leech.carrier), (leech.form (b x)) (b x) = (leech.form x) x) :
+  ∃ z, 0 ≤ z ∧ obstruction (matrixOf b) = ↑z
+Checking ShellCoordinates
+'MonsterRoute.Canonical.Quartic.matrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AngleObstruction
+'MonsterRoute.Canonical.Quartic.transport_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.passes_of_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.quiet_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Quartic.quiet_angles {g : G} {N : ℕ} {Y : Obj} {e : ExtendsFixed g Y.V} (cy : Cyclic N e)
+  (q : Y.quiet) : ∃ r a, (∀ (i : Axis), 0 < r i ∧ r i < N) ∧ 0 < a ∧ Balance N a r ∧ AvoidsOne N a r ∧ passes N r
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧
