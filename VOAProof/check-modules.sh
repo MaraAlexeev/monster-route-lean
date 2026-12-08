@@ -569,7 +569,8 @@ if [[ $mode != core ]]; then
     ReadGrades \
     TracePieces \
     ActualTests \
-    ThreeExtensions; do check "$m"; done
+    ThreeExtensions \
+    CubeKernel; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

@@ -1,6 +1,6 @@
 # Inversion from three holomorphic extensions
 
-*Private alternative for formalization. The main paper uses EMS directly. The first version passed an independent internal review. The last calculation has since been shortened.*
+*Private alternative for formalization. The main paper uses EMS directly. The first version passed an independent internal review. The last calculation has since been shortened. The independently reviewed [one-cube argument](OneCube.md) reduces the three auxiliary extensions to one when the holomorphic source is given.*
 
 The main [paper](PaperProof.md) uses the published split $S$ matrix. This note derives that matrix at prime order from less modular theory. It trades the Verlinde formula and categorical normalization for three applications of the **same isotropic extension theorem** already needed for subdivision and reflection. This is potentially useful in Lean because the holomorphic one-point transformation is available. It leaves the construction of the extensions open in Lean.
 
@@ -51,10 +51,16 @@ The slash action at the integral weight of each test and spanning give $g^2=(gT)
 
 If $c=0$, the horizontal labels $(0,j)$ are permuted. In particular $C_{00}=p^{-1}\sum_j F_{0j}$ is invariant under inversion on vacuum insertions. The character $\sum_j C_{0j}=F_{00}$ is invariant too. Thus the sum over $j\ne0$ is invariant. But every exponent in that sum is strictly positive by integrality, positivity and quietness. Its value at $2i$ is strictly smaller than its value at $i/2$. This excludes $c=0$ even at two and three.
 
-Now $c\ne0$. Commutation of $g^2$ with $T$ gives $c(a+d)=0$, so $d=-a$. Inverting the finite Fourier transform, the coefficient of $C_{00}(\tau)$ in $C_{ij}(-1/\tau)$ is $e((a/c)ij/p)$, with the quotient taken modulo $p$. Indeed only the label $(i,-ai/c)$ maps to the horizontal axis, and its trace contains the vacuum once. At $\tau=it$ multiply by $\exp(-2\pi t)$ and let $t\to\infty$. The left side is positive and the unique vacuum gives this unit complex number as its limit. Thus $a=d=0$.
+Now $c\ne0$. Commutation of $g^2$ with $T$ gives $c(a+d)=0$, so $d=-a$. Inverting the finite Fourier transform, the coefficient of $C_{00}(\tau)$ in $C_{ij}(-1/\tau)$ is $p^{-1}e((a/c)ij/p)$, with the quotient taken modulo $p$. Indeed only the label $(i,-ai/c)$ maps to the horizontal axis, and its trace contains the vacuum once. At $\tau=it$ multiply by $\exp(-2\pi t)$ and let $t\to\infty$. The left side is positive and the unique vacuum gives the displayed number as its limit. Its modulus is $1/p$, so its phase is one. Taking $i=j=1$ gives $a=d=0$.
 
 Finally apply $(gT)^3=g^2$ to $(1,0)$. The two results are $(bc^2,bc(b+c))$ and $(bc,0)$. Since $bc\ne0$, we get $c=1$ and $b=-1$, also at two. Hence $g=S$. Fourier inversion now gives precisely
 
 $$
 C_{ij}(-1/\tau)=p^{-1}\sum_{k,l}e(-(il+jk)/p)C_{kl}(\tau).
 $$
+
+## Two useful refinements in Lean
+
+The [pointwise argument](VOAProof/PointTests.lean) gives spanning everywhere. A dependence on all insertions at a point would give a linear combination of analytic blocks vanishing there. The differential equations determine the block globally from those values. [Independence](VOAProof/DistinctTests.lean) then kills each coefficient. This also shows why one needs insertions when distinct modules have identical vacuum characters.
+
+The [axis argument](VOAProof/ForceInversion.lean) can avoid reading a complex phase at the cusp. In row one the absolute value at any Fourier index is bounded by its value at index zero. After inversion and multiplication by the inverse vacuum growth, the limit is one for an image on the horizontal axis and zero otherwise. Since $c$ is nonzero there is an index with horizontal image. The maximum at index zero therefore also has horizontal image. This says $a=0$.

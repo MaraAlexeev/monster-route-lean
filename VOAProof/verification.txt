@@ -3694,3 +3694,7 @@ Checking ActualTests
 Checking ThreeExtensions
 'MonsterRoute.Three.Realized.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Three.Extensions.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeKernel
+'MonsterRoute.Three.altK_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.altK_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.additive_of_altK' depends on axioms: [propext, Classical.choice, Quot.sound]

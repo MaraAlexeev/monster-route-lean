@@ -1,6 +1,13 @@
 # One tensor cube determines inversion
 
-Private simplification of [ThreeExtensions](ThreeExtensions.md). Use the same strongly rational fixed algebra $U$, the same split prime grid, and the same one-point columns $C_{aj},F_{ab},G_{ab}$ and row convention. Keep the original conformal holomorphic source $V=\bigoplus_j W_{0j}$. Only one further holomorphic extension is needed. This is an alternative to importing the split modular law in [the paper](PaperProof.md), §6.
+Private, independently reviewed simplification of [ThreeExtensions](ThreeExtensions.md). Use the same strongly rational fixed algebra $U$, the same split prime grid, and the same one-point columns $C_{aj},F_{ab},G_{ab}$ and row convention. Keep the original conformal holomorphic source $V=\bigoplus_j W_{0j}$. Only one further holomorphic extension is needed. This is an alternative to importing the split modular law in [the paper](PaperProof.md), §6.
+
+Explicitly, $p$ is prime and $U$ is strongly rational of charge 24. Its simple modules are indexed without repetitions by the full split grid, with fusion by addition, residues $ij/p$ and positive lowest weights away from the vacuum. Both axes are quiet for the application to reflection. Assume the source $V$ is strongly rational. The algebraic recovery of the labels works without quietness. For each insertion of square weight $k$ put
+$$
+F_{ab}(v,\tau)=\sum_j\zeta^{bj}C_{aj}(v,\tau),
+\qquad G(v,\tau)=\tau^{-k}F(v,-1/\tau),
+$$
+where $C$ is the ordinary one-point trace with exponent shifted by $-1$ and $\zeta=e^{2\pi i/p}$.
 
 ## One support
 
@@ -38,6 +45,8 @@ Nondegeneracy and surjectivity imply additivity by pairing with every $\sigma y$
 The basis formula makes $M$ holomorphic on the disk, hence constant among finitely many permutations. Continue each equality analytically. With $g=\sigma^{-1}$ we have $G_x=F_{xg}$. The [last calculation](ThreeExtensions.md#which-permutation) now gives $g=S$ by the slash relations and the vacuum limit, using quietness of the source. This proves the claimed normalized matrix.
 
 The [exact finite check](Energy/cube.py) expands the tensor in the opposite direction for primes through 11. It checks both the sign and the factor of $p^2$.
+
+One can also work in the span of pairs $(F,G)$ at each point. The test identities extend by linearity in each argument. Take pairs $(e_x,h_x)$. Testing in the last two slots on $h_y,h_0$ reads off each coefficient of a linear combination of the $h_x$, so they form a basis. As above they have disjoint supports and hence are permuted coordinate vectors with scalar factors. The same tests determine every paired column. This is the version used in the formal argument.
 
 ## What this saves
 
