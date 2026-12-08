@@ -3708,3 +3708,7 @@ Checking CurrentFromExtensions
 Checking CubeLabel
 'MonsterRoute.Three.mixed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Three.Cube.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeInversion
+'MonsterRoute.Three.normalized_of_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.cube_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.cube_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
