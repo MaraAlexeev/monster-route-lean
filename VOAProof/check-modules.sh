@@ -42,7 +42,8 @@ if [[ $mode != core ]]; then
     PositiveTrace GradedZhu LeechLines TraceFrame TraceCriterion SixthRelation RationalEnergy FrameEnergy \
     VirasoroSix FixedSix MoonPrimary PrimaryDescent OrbitSix NeutralSix LineTrace TraceRoute \
     InvariantPairs OrbitPairs ShellAverage ShellRelation \
-    PolynomialMoments ShortExpansion MixedMoments ShellPolynomial; do check "$m"; done
+    PolynomialMoments ShortExpansion MixedMoments ShellPolynomial \
+    NormalPair QuadraticPolynomial RaisePolynomial CompareShell MoonAttainment; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"

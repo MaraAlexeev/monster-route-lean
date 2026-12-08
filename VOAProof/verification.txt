@@ -883,3 +883,33 @@ Checking MixedMoments
 'MonsterRoute.Canonical.ZhuTest.mix_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ShellPolynomial
 'MonsterRoute.Canonical.ZhuTest.shell_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NormalPair
+'MonsterRoute.Canonical.ZhuTest.qp_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.boson_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuadraticPolynomial
+'MonsterRoute.Canonical.ZhuTest.quadratic_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RaisePolynomial
+'MonsterRoute.Canonical.ZhuTest.raise_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.raise_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.raise_one_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CompareShell
+'MonsterRoute.Canonical.ZhuTest.shell_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoonAttainment
+'MonsterRoute.Canonical.ZhuTest.sixth_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.moon_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.moon_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.moon_modules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.moon_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.moon_holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.moon_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.second_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.shortest_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.remaining_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.moon_rational : AdmissiblyRational VnatVOA
+MonsterRoute.Canonical.moon_holomorphic : Holomorphic VnatVOA
+MonsterRoute.Canonical.shortest_walk :
+  Path (startAt 3) [30, 2] moonPoint ∧
+    FinSym moonPoint ∧ IsLeast counts 3 ∧ IsLeast lengths 2 ∧ IsLeast characterOrders (30, 2)
+MonsterRoute.Canonical.remaining_route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (id : QuietIdentifications) (coords : Coordinates) : Goal G

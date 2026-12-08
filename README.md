@@ -10,7 +10,9 @@ Imagine playing a similar game with a much richer object. It has pieces arranged
 
 One astonishing candidate is the Monster, a finite group whose size takes 54 digits to write. [Robert Griess constructed it in 1982](https://doi.org/10.1007/BF01389186). [Frenkel, Lepowsky and Meurman](https://portal.research.lu.se/en/publications/vertex-operator-algebras-and-the-monster/) gave it a home in a layered algebra called Moonshine. Our question is whether simple starting pieces and a precise rule for rebuilding them can **force** that destination.
 
-Here is one surprise the computer has already checked. Start with three copies of the eight-dimensional pattern called E₈. If you ever reach finite symmetry by the rules below, look back to the last stage whose first layer above the vacuum is occupied. The pieces in that layer are called currents. They generate continuous motions. Hidden in its multiplication is the answer to a problem about touching balls in 24 dimensions. You can recover all 196,560 directions of contact, including their angles. You can even recover the entire Leech lattice that gives rise to them.
+**Three copies. Two moves.** Lean has checked that starting with three copies of the eight-dimensional pattern called E₈, two moves can take us to Moonshine. One or two copies can never do it, even with unlimited moves. With three copies, one move is impossible.
+
+Here is the surprise. Even if you take a long detour and end at some other candidate for finite symmetry, look back to the last stage whose first layer above the vacuum is occupied. The pieces in that layer are called currents. They generate continuous motions. Hidden in the multiplication at that stage is the answer to a problem about touching balls in 24 dimensions. You can recover all 196,560 directions of contact, including their angles. You can even recover the entire Leech lattice that gives rise to them.
 
 This explains why Conway’s geometry enters the story even if you never ask for a lattice along the way. The harder question is whether the multiplication at the **destination** is forced as well. That part of the Lean proof is open.
 
@@ -25,19 +27,19 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 
 Start with copies of the E₈ lattice theory. At each move, choose a cyclic symmetry, keep the states it fixes and extend the theory using twisted states. How soon can all the continuous symmetries disappear, leaving a finite group?
 
-The proposed first encounter is
+A shortest route is
 
 ```
 three copies of E₈  ── order 30 ──▶  Leech  ── order 2 ──▶  Moonshine
 ```
 
-**The first arrow is proved.** Lean checks the order-30 move from three copies of E₈ to the Leech theory. It also checks the entire cyclic construction of the second arrow. To count that arrow in the graph we still have to prove two representation properties of Moonshine. Lean reduces both to the vanishing of [one explicitly defined trace](VOAProof/TraceRoute.lean). Its value is still unknown in this proof.
+**Both arrows are proved.** [The shortest walk](VOAProof/MoonAttainment.lean) is a theorem with no remaining hypotheses. The proof checks the cyclic constructions and verifies that all three theories qualify under the precise rules below.
 
 **Lean proves two lower bounds.** One or two copies can never reach a finite automorphism group, however many moves are allowed. With three copies, one move cannot suffice. These statements quantify over every path in the graph defined here.
 
 **Every successful route from three copies passes through the Leech theory.** Follow the route to the last point with weight-one states, called currents. Lean identifies that point with the concrete Leech vertex operator algebra, preserving every product and the conformal vector. This holds even for routes with detours. Every subsequent point has the graded dimensions of Moonshine.
 
-**Both lattice theories qualify.** Lean checks all the membership conditions for the Leech theory and for any number of copies of E₈. The proof works for every positive definite even lattice with a perfect integral pairing. For Moonshine, Lean now proves simplicity, self-duality and C₂-cofiniteness. Two representation properties remain. Either the weight-two test or the equivalent trace test would settle both.
+**Why Moonshine qualifies.** The crucial calculation is that its Zhu algebra has dimension one. Lean proves this by comparing two averages of products, one over the shortest Leech directions and one over pairs of oscillators. This gives admissible rationality and holomorphicity. Simplicity, self-duality and C₂-cofiniteness were proved separately.
 
 **The Leech lattice is forced.** Lean constructs a lattice from the charges of that last theory and proves it is isometric to the Leech lattice. In particular its **196,560 shortest vectors** are arranged in exactly the Leech kissing configuration. The proof recovers a coordinate system, then a binary code, then the whole lattice.
 
@@ -45,11 +47,11 @@ A way to picture the surprise is to imagine placing balls around one central bal
 
 Where does that number come from? At weight two there are 196,884 dimensions. Oscillations of the currents account for 24 + 300 of them. This leaves 196,560 dimensions. Counting dimensions alone would allow several states to have the same charge. The vertex product pairs opposite charges and lets us separate them. Lean constructs a basis with one ground state of each shortest charge.
 
-**The full theorem is unfinished.** Once Moonshine qualifies, the proposed route attains both lower bounds. The stronger claims about every finite endpoint and about arbitrary first symmetries have separate hypotheses. The [precise theorem](VOAProof/ExplicitRoute.lean) keeps those questions apart.
+**The stronger claim is unfinished.** The shortest route exists. Whether every successful route from three copies ends at Moonshine, and whether 30 is optimal for an unrestricted first symmetry in a two-move route, are separate questions. Identifying the finite group with the independent rational Monster model also uses a separate build.
 
 ## Read the theorem
 
-[CanonicalRoute.lean](VOAProof/CanonicalRoute.lean) defines the goal and prints its statement. [TraceRoute.lean](VOAProof/TraceRoute.lean) collects the remaining hypotheses for the particular construction below. The older configurable family is retained for the auxiliary results that use it.
+[MoonAttainment.lean](VOAProof/MoonAttainment.lean) proves `shortest_walk` and prints the hypotheses still present in `remaining_route`. [CanonicalRoute.lean](VOAProof/CanonicalRoute.lean) defines the full goal. The older configurable family is retained for auxiliary results.
 
 | Lean result | What it says | Additional inputs |
 |---|---|---|
@@ -59,7 +61,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `forced_leech` | Identifies the common point with the concrete Leech theory | None |
 | `initial_good`, `leech_good` in [RouteMembers](VOAProof/RouteMembers.lean) | Every E₈ power and the concrete Leech theory belong to the graph | None |
 | `plus_cofinite`, `moon_cofinite` in [RouteMembers](VOAProof/RouteMembers.lean) | The fixed algebra of Leech inversion and Moonshine are both C₂-cofinite | None |
-| `dimension_two_iff`, `moon_of_two` in [WeightTwoTest](VOAProof/WeightTwoTest.lean) | The Zhu algebra is one-dimensional exactly when every weight-two class vanishes. Either condition implies both remaining membership properties | The implication and equivalence are unconditional. The vanishing is open here |
+| `moon_dimension`, `moon_two`, `moon_good` in [MoonAttainment](VOAProof/MoonAttainment.lean) | The Zhu algebra has dimension one, the weight-two classes vanish, and Moonshine qualifies | None |
 | `jacobi`, `shift_sectors` in [ShiftJacobi](VOAProof/ShiftJacobi.lean) | The fractional fields satisfy twisted Jacobi and give all the required sectors | None |
 | `first_edge`, `both_constructions` in [ConstructedMoves](VOAProof/ConstructedMoves.lean) | The order-30 edge belongs to the graph. Both cyclic constructions satisfy the sector rule | None |
 | `classify_currents` | At charge 24 a member has semisimple currents, is Leech, or has no currents | None |
@@ -76,15 +78,15 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `constructed_chain` in [Endpoint](VOAProof/Endpoint.lean) | Both fixed algebras embed, with the specified orders and dual fixed spaces. Moonshine has finite symmetry | None |
 | `inversion_cyclic` in [InversionEdge](VOAProof/InversionEdge.lean) | The second construction satisfies the twisted-sector rule | None |
 | `exact_character_minimum` in [Characters](VOAProof/Characters.lean) | Among lattice characters with the Leech fixed-algebra embedding, 30 is the minimum | None |
-| `attainment` in [ConstructedMoves](VOAProof/ConstructedMoves.lean) | Three copies and two moves suffice. Among solutions beginning with a lattice character, (30, 2) is componentwise least | Moonshine membership |
+| `shortest_walk` in [MoonAttainment](VOAProof/MoonAttainment.lean) | Three copies and two moves suffice. Among solutions beginning with a lattice character, (30, 2) is componentwise least | None |
 | `trace_iff_dimension` in [TraceRoute](VOAProof/TraceRoute.lean) | The energy trace vanishes exactly when Moonshine’s Zhu algebra has dimension one | None |
 | `difference_zero` in [ShellAverage](VOAProof/ShellAverage.lean) | The two orbit averages agree after the conformal correction, in every weight | None |
-| `trace_from_shell` in [ShellRelation](VOAProof/ShellRelation.lean) | Zero energy trace | Three explicit Leech identities |
-| `attain_of_trace` in [TraceRoute](VOAProof/TraceRoute.lean) | The same three minima | Zero energy trace |
-| `attain_of_two` in [ExplicitRoute](VOAProof/ExplicitRoute.lean) | The same three minima | Vanishing in Zhu’s algebra at weight two |
+| `shell_equations` in [CompareShell](VOAProof/CompareShell.lean) | All three Leech identities | None |
+| `sixth_membership`, `trace_zero` in [MoonAttainment](VOAProof/MoonAttainment.lean) | The weight-six relation holds and the energy trace vanishes | None |
+| `second_edge` in [MoonAttainment](VOAProof/MoonAttainment.lean) | Inversion gives an edge from Leech to Moonshine | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
 | `optimal_orders` | Every two-step solution passes through Leech and has orders at least 30 and 2 | Lie conjugacy |
-| `explicit_route` | All conclusions with an independently specified group | The preceding outstanding inputs and a group isomorphism |
+| `remaining_route` | The full goal with an independently specified group | The two identifications, Lie coordinates and a group isomorphism |
 
 “None” means no additional classification or construction hypotheses. Statements about successful paths still require a path. [Path.record](VOAProof/CanonicalRoute.lean) records intermediate vertices, so the passage theorem can distinguish two walks with the same orders.
 
@@ -212,11 +214,11 @@ The proof specializes [Miyamoto’s cyclic orbifold argument](https://arxiv.org/
 3. Here is the short linear algebra step. Translation of the first input implies that multiplying column *n* by *n* preserves the row space. If a column survives, evaluation there, followed by a suitable scalar functional, is a [dual eigenvector](VOAProof/RowSupport.lean) with eigenvalue *n*. Only finitely many columns can survive.
 4. [Average the right factor](VOAProof/FixedCofinite.lean) to return to products inside the fixed algebra. This proves C₂-cofiniteness there. For Moonshine, project single products onto the [twisted summand](VOAProof/MoonSummand.lean). Simplicity forces this summand to be irreducible over the fixed algebra, so LeanVOA’s proof of Buhl’s spanning theorem applies. The two finite quotients together surject onto the Moonshine quotient.
 
-## One algebra controls both remaining membership questions
+## Why Moonshine is rational and holomorphic
 
-[MoonZhu](VOAProof/MoonZhu.lean) gives another way to finish this part of the proof. It suffices to show that Moonshine’s **Zhu algebra has dimension one**. This is a different quotient from C₂. Finiteness alone gives no such dimension calculation.
+[MoonZhu](VOAProof/MoonZhu.lean) reduces both properties to a concrete calculation. Moonshine’s **Zhu algebra has dimension one**. This is a different quotient from C₂. Finiteness alone gives no such dimension calculation.
 
-Here is why one dimension would be enough. The vacuum survives in Zhu’s algebra, and every positive-weight class would have to vanish, as one sees by acting on the vacuum. On the bottom of any weak module, all positive-weight zero modes would then act by zero. [Translation](VOAProof/BottomModes.lean) preserves this bottom but raises energy by one. Since the energy operator is zero there, translation must kill every bottom vector. Each nonzero such vector generates a copy of the original theory.
+Here is why one dimension suffices. The vacuum survives in Zhu’s algebra, and every positive-weight class would have to vanish, as one sees by acting on the vacuum. On the bottom of any weak module, all positive-weight zero modes would then act by zero. [Translation](VOAProof/BottomModes.lean) preserves this bottom but raises energy by one. Since the energy operator is zero there, translation must kill every bottom vector. Each nonzero such vector generates a copy of the original theory.
 
 The delicate point is splitting extensions. Quotient an admissible module by the sum of all its vacuum copies. [Lift a bottom vector](VOAProof/LiftBottom.lean) and subtract the positive-energy part of the error using the inverse energy operator on that part. Every lowering mode of the corrected lift would have negative energy inside a sum of vacuum copies. It must vanish. The lift is itself a bottom vector and so was already in that sum. [Induction on the admissible level](VOAProof/ZhuCopies.lean) finishes the argument, even for infinite-dimensional levels.
 
@@ -228,13 +230,13 @@ For Moonshine we can say exactly which grade to check. [WeightTwoTest](VOAProof/
 
 $$\dim A(V^\natural)=1 \quad\Longleftrightarrow\quad (V^\natural)_2\subseteq O(V^\natural).$$
 
-Here $A(V)=V/O(V)$ is Zhu’s algebra. The right side asks whether every one of the 196,884 independent weight-two states becomes zero in this quotient. This is the remaining calculation in this approach. Each of the following steps is checked.
+Here $A(V)=V/O(V)$ is Zhu’s algebra. The right side asks whether every one of the 196,884 independent weight-two states becomes zero in this quotient. Each of the following steps is checked.
 
 * LeanVOA proves that weight two generates the Zhu algebra of a particular frame subalgebra, usually written $V_0^+$. If all weight-two classes die in Moonshine, every conformal copy of that subalgebra has [only scalar image](VOAProof/ZhuFrames.lean) in Moonshine’s Zhu algebra.
 * To cover the Leech part, use Conway’s order-three coordinate change $\xi$. In the first column of the Miracle Octad Generator, write the four entries as $a,b,c,d$. The top entries for $x,\xi x,\xi^2 x$ are $a$, $(-a+b+c+d)/2$ and $(-a-b-c-d)/2$. They are integers and add to zero. At least one is even. That is exactly the membership test for the frame sublattice. Applying the observation to each charge shows that [three copies suffice](VOAProof/FrameCover.lean).
 * [Triality](VOAProof/TrialityCover.lean) moves one half of the twisted summand into the Leech part. An extraspecial group element exchanges the halves. Thus conformal copies of the Leech part span Moonshine. Only the vacuum class survives under the weight-two hypothesis.
 
-The converse follows by evaluating zero modes on the vacuum. The main route theorem still displays the two representation properties separately. [ExplicitRoute](VOAProof/ExplicitRoute.lean) uses the single weight-two hypothesis and the proved order-30 construction.
+The converse follows by evaluating zero modes on the vacuum. The next step replaces this entire weight-two test by a single trace.
 
 ### One number detects all 196,884 classes
 
@@ -246,7 +248,7 @@ There is a candidate for proving the trace vanishes, suggested by [Tuite and Van
 
 $$h(124h^2-434h+374)=0.$$
 
-The quadratic has discriminant $4\cdot713$, so the only rational possibility is zero. [RationalEnergy](VOAProof/RationalEnergy.lean) checks this argument on each eigenspace, even if the whole algebra is not semisimple. [FrameEnergy](VOAProof/FrameEnergy.lean) reduces rationality to the norm-eight line theory. [TraceRoute](VOAProof/TraceRoute.lean) discharges the rationality hypothesis and proves the equivalence with dimension one. The weight-six identity remains to be established.
+The quadratic has discriminant $4\cdot713$, so the only rational possibility is zero. [RationalEnergy](VOAProof/RationalEnergy.lean) checks this argument on each eigenspace, even if the whole algebra is not semisimple. [FrameEnergy](VOAProof/FrameEnergy.lean) reduces rationality to the norm-eight line theory. [TraceRoute](VOAProof/TraceRoute.lean) discharges the rationality hypothesis and proves the equivalence with dimension one. We prove the weight-six identity below.
 
 ### Averaging a single pair
 
@@ -269,7 +271,7 @@ $$
 
 **Lean proves that the group average of $K_n$ is zero for every $n$.** The proof uses LeanVOA’s rational commutant theorem. [InvariantPairs](VOAProof/InvariantPairs.lean) extends it to complex, vector-valued pairings. [OrbitPairs](VOAProof/OrbitPairs.lean) applies this to averaged modes. Only the ordinary pairing and the product of the two pairings with $\omega$ can contribute. The 300 quadratic states include one conformal direction of squared length 12. Removing it leaves 299, which explains both constants. [ShellAverage](VOAProof/ShellAverage.lean) checks the cancellation.
 
-Let $D_n$ denote the explicit vacuum descendant in [VirasoroSix](VOAProof/VirasoroSix.lean) divided by 196,883. [ShellRelation](VOAProof/ShellRelation.lean) proves that the following three equalities would settle the trace question.
+Let $D_n$ denote the explicit vacuum descendant in [VirasoroSix](VOAProof/VirasoroSix.lean) divided by 196,883. [ShellRelation](VOAProof/ShellRelation.lean) proves that the following three equalities settle the trace question.
 
 $$
 B_4-D_4=K_4/21229,\qquad B_5-D_5=K_5/21229,
@@ -281,13 +283,15 @@ B_6-D_6=-\frac{11}{36049}K_6
 +\frac{192}{4528309}L_{-1}^2K_4.
 $$
 
-The reason is that averaging commutes with every Virasoro operator. The right sides would disappear, leaving a combination of vacuum descendants in the span of the required Zhu relations. This argument bypasses the question about invariant primaries. The three equalities themselves still need verification inside the Leech theory.
+The reason is that averaging commutes with every Virasoro operator. The right sides disappear, leaving a combination of vacuum descendants in the span of the required Zhu relations. This argument bypasses the question about invariant primaries. It remains to verify the three equalities inside the Leech theory.
 
 **The shortest-vector side is now computed in Lean.** [ShortExpansion](VOAProof/ShortExpansion.lean) shows that two equal charges cannot contribute below weight eight. The opposite charges contribute the even part of a Schur polynomial. [PolynomialMoments](VOAProof/PolynomialMoments.lean) extends the shell moments from lattice vectors to polynomial coordinates by interpolation on the Conway grid. [MixedMoments](VOAProof/MixedMoments.lean) separates the mixed terms by polarization. [ShellPolynomial](VOAProof/ShellPolynomial.lean) then evaluates all three averages $B_4,B_5,B_6$ in the actual lattice theory. For example, with $S_{rs}=\sum_a h_a(-r)h_a(-s)$ acting on the vacuum,
 
 $$B_4=S_{13}/18+S_{22}/48+S_{11}^2/312.$$
 
-This leaves the ordinary oscillator products, the Virasoro action and the comparison of coefficients.
+[NormalPair](VOAProof/NormalPair.lean) bounds the normal-ordering sum by seven possible terms. [QuadraticPolynomial](VOAProof/QuadraticPolynomial.lean) sums the ordinary oscillator pairs. [RaisePolynomial](VOAProof/RaisePolynomial.lean) computes the Virasoro action by commuting each operator past a pair of oscillators. These formulas put both sides in the same polynomial ring.
+
+[CompareShell](VOAProof/CompareShell.lean) proves all three displayed equalities there. The coefficients are exact. No numerical approximation or assumption about invariant primaries enters the proof. [MoonAttainment](VOAProof/MoonAttainment.lean) follows the implications back to the second edge of the graph. This completes the proof of the shortest walk.
 
 
 ## What happened to the original seven assumptions?
@@ -301,12 +305,11 @@ The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitra
 | `fromLeech` | A current-free successor has the full Moonshine character. Identifying its products remains. |
 | `fromMoon` | The trichotomy and reverse fixed-algebra obstruction reduce this to the current-free Moonshine identification. |
 | `shiftAdmissible` | Proved. All 29 nonidentity powers, the Leech gluing maps and both endpoint memberships are checked. |
-| `inversionAdmissible` | The cyclic construction is proved. Only Moonshine membership remains for this edge. |
+| `inversionAdmissible` | Proved. The cyclic construction and both endpoint memberships are checked. |
 | `normalForm` | The order bound is proved for lattice characters. The reduction of arbitrary relevant actions to root coordinates remains. |
 
 ## What still needs proof
 
-- **Moonshine membership.** Simplicity, self-duality and C₂-cofiniteness are checked. The two fields of [`ModuleInputs`](VOAProof/RouteMembers.lean) are admissible rationality and holomorphicity of Moonshine. Proving the energy trace is zero suffices for both.
 - **Moonshine recognition.** Construct a conformal inclusion of Moonshine in each current-free successor of Leech or Moonshine. [Carnahan's work on orbifolds](https://arxiv.org/abs/1705.01281) is relevant background. For order two out of Leech, any such symmetry must negate every current. The zero modes then force it to exchange opposite charge spaces. LeanVOA’s rigidity of lifts identifies it with inversion up to conjugacy. This fixes the common subalgebra, leaving the extension to identify.
 - **Order optimality.** The arithmetic and the argument from simple root lines are checked. Putting an arbitrary relevant automorphism into the required Lie coordinates remains open.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The optional local adapter has not been checked in this build.
@@ -315,7 +318,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 187 local modules with Lean 4.35.0-rc3. It printed 380 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 192 local modules with Lean 4.35.0-rc3. It printed 398 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
