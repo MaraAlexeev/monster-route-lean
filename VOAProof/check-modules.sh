@@ -66,7 +66,8 @@ if [[ $mode != core ]]; then
     RotationFamily TwistOrbit ChooseTwist OrbitRoute \
     TableJacobi TableWords TableClosure TableGraph FiniteTable TableCriterion TableRoute \
     SignReading EvenReading OddReading SignEnergy MoonPairing SpinTrace TraceAverage \
-    SignOperator TraceShell SignExclusion SignRoute; do check "$m"; done
+    SignOperator TraceShell SignExclusion SignRoute \
+    GeneratorPower ChangeGenerator RationalTurns LatticeTurns ClassRoute; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

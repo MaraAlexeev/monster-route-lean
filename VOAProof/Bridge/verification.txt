@@ -1307,6 +1307,30 @@ MonsterRoute.Canonical.sign_destination {g : Aut VnatVOA} (conj : IsConj g moonS
 'MonsterRoute.Canonical.full_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.full_of_remaining {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (h : RemainingCases) :
   Goal G
+Checking GeneratorPower
+'MonsterRoute.Canonical.selected_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChangeGenerator
+'MonsterRoute.Canonical.change_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.generator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.generator_iff {A B : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+  {V : VertexOperatorAlgebra A} {W : VertexOperatorAlgebra B} {g : Aut V} {n k : ℕ} (pn : 1 < n) (ord : orderOf g = n)
+  (unit : k.Coprime n) : (∃ e, Cyclic n e) ↔ ∃ e, Cyclic n e
+Checking RationalTurns
+'MonsterRoute.Canonical.SameTurn.targets_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.SameTurn.recognized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LatticeTurns
+'MonsterRoute.Canonical.Lifts.lift_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.turn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.class_destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Lifts.class_destination {g h : G} {Y : Obj} (hy : Good Y) (q : Y.quiet) {e : ExtendsFixed g Y.V}
+  {n : ℕ} (cy : Cyclic n e) (t : SameLatticeTurn (action g) (action h)) : targets h (orderOf h) = {point Y}
+Checking ClassRoute
+'MonsterRoute.Canonical.Covers.suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.class_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.class_reduction : FurtherNeighbors ↔ ∃ L M, L.Finite ∧ M.Finite ∧ Covers L M
+MonsterRoute.Canonical.full_of_classes {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) {L : Set (Aut leechVOA)}
+  {M : Set (Aut VnatVOA)} (c : Covers L M) : Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

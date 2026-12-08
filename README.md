@@ -22,7 +22,7 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Where could a different answer first appear?** After that last Leech stage, look for the first destination different from Moonshine. The step just before it must start at Leech or Moonshine. Lean proves that even if we allow every possible turn at either starting point, there are only finitely many destinations without currents, up to renaming. We know one member of this finite set. We still need to show it is the only one.
 
-**One turn, one destination.** At the Leech stage, choose the exact symmetry to use. There appears to be another choice, namely which twisted pieces to build from it. Lean now proves that if one construction removes the currents, all successful constructions for that same symmetry agree, down to the multiplication. The puzzle is whether *different* turns can lead to different places.
+**One turn, one destination.** At the Leech stage, choose the exact symmetry to use. There appears to be another choice, namely which twisted pieces to build from it. Lean now proves that if one construction removes the currents, all successful constructions for that same symmetry agree, down to the multiplication. Even the choice of how to describe the turn drops out. On a regular pentagon, a turn through one corner and a turn through two corners generate the same five rotations. Lean proves that changing the generator this way makes no difference to the destination. The puzzle is whether genuinely different groups of turns can lead to different places.
 
 **Five primes.** Imagine setting 24 clocks, one for each direction in the Leech theory. Each hand turns through its own fraction of a circle. Those fractions tell you exactly which energy levels will be occupied in the new twisted piece. If the hands all return together for the first time after a prime number of turns, only **2, 3, 5, 7 or 13** can lead to a theory without currents. The reason is that the nontrivial fractions have to occur equally often, and there are only 24 clocks to share between them.
 
@@ -106,6 +106,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `leech_spectrum` in [LeechEnergy](VOAProof/LeechEnergy.lean) | Every current-free Leech move passes the rotation test. The energy bound is sharp exactly at order two | None |
 | `prime_reduction`, `prime_levels` in [PrimeEnergy](VOAProof/PrimeEnergy.lean) and [PrimeLevels](VOAProof/PrimeLevels.lean) | Five possible prime orders. The eligible generator twist has every level strictly above one on the fractional grid and no others | None |
 | `reading_reduction` in [CoefficientRoute](VOAProof/CoefficientRoute.lean) | Recognition is equivalent to matching a single matrix coefficient as a function of the fixed state. In the prime Leech cases one can work at weight two | None |
+| `class_destination` in [LatticeTurns](VOAProof/LatticeTurns.lean) | One move that removes the currents determines the destination for its entire algebraic conjugacy class on the Leech lattice | None |
 | `sign_cubic`, `sign_destination` in [SignExclusion](VOAProof/SignExclusion.lean) and [SignRoute](VOAProof/SignRoute.lean) | Every admissible move using the defining Moonshine sign involution or a conjugate returns to Leech | None |
 | `table_iff`, `finite_window` in [TableCriterion](VOAProof/TableCriterion.lean) and [TableRoute](VOAProof/TableRoute.lean) | One finite range of products suffices to identify any candidate. The cutoff depends only on Moonshine | None |
 | `one_destination` in [TwistOrbit](VOAProof/TwistOrbit.lean) | Once a Leech symmetry gives a current-free target, all its targets are isomorphic | None |
@@ -490,6 +491,18 @@ Changing coordinates only relabels the common fixed algebra. [Cyclic rigidity](V
 
 One version of the comparison is [OrbitCases](VOAProof/OrbitRoute.lean). For each relevant Leech symmetry that occurs, choose **one** irreducible lowest-weight twist. It need not have been used to build a target. Find a copy of the fixed algebra in Moonshine and match the normalized reading as a function of all homogeneous fixed states. Alternatively, exhibit one construction of Moonshine using that symmetry. The comparison for turns starting at Moonshine still ranges over realized generator twists.
 
+### Why one construction covers an entire lattice class
+
+Suppose a Leech move removes the currents. Forget the twisted states, the choice of lift and the coordinate system. Even forget which generator of the cyclic group of lattice isometries we used. **What remains still determines the destination.**
+
+The delicate step is [changing the generator](VOAProof/ChangeGenerator.lean). Write $n$ for the order and replace $g$ by $g^k$, where $k$ is prime to $n$. Sector $i$ of the new construction uses the old sector $ki$ modulo $n$. Replace the primitive root $ζ$ labelling the target by $ζ^k$. The target vectors and their multiplication stay exactly as they were.
+
+For composite $n$, some sectors select the fixed space of a lift $r$. In the new indexing we use $r^k$. Raising this lift to the power $i$ gives the prescribed rotation because $r^n=1$. Its fixed space stays the same because an inverse to $k$ modulo $n$ recovers $r$ from $r^k$. This is where coprimality matters.
+
+Every change of lattice coordinates preserving the form lifts to the Leech theory. Any two lifts of the same fixed-point-free action are conjugate by a character. Combining these facts with uniqueness for a single turn gives [the class theorem](VOAProof/LatticeTurns.lean). Once one construction removes the currents, **every** admissible construction in that lattice class has the same destination.
+
+This is the equivalence relation used in [Carnahan’s classification](https://arxiv.org/abs/1707.02954). The [catalogue criterion](VOAProof/ClassRoute.lean) separates two tasks. On the Leech side, exhibit one Moonshine construction per relevant lattice class and prove coverage. On the Moonshine side, we can again change generators and conjugate, but we must still identify all current-free targets for each representative. The criterion does not supply either catalogue.
+
 ### How far up the multiplication table must we look?
 
 Here is a second approach to recognition that applies to both kinds of turn. It uses a finite amount of multiplication data in each candidate. It does not require finding a fixed algebra in Moonshine.
@@ -545,7 +558,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 305 local modules with Lean 4.35.0-rc3. It printed 591 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 310 local modules with Lean 4.35.0-rc3. It printed 602 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
