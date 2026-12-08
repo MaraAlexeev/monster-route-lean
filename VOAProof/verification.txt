@@ -3793,3 +3793,8 @@ Checking PositiveRestriction
 Checking PositivePower
 'MonsterRoute.Fractional.pad_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fractional.positive_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeContract
+'MonsterRoute.OppositeTensor.Grade.contract_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeVacuum
+'MonsterRoute.OppositeTensor.Grade.neutral_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.vacuum_split' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -596,7 +596,9 @@ if [[ $mode != core ]]; then
     GradeReduction \
     WeightTransfer \
     PositiveRestriction \
-    PositivePower; do check "$m"; done
+    PositivePower \
+    GradeContract \
+    GradeVacuum; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
