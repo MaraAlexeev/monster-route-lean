@@ -3782,3 +3782,5 @@ Checking GradeSection
 Checking FusionApplication
 'MonsterRoute.Fusion.Pinned.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fusion.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeReduction
+'MonsterRoute.OppositeTensor.Grade.split_all' depends on axioms: [propext, Classical.choice, Quot.sound]
