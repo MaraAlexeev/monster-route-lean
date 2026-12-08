@@ -96,4 +96,12 @@ The tensors here are matrix elements with a specified ordering of the insertions
 
 [MixedJacobi](VOAProof/MixedJacobi.lean) verifies an identity with a further insertion $a$ of the common fixed algebra. Test a three-point coefficient against a product $a_l u$. The Jacobi identity expresses this in terms of two possible orders of action. In one term $a$ acts in $W$ after the projection has been inverted. In the other it acts on $x$ before taking the three-point coefficient. The precise binomial factors and shifts are in `paired_jacobi`, which allows all three integer mode parameters.
 
-The proof chooses a common truncation bound, applies twisted Jacobi in the original row and transports the fixed action through $P$. The inverse used here exists by `column_inverse`. The formula only evaluates it on column zero. This proves compatibility with a fixed insertion. It leaves the identity with a general moving insertion open.
+The proof chooses a common truncation bound, applies twisted Jacobi in the original row and transports the fixed action through $P$. The inverse used here exists by `column_inverse`. The formula only evaluates it on column zero. This proves compatibility with a fixed insertion.
+
+### Both ordinary insertions can move
+
+There is a stronger identity in the same file. Fix a twist row and take a state $x$ of phase $a$ there. Insert two ordinary states $u,v$ of phases $c,f$ with $cfa=1$. Acting first by $v$ puts the intermediate vector in phase $fa$. Acting first by $u$ puts it in phase $ca$. Thus the two orders probe different three-point tensors. The product of $u$ and $v$ probes the original phase $a$.
+
+The theorem `moving_jacobi` proves the exact binomial identity relating all three readings. It allows every supported fractional numerator, including those outside the integral modes. Phase conservation puts each final vector in column zero, so one can invert the actual sector projection and pair with $y$. Applying this linear functional to twisted Jacobi gives the result. The theorem `numerator_cut` verifies the existence of the common finite cutoff.
+
+This handles two moving **ordinary** insertions on the same twist row. The missing compositions involve actions between different twist rows. For example, in the [Leech comparison](OddLeech.md#how-little-of-the-reverse-construction-is-needed), the negative phase would receive outputs from the middle column. One must transform the insertion coordinates before using these tensors there. For inputs of weights $m,h$ and output weight $d$, the half-integral mode would have numerator $2(m+h-d-1)$. The horizontal test numerator $k$ in the defining equation has a different meaning.

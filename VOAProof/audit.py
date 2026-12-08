@@ -314,7 +314,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.sector_three_points","PowerSectors.three_ward","PowerSectors.fricke_series"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.column_inverse","PowerSectors.cut_exists","PowerSectors.paired_jacobi"]:
+    for name in ["PowerSectors.column_inverse","PowerSectors.cut_exists","PowerSectors.paired_jacobi","PowerSectors.moving_jacobi"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
