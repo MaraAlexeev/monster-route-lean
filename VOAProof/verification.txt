@@ -3588,3 +3588,13 @@ Checking DiskTail
 'MonsterRoute.Torsion.nome_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.wave_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.wave_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorsionSections
+'MonsterRoute.Torsion.choose_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.section_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.section_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.section_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LambertLines
+'MonsterRoute.Torsion.geom_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.stripped_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lambert_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lambert_head' depends on axioms: [propext, Classical.choice, Quot.sound]
