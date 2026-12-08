@@ -249,7 +249,10 @@ if [[ $mode != core ]]; then
     SquareWindow \
     ColumnArrows \
     ColumnField \
-    ColumnGrading; do check "$m"; done
+    ColumnGrading \
+    ColumnFixedJacobi \
+    ChargeForced \
+    ColumnUnique; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

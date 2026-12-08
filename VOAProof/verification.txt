@@ -2693,3 +2693,16 @@ Checking ColumnField
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ColumnGrading
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.asTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColumnFixedJacobi
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.fixed_jacobi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking ChargeForced
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.unprojected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking ColumnUnique
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.realization_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
