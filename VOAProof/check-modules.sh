@@ -388,7 +388,13 @@ if [[ $mode != core ]]; then
     TestTranslation \
     SourcePair \
     DescendantPair \
-    DecodePair; do check "$m"; done
+    DecodePair \
+    ActualPair \
+    BaseRead \
+    OutCell \
+    OriginalOrder \
+    LateOrder \
+    LateLinear; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
