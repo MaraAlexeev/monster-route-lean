@@ -114,3 +114,11 @@ Suppose the mixed move has been constructed. Its dual involution is the half-per
 [HalfFields](VOAProof/HalfFields.lean) absorbs the factors into the actions. [HalfGrading](VOAProof/HalfGrading.lean) then gives a twisted module. Pass to a [cyclic submodule](VOAProof/HalfCyclic.lean) and a [simple quotient](VOAProof/HalfQuotient.lean) retaining the required vector. [HalfSeed](VOAProof/HalfSeed.lean) identifies the part needed for the comparison. Thus one can prove recognition without constructing the entire reverse move. The forward move and the fields on this column are still needed.
 
 [ColumnFactor](VOAProof/ColumnFactor.lean) relates the scalar corrections for the acting algebra and its column. [LineTurn](VOAProof/LineTurn.lean) constructs the dual symmetry on a normalized cyclic line. A nonzero first block guarantees its exact order. These results handle normalization once the indicated graded fields have been supplied.
+
+### A construction target at order six
+
+[RawOdd](VOAProof/RawOdd.lean) gives an alternative to assuming a forward cyclic move. For an order-three turn, work with the order-six product. Construct the ordinary cyclic line of sectors and one column on which it acts with integral and half-integral modes. Scalar corrections are allowed. [LineAndColumn](VOAProof/MixedConstruction.lean) specifies the fields, the neutral embedding, the twist models, and the maps connecting the required pieces. [MixedLevel](VOAProof/MixedLevel.lean) supplies a current in any such mixed lowest model.
+
+Two linear conditions on the proposed line remain. Its quotient by the raw $C_2$ span must be finite dimensional. Its raw Zhu relation space must contain every positive degree. [LineIndependence](VOAProof/LineIndependence.lean) shows that these tests survive the scalar corrections. [RawRegularity](VOAProof/RawRegularity.lean) uses them in the proof of regularity. With these data, `three_from_fields` proves recognition.
+
+[HalfForecast](VOAProof/HalfForecast.lean) explains how a column action can be determined by its returns. If the terminal readings separate vectors, truncation and the Jacobi recursion force the intermediate coefficients. Existence and compatibility of those coefficients still require proof.

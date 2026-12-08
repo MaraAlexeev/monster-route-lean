@@ -320,6 +320,10 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.reverse_series","PowerSectors.half_indices","PowerSectors.translated_ward"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("Canonical.transfer_halves", "Canonical.Quartic.three_from_fields",
+                 "Fractional.Column.Table.unique", "Canonical.ZhuTest.raw_iff"):
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

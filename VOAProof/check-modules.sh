@@ -113,7 +113,9 @@ if [[ $mode != core ]]; then
     HalfJacobi HalfFields HalfQuotient HalfCyclic HalfGrading HalfSeed HalfColumn \
     ThreePoint \
     MixedJacobi MixedLevel ColumnFactor LineTurn \
-    OrderChange; do check "$m"; done
+    OrderChange \
+    ColumnAssembly ThinMove MixedConstruction RawRegularity HalfInterpolation HalfReturns ProbeResponses \
+    ProbeJacobi HalfForecast ProbePassage MixedRawTest RawOdd LineIndependence; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
