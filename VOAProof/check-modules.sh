@@ -558,7 +558,10 @@ if [[ $mode != core ]]; then
     ThreeNormalize \
     ThreeRelations \
     AxisHeat \
-    ThreeSupports; do check "$m"; done
+    ThreeSupports \
+    ThreeProbes \
+    CommonLabel \
+    ThreeTests; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
