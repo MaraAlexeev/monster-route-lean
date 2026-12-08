@@ -57,7 +57,9 @@ if [[ $mode != core ]]; then
     LeechAction LeechPeriod LeechLifts MoveCoordinates FiniteSources \
     JointProducts ProductSpaces PhaseSpan PhasePairs ReturnLine CyclicGraph PairedRigidity \
     PrimitiveMatch CyclicRigidity OneIntertwiner FirstSector GeneratorTest \
-    FractionalDegree FractionalIterate TwistTuple TwistSeparation BottomReadings TwistDescent TwistBound FiniteTargets; do check "$m"; done
+    FractionalDegree FractionalIterate TwistTuple TwistSeparation BottomReadings TwistDescent TwistBound FiniteTargets \
+    SectorGap EigenFrame TwistEnergy TwistRaise EnergyBounds OppositePhase \
+    TurnTest ExactSpectrum LeechEnergy CurrentTrace PrimePhases PrimeEnergy PrimeLevels; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

@@ -1125,3 +1125,62 @@ MonsterRoute.Canonical.finite_candidates : candidates.Finite
 'MonsterRoute.Canonical.full_of_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.full_of_singleton {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (h : candidates = {moonPoint}) : Goal G
+Checking SectorGap
+'MonsterRoute.Fractional.lift_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.no_massless' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EigenFrame
+'MonsterRoute.Fractional.eigenframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistEnergy
+'MonsterRoute.Fractional.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.highest_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.energy_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistRaise
+'MonsterRoute.Fractional.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EnergyBounds
+'MonsterRoute.Fractional.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.square_on_currents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositePhase
+'MonsterRoute.Fractional.opposite_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.lowering_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TurnTest
+'MonsterRoute.Fractional.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.gap_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.generator_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.turn_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExactSpectrum
+'MonsterRoute.Fractional.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Fractional.spectrum {A M : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup M] [Module ℂ M]
+  {V : VertexOperatorAlgebra A} {g : Aut V} {N : ℕ} (T : TwistedModule g N M) (F : Frame V) (r : Axis → ℕ)
+  (ph : ∀ (i : Axis), 0 < r i ∧ r i < N ∧ ↑(F.b i) ∈ g.twistedEigenspace N (r i)) (pos : 0 < N) (per : g ^ N = 1)
+  (sr : StronglyRational V) (hol : Holomorphic V) (c : V.centralCharge = 24) {a : ℕ} (low : Bottom T (↑a / ↑N))
+  (live : T.weight (↑a / ↑N) ≠ ⊥) (w : ℂ) : T.weight w ≠ ⊥ ↔ ∃ l, w = ↑(a + (List.map r l).sum) / ↑N
+'MonsterRoute.Fractional.gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LeechEnergy
+'MonsterRoute.Canonical.leech_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.leech_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.leech_spectrum {g : Aut leechVOA} {N : ℕ} {Y : Obj} {e : ExtendsFixed g Y.V} (cy : Cyclic N e)
+  (q : Y.quiet) : SpectrumTest g N
+'MonsterRoute.Canonical.spectrum_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.spectrum_reduction :
+  FurtherNeighbors ↔
+    (∀ g ∈ leechReps, 3 ≤ orderOf g → SpectrumTest g (orderOf g) → Recognized g) ∧
+      ∀ (g : Aut VnatVOA), 2 ≤ orderOf g → Recognized g
+Checking CurrentTrace
+'MonsterRoute.Canonical.trace_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.phase_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimePhases
+'MonsterRoute.Fractional.equal_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeEnergy
+'MonsterRoute.Canonical.prime_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.prime_energy {p a : ℕ} {g : Aut leechVOA} (hp : Nat.Prime p) (F : Frame leechVOA) (r : Axis → ℕ)
+  (ph : ∀ (i : Axis), 0 < r i ∧ r i < p ∧ ↑(F.b i) ∈ g.twistedEigenspace p (r i)) (eq : Balance p a r) :
+  AllowedPrime p ∧ a = p + 1
+'MonsterRoute.Canonical.prime_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeLevels
+'MonsterRoute.Canonical.unit_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.prime_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.prime_levels {p : ℕ} {g : Aut leechVOA} (hp : Nat.Prime p) (per : g ^ p = 1)
+  (free : FreeCurrents g) {M : Type} [AddCommGroup M] [Module ℂ M] (T : TwistedModule g p M) (el : eligibleFirst T)
+  (w : ℂ) : T.weight w ≠ ⊥ ↔ ∃ k, w = 1 + (↑k + 1) / ↑p
+'MonsterRoute.Canonical.prime_two' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -22,6 +22,8 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Where could a different answer first appear?** After that last Leech stage, look for the first destination different from Moonshine. The step just before it must start at Leech or Moonshine. Lean proves that even if we allow every possible turn at either starting point, there are only finitely many destinations without currents, up to renaming. We know one member of this finite set. We still need to show it is the only one.
 
+**Five primes.** Imagine setting 24 clocks, one for each direction in the Leech theory. Each hand turns through its own fraction of a circle. Those fractions tell you exactly which energy levels will be occupied in the new twisted piece. If the hands all return together for the first time after a prime number of turns, only **2, 3, 5, 7 or 13** can lead to a theory without currents. The reason is that the nontrivial fractions have to occur equally often, and there are only 24 clocks to share between them.
+
 <details>
 <summary>Why is counting the pieces at the destination insufficient?</summary>
 
@@ -94,6 +96,9 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `FixedCopy.compare` in [OneIntertwiner](VOAProof/OneIntertwiner.lean) | A fixed algebra and one primitive sector determine a simple self-dual cyclic extension under the stated hypotheses | None beyond the comparison data |
 | `generator_reduction` in [GeneratorTest](VOAProof/GeneratorTest.lean) | Local recognition is equivalent to placing the integral part of each realized generator twist in Moonshine | None |
 | `finite_candidates`, `candidates_eq` in [FiniteTargets](VOAProof/FiniteTargets.lean) | The set of current-free successors of Leech and Moonshine is finite. Local recognition holds exactly when this set is a singleton | None |
+| `spectrum` in [ExactSpectrum](VOAProof/ExactSpectrum.lean) | All occupied weights of a fixed-point-free twist in the abelian rank-24 case | An eigenframe and a lowest weight on the fractional grid |
+| `leech_spectrum` in [LeechEnergy](VOAProof/LeechEnergy.lean) | Every current-free Leech move passes the rotation test. The energy bound is sharp exactly at order two | None |
+| `prime_reduction`, `prime_levels` in [PrimeEnergy](VOAProof/PrimeEnergy.lean) and [PrimeLevels](VOAProof/PrimeLevels.lean) | Five possible prime orders. The eligible generator twist has every level strictly above one on the fractional grid and no others | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
 | `optimal_pair`, `sharp_route` in [OptimalRoute](VOAProof/OptimalRoute.lean) | Every two-step solution passes through Leech. The pair (30, 2) is least among **all** successful two-step order pairs | None |
 | `inversion_unique` in [InversionUnique](VOAProof/InversionUnique.lean) | Every eligible irreducible inversion twist is isomorphic to the explicit one, including all fractional fields | None |
@@ -412,6 +417,38 @@ Here is the idea of the proof. Take any finite list of distinct irreducible twis
 
 [The resulting finite set](VOAProof/FiniteTargets.lean) contains Moonshine. Its finiteness proof produces neither a list of representatives nor the isomorphisms needed to show that it has size one.
 
+## Reading the twisted weights from 24 angles
+
+Take a turn of order $N$ at Leech that leads to a theory without currents. It cannot fix a current, since that current would survive in the new theory. Diagonalize the turn on the 24 currents and write its eigenvalues as $\exp(-2\pi i r_j/N)$ with $0<r_j<N$. Repetitions count.
+
+The entire **set of occupied weights** in the generator twist is
+
+$$
+h+\frac{1}{N}\left\{\sum_{j=1}^{24} m_j r_j\ :\ m_j\in\mathbb{Z}_{\geq 0}\right\},
+\qquad
+h=\frac{1}{4N^2}\sum_{j=1}^{24} r_j(N-r_j).
+$$
+
+This describes which levels are occupied. It leaves their dimensions unspecified. [The proof](VOAProof/ExactSpectrum.lean) works directly with the twisted Jacobi identity, including for a twist given abstractly.
+
+* **Where the first level sits.** Pair each current in an [eigenbasis](VOAProof/EigenFrame.lean) with its dual. On a vector killed by all positive current modes, two ordered products in Jacobi vanish. The remaining terms give the contribution of that pair to the energy. [Summing over the basis](VOAProof/TwistEnergy.lean) gives $h$ because the quadratic stress tensor is the conformal vector.
+* **Why every listed level occurs.** A creation operator adds $r_j/N$ to the weight. Its partner lowers the weight, so enough applications give zero. Their commutator is a nonzero scalar. [Commuting the creator past successive powers of the lowering operator](VOAProof/TwistRaise.lean) proves it cannot kill a nonzero homogeneous vector.
+* **Why there are no others.** Above $h$, some positive current mode must act nontrivially by the first argument. Its drop is at least $1/N$. The pairing [supplies the opposite rotation](VOAProof/OppositePhase.lean), so the drop itself is a sum of listed increments. Repeating reaches $h$ in finitely many steps.
+
+[Every integral level of a generator twist survives](VOAProof/SectorGap.lean) with its energy unchanged. Thus $Nh$ is a positive integer by the move rule, and $N-Nh$ cannot be a sum of the $r_j$, even the empty sum. When a phase has $r_j=1$ this forces $h>1$. The distinction matters for comparison with [Carnahan’s condition on the lowest energy](https://arxiv.org/abs/1707.02954).
+
+There is also a [sharp upper bound](VOAProof/EnergyBounds.lean). Each summand in $h$ is at most $1/16$, so $h\leq 3/2$. Equality requires every direction to turn halfway. The induced lattice action then squares to the identity, and the lift has the same order. [This is precisely the order-two case](VOAProof/LeechEnergy.lean), where we have already proved recognition. Any outstanding Leech case has $h<3/2$.
+
+### Why just five primes appear here
+
+Suppose the order is a prime $p$. The [trace on currents is integral](VOAProof/CurrentTrace.lean) because the turn acts on an integral lattice. Write that trace as a sum of nontrivial $p$th roots of unity with multiplicities. The roots sum to $-1$ and are [linearly independent over the rationals](VOAProof/PrimePhases.lean). Every multiplicity must therefore be the same. So $p-1$ divides 24.
+
+[Lean checks](VOAProof/PrimeEnergy.lean) that the only possibilities are **2, 3, 5, 7 and 13**. Summing the quadratic energy gives $h=1+1/p$. Every nontrivial phase occurs, so the [occupied levels](VOAProof/PrimeLevels.lean) are exactly
+
+$$1+1/p,\quad 1+2/p,\quad 1+3/p,\quad\ldots$$
+
+For example, an order-three turn has twelve directions of each nontrivial phase. It starts at $4/3$ and reaches weight two after two increments of $1/3$. These calculations constrain a possible Leech turn. They do not construct its extension or identify its multiplication with Moonshine.
+
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** Identify each current-free successor of Leech of order at least three and each current-free successor of Moonshine. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
@@ -421,7 +458,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 254 local modules with Lean 4.35.0-rc3. It printed 503 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 267 local modules with Lean 4.35.0-rc3. It printed 532 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

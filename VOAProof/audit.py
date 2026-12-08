@@ -92,6 +92,8 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "concrete_leech", "finite_reduction", "finite_orders", "full_of_cases",
                  "first_present", "unique_for_first", "recognized_iff_first", "generator_reduction", "full_of_generators",
                  "finite_candidates", "candidates_eq", "full_of_singleton",
+                 "leech_frame", "leech_spectrum", "spectrum_reduction", "trace_integral", "phase_trace",
+                 "prime_energy", "prime_reduction", "unit_phase", "prime_levels", "prime_two",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
                  "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",
@@ -113,7 +115,11 @@ if mode in {"endpoint", "mirror", "cfsg"}:
         if "MonsterRoute.Periodic." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("shifts", "above", "finite_iterate", "stable", "separate", "detect", "lower",
-                 "bound", "uniform", "same_target", "finite_targets"):
+                 "bound", "uniform", "same_target", "finite_targets",
+                 "lift_weight", "no_massless", "eigenframe", "contraction", "highest_energy",
+                 "energy_formula", "raise", "balance", "ceiling", "square_on_currents",
+                 "opposite_phase", "lowering_sum", "avoids", "gap_of_unit", "generator_gap",
+                 "turn_test", "spectrum", "gap_iff", "equal_mult"):
         if "MonsterRoute.Fractional." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",
