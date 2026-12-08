@@ -377,7 +377,10 @@ if [[ $mode != core ]]; then
     PrescribedModule \
     RestrictArrow \
     FullReturns \
-    ColumnTensor; do check "$m"; done
+    ColumnTensor \
+    PairVector \
+    RecoverDiagonal \
+    PairStress; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
