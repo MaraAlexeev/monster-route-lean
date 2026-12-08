@@ -2706,3 +2706,9 @@ Checking ColumnUnique
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.realization_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+Checking ResolveColumn
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.firstEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.first_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstJacobi
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.first_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.firstModule' depends on axioms: [propext, Classical.choice, Quot.sound]

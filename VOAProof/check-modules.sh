@@ -252,7 +252,9 @@ if [[ $mode != core ]]; then
     ColumnGrading \
     ColumnFixedJacobi \
     ChargeForced \
-    ColumnUnique; do check "$m"; done
+    ColumnUnique \
+    ResolveColumn \
+    FirstJacobi; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

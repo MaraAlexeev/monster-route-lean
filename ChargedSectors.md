@@ -238,4 +238,18 @@ There is a second test on **every** column. Take the acting state from the commo
 
 Here the known return intertwiner has Jacobi with the fixed state on the left. The recursion needs the probe on the left. To [reverse the order](VOAProof/ReverseFixed.lean), use skew symmetry in $W$ on the iterate. Translation turns each derivative into a falling factorial, and the resulting [binomial convolution](VOAProof/CrossBinomial.lean) gives the reversed iterate with its sign. The known fixed action now satisfies the [same finite recursion](VOAProof/NeutralExpand.lean). Each reading agrees, so the decoder returns precisely that action.
 
+## A field on the entire column
+
+The original row fits the same construction. [OriginalRow](VOAProof/OriginalRow.lean) places the adjoint action on the common grid. [AllRows](VOAProof/AllRows.lean) supplies all rows simultaneously from a realized cyclic move between strongly rational theories.
+
+Fix a column $j$ and put its cells together. This is a finite direct sum. For each pair of rows $k,i$, project the acting state onto charge $i-k$ and apply the decoder for row $i$ using the known returns from row $k$. These maps are the entries of a matrix. [ColumnField](VOAProof/ColumnField.lean) multiplies by that matrix to give the action on the whole column.
+
+The charge projection turns out to be redundant. Every leaf in the recursion has multiplied the acting state by a probe of charge $-i$ and then taken charge $-k$. [ChargeForced](VOAProof/ChargeForced.lean) proves that only charge $i-k$ of the original state can contribute.
+
+The field has the right vacuum, truncation, fractional support and conformal operator. Its weights form a lower bounded direct sum with finite dimensional pieces. [ColumnGrading](VOAProof/ColumnGrading.lean) constructs the twisted module given the joint Jacobi identity. [ColumnFixedJacobi](VOAProof/ColumnFixedJacobi.lean) verifies that identity on every column for two fixed insertions at the allowed integer first mode.
+
+There is a useful uniqueness conclusion. Suppose someone constructs a twisted action with this grading and the prescribed single returns. Apply a probe to its output in row $i$. From every other row this probe has zero return. Hence the readings used in the finite calculation are precisely the readings of that row of the actual product. [ColumnUnique](VOAProof/ColumnUnique.lean) proves that the constructed action must equal the matrix above, even if no charge rule was assumed for it.
+
+On column zero we can now verify **all** the joint identities. [ResolveColumn](VOAProof/ResolveColumn.lean) identifies the entire column with $W$ by resolving a state into its cyclic eigenvectors. Under that identification [FirstJacobi](VOAProof/FirstJacobi.lean) proves that every matrix mode is precisely the padded ordinary mode of $W$. This transports Jacobi for arbitrary insertions and proves the full twisted module laws on this column.
+
 **What is left to show?** The necessity proof tells us which answers a compatible vertical action must give. A linear decoder can accept an inconsistent collection of readings. We still need the identities ensuring the products fit together on the other columns. The reflection argument also needs the charged extensions and their specified embeddings.
