@@ -805,3 +805,26 @@ MonsterRoute.Canonical.attain_of_two (two : VnatVOA.grading 2 ≤ O VnatVOA) :
 'MonsterRoute.Canonical.explicit_route' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.explicit_route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (two : VnatVOA.grading 2 ≤ O VnatVOA) (id : QuietIdentifications) (coords : Coordinates) : Goal G
+Checking PositiveTrace
+'MonsterRoute.Canonical.ZhuTest.rational_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.positive_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradedZhu
+'MonsterRoute.Canonical.ZhuTest.GradedMap.algebraMap_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.lattice_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LeechLines
+'MonsterRoute.Canonical.ZhuTest.gradedLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.plusLine_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.plusLine_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceFrame
+'MonsterRoute.Canonical.ZhuTest.trace_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceCriterion
+'MonsterRoute.Canonical.ZhuTest.trace_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SixthRelation
+'MonsterRoute.Canonical.ZhuTest.poleSpace_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.sixth_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RationalEnergy
+'MonsterRoute.Canonical.ZhuTest.energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrameEnergy
+'MonsterRoute.Canonical.ZhuTest.axis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.rational_of_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.trace_of_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]

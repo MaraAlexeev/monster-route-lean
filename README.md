@@ -232,6 +232,18 @@ Here $A(V)=V/O(V)$ is Zhu’s algebra. The right side asks whether every one of 
 
 The converse follows by evaluating zero modes on the vacuum. The main route theorem still displays the two representation properties separately. [ExplicitRoute](VOAProof/ExplicitRoute.lean) uses the single weight-two hypothesis and the proved order-30 construction.
 
+### Can one number detect all 196,884 classes?
+
+Let $H$ be left multiplication by the conformal class on Moonshine’s finite-dimensional Zhu algebra. The number in question is $\operatorname{Re}\operatorname{tr}(H)$. This trace is taken on the quotient itself. The familiar graded character of Moonshine counts a different space.
+
+[TraceCriterion](VOAProof/TraceCriterion.lean) proves that zero trace is equivalent to the weight-two test **given a rank-one representation calculation** (`LineTest`). Only three squared lengths occur, 4, 8 and 16. [LeechLines](VOAProof/LeechLines.lean) tracks the inclusion along each lattice line, including its sign correction. [TraceFrame](VOAProof/TraceFrame.lean) uses Conway’s 24 perpendicular axes. Nonnegative contributions with zero sum must each vanish. Applying the same argument to sums and differences of axes recovers the cross terms.
+
+There is a candidate for proving the trace vanishes, suggested by [Tuite and Van’s work on exceptional vertex algebras](https://arxiv.org/abs/1401.5229). [SixthRelation](VOAProof/SixthRelation.lean) writes down a specific combination of Virasoro descendants through weight six. If it is a sum of the indicated products of weight-two states, then each energy eigenvalue $h$ obeys
+
+$$h(124h^2-434h+374)=0.$$
+
+The quadratic has discriminant $4\cdot713$, so the only rational possibility is zero. [RationalEnergy](VOAProof/RationalEnergy.lean) checks this argument on each eigenspace, even if the whole algebra is not semisimple. [FrameEnergy](VOAProof/FrameEnergy.lean) reduces rationality to the norm-eight line theory. The rank-one inputs and the weight-six identity are still hypotheses at this stage.
+
 ## What happened to the original seven assumptions?
 
 The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitrary permissions. [Boundary](VOAProof/Boundary.lean) gives counterexamples to that version. Here is how each issue is handled in the fixed graph.
@@ -257,7 +269,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 163 local modules with Lean 4.35.0-rc3. It printed 334 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 171 local modules with Lean 4.35.0-rc3. It printed 349 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

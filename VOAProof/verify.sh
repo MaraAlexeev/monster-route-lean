@@ -31,7 +31,10 @@ if [[ $mode != core ]]; then
     VOA.Core.DeformationGraded VOA.Moonshine.SigmaExistZhu VOA.Huang.BuhlSpanningMain
     Mathlib.RingTheory.TensorProduct.Finite Mathlib.LinearAlgebra.Eigenspace.Minpoly
     Mathlib.RingTheory.MvPolynomial.Homogeneous Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
-    Mathlib.RingTheory.MvPolynomial.EulerIdentity)
+    Mathlib.RingTheory.MvPolynomial.EulerIdentity
+    VOA.Classification.COne.PlusUnitaryReduce VOA.Moonshine.MoonshineCNGriessUntwistedBasis
+    VOA.Modularity.ZhuAlgebraFinite VOA.Modularity.OmegaCentral VOA.Modules.ZhuVermaAnArchDLM3Zero
+    Mathlib.LinearAlgebra.Eigenspace.Charpoly Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs Mathlib.Tactic.NormNum.Irrational)
 fi
 lake build "${targets[@]}"
 if [[ $mode == cfsg ]]; then

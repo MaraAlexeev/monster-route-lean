@@ -38,7 +38,8 @@ if [[ $mode != core ]]; then
     MomentumTranslation SectorCharts SectorProjection SectorMap SectorExponentials \
     ExponentialGeneration SectorClosure SectorGluing \
     ShiftCreation ShiftIterate IntegralShift ShiftInterpolationNodes ShiftPolynomial ShiftBounds \
-    ShiftIdentity ShiftEigenspaces FractionalJacobi ShiftJacobi ConstructedMoves ExplicitRoute; do check "$m"; done
+    ShiftIdentity ShiftEigenspaces FractionalJacobi ShiftJacobi ConstructedMoves ExplicitRoute \
+    PositiveTrace GradedZhu LeechLines TraceFrame TraceCriterion SixthRelation RationalEnergy FrameEnergy; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"
