@@ -526,7 +526,13 @@ if [[ $mode != core ]]; then
     ColumnCorrespondence \
     ChargedPairs \
     NormalOscillators \
-    PrimeRays; do check "$m"; done
+    PrimeRays \
+    PrimePhasesSum \
+    UpperPrimitive \
+    SplitFourier \
+    WeightTwoPeriod \
+    TorsionPairing \
+    HorizontalMeans; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

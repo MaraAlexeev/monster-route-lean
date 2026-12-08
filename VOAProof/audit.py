@@ -1093,6 +1093,24 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Torsion.diagonal","Torsion.no_deeper","Torsion.polar_part"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.vacuum_sum","Torsion.cancel_phase","Torsion.branch_sum","Torsion.opposite","Torsion.per_unit","Torsion.forced_pole"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.upper_primitive"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.row_S","Torsion.row_T"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.periodic_primitive","Torsion.zero_period"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.pairing_hol","Torsion.pairing_S","Torsion.pairing_T","Torsion.pairing_period"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.mean_zero","Torsion.mean_tail","Torsion.wave_add","Torsion.mean_wave","Torsion.mean_series"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
