@@ -2778,3 +2778,30 @@ Checking MiddleColumn
 Checking TaylorJets
 'MonsterRoute.Fractional.Jet.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fractional.Jet.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FocusColumn
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.focus_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoveJets
+'MonsterRoute.Fractional.Jet.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Jet.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FuseJets
+'MonsterRoute.Fractional.Jet.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Jet.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NativeJacobi
+'MonsterRoute.Fractional.Native.add_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NativePascal
+'MonsterRoute.Fractional.Native.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NativeSkew
+'MonsterRoute.Fractional.Native.reverse_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NativeAssoc
+'MonsterRoute.Fractional.Native.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NativeWeak
+'MonsterRoute.Fractional.Native.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FinishJets
+'MonsterRoute.Fractional.Jet.finish_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Jet.finish_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ObserveJacobi
+'MonsterRoute.Fractional.Native.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Native.one_of_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

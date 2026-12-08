@@ -281,3 +281,17 @@ Here are the remaining details of the implication. The [weight calculation](VOAP
 The [dual lift](VOAProof/ColumnRotation.lean) multiplies each row by its charge. The power belonging to the column acts by conformal rotation. Its underlying lift fixes precisely row zero. At a generator, an inverse exponent modulo the order shows that every integral weight is fixed by the lift. This proves both clauses of the [selection rule](VOAProof/SelectColumn.lean), including the one for powers of smaller order.
 
 The direction of the implication matters. A reverse move obtained this way returns to the original theory. Identifying a different, independently given successor is an additional comparison problem.
+
+## Reading the ordinary output
+
+[MixedTerminal](VOAProof/MixedTerminal.lean) proves Jacobi after projection to the ordinary row whenever **either** insertion belongs to the common algebra. This holds in both orders, on every column, with an arbitrary vector as input. It follows from the Jacobi identities of the return operators. The proof keeps the fractional indices when the moving state acts first.
+
+There is a useful way to detect errors in other rows. Read just one weight of the ordinary output. At this weight, sufficiently negative modes of a given outer state give zero on **all** inputs, since all input weights are nonnegative. Yet these observations, taken over all weights after one extra insertion, distinguish every pair of vectors. [FocusColumn](VOAProof/FocusColumn.lean) proves both facts without assuming joint Jacobi.
+
+## One order of multiplication
+
+Given two states $u,v$ and a vector $x$, choose one allowed numerator $K$ for the first state. Compare the ordered product with the iterate at this numerator, for all collision indices and all second numerators. The choice of $K$ can depend on the three vectors.
+
+[NativeWeak](VOAProof/NativeWeak.lean) proves that these comparisons imply all of twisted Jacobi. The proof extends the [half-integral argument](VOAProof/HalfWeak.lean) from the Leech comparison to every positive denominator. It even allows a different output space for the outer action. That is useful when we can compare just one component.
+
+Pascal's rule propagates the equality upwards through the allowed numerators. Taking the vacuum for the second state gives the derivative formula. Skew symmetry in the acting algebra and that derivative formula identify the two iterates, including their signs. Finally the difference between the two sides of Jacobi satisfies a difference equation. It vanishes on the two high sides by the ordered comparisons and truncation. The difference equation carries this vanishing back to every pair of numerators.

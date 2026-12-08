@@ -273,7 +273,17 @@ if [[ $mode != core ]]; then
     TerminalJacobi \
     MixedTerminal \
     MiddleColumn \
-    TaylorJets; do check "$m"; done
+    TaylorJets \
+    FocusColumn \
+    MoveJets \
+    FuseJets \
+    NativeJacobi \
+    NativePascal \
+    NativeSkew \
+    NativeAssoc \
+    NativeWeak \
+    FinishJets \
+    ObserveJacobi; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
