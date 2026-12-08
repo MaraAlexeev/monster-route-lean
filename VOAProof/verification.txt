@@ -366,6 +366,28 @@ MonsterRoute.Canonical.charge_isometry {A : Type} [AddCommGroup A] [Module ℂ A
   (F : Frame V) (sr : StronglyRational V) (hol : Holomorphic V) (c : V.centralCharge = 24)
   (matchShell : ShellMatch (F.lattice sr hol c)) :
   ∃ e, ∀ (x y : leech.carrier), ((F.lattice sr hol c).form (e x)) (e y) = (leech.form x) y
+Checking Quintic
+'MonsterRoute.Canonical.Kissing.system_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Kissing.System.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Divergence
+'MonsterRoute.Canonical.Kissing.System.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShellMoments
+'MonsterRoute.Canonical.Kissing.System.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortGeneration
+'MonsterRoute.Canonical.Kissing.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KissingFace
+'MonsterRoute.Canonical.Kissing.eight_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Kissing.face_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KissingAxes
+'MonsterRoute.Canonical.Kissing.axes_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Kissing.axes_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisCoordinates
+'MonsterRoute.Canonical.Kissing.Axes.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Kissing.Axes.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Kissing.Axes.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShellPerfect
+'MonsterRoute.Canonical.Kissing.divisible_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Kissing.shell_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CanonicalRoute
 'MonsterRoute.Canonical.two_step_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.two_step_profiles {a b : ℕ} {x y : Point} (s : Edge (startAt 3) a x) (t : Edge x b y)

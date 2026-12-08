@@ -72,6 +72,23 @@ The next step follows the ideas of Dong and Mason on [small central charges](htt
 6. [Shell24](VOAProof/Shell24.lean) pairs a weight-two ground state with a state of opposite charge. The leading product is a nonzero multiple of the vacuum. These pairings distinguish the charges. Their common kernel is invariant, so if it were nonzero, Lie's theorem would give a simultaneous eigenvector in it. Pairing that vector with its opposite gives a contradiction. This proves the basis statement. Distinct nonopposite shortest vectors have inner products in {−2, −1, 0, 1, 2}.
 7. [ChargeLattice](VOAProof/ChargeLattice.lean) chooses a complex basis of 24 shortest charges. Pairing against it embeds the entire charge group in 24 integer coordinates. The basis gives the opposite rank bound. The result is a LeanVOA `IntegralLattice` built from the theory.
 
+## Recovering the coordinates
+
+There is a second numerical coincidence. Group the 196,560 shortest vectors into opposite pairs. That gives **98,280 lines**, exactly the number of monomials of degree five in 24 variables. We can use this equality to recover perpendicular axes without choosing a symmetry group.
+
+For a shortest vector *x*, put *t* = ⟨*x*, *y*⟩ and *q* = ⟨*y*, *y*⟩. The polynomial
+
+$$t(4t^2-q)(t^2-q)$$
+
+vanishes on every other shortest line. On *x* itself it equals 2,880. Choosing one representative of each pair gives 98,280 independent quintics, enough to interpolate **every** homogeneous quintic. [Quintic](VOAProof/Quintic.lean) proves this over the rationals.
+
+- [Divergence](VOAProof/Divergence.lean) differentiates the interpolation formula and uses Euler’s identity. [ShellMoments](VOAProof/ShellMoments.lean) obtains all five even moments through degree ten.
+- [ShortGeneration](VOAProof/ShortGeneration.lean) proves that the shortest vectors generate the entire lattice.
+- [KissingFace](VOAProof/KissingFace.lean) proves that each vector *w* of squared length eight admits exactly 46 ordered decompositions into two shortest vectors. The differences of the two summands give 23 perpendicular directions. Together with *w* these give the [24 axes](VOAProof/KissingAxes.lean). In [these coordinates](VOAProof/AxisCoordinates.lean) the ordinary dot product is eight times the lattice pairing.
+- [ShellPerfect](VOAProof/ShellPerfect.lean) proves unimodularity. A shortest representative of a nontrivial dual coset would contradict the first three moments modulo five.
+
+These results concern the integral lattice already extracted from the VOA. They do not yet classify arbitrary spherical configurations.
+
 ## Where the geometry meets the literature
 
 Here is the next inference on paper. Divide the shortest vectors by two. They give 196,560 unit vectors in 24 dimensions with pairwise inner products at most 1/2. The uniqueness result discussed by [Cohn and Kumar](https://arxiv.org/abs/math/0607446) identifies this configuration with the Leech kissing configuration up to an orthogonal transformation.
@@ -105,7 +122,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 74 local modules with Lean 4.35.0-rc3. It printed 182 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 82 local modules with Lean 4.35.0-rc3. It printed 196 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

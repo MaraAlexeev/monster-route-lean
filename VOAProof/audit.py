@@ -32,7 +32,9 @@ if mode in {"endpoint", "cfsg"}:
                  "endpoint_character", "middle_structure", "two_step_profiles",
                  "character_first_order", "least_character_orders", "forced_passage",
                  "Frame.sugawara", "Frame.shell_basis", "shortest_count", "Frame.lattice_geometry",
-                 "highest_line", "charge_isometry", "leech_of_shell"):
+                 "highest_line", "charge_isometry", "leech_of_shell",
+                 "Kissing.System.interpolate", "Kissing.System.moments", "Kissing.generated",
+                 "Kissing.axes_exist", "Kissing.shell_perfect"):
         if "MonsterRoute.Canonical." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     if mode == "cfsg" and "MonsterRoute.canonical_route_with_monster" not in names:

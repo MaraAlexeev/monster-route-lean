@@ -20,7 +20,9 @@ if [[ $mode != core ]]; then
     VOA.Moonshine.JAnalyticQExpansion VOA.Moonshine.Character VOA.Modularity.QEvalHolomorphic VOA.Core.InvariantFormPStep
     VOA.Modularity.BlockGrowth VOA.Modularity.SqGradedBlock VOA.Modularity.ZhuRecursionClose
     Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula Mathlib.Algebra.Lie.LieTheorem
-    Mathlib.Algebra.Lie.CartanCriterion Mathlib.Algebra.Lie.Weights.Linear VOA.Classification.COne.LatticeReconstruction VOA.Moonshine.AutLeechSpan)
+    Mathlib.Algebra.Lie.CartanCriterion Mathlib.Algebra.Lie.Weights.Linear VOA.Classification.COne.LatticeReconstruction VOA.Moonshine.AutLeechSpan
+    Mathlib.RingTheory.MvPolynomial.Homogeneous Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+    Mathlib.RingTheory.MvPolynomial.EulerIdentity)
 fi
 lake build "${targets[@]}"
 if [[ $mode == cfsg ]]; then

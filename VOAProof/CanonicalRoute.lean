@@ -4,7 +4,7 @@ import SimpleRoots
 import Endpoint
 import FiniteQuiet
 import Rigidity24
-import ShellIsometry
+import ShellPerfect
 
 /-! The route problem on the full, fixed quotient graph. There is no
 parameter for a family, a step predicate, an endpoint, or a charge map.
