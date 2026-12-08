@@ -1282,6 +1282,12 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["OppositeTensor.Grade.total","OppositeTensor.Grade.eigen","OppositeTensor.Grade.through","OppositeTensor.Grade.square"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.action","OppositeTensor.Grade.cancel_phase"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.descend","OppositeTensor.Grade.translate","OppositeTensor.Grade.shift","OppositeTensor.Grade.assemble"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

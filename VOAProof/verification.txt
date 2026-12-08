@@ -3771,3 +3771,11 @@ Checking GradeProject
 'MonsterRoute.OppositeTensor.Grade.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Grade.through' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Grade.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeAction
+'MonsterRoute.OppositeTensor.Grade.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.cancel_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeSection
+'MonsterRoute.OppositeTensor.Grade.descend' depends on axioms: [propext, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]

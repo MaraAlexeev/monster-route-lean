@@ -589,7 +589,9 @@ if [[ $mode != core ]]; then
     NaturalGrade \
     GradeTensor \
     FusionDetect \
-    GradeProject; do check "$m"; done
+    GradeProject \
+    GradeAction \
+    GradeSection; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
