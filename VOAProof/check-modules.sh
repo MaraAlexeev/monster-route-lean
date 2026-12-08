@@ -86,7 +86,8 @@ if [[ $mode != core ]]; then
     SquareHeads HeadProduct ScaleHead FilteredCircle CuspProduct CircleWindow FullWindow WindowRows SpanProduct LimitProduct TraceRank UniqueTwist HolomorphicZhu OneTurn \
     RowIsolation UniversalRatio DiskSeries InitialRatio WindowEquations FiniteReading EnergyReading EnergyCases \
     ColdLimit ColdRatio ColdReading Propagate UniversalWard CommonDenominator ScalarSolution NumericalExistence \
-    LevelRecurrence CharacterLevels CharacterTest CurrentReading PowerReadings ReturnPeriod PrimeReturns; do check "$m"; done
+    LevelRecurrence CharacterLevels CharacterTest CurrentReading PowerReadings ReturnPeriod PrimeReturns \
+    InsertedWard TwiningRows TwiningTrace SimpleWard HotTrace TurnTemperature; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

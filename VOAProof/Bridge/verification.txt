@@ -1760,6 +1760,43 @@ MonsterRoute.Canonical.prime_power_return {Y : Obj} {N : ℕ} {a : Aut VnatVOA} 
 'MonsterRoute.Canonical.full_of_currents' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.full_of_currents {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (l : FrameIdentifications) (m : CurrentCases) : Goal G
+Checking InsertedWard
+'MonsterRoute.Heat.Twining.repeats_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.coeff_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.inserted_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.ward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwiningRows
+'MonsterRoute.Heat.Twining.aut_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.wind_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.starts_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.span_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwiningTrace
+'MonsterRoute.Heat.Twining.formal_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.weighted_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.moon_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleWard
+'MonsterRoute.Heat.simple_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.simple_ward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.eval_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.both_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HotTrace
+'MonsterRoute.Heat.derivative_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.energy_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.hot_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.hot_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TurnTemperature
+'MonsterRoute.Heat.Twining.slope_of_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Heat.Twining.slope_of_rotation {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
+  {g : Aut V} {N : ℕ} (s : Sample g N) (pos : 0 < N) (per : g ^ N = 1) (sr : StronglyRational V) (hol : Holomorphic V)
+  (charge : V.centralCharge = 24) (turn : rotates g pos) :
+  ∃ x,
+    (∀ (i : ℕ), 0 < x i) ∧
+      Tendsto x atTop (𝓝 0) ∧
+        (∀ (i : ℕ), analyticValue (characterDisk sr g ⋯) (nome 1 (x i)) ≠ 0) ∧
+          Tendsto (fun i => scale (x i) ^ 2 * (logSlope (characterDisk sr g ⋯) (x i) - 1)) atTop (𝓝 (s.w - 1))
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

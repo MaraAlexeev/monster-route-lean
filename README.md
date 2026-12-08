@@ -45,6 +45,8 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 
 **How can one turn determine so much?** [What survives at high temperature](Traces.md) starts with a way of adding up round trips. Taking a limit makes the equations forget which symmetry we used. That lets us prove uniqueness for each one.
 
+**Can counting the old pieces tell us where the new ones begin?** [Reading a symmetry at two temperatures](Temperature.md) explains how equations for a family of traces pick out the rate of change of the McKay–Thompson series. Lean proves the link to the first twisted energy conditional on a precise change of periods.
+
 **Can we tell when the continuous motions will come back?** [A finite collection of equations](Traces.md#can-we-hear-the-whole-sequence) tells us which energy levels are occupied in a new sector. When we start at Moonshine and find a state at level one in a generator sector, we return to Leech. For turns whose order is a power of a prime, this test detects every return. We still need to work out the answers for individual symmetries.
 
 ## The mathematical question
@@ -126,6 +128,9 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `energy_iff` in [EnergyReading](VOAProof/EnergyReading.lean) | A finite test using the original algebra and symmetry characterizes the lowest energy | A lowest irreducible twist exists at the specified period |
 | `cold_solutions` and `cold_energy` in [NumericalExistence](VOAProof/NumericalExistence.lean) and [ColdReading](VOAProof/ColdReading.lean) | At sufficiently low temperature the numerical equations have a unique solution normalized at the vacuum. Its energy reading tends to the lowest weight | A lowest irreducible twist exists at the specified period |
 | `level_iff` in [CharacterTest](VOAProof/CharacterTest.lean) | Finite equations determine each level dimension relative to the lowest one | A lowest irreducible twist exists at the specified period |
+| `moon_trace` in [TwiningTrace](VOAProof/TwiningTrace.lean) | Inserting a Moonshine symmetry in the vacuum trace gives exactly LeanVOA’s shifted McKay–Thompson series | None |
+| `hot_trace` in [HotTrace](VOAProof/HotTrace.lean) | Along a sequence of high temperatures, finite equations force the logarithmic derivative of the actual character | Strong rationality, holomorphicity and finite order |
+| `slope_of_rotation` in [TurnTemperature](VOAProof/TurnTemperature.lean) | At central charge 24 the transformed logarithmic derivative reads the lowest twisted energy along a sequence | The change of periods `rotates` for the given source and symmetry, plus the stated theory and twist hypotheses |
 | `prime_power_return` in [PrimeReturns](VOAProof/PrimeReturns.lean) | A prime-power move out of Moonshine returns to Leech exactly when a generator twist has a state at energy one | No assumption beyond the move and membership rules |
 | `unit_destination` in [EnergyCases](VOAProof/EnergyCases.lean) | Every move from Moonshine passing the energy-one test lands at Leech | The test must be established for the given symmetry |
 | `full_of_one` in [OneTurn](VOAProof/OneTurn.lean) | One reference per realized Moonshine symmetry outside the sign class suffices | Group comparison, Leech frame identifications and the reference constructions |
@@ -604,7 +609,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 447 local modules with Lean 4.35.0-rc3. It printed 784 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 453 local modules with Lean 4.35.0-rc3. It printed 807 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
