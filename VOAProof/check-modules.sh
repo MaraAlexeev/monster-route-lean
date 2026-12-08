@@ -394,7 +394,8 @@ if [[ $mode != core ]]; then
     OutCell \
     OriginalOrder \
     LateOrder \
-    LateLinear; do check "$m"; done
+    LateLinear \
+    OriginalArrow; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

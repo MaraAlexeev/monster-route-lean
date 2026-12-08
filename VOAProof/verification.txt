@@ -3102,3 +3102,5 @@ Checking LateOrder
 'MonsterRoute.Fractional.Residue.Late.add' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking LateLinear
 'MonsterRoute.Fractional.Residue.Late.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OriginalArrow
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.original_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
