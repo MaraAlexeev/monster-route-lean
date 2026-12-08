@@ -189,7 +189,10 @@ if [[ $mode != core ]]; then
     MirrorSquare \
     VacuumArrow \
     TwoArrows \
-    StaticCircles; do check "$m"; done
+    StaticCircles \
+    CommonForm \
+    LastExpansion \
+    FiniteReturnTest; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
