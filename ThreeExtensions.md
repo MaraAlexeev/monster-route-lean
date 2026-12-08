@@ -1,6 +1,6 @@
 # Inversion from three holomorphic extensions
 
-*Private alternative for formalization. This argument needs independent review.*
+*Private alternative for formalization. The main paper uses EMS directly. The first version passed an independent internal review. The last calculation has since been shortened.*
 
 The main [paper](PaperProof.md) uses the published split $S$ matrix. This note derives that matrix at prime order from less modular theory. It trades the Verlinde formula and categorical normalization for three applications of the **same isotropic extension theorem** already needed for subdivision and reflection. This is potentially useful in Lean because the holomorphic one-point transformation is available. It leaves the construction of the extensions open in Lean.
 
@@ -24,7 +24,7 @@ where orthogonality here uses the dot product. This subgroup is isotropic and ha
 
 The trace on the extension of a pure tensor insertion is the sum of the products of the corresponding traces. For ordinary homogeneous insertions only terms preserving each separate grade can contribute to a trace, so each factor must act by its zero mode. Extend by linearity. The square grading adds on pure tensors since the inclusions are conformal.
 
-For square-homogeneous $v$ of weight $k$ put $G(v,\tau)=\tau^{-k}F(v,-1/\tau)$. Zhu's theorem ([EMS, Theorem 2.1](https://arxiv.org/pdf/1507.08142#page=4)) on each **holomorphic extension** has scalar 1 for inversion. Evaluate the vacuum trace at $i$, which is fixed and gives a strictly positive character. Thus the trace sum above is unchanged on replacing every $F$ by $G$.
+For square-homogeneous $v$ of weight $k$ put $G(v,\tau)=\tau^{-k}F(v,-1/\tau)$. On each **holomorphic extension**, inversion acts on the whole one-point functional by a single scalar, common to every insertion. Apply [Dong–Li–Mason, Theorems 5.4 and 10.1](https://arxiv.org/pdf/q-alg/9703016#page=43) with both automorphisms trivial. The extension is rational and $C_2$-cofinite and has just one simple module. Evaluate the vacuum trace at $i$, which is fixed and gives a strictly positive character. This forces the scalar to be one. Thus the trace sum above is unchanged on replacing every $F$ by $G$.
 
 Explicitly the trace sum is
 $$
@@ -39,15 +39,15 @@ $$
 
 ## Why the transformation is linear on the labels
 
-Near the cusp the $F(v,\tau)$ span $\mathbb C^D$ as square-homogeneous $v$ varies. Indeed the simple tops are inequivalent simple modules for the semisimple Zhu algebra. Lift their central idempotents to $U$. Divide each row of the trace matrix by its leading power of $q$. Its limit at $i\infty$ on these lifts is diagonal with nonzero dimensions. Decompose the lifts into finitely many square weights and use the invertible finite Fourier transform. This argument needs insertions because ordinary characters can coincide.
+Near the cusp the $F(v,\tau)$ span $\mathbb C^D$ as square-homogeneous $v$ varies. Indeed the simple tops are inequivalent simple modules for the semisimple Zhu algebra by [Dong–Li–Mason, Theorems 7.2 and 8.1](https://arxiv.org/pdf/q-alg/9509005#page=23) with trivial twist. Lift their central idempotents to $U$. Divide each row of the trace matrix by its leading power of $q$. Its limit at $i\infty$ on these lifts is diagonal with nonzero dimensions. Decompose the lifts into finitely many square weights and use the invertible finite Fourier transform. This argument needs insertions because ordinary characters can coincide.
 
-The first invariant form gives a unique isometry taking each $F(v,\tau)$ to $G(v,\tau)$. To see this, use a basis of test columns. The images have the same nonsingular Gram matrix and the pairings determine the image of every other column. The second form then implies that this isometry preserves pointwise multiplication. It permutes the primitive idempotents. The third form, tested on those idempotents, says that the permutation preserves addition. At prime order it is linear on $D$.
+The first, complex bilinear, invariant form gives a unique isometry taking each $F(v,\tau)$ to $G(v,\tau)$. To see this, use a basis of test columns. The images have the same nonsingular Gram matrix and the pairings determine the image of every other column. The second form then implies that this isometry preserves pointwise multiplication. It permutes the primitive idempotents. The third form, tested on those idempotents, says that the permutation preserves addition. At prime order it is linear on $D$.
 
-On a small open disk with one fixed test basis the isometry depends holomorphically on $\tau$, hence is a constant permutation. By the identity theorem there is a single $g\in\mathrm{GL}_2(\mathbb F_p)$ such that $G_x(v,\tau)=F_{xg}(v,\tau)$ everywhere. One-point holomorphy follows from Zhu for $U$. We used no transformation law for its individual modules.
+On a small open disk with one fixed test basis the isometry depends holomorphically on $\tau$, hence is a constant permutation. By the identity theorem there is a single $g\in\mathrm{GL}_2(\mathbb F_p)$ such that $G_x(v,\tau)=F_{xg}(v,\tau)$ everywhere. One-point holomorphy follows from Zhu for $U$ by [EMS, Theorem 2.1](https://arxiv.org/pdf/1507.08142#page=4), using rationality and $C_2$-cofiniteness. We used no transformation law for its individual modules.
 
 ## Which permutation?
 
-The integral weight slash action and spanning give $g^2=(gT)^3$, and $g^2$ commutes with $T$. Write $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$.
+The slash action at the integral weight of each test and spanning give $g^2=(gT)^3$, and $g^2$ commutes with $T$. Write $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$.
 
 If $c=0$, the horizontal labels $(0,j)$ are permuted. In particular $C_{00}=p^{-1}\sum_j F_{0j}$ is invariant under inversion on vacuum insertions. The character $\sum_j C_{0j}=F_{00}$ is invariant too. Thus the sum over $j\ne0$ is invariant. But every exponent in that sum is strictly positive by integrality, positivity and quietness. Its value at $2i$ is strictly smaller than its value at $i/2$. This excludes $c=0$ even at two and three.
 

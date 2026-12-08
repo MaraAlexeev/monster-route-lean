@@ -24,4 +24,6 @@ For a moving point the two progressions begin at $u$ and $p-u$. The constant can
 
 [PrimeCharacterDepth](VOAProof/PrimeCharacterDepth.lean) proves equality of opposite multiplicities by applying inversion twice. [ScalarCharacters](VOAProof/ScalarCharacters.lean) derives holomorphy and horizontal convergence from scalar convergence and obtains translation directly from the weight residues. [ModuleGrades](VOAProof/ModuleGrades.lean) reads the coefficients as dimensions of ordinary weight spaces. A conformal embedding into a quiet endpoint forces the corresponding axis to be quiet.
 
+[QuietPrime](VOAProof/QuietPrime.lean) assembles the analytic argument. Its theorem `quiet_prime` has no auxiliary torsion hypothesis. It takes the character data and modular laws as explicit inputs. The [three-extension argument](ThreeExtensions.md) is a paper route to the missing normalized inversion law.
+
 These are individually checked modules. Their printed axiom lists are in the [verification record](VOAProof/verification.txt). Axioms and theorem hypotheses answer different questions. The check does not by itself construct an orbifold, its modular representation, or its extension fields.
