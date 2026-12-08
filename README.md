@@ -20,6 +20,8 @@ Here is the surprise. Even if you take a long detour and end at some other candi
 
 There is a useful surprise even on the longer routes. A turn of order 30 can split an algebra into 30 parts. One might expect to have to match a multiplication table with hundreds of combinations of parts. Lean proves that it suffices to match the fixed part and see how it acts on **one** well-chosen part. The rest of the multiplication is then forced up to a change of coordinates.
 
+**Where could a different answer first appear?** After that last Leech stage, look for the first destination different from Moonshine. The step just before it must start at Leech or Moonshine. Lean proves that even if we allow every possible turn at either starting point, there are only finitely many destinations without currents, up to renaming. We know one member of this finite set. We still need to show it is the only one.
+
 <details>
 <summary>Why is counting the pieces at the destination insufficient?</summary>
 
@@ -91,6 +93,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `finite_reduction`, `finite_orders` in [FiniteSources](VOAProof/FiniteSources.lean) | Finitely many source symmetries suffice for local recognition. Their possible orders form a finite set | None |
 | `FixedCopy.compare` in [OneIntertwiner](VOAProof/OneIntertwiner.lean) | A fixed algebra and one primitive sector determine a simple self-dual cyclic extension under the stated hypotheses | None beyond the comparison data |
 | `generator_reduction` in [GeneratorTest](VOAProof/GeneratorTest.lean) | Local recognition is equivalent to placing the integral part of each realized generator twist in Moonshine | None |
+| `finite_candidates`, `candidates_eq` in [FiniteTargets](VOAProof/FiniteTargets.lean) | The set of current-free successors of Leech and Moonshine is finite. Local recognition holds exactly when this set is a singleton | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
 | `optimal_pair`, `sharp_route` in [OptimalRoute](VOAProof/OptimalRoute.lean) | Every two-step solution passes through Leech. The pair (30, 2) is least among **all** successful two-step order pairs | None |
 | `inversion_unique` in [InversionUnique](VOAProof/InversionUnique.lean) | Every eligible irreducible inversion twist is isomorphic to the explicit one, including all fractional fields | None |
@@ -395,7 +398,19 @@ Suppose two strongly rational theories contain the same fixed algebra $U$ for sy
 * For a given first twisted module, all qualifying targets are isomorphic, including at composite order.
 * For each of the finitely many source symmetries, it suffices to place every realized current-free first sector in Moonshine. This means identifying a fixed algebra there and giving a nonzero map of its modules into a primitive phase. The criterion is also necessary.
 
-Finiteness here concerns the source symmetries. We have yet to classify the possible first twists and establish those placements.
+## How many destinations can one turn have?
+
+Fix the starting theory $V$ and the turn $g$. The bound is surprisingly independent of the order of the turn. The number of inequivalent destinations is at most
+
+$$\dim_{\mathbb C} V/C_2(V), \qquad C_2(V)=\operatorname{span}\{a_{-2}b\}.$$
+
+Here is the idea of the proof. Take any finite list of distinct irreducible twists for the same turn. In each choose a lowest-energy vector and a linear functional reading off one coordinate on that level. Apply the same mode to all the vectors, then record the readings.
+
+1. **The readings distinguish every entry.** By [twisted Jacobi](VOAProof/FractionalIterate.lean), the span of simultaneous single-mode outputs is stable under further modes. If one coordinate could never be isolated, a minimal dependence would give an intertwiner between two different irreducibles. Thus [every tuple of readings is possible](VOAProof/TwistSeparation.lean) by linear combinations. Only energy-preserving modes contribute.
+2. **A finite supply of states suffices.** In [a second use of Jacobi](VOAProof/TwistDescent.lean), choose indices so both ordered products vanish on the lowest level. This expresses the readings of $a_{-2}b$ in terms of readings of lower weight, with the same coefficients in every twist. Lift a homogeneous basis of the quotient and induct on weight. Its lifts already supply all the readings. This step matters because the original readings need not vanish on $C_2(V)$.
+3. **Count.** The number of independent coordinates is [at most the dimension of the quotient](VOAProof/TwistBound.lean). Each realized first twist gives at most one destination by cyclic rigidity. Finally there are only finitely many relevant turns up to conjugacy at Leech and Moonshine together.
+
+[The resulting finite set](VOAProof/FiniteTargets.lean) contains Moonshine. Its finiteness proof produces neither a list of representatives nor the isomorphisms needed to show that it has size one.
 
 ## What still needs proof
 
@@ -406,7 +421,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 246 local modules with Lean 4.35.0-rc3. It printed 489 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 254 local modules with Lean 4.35.0-rc3. It printed 503 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

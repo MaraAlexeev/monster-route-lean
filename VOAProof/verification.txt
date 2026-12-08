@@ -1097,3 +1097,31 @@ MonsterRoute.Canonical.generator_reduction : FurtherNeighbors ↔ ∀ (i : Sourc
 'MonsterRoute.Canonical.full_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.full_of_generators {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (h : ∀ (i : SourceCases), generatorTest i) : Goal G
+Checking FractionalDegree
+'MonsterRoute.Fractional.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FractionalIterate
+'MonsterRoute.Fractional.finite_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistTuple
+'MonsterRoute.Fractional.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistSeparation
+'MonsterRoute.Fractional.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BottomReadings
+'MonsterRoute.Fractional.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistDescent
+'MonsterRoute.Fractional.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistBound
+'MonsterRoute.Fractional.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Fractional.bound {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A} {g : Aut V} {N : ℕ}
+  {I : Type} [Fintype I] (D : I → Sample g N) (cof : C2Cofinite V) (pos : 0 < N) (per : g ^ N = 1)
+  (distinct : ∀ (i j : I), Same (D i) (D j) → i = j) : Fintype.card I ≤ finrank ℂ (A ⧸ O₂ V)
+'MonsterRoute.Fractional.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteTargets
+'MonsterRoute.Fractional.same_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.finite_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.finite_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.finite_candidates : candidates.Finite
+'MonsterRoute.Canonical.candidates_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_singleton {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (h : candidates = {moonPoint}) : Goal G

@@ -56,7 +56,8 @@ if [[ $mode != core ]]; then
     TwistDegree TwistWeights TwistRelation GroundWords GroundCosets GroundRead GroundTransfer TwistIterate JointSpan JointSimple GroundLift InversionUnique \
     LeechAction LeechPeriod LeechLifts MoveCoordinates FiniteSources \
     JointProducts ProductSpaces PhaseSpan PhasePairs ReturnLine CyclicGraph PairedRigidity \
-    PrimitiveMatch CyclicRigidity OneIntertwiner FirstSector GeneratorTest; do check "$m"; done
+    PrimitiveMatch CyclicRigidity OneIntertwiner FirstSector GeneratorTest \
+    FractionalDegree FractionalIterate TwistTuple TwistSeparation BottomReadings TwistDescent TwistBound FiniteTargets; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
