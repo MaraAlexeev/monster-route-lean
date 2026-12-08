@@ -403,7 +403,8 @@ if [[ $mode != core ]]; then
     DistinctCriterion \
     SignReturn \
     DistinctRoute \
-    SignClass; do check "$m"; done
+    SignClass \
+    RecognizeSign; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

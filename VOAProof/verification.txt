@@ -985,6 +985,7 @@ Checking PullTwist
 Checking MoonDouble
 'MonsterRoute.DoubleCover.MoonData.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking InversionRecognition
+'MonsterRoute.DoubleCover.extension_data' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.DoubleCover.inversion_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.DoubleCover.shortest_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.DoubleCover.shortest_endpoint (unique : InversionUnique) {a : ℕ} {x y : Point} (s : Edge (startAt 3) a x)
@@ -3133,3 +3134,6 @@ Checking DistinctRoute
 Checking SignClass
 'MonsterRoute.Canonical.sign_class_return' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.sign_class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RecognizeSign
+'MonsterRoute.Canonical.leech_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.nonfricke_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

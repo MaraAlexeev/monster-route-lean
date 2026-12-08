@@ -32,7 +32,7 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Why the touching balls matter again.** Could the new energies start below level one and jump right over it? The [angles between touching directions](Energy/README.md) rule that out. They tell us something more. Measure time in the smallest ticks of the combined clock. On any Leech turn that removes the currents, one of the 24 hands moves exactly one tick at a time. The new energies start between one and five ticks above level one, and **every tick from then on is occupied**. In particular there is always something to compare at level two.
 
-**A way back.** Moonshine remembers which pieces were added in the last step of its construction. It has a symmetry that changes the signs of just those pieces. Lean now constructs a move using that symmetry. It brings back the continuous motions and takes you to Leech. A small cubic equation helps show that every move using that symmetry lands there.
+**A way back.** Moonshine remembers which pieces were added in the last step of its construction. It has a symmetry that changes the signs of just those pieces. Lean now constructs a move using that symmetry. It brings back the continuous motions and takes you to Leech. A small cubic equation helps show that every move using that symmetry lands there. We can also recognize the symmetry from the journey. Every symmetry of order two that takes Moonshine to Leech is the same sign change in different coordinates.
 
 **How much do we have to check?** Each theory has infinitely many layers. Yet there is a single finite stopping point that works for every candidate. Match the pieces in the first few layers and check certain entries of their multiplication tables. If they agree far enough, the laws of multiplication force the match to extend forever. We have proved the stopping point exists. We still have to find the matches.
 
@@ -617,6 +617,8 @@ The [rational Griess calculation](VOAProof/SpinTrace.lean) gives traces $98304$ 
 
 [Lean proves this for the entire conjugacy class](VOAProof/SignRoute.lean). We also have [an actual move for every member of the class](VOAProof/SignClass.lean). The construction works because [every order-two move has a reverse](ChargedSectors.md#why-every-order-two-move-has-a-reverse).
 
+[The converse](VOAProof/RecognizeSign.lean) holds for involutions. Reverse a move from Moonshine to Leech. Its Leech symmetry must act by inversion on the currents. Align it with lattice inversion and identify the extension using uniqueness of the twisted module. The identification carries the common fixed space onto the usual even part of Moonshine. An involution here is determined by its fixed space, so this very identification conjugates the original involution to the sign change. In particular, among Moonshine involutions admitting a move, the non-Fricke ones form exactly the sign class. This uses no classification of Monster involutions.
+
 ## How a finite list of numbers identifies a twisted module
 
 There is another way to compare models, particularly useful when the source is Moonshine. Look only at the very lowest space of a twisted module. Each fixed homogeneous state of weight $d$ acts there by its mode $d-1$. Record the trace divided by the dimension of the lowest space.
@@ -655,7 +657,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [combined verification record](VOAProof/verification.txt) covers 866 local modules with Lean 4.35.0-rc3. It printed 1576 axiom lists. The record includes incremental checks. Several earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [combined verification record](VOAProof/verification.txt) covers 867 local modules with Lean 4.35.0-rc3. It printed 1579 axiom lists. The record includes incremental checks. Several earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
