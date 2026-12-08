@@ -155,7 +155,10 @@ if [[ $mode != core ]]; then
     NeutralWindow \
     MixedWindow \
     SilentPairs \
-    SkewPair; do check "$m"; done
+    SkewPair \
+    ShortPhases \
+    FirstSwap \
+    RemoveDual; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
