@@ -158,7 +158,21 @@ if [[ $mode != core ]]; then
     SkewPair \
     ShortPhases \
     FirstSwap \
-    RemoveDual; do check "$m"; done
+    RemoveDual \
+    SeedClosure \
+    SeedFields \
+    SeedVOA \
+    SeedCycle \
+    SeedLine \
+    OneCurrent \
+    CurrentField \
+    SeedSimple \
+    SeedOperator \
+    SeedBridge \
+    SeedCompare \
+    OperatorRoute \
+    SeedDual \
+    MirrorField; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

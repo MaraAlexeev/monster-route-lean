@@ -2465,3 +2465,41 @@ Checking RemoveDual
 'MonsterRoute.PowerSectors.Desc.remove_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.toDual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.removeDual_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedClosure
+'MonsterRoute.Seeds.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedFields
+'MonsterRoute.Seeds.System.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.System.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedVOA
+'MonsterRoute.Seeds.System.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedCycle
+'MonsterRoute.Seeds.Cycle.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedLine
+'MonsterRoute.Seeds.Cycle.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OneCurrent
+'MonsterRoute.Seeds.Current.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurrentField
+'MonsterRoute.Seeds.Stress.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Stress.trunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedSimple
+'MonsterRoute.Seeds.Cycle.isSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedOperator
+'MonsterRoute.Seeds.Adjacent.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Adjacent.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Adjacent.new_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedBridge
+'MonsterRoute.Canonical.Quartic.Placement.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.Placement.neutral_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedCompare
+'MonsterRoute.Canonical.Quartic.Placement.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.Placement.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.Placement.back_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OperatorRoute
+'MonsterRoute.Canonical.Quartic.odd_from_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_from_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedDual
+'MonsterRoute.Seeds.Pairing.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MirrorField
+'MonsterRoute.Seeds.Pairing.Part.primary_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Pairing.Part.cross' depends on axioms: [propext, Classical.choice, Quot.sound]

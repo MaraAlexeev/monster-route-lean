@@ -455,6 +455,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.Desc.remove_pair","PowerSectors.Desc.toDual","PowerSectors.Desc.removeDual_ne"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ['Seeds.stable', 'Seeds.System.bijective', 'Seeds.System.singular', 'Seeds.System.build', 'Seeds.Cycle.system', 'Seeds.Cycle.line', 'Seeds.Current.commute', 'Seeds.Stress.recover', 'Seeds.Stress.trunc', 'Seeds.Cycle.isSimple', 'Seeds.Adjacent.simple', 'Seeds.Adjacent.first', 'Seeds.Adjacent.new_field', 'Canonical.Quartic.Placement.self', 'Canonical.Quartic.Placement.neutral_test', 'Canonical.Quartic.Placement.prepare', 'Canonical.Quartic.Placement.compare', 'Canonical.Quartic.Placement.back_of_passage', 'Canonical.Quartic.place', 'Canonical.Quartic.odd_from_operator', 'Canonical.Quartic.three_from_operator', 'Seeds.Pairing.adj', 'Seeds.Pairing.Part.primary_full', 'Seeds.Pairing.Part.cross']:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

@@ -14,6 +14,7 @@ targets=(VOA.Core.SimpleImage VOA.Core.DeformationLiftedModes VOA.Core.Screening
 if [[ $mode != core ]]; then
   targets+=(VOA.Modules.LogTensorSkewEquiv VOA.Modules.LogTensorOrdinary
     VOA.Modules.LogTensorPrecompose VOA.Modules.LogTensorPostcompose VOA.Modules.LogTensorIntertwining VOA.Modules.SelfDualContragredient
+    VOA.Core.LocalSystemBare VOA.Core.SuperNthProduct VOA.Core.ReconstructionExistence VOA.Core.QuotientVOA
     VOA.Core.FieldCombinatorics VOA.LatticesAndCodes.Codes.GolayEnumerator VOA.Classification.COne.LatticeSimple VOA.Moonshine.AutFaithfulVnat VOA.Moonshine.MoonshineLRFiniteAut
     VOA.Modules.RationalityLattice VOA.Classification.COne.LatticeRational2
     VOA.Modules.StronglyRational VOA.Modules.Rationality VOA.Classification.COne.LatticeC2
