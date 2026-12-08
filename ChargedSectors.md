@@ -487,3 +487,13 @@ Averaging gives this identity on the shared column. Consider all $y$ for which i
 Finally, [GridPoles](VOAProof/GridPoles.lean) proves that for every realized Fricke move from Moonshine one can keep **that very operator** and get both singular terms. We rescale only the partner of the chosen ground vector. The identities with all the previously prescribed returns stay intact.
 
 This constructs the products of opposite rows over the common fixed algebra. Products of general nonopposite rows and their simultaneous exchange laws are still needed.
+
+## The charge shift keeps every coefficient
+
+For charges $(p,q)$ and $(u,v)$, put $m=4n-1$. Their inner product is
+
+$$\delta=\frac{pu}{2n}+\frac{qv}{2nm}.$$
+
+[ChargedSupport](VOAProof/ChargedSupport.lean) shows that on inverse rows with allowed labels, every nonzero coefficient has index $\delta+k$ for an integer $k$. The reason is weight conservation. Both inputs have integral total energy. The sum label lies in row zero, where the charge contribution alone is integral. The ordinary output has integral weight. Subtracting the three energy equations leaves exactly the displayed shift. Decomposition into weights extends the argument to every vector in the indicated phases.
+
+Thus after shifting, no nonzero coefficient is discarded by restricting to integer modes. For two nonzero inputs there is a last nonzero mode by truncation. Its value survives dressing by the whole creation series, since every correction uses a higher mode. [ChargedLead](VOAProof/ChargedLead.lean) proves this for arbitrary injective placement of the output. Here the oscillators of the inputs start in their ground states. The two row vectors themselves can be arbitrary descendants.

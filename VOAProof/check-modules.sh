@@ -480,7 +480,9 @@ if [[ $mode != core ]]; then
     ProductPhase \
     MatchReturns \
     GridOpposites \
-    GridPoles; do check "$m"; done
+    GridPoles \
+    ChargedSupport \
+    ChargedLead; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

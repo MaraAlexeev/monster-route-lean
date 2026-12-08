@@ -3356,3 +3356,8 @@ Checking GridOpposites
 Checking GridPoles
 'MonsterRoute.Opposite.compatible_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Opposite.realized_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargedSupport
+'MonsterRoute.Opposite.dot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.charged_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargedLead
+'MonsterRoute.Opposite.charged_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
