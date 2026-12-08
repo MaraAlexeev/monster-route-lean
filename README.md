@@ -2,6 +2,10 @@
 
 *In memory of John Horton Conway.*
 
+**[Read the illustrated paper (PDF)](Illustrated/The-Route-to-the-Monster.pdf)** · [Interactive edition (HTML)](Illustrated/The-Route-to-the-Monster.html)
+
+The PDF opens in GitHub. For the interactive figures, select **Download raw file** on the HTML page and open the downloaded file in a browser. It works offline.
+
 **Private research draft.** The [paper proof](PaperProof.md) treats the minimum and detours separately. It uses published theorems. The [new residue proof in Lean](VOAProof/PrimeResidueIdentity.lean) checks the modular calculation under explicit hypotheses. The full detour theorem remains conditional in Lean.
 
 [The question](#the-mathematical-question) · [What still needs proof](#what-still-needs-proof) · [Verification](#reproduce)
