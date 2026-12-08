@@ -254,7 +254,12 @@ if [[ $mode != core ]]; then
     ChargeForced \
     ColumnUnique \
     ResolveColumn \
-    FirstJacobi; do check "$m"; done
+    FirstJacobi \
+    FaithfulVector \
+    VacuumReturn \
+    VacuumPhase \
+    ForwardExpand \
+    LiftReturn; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

@@ -2712,3 +2712,14 @@ Checking ResolveColumn
 Checking FirstJacobi
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.first_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.firstModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FaithfulVector
+'MonsterRoute.PowerSectors.Desc.faithful_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VacuumReturn
+'MonsterRoute.PowerSectors.Desc.vacuum_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VacuumPhase
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.output_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.output_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ForwardExpand
+'MonsterRoute.PowerSectors.Desc.forward_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftReturn
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.lift_return' depends on axioms: [propext, Classical.choice, Quot.sound]
