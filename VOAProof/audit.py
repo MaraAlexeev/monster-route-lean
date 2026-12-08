@@ -222,7 +222,10 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "simple_poles", "real_cusp", "half_phase", "standard_phase", "inverse_rate",
                  "four_dvd", "twice_odd_denominator", "even_poles", "constant_at_level", "half_normal",
                  "half_at_pole", "pair_pole", "odd_function", "orbit_standard", "transport",
-                 "separated", "no_even_support", "unshifted"):
+                 "separated", "no_even_support", "unshifted", "first_obstruction", "Realized.sum",
+                 "zero_leading", "delta_jet", "local_size", "same_denominator", "marked_order",
+                 "split_column", "scaled_delta", "build_product", "marked_gap", "unit_exists",
+                 "signed_value", "toggle", "marks_mul", "marked_zero", "outside", "no_zero"):
         if "MonsterRoute.Modular." + name not in names:
             raise SystemExit(f"Missing modular function report for {name}")
     for name in ("one_twist", "one_turn",
@@ -233,7 +236,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "primitive_lattice_eigenvalue", "returns_iff", "quiet_iff_no_reading",
                  "reference_iff_reflection", "full_of_reflections",
                  "quiet_weight", "full_of_cusps", "inserted_function", "weight_from_cusp",
-                 "weight_from_interior_zero", "full_of_nonvanishing", "full_of_one", "unit_destination", "sign_test", "full_of_energy",
+                 "weight_from_interior_zero", "fricke_weight", "full_of_products", "full_of_nonvanishing", "full_of_one", "unit_destination", "sign_test", "full_of_energy",
                  "current_survives", "power_necessary", "generator_sufficient", "prime_readings",
                  "return_period", "prime_power_return", "full_of_currents"):
         if "MonsterRoute.Canonical." + name not in names:

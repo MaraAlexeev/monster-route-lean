@@ -1,18 +1,18 @@
 # Can the Moonshine function vanish at zero?
 
-**Research note for checking.** The argument below proposes a way to remove the cusp hypothesis in [the weight theorem](VOAProof/MoonCusp.lean). Parts of it still need independent checking and formalization. The [Lean audit](VOAProof/verification.txt) remains the record of what the kernel has checked. Even a proof of this entire note would leave the comparisons of products between sectors.
+**Proved in Lean.** [NoZero](VOAProof/NoZero.lean) proves that the ordinary Moonshine function cannot tend to zero at cusp zero for any symmetry admitting a move in this project. For a move with no current in the first twist, the lowest weight is therefore exactly $1-1/N$. The proof uses the ordinary Moonshine theorems of LeanVOA. It needs no list of conjugacy classes. The [verification record](VOAProof/verification.txt) includes the dependencies of the final theorems.
 
-**What Lean checks here.** [CommonGrid](VOAProof/CommonGrid.lean) proves the comparison after changing denominators, the period in the bounded case, and the bound for a pole expansion. [LevelMoon](VOAProof/LevelMoon.lean) proves the level reduction under the hypothesized zero. [CuspRates](VOAProof/CuspRates.lean) measures growth after changing coordinates. [ReplicationBound](VOAProof/ReplicationBound.lean) and [SimplePoles](VOAProof/SimplePoles.lean) prove (2) for every power and classify the possible poles if the zero exists. This covers the conclusions of sections 1 and 2. In section 3, [HalfPhase](VOAProof/HalfPhase.lean) proves the half-integrality of the shift and the restriction $4\mid s$. [EvenPoles](VOAProof/EvenPoles.lean) then forces every pole to have even denominator if such a shift occurs. [OddFunction](VOAProof/OddFunction.lean) and [NoHalf](VOAProof/NoHalf.lean) now exclude it. The remaining work in this note is the modular unit comparison in section 4. [SignGap](VOAProof/SignGap.lean) proves the final strict inequality for sign characters in general. Connecting these facts is part of the problem.
+This settles the weight question in the [route problem](README.md). The comparisons of products between sectors and the identification of the group are separate questions.
 
 ## The idea in ordinary language
 
 A symmetry gives a way of counting the states in Moonshine. States can cancel in this count. The resulting function is extraordinarily rigid. Once we know where it becomes infinite and where it becomes zero, we can sometimes reconstruct it up to a constant.
 
-Suppose the count tends to zero at a particular boundary point. We try to reconstruct the whole function on that assumption. In the reconstruction there is a term that cannot cancel. In Moonshine the very same term counts states in an empty room. That is the proposed contradiction.
+Suppose the count tends to zero at a particular boundary point. We reconstruct the whole function on that assumption. In the reconstruction there is a term that cannot cancel. In Moonshine the very same term counts states in an empty room. Those two counts are incompatible.
 
 The hard part is finding the places where the function can become infinite. We use the fact that counting with a symmetry and counting with its powers are related by polynomial identities. A large pole in the wrong place would force another one in a simpler place.
 
-## Claim and inputs
+## The theorem and its inputs
 
 Let $g$ have order $N>1$ and admit a move under the [cyclic rule](VOAProof/Orbifolds.lean) from the concrete Moonshine algebra. Write $T=T_g$ for its ordinary McKay–Thompson function, normalized by
 
@@ -194,6 +194,17 @@ $$
 
 Summing $b$ over $E$ keeps only the characters trivial on $E$. Subtracting the sum over the translate by $N$ multiplies each surviving coefficient by $1-\chi(N)$. These multipliers are nonnegative and at least one is positive, since $N\notin E$. Hence $B>0$, the desired contradiction.
 
-## Checks still required
+## How to check the argument in Lean
 
-The argument uses standard modular curve facts, including compactification, cusp coordinates and the divisor of a modular function. The modular ingredients can be compared with the [LeanVOA Moonshine files](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/VOA/Moonshine) and the [mathlib modular forms library](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html). The combination here is a proposed argument. The remaining group and modular unit arguments of section 4 must be accounted for in Lean before dropping the hypothesis of the formal theorem.
+There is a useful shortcut in the last step. We can dispense with counting zeros on the compact curve. Put $U=\prod_{e\in E}(D_e/D_{N/e})$. Consider $T^K/U$. Inside the upper half-plane the denominator never vanishes. At a pole of $T$ the leading rates cancel. At every cusp where $U$ vanishes we know that $T$ vanishes, so its order is at least one in the local coordinate. That is already enough to bound the quotient there. At every other cusp both the numerator and the reciprocal of the denominator stay bounded. The weight-zero theorem makes the quotient constant, and the leading coefficient gives one. This argument needs neither a list of all zeros of $T$ nor a proof of their multiplicities in advance.
+
+| Part | What the files establish |
+|---|---|
+| Comparing two grids | [CommonGrid](VOAProof/CommonGrid.lean) compares the series and proves the period in the bounded case. [LevelMoon](VOAProof/LevelMoon.lean) proves the level reduction. |
+| Controlling growth | [CuspRates](VOAProof/CuspRates.lean), [ReplicationBound](VOAProof/ReplicationBound.lean) and [SimplePoles](VOAProof/SimplePoles.lean) prove (2) and the restriction to simple poles at exact divisors. |
+| Removing the shift | [HalfPhase](VOAProof/HalfPhase.lean), [EvenPoles](VOAProof/EvenPoles.lean), [OddFunction](VOAProof/OddFunction.lean) and [NoHalf](VOAProof/NoHalf.lean) prove the successive restrictions in section 3. |
+| Constructing the comparison function | [FirstTerm](VOAProof/FirstTerm.lean) gives the weight-zero argument and reads the linear coefficient of the discriminant. [DeltaOrder](VOAProof/DeltaOrder.lean) computes the order at every cusp after dilation. |
+| Separating the cusp denominators | [PrimeMarks](VOAProof/PrimeMarks.lean) treats each full prime power as one sign. [UnitOrder](VOAProof/UnitOrder.lean) constructs the product by induction over the primes and applies the strict inequality in [SignGap](VOAProof/SignGap.lean). |
+| Connecting the geometry to the product | [PoleGroup](VOAProof/PoleGroup.lean) proves closure of the pole labels and finds the necessary zeros. [NoZero](VOAProof/NoZero.lean) puts the estimates together and gives the lowest weight. |
+
+For the analytic background see the [LeanVOA Moonshine files](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/VOA/Moonshine) and mathlib on [Fourier expansions](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html) and [weight-zero modular forms](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/NormTrace.html).

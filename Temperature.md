@@ -116,8 +116,8 @@ This is what happens when a symmetry of the modular function carries the cusp ze
 
 This proves the [Fricke weight](VOAProof/PoleWeight.lean) $h=1-1/N$. A finite nonzero cusp value instead gives $h=1$ by the same differentiation, so the first twist contains a current and the move returns to Leech.
 
-### What could still go wrong?
+### Why the function cannot tend to zero
 
-LeanVOA proves that each ordinary Moonshine function is a normalized Hauptmodul. This means it gives a one-to-one coordinate on a compactified quotient of the upper half-plane. Our [cusp argument](VOAProof/MoonCusp.lean) uses this result. For a move that removes all currents, the only remaining obstruction to the weight calculation is that $T_g$ might tend to **zero** at the cusp zero. Even a single zero of $T_g$ in the open upper half-plane would exclude that possibility, since two different points of the quotient cannot have the same coordinate.
+LeanVOA proves that each ordinary Moonshine function is a normalized Hauptmodul. This means it gives a one-to-one coordinate on a compactified quotient of the upper half-plane. The [cusp argument](VOAProof/MoonCusp.lean) reduces the problem to excluding a zero limit at cusp zero. [The proof excluding this possibility](ZeroCusp.md) uses replication to locate the poles and the modular discriminant to recover a coefficient that cannot be zero. In Moonshine it counts the trace on the empty space of currents, so it must vanish. This contradiction gives the [weight theorem](VOAProof/NoZero.lean).
 
 The theorem about all destinations still needs the products between sectors and the other comparisons listed in the [proof status](README.md#what-still-needs-proof).

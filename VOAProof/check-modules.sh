@@ -97,7 +97,8 @@ if [[ $mode != core ]]; then
     CommonGrid LevelMoon PoleRates SignGap \
     CuspRates ReplicationBound SimplePoles \
     HalfPhase EvenPoles \
-    OddFunction NoHalf; do check "$m"; done
+    OddFunction NoHalf \
+    FirstTerm PrimeMarks DeltaOrder UnitOrder PoleGroup NoZero; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

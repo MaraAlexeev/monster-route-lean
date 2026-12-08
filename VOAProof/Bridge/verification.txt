@@ -1984,6 +1984,38 @@ Checking NoHalf
 'MonsterRoute.Modular.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Modular.no_even_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Modular.unshifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstTerm
+'MonsterRoute.Modular.first_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.Realized.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.zero_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.delta_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeMarks
+'MonsterRoute.Modular.local_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.same_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.marked_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DeltaOrder
+'MonsterRoute.Modular.split_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.scaled_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UnitOrder
+'MonsterRoute.Modular.build_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.marked_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.unit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.signed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PoleGroup
+'MonsterRoute.Modular.toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.marks_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.marked_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoZero
+'MonsterRoute.Modular.no_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.fricke_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_products {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : FrameIdentifications)
+  (fields :
+    ∀ (g : Aut VnatVOA),
+      2 ≤ orderOf g → ¬IsConj g moonSign → has_move g → ¬reads_current g (orderOf g) → ∃ s, products_available s) :
+  Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧
