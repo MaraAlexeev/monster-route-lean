@@ -39,7 +39,7 @@ include L in
 theorem aligns : ∃ k < N, B.Aligned F (g^k) N := by
   have t : (F.char L.q)⁻¹ ^ N = 1 := by
     rw [inv_pow,← character_smul,L.period,F.first,inv_one]
-  letI : NeZero N := ⟨L.pos.ne'⟩
+  let _ : NeZero N := ⟨L.pos.ne'⟩
   obtain ⟨k,hk,e⟩ := (Fractional.primitive L.pos).eq_pow_of_pow_eq_one t
   refine ⟨k,hk,fun j u h i ne => ?_⟩
   rw [← Fractional.phase_eq,mem] at h

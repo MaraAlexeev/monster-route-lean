@@ -432,7 +432,24 @@ if [[ $mode != core ]]; then
     OppositeJacobi \
     DualShift \
     OppositeField \
-    DualSeparation; do check "$m"; done
+    DualSeparation \
+    VacuumRegular \
+    SingleProducts \
+    FiniteClifford \
+    GradedRestriction \
+    RestrictSimple \
+    IntegralOrbit \
+    LineClifford \
+    SimpleLoops \
+    ComplementaryAxes \
+    SeedOrbit \
+    CentralFields \
+    CentralVacuum \
+    OrdinaryComparison \
+    PullAxis \
+    Exhaustion \
+    TransverseRoute \
+    CyclicQuotient; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

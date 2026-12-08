@@ -3151,14 +3151,6 @@ Checking PlusRead
 Checking PointedOrbit
 'MonsterRoute.OppositeTensor.Phases.pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CyclicInduction
-CyclicInduction.lean:42:2: warning: Try this:
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 'MonsterRoute.OppositeTensor.Phases.Axis.aligns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Phases.Axis.induce' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking LiftVacuum
@@ -3243,3 +3235,53 @@ Checking OppositeField
 'MonsterRoute.Opposite.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking DualSeparation
 'MonsterRoute.Opposite.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VacuumRegular
+'MonsterRoute.Canonical.ZhuTest.vacuum_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SingleProducts
+'MonsterRoute.Products.product_of_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.iterate_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteClifford
+'MonsterRoute.Products.Clifford.Translations.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradedRestriction
+'MonsterRoute.Products.Clifford.Graded.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RestrictSimple
+'MonsterRoute.Products.Clifford.Atom.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntegralOrbit
+'MonsterRoute.Products.Clifford.Graded.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.Clifford.Graded.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LineClifford
+'MonsterRoute.Fractional.Column.Line.graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleLoops
+'MonsterRoute.OppositeTensor.SimpleScalars.Pair.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ComplementaryAxes
+'MonsterRoute.OppositeTensor.Phases.primitive_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.hits_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedOrbit
+'MonsterRoute.Canonical.Quartic.Reading.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.Reading.compare_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CentralFields
+'MonsterRoute.OppositeTensor.Phases.Axis.CentralFields.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CentralVacuum
+'MonsterRoute.OppositeTensor.Phases.Axis.CentralFields.has_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking OrdinaryComparison
+'MonsterRoute.OppositeTensor.OrdinaryComparison.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PullAxis
+'MonsterRoute.OppositeTensor.Phases.pull_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exhaustion
+'MonsterRoute.OppositeTensor.OrdinaryComparison.exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.OrdinaryComparison.integral_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking TransverseRoute
+TransverseRoute.lean:35:5: warning: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MonsterRoute.Canonical.Quartic.odd_from_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_from_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicQuotient
+'MonsterRoute.Fractional.CyclicQuotient.sample' depends on axioms: [propext, Classical.choice, Quot.sound]

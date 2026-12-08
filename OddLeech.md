@@ -165,3 +165,9 @@ For the approach using a forward mixed move, [distinct_middle](VOAProof/Distinct
 [ColumnAxes](VOAProof/ColumnAxes.lean) then identifies the other cells and deduces the moving comparisons. No separate choice of an interior product appears in the hypotheses. Constructing this tensor correspondence and the two presentations remains open.
 
 There is also progress on the route through the plus algebra. [OrdinaryRegular](VOAProof/OrdinaryRegular.lean) gives a test on simple lowest spaces for regularity in the strongly finite setting. [PlusInduction](VOAProof/PlusInduction.lean) gives a recognition argument from induction of an invertible ordinary model, conditional on the tensor data there. These are separate ways to approach the remaining identifications.
+
+## Using transversality
+
+There is a way to eliminate the separate regularity test on the mixed construction. In the ordinary comparison, require the original Leech axis and the proposed joined axis to have only the neutral label in common. [Exhaustion](VOAProof/Exhaustion.lean) uses holomorphicity of Leech to control the resulting ordinary orbits. [TransverseRoute](VOAProof/TransverseRoute.lean) deduces recognition for odd turns.
+
+This argument still needs the ordinary tensor comparison and the axes with their unit and intersection properties, the indicated embeddings and even reading, a weight-one vector and one of the two comparison hypotheses on the plus algebra. The exact inputs are in `TransverseModels` and `odd_from_transverse`.
