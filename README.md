@@ -2,7 +2,7 @@
 
 *In memory of John Horton Conway.*
 
-**Private research draft.** The [paper proof](PaperProof.md) treats the minimum and detours separately. It uses published theorems. The [new residue proof in Lean](VOAProof/PrimeResidueIdentity.lean) checks the modular calculation under explicit hypotheses. The full detour theorem remains conditional in Lean.
+**Private research draft.** The [paper proof](PaperProof.md) treats the minimum and detours separately. It uses published theorems. The [residue proof in Lean](Residues.md) checks the modular calculation under explicit hypotheses. The full detour theorem remains conditional in Lean.
 
 [The question](#the-mathematical-question) · [What still needs proof](#what-still-needs-proof) · [Verification](#reproduce)
 

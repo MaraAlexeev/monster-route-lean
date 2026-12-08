@@ -1,0 +1,27 @@
+# What Lean checks in the prime argument
+
+The [paper proof](PaperProof.md#6-prime-moves-between-quiet-theories) pairs each twisted trace with a value of the Weierstrass function. If we use just one average over all generators, we lose the ability to bound one specified twisted row. Lean keeps one equation for every unit.
+
+## From modular transformations to an equation
+
+[SplitFourier](VOAProof/SplitFourier.lean) converts the split character matrices to permutations of the two trace labels. [TorsionPairing](VOAProof/TorsionPairing.lean) shows that pairing two arrays with these transformation laws gives a holomorphic function of weight two on the upper half-plane.
+
+The key analytic step is particularly short. [UpperPrimitive](VOAProof/UpperPrimitive.lean) pulls a primitive back from the disk. [WeightTwoPeriod](VOAProof/WeightTwoPeriod.lean) proves that the primitive changes by constants under inversion and translation. Inversion fixes $i$, so its constant is zero. The product of inversion and translation has order three, so the translation constant also vanishes. This proves the zero integral even when there is a pole at the cusp.
+
+[HorizontalMeans](VOAProof/HorizontalMeans.lean) reads a coefficient by integrating on $\tau=i+px$ for $0\le x\le1$. Integrating is a continuous linear operation on continuous functions with locally uniform convergence. This lets the proof treat infinite tails directly, without a formal multiplication of two Laurent series.
+
+## Where the auxiliary functions come from
+
+[TorsionLattice](VOAProof/TorsionLattice.lean) identifies the lattice sum with Mathlib’s Weierstrass function. [TorsionSections](VOAProof/TorsionSections.lean) proves both substitutions, keeping track of integer lifts. The zero label gives zero by the convention for division in Lean. This is exactly the omitted term in the paper.
+
+[HorizontalLattice](VOAProof/HorizontalLattice.lean) groups the absolutely summable **differences** along horizontal lines. Splitting the two infinite lattice sums before taking differences could invalidate the calculation. [StripLift](VOAProof/StripLift.lean) evaluates each noncentral line by a geometric series. [LatticeModel](VOAProof/LatticeModel.lean) identifies the result with a holomorphic function on the disk in the variable $t=\exp(2\pi i\tau/p)$.
+
+For a moving point the two progressions begin at $u$ and $p-u$. The constant can be left unevaluated. On the horizontal row the vacuum makes degree $p$ matter. There the coefficient is $s+s^{-1}-2$ with $s=e(rb/p)$. [LambertModel](VOAProof/LambertModel.lean) proves both bounds on the omitted powers, using [LambertLines](VOAProof/LambertLines.lean) and [LambertCut](VOAProof/LambertCut.lean). [DiskTail](VOAProof/DiskTail.lean) turns the holomorphic remainders into convergent series of continuous functions.
+
+## What the equation forces
+
+[PrimeResidueIdentity](VOAProof/PrimeResidueIdentity.lean) combines the period and Fourier arguments. Its inputs are stated separately for the two functions. In particular, there is no assumption about the constant term of their product. [PrimePhasesSum](VOAProof/PrimePhasesSum.lean) cancels the phases and counts the two geometric series separately, including at two. [PrimeRays](VOAProof/PrimeRays.lean) chooses the inverse of each row label and proves the unique simple pole.
+
+[PrimeCharacterDepth](VOAProof/PrimeCharacterDepth.lean) proves equality of opposite multiplicities by applying inversion twice. [ScalarCharacters](VOAProof/ScalarCharacters.lean) derives holomorphy and horizontal convergence from scalar convergence and obtains translation directly from the weight residues. [ModuleGrades](VOAProof/ModuleGrades.lean) reads the coefficients as dimensions of ordinary weight spaces. A conformal embedding into a quiet endpoint forces the corresponding axis to be quiet.
+
+These are individually checked modules. Their printed axiom lists are in the [verification record](VOAProof/verification.txt). Axioms and theorem hypotheses answer different questions. The check does not by itself construct an orbifold, its modular representation, or its extension fields.
