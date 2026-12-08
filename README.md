@@ -26,7 +26,7 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Five primes.** Imagine setting 24 clocks, one for each direction in the Leech theory. Each hand turns through its own fraction of a circle. Those fractions tell you exactly which energy levels will be occupied in the new twisted piece. If the hands all return together for the first time after a prime number of turns, only **2, 3, 5, 7 or 13** can lead to a theory without currents. The reason is that the nontrivial fractions have to occur equally often, and there are only 24 clocks to share between them.
 
-**Why the touching balls matter again.** Could the new energy levels start below one and simply jump over it? A [short argument with a reproducible calculation](Energy/README.md) rules this out for Leech moves that remove the currents. The key is a polynomial that can never be negative on the allowed angles between two touching directions. Lean verifies the geometric inequality and [its expression in terms of the angles](VOAProof/AngleObstruction.lean). The finite enumeration still uses a separate Python calculation.
+**Why the touching balls matter again.** Could the new energies start below level one and jump right over it? The [angles between touching directions](Energy/README.md) rule that out. They tell us something more. Measure time in the smallest ticks of the combined clock. On any Leech turn that removes the currents, one of the 24 hands moves exactly one tick at a time. The new energies start between one and five ticks above level one, and **every tick from then on is occupied**. In particular there is always something to compare at level two.
 
 **A way back.** Moonshine remembers which pieces were added in the last step of its construction. It has a symmetry that changes the signs of just those pieces. If you can make a move using that symmetry, the continuous motions have to come back, and you land at Leech. A small cubic equation forces this conclusion.
 
@@ -109,6 +109,10 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `prime_reduction`, `prime_levels` in [PrimeEnergy](VOAProof/PrimeEnergy.lean) and [PrimeLevels](VOAProof/PrimeLevels.lean) | Five possible prime orders. The eligible generator twist has every level strictly above one on the fractional grid and no others | None |
 | `reading_reduction` in [CoefficientRoute](VOAProof/CoefficientRoute.lean) | Recognition is equivalent to matching a single matrix coefficient as a function of the fixed state. In the prime Leech cases one can work at weight two | None |
 | `quartic_bound`, `quiet_angles` in [QuarticBound](VOAProof/QuarticBound.lean) and [AngleObstruction](VOAProof/AngleObstruction.lean) | A fourth-degree trace inequality holds for every signed power of the lattice turn | None |
+| `consecutive`, `integral_levels` in [GridRoute](VOAProof/GridRoute.lean) | For a current-free Leech move, the order is at most 78. The generator twist starts one to five ticks above one and has no subsequent gaps | None |
+| `frame_condition` in [FrameCondition](VOAProof/FrameCondition.lean) | The lattice symmetry satisfies the fixed-point, positivity and integrality conditions in frame shape notation | None |
+| `grid_iff` in [GridRoute](VOAProof/GridRoute.lean) | Exact remaining comparisons. A weight-two vector suffices on the Leech side | None for the equivalence |
+| `finite_classification`, `moon_cutoff` in [FiniteTraces](VOAProof/FiniteTraces.lean) | A finite vector of normalized traces distinguishes the irreducible twists of any one symmetry. Only finitely many such vectors occur for a fixed turn | None |
 | `class_destination` in [LatticeTurns](VOAProof/LatticeTurns.lean) | One move that removes the currents determines the destination for its entire algebraic conjugacy class on the Leech lattice | None |
 | `sign_cubic`, `sign_destination` in [SignExclusion](VOAProof/SignExclusion.lean) and [SignRoute](VOAProof/SignRoute.lean) | Every admissible move using the defining Moonshine sign involution or a conjugate returns to Leech | None |
 | `table_iff`, `finite_window` in [TableCriterion](VOAProof/TableCriterion.lean) and [TableRoute](VOAProof/TableRoute.lean) | One finite range of products suffices to identify any candidate. The cutoff depends only on Moonshine | None |
@@ -552,16 +556,30 @@ The [rational Griess calculation](VOAProof/SpinTrace.lean) gives traces $98304$ 
 
 [Lean proves this for the entire conjugacy class](VOAProof/SignRoute.lean). It proves where such a move must land if it exists. Constructing the reverse move is a separate question and is unnecessary for excluding this class from the search for a new current-free theory.
 
+## How a finite list of numbers identifies a twisted module
+
+There is another way to compare models, particularly useful when the source is Moonshine. Look only at the very lowest space of a twisted module. Each fixed homogeneous state of weight $d$ acts there by its mode $d-1$. Record the trace divided by the dimension of the lowest space.
+
+**Why should an average remember the whole module?** Suppose two simple twists are inequivalent. Lay out a basis of each lowest space in one long row. Apply the same linear combination of modes in every column. [Lean proves](VOAProof/SeparateBlocks.lean) that we can keep the entire first basis unchanged and send the entire second basis to zero.
+
+Here is the reason. Take a smallest set of columns on which the requested values cannot be attained. It has a column from each side. Meet all the requests except the first of these two, then all except the second. Subtraction gives a row supported on the two selected columns within that set. Any way of changing just one of them would let us correct the corresponding error by simplicity. So on the subspace vanishing at the other columns, either of these two entries determines the other. The resulting linear map intertwines all modes, by the single-mode spanning argument. It identifies the two simple twists, a contradiction.
+
+The normalized traces on the two bases now read one and zero. Modes changing the weight do not contribute. A weight-preserving mode of a nonfixed eigenvector vanishes by phase support. Thus a fixed state must distinguish the traces.
+
+Finally, [twisted Jacobi](VOAProof/GroundAction.lean) reduces a $C_2$ product on the lowest space to smaller weights, uniformly across models. Above a cutoff every state is such a sum. It suffices to take a basis of the fixed states in each weight below the cutoff. [The resulting vectors](VOAProof/FiniteTraces.lean) agree exactly when the two twists are isomorphic. The cutoff depends only on the source. The earlier bound on inequivalent twists shows there are finitely many vectors for each turn.
+
+For a Moonshine turn outside the sign class, [MoonTests](VOAProof/MoonTraceTests.lean) asks us to cover the vectors arising in actual constructions. For each, find a model with those traces and place its first integral sector in either Leech or Moonshine, compatibly with the fixed algebra. That determines the destination. We have not enumerated these trace vectors or constructed all the placements.
+
 ## What still needs proof
 
-- **Moonshine recognition beyond the optimum.** The [remaining cases](VOAProof/SignRoute.lean) concern current-free successors of Leech of order at least three and current-free successors of Moonshine outside the sign conjugacy class. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
+- **Moonshine recognition beyond the optimum.** [GridRoute](VOAProof/GridRoute.lean) separates the two questions. For each realized Leech turn of order 3 through 78 in the finite list of representatives, find the fixed algebra inside Moonshine and match one weight-two matrix coefficient on all its homogeneous states. For Moonshine itself, identify each current-free successor outside the sign conjugacy class. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) are relevant to the first question. Lean proves the [numerical conditions](Energy/README.md) and shows that one matching first sector per applicable class suffices. The sector identifications themselves still need proofs.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The [checked group comparison](VOAProof/Bridge/WithGeneration.lean) proves the sharp route with this group under one precise hypothesis. The visible subgroup together with triality must generate the rational Griess group. The upstream bridge supplies that theorem. The final [local import](VOAProof/WithCFSG.lean) of its proof remains unverified here.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 323 local modules with Lean 4.35.0-rc3. It printed 618 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 365 local modules with Lean 4.35.0-rc3. It printed 658 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

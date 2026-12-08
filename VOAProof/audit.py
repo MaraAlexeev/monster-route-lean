@@ -106,6 +106,14 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Quartic.passes_of_angles", "Quartic.quiet_angles",
                  "Quartic.equal_orders", "Quartic.integral_angles", "Quartic.totient_limit",
                  "Quartic.mem_block", "Quartic.block_size", "Quartic.decompose_blocks", "Quartic.whole_spectrum",
+                 "Quartic.ram_correct", "Quartic.score_nonneg", "Quartic.checked_gap",
+                 "Quartic.in_pool", "Quartic.tree_sound", "Quartic.exhausted",
+                 "Quartic.bounds", "Quartic.above_one", "Quartic.strict_energy", "Quartic.no_massless",
+                 "positive_of_realized", "leech_of_positive", "neighbors_of_positive", "full_of_positive",
+                 "Quartic.has_shape", "Quartic.shape_data", "Quartic.frame_condition",
+                 "Quartic.neighbors_of_frames", "Quartic.full_of_frames", "Quartic.unit_grid",
+                 "Quartic.consecutive", "Quartic.integral_levels", "Quartic.at_two_iff",
+                 "moon_tests_iff", "moon_cutoff", "Quartic.grid_iff", "Quartic.full_of_grid",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
                  "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",
@@ -147,7 +155,10 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "iterate", "relative_pair", "relative_level", "shift_comm", "read_negative",
                  "propagate", "pair_lead", "invariant_charge", "strip", "invariant_word",
                  "separate_families", "coin_finite", "rotation_comm", "balanced",
-                 "orbit_meets", "one_destination", "choose_twist"):
+                 "orbit_meets", "one_destination", "choose_twist",
+                 "project_blocks", "action_cut", "Sample.diag_apply", "Sample.diag_off",
+                 "same_fixed", "same_below", "same_of_ground_trace", "same_tests",
+                 "target_tests", "common_cutoff", "trace_transport", "finite_classification"):
         if "MonsterRoute.Fractional." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",

@@ -1371,3 +1371,130 @@ MonsterRoute.Canonical.Quartic.whole_spectrum {N : ℕ} {g : Aut leechVOA} (pn :
   ∃ ds,
     angles r = pieces N ds ∧
       List.Pairwise (fun x1 x2 => x1 ≤ x2) ds ∧ (∀ d ∈ ds, 1 < d ∧ d ∣ N) ∧ size ds = 24 ∧ common ds = N
+Checking RootSums
+'MonsterRoute.Canonical.Quartic.ram_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntegerAngles
+'MonsterRoute.Canonical.Quartic.score_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EnergyCheck
+'MonsterRoute.Canonical.Quartic.checked_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EnergyHints
+Checking PoolCheck
+'MonsterRoute.Canonical.Quartic.in_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpectrumTree
+'MonsterRoute.Canonical.Quartic.tree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Spectra01
+Checking Spectra02
+Checking Spectra03
+Checking Spectra04
+Checking Spectra05
+Checking Spectra06
+Checking Spectra07
+Checking Spectra08
+Checking Spectra09
+Checking Spectra10
+Checking Spectra11
+Checking Spectra12
+Checking Spectra13
+Checking Spectra14
+Checking Spectra15
+Checking Spectra16
+Checking Spectra17
+Checking Spectra18
+Checking Spectra19
+Checking Spectra20
+Checking AllSpectra
+'MonsterRoute.Canonical.Quartic.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrictEnergy
+'MonsterRoute.Canonical.Quartic.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.above_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.strict_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.no_massless' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Quartic.strict_energy {N : ℕ} {g : Aut leechVOA} {Y : Obj} {e : ExtendsFixed g Y.V}
+  (cy : Cyclic N e) (quiet : Y.quiet) {M : Type} [AddCommGroup M] [Module ℂ M] (T : TwistedModule g N M) {a : ℕ}
+  (low : Bottom T (↑a / ↑N)) (live : T.weight (↑a / ↑N) ≠ ⊥) : N < a
+MonsterRoute.Canonical.Quartic.no_massless {N : ℕ} {g : Aut leechVOA} {Y : Obj} {e : ExtendsFixed g Y.V}
+  (cy : Cyclic N e) (quiet : Y.quiet) {M : Type} [AddCommGroup M] [Module ℂ M] (T : TwistedModule g N M)
+  (ok : eligibleFirst T) (w : ℂ) (live : T.weight w ≠ ⊥) : 1 < w.re
+Checking PositiveTurns
+'MonsterRoute.Canonical.positive_of_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.positive_of_realized {g : Aut leechVOA} (h : realized g) : PositiveTurn g
+'MonsterRoute.Canonical.leech_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.neighbors_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_positive {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : PositiveIdentifications) (m : MoonIdentifications) : Goal G
+Checking FrameShape
+'MonsterRoute.Canonical.Quartic.has_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrameEnergySum
+'MonsterRoute.Canonical.Quartic.shape_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrameCondition
+'MonsterRoute.Canonical.Quartic.frame_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MonsterRoute.Canonical.Quartic.FrameCondition : Aut leechVOA → Prop :=
+fun g =>
+  have n := orderOf g;
+  Free g ∧
+    ∃ F r c b,
+      (∀ (i : Axis), 0 < r i ∧ r i < n ∧ ↑(F.b i) ∈ g.twistedEigenspace n (r i)) ∧
+        Represents n (fun f => ∑ i, f (r i)) c ∧
+          ∑ d ∈ n.divisors, c d = 0 ∧
+            ∑ d ∈ n.divisors, c d * ↑d = 24 ∧ 0 < b ∧ -∑ d ∈ n.divisors, ↑(c d) / ↑d = 24 * (↑b / ↑n)
+'MonsterRoute.Canonical.Quartic.neighbors_of_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.full_of_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Quartic.full_of_frames {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : FrameIdentifications) (m : MoonIdentifications) : Goal G
+Checking UnitGrid
+'MonsterRoute.Canonical.Quartic.unit_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridRoute
+'MonsterRoute.Canonical.Quartic.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.full_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Quartic.full_of_grid {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (h : GridComparisons) : Goal G
+'MonsterRoute.Canonical.Quartic.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Quartic.consecutive {N : ℕ} {g : Aut leechVOA} {Y : Obj} {e : ExtendsFixed g Y.V}
+  (cy : Cyclic N e) (quiet : Y.quiet) :
+  N ≤ 78 ∧
+    ∃ a,
+      N < a ∧
+        a ≤ N + 5 ∧
+          a ≤ 2 * N ∧ ∀ (s : Sample g N), s.w = ↑a / ↑N ∧ ∀ (w : ℂ), s.twist.weight w ≠ ⊥ ↔ ∃ k, w = ↑(a + k) / ↑N
+'MonsterRoute.Canonical.Quartic.integral_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.at_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Quartic.at_two_iff {g : Aut leechVOA} (h : realized g) (s : Sample g (orderOf g)) :
+  Recognized g ↔ atTwo s
+Checking SeparateBlocks
+'MonsterRoute.Fractional.project_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundAction
+'MonsterRoute.Fractional.action_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundTrace
+'MonsterRoute.Fractional.Sample.diag_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Sample.diag_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceSeparation
+'MonsterRoute.Fractional.same_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.same_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.same_of_ground_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceTests
+'MonsterRoute.Fractional.same_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.target_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.common_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Fractional.common_cutoff {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
+  (cof : C2Cofinite V) :
+  ∃ K, ∀ (g : Aut V) (N : ℕ), 0 < N → g ^ N = 1 → ∀ (s t : Sample g N), readings g s = readings g t → Same s t
+Checking GroundTransport
+'MonsterRoute.Fractional.trace_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoonTraceTests
+'MonsterRoute.Canonical.fits_of_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.moon_tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteTraces
+'MonsterRoute.Fractional.finite_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Fractional.finite_classification {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
+  (cof : C2Cofinite V) :
+  ∃ K,
+    ∀ (g : Aut V) (N : ℕ),
+      0 < N → g ^ N = 1 → (Set.range (readings g)).Finite ∧ ∀ (s t : Sample g N), readings g s = readings g t ↔ Same s t
+'MonsterRoute.Canonical.moon_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.moon_cutoff :
+  ∃ K,
+    (∀ (g : Aut VnatVOA),
+        2 ≤ orderOf g →
+          (Set.range (readings g)).Finite ∧ ∀ (s t : Sample g (orderOf g)), readings g s = readings g t ↔ Same s t) ∧
+      (MoonTests K ↔ ∀ (g : Aut VnatVOA), 2 ≤ orderOf g → ¬IsConj g moonSign → Recognized g)

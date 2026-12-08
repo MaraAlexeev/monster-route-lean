@@ -69,7 +69,15 @@ if [[ $mode != core ]]; then
     SignOperator TraceShell SignExclusion SignRoute \
     GeneratorPower ChangeGenerator RationalTurns LatticeTurns ClassRoute \
     QuadraticDiff QuadraticContract QuadraticPowers QuarticTrace QuarticShell QuarticBound ShellCoordinates AngleObstruction \
-    AngleMultiplicity TotientLimit PrimitiveBlocks BlockDecomposition WholeSpectrum; do check "$m"; done
+    AngleMultiplicity TotientLimit PrimitiveBlocks BlockDecomposition WholeSpectrum \
+    RootSums IntegerAngles EnergyCheck EnergyHints PoolCheck \
+    SpectrumTree Spectra01 Spectra02 Spectra03 Spectra04 \
+    Spectra05 Spectra06 Spectra07 Spectra08 Spectra09 \
+    Spectra10 Spectra11 Spectra12 Spectra13 Spectra14 \
+    Spectra15 Spectra16 Spectra17 Spectra18 Spectra19 \
+    Spectra20 AllSpectra StrictEnergy PositiveTurns FrameShape \
+    FrameEnergySum FrameCondition UnitGrid GridRoute \
+    SeparateBlocks GroundAction GroundTrace TraceSeparation TraceTests GroundTransport MoonTraceTests FiniteTraces; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
