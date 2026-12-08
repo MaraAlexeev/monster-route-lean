@@ -2883,3 +2883,24 @@ Checking JetAffine
 'MonsterRoute.Fractional.Jet.second_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking MovingFour
 'MonsterRoute.PowerSectors.Desc.moving_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairReadings
+'MonsterRoute.PowerSectors.Desc.neutral_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.io_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadAdd
+'MonsterRoute.PowerSectors.Desc.ordered_add_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.fused_add_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairTranslation
+'MonsterRoute.PowerSectors.Desc.ordered_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ordered_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.fused_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.fused_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairFits
+'MonsterRoute.PowerSectors.Desc.PairMatch.dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.PairMatch.dw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimaryFits
+'MonsterRoute.PowerSectors.Desc.primary_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WardJets
+'MonsterRoute.Fractional.Jet.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Jet.successor_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InsertedPair
+'MonsterRoute.PowerSectors.Desc.inserted_fits' depends on axioms: [propext, Classical.choice, Quot.sound]

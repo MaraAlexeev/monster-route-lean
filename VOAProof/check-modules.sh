@@ -313,7 +313,14 @@ if [[ $mode != core ]]; then
     PhaseInduction \
     JetDerivative \
     JetAffine \
-    MovingFour; do check "$m"; done
+    MovingFour \
+    PairReadings \
+    ReadAdd \
+    PairTranslation \
+    PairFits \
+    PrimaryFits \
+    WardJets \
+    InsertedPair; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
