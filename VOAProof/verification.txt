@@ -3307,6 +3307,7 @@ Checking OrbitGeneration
 'MonsterRoute.OppositeTensor.Phases.Axis.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking OrbitSpectrum
 'MonsterRoute.OppositeTensor.Phases.Axis.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Axis.covering_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking AxisWeights
 'MonsterRoute.OppositeTensor.Phases.Axis.weight_char' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Phases.Axis.integral_only' depends on axioms: [propext, Classical.choice, Quot.sound]
