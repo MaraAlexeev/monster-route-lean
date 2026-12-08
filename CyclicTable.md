@@ -14,6 +14,8 @@ Let $V$ be a classical strongly rational holomorphic VOA and $s$ an automorphism
   $$
   gives an $s^i$-twisted module, where $M$ denotes double braiding, and conversely. Here $L_0$ is semisimple and the automorphism has finite order. In McRae's Lemma 4.10 the field on $A_j$ has powers in $ij/n+\mathbb Z$, hence mode **indices** in $-ij/n+\mathbb Z$, precisely the Lean convention. Writing all indices over $n$ inserts zeros. This use of McRae needs only the equivalence for one action, without equivariantization. The formulation avoids assuming positivity in order to invoke the older HKL statement.
 
+For a route to the first input starting at the already formalized cofiniteness, see [CyclicRegularity](CyclicRegularity.md), especially its final version for the existing logarithmic library.
+
 ## 1. Invertibility from associativity
 
 Products between nonzero eigenspaces are nonzero. Indeed for fixed $w\ne0$ the states killing it by every mode form an ideal by weak associativity (cancel the truncating polynomial coefficientwise in the iterate expansion). The vacuum does not kill it. Thus the occupied indices form a subgroup and exact order forces all of them. The corresponding product maps are nonzero by the tensor universal property and land in the indicated eigenspace by equivariance.
