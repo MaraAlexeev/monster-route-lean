@@ -121,7 +121,9 @@ if [[ $mode != core ]]; then
     InsertionModes \
     ShiftSummation \
     MovingTranslation \
-    ExtremeDiagonal; do check "$m"; done
+    ExtremeDiagonal \
+    DescendantTranslation \
+    AssembleModes; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

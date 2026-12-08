@@ -2349,3 +2349,9 @@ Checking MovingTranslation
 Checking ExtremeDiagonal
 'MonsterRoute.PowerSectors.Desc.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DescendantTranslation
+'MonsterRoute.PowerSectors.Desc.derivative_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.derivative_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AssembleModes
+'MonsterRoute.PowerSectors.Desc.mode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.mode_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
