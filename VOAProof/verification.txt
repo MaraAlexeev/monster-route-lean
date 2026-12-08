@@ -2587,3 +2587,10 @@ Checking SeedStatic
 'MonsterRoute.Canonical.Quartic.Reading.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking SixRoute
 'MonsterRoute.Canonical.Quartic.three_from_two_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NormalizedReturns
+'MonsterRoute.PowerSectors.Desc.normalized_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReturnConsequences
+'MonsterRoute.PowerSectors.Desc.half_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.RowProducts.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteWindow
+'MonsterRoute.PowerSectors.Desc.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -205,7 +205,10 @@ if [[ $mode != core ]]; then
     StaticPlus \
     OldEmbedding \
     SeedStatic \
-    SixRoute; do check "$m"; done
+    SixRoute \
+    NormalizedReturns \
+    ReturnConsequences \
+    FiniteWindow; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
