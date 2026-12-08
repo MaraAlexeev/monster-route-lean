@@ -2,6 +2,8 @@
 
 *In memory of John Horton Conway. Private proof for review, 8 December 2026.*
 
+[The original question](Question.md) · [Scope and Lean verification](#7-scope-and-verification)
+
 A vector of weight one often gives a continuous motion. We ask how cheaply one can reach a theory with only finitely many symmetries. The decisive constraint is on the **last loss of weight one**. It forces the route through a particular lattice. We then show why any two such successes at the least central charge give the same answer.
 
 ### Statement
@@ -28,7 +30,9 @@ Use [van Ekeren–Möller–Scheithauer (EMS), §§2, 5, especially Theorems 5.1
 
 Thus $U$ is strongly rational with irreducibles $W_{ij}$, $i,j\bmod n$. Fusion adds labels with multiplicity one. The $i$th twist splits by eigenvalue $e(j/n)$ for a lift of $g$, with weight residue $ij/n$. The two extensions are
 
-$$V=\bigoplus_j W_{0j},\qquad O=\bigoplus_i W_{i0}.$$
+$$
+V=\bigoplus_j W_{0j},\qquad O=\bigoplus_i W_{i0}.
+$$
 
 Each axis equals its orthogonal complement. EMS gives the holomorphic product on $O$. Conversely these formulas give the witnesses required for a move. The inverse lift $r$ implements $s$, has $r^n=1$, and on $W_{ij}$ satisfies $r^i=e(-ij/n)=e(-L_0)$. Its invariants are precisely $W_{i0}$, the whole integral part if $i$ is a unit. Every twist lies on the grid. The grading character of $O$ has exact order $n$. Projection onto its $i$th space followed by inclusion in the twist supplies the equivariant map of the definition.
 
@@ -44,7 +48,9 @@ How many currents must survive? For a finite-order symmetry of order $N$ acting 
 
 In two moves the middle is therefore forced. It has only 24 currents. Applied to the three copies of $E_8$ the same estimate gives
 
-$$24\ge\frac{3(248-8)}{N},\qquad N\ge30.$$
+$$
+24\ge\frac{3(248-8)}{N},\qquad N\ge30.
+$$
 
 The second order is at least two by definition.
 
@@ -63,7 +69,11 @@ For any isotropic subgroup $H$ write $E(H)$ for the extension on that support. W
 By §1 a shared subextension is identified over $U$ on both sides. Indeed restricting the product to a subgroup still has all pair products nonzero.
 
 For $d\mid n$ put
-$$H_d=\langle(d,0),(0,n/d)\rangle.$$
+
+$$
+H_d=\langle(d,0),(0,n/d)\rangle.
+$$
+
 Each equals its orthogonal complement and has size $n$. The corresponding extensions run from the source at $H_n$ to the target at $H_1$. If $e=d/p$ for a prime $p\mid d$, the intersection $K=H_d\cap H_e$ has index $p$ on each side.
 
 **Neighbor lemma.** The passage $E(H_d)\to E(H_e)$ is a legal move of order $p$, for the character with kernel $K$. The reverse holds too.
@@ -71,7 +81,11 @@ Each equals its orthogonal complement and has size $n$. The corresponding extens
 Indeed $F=E(K)$ is exactly the fixed algebra. On either side the $p$ coset sums are simple, inequivalent $F$-modules by the coset formula. To see the match even without choosing module actions, restrict each sum to $U$. Every nonzero $F$-submodule contains one constituent and multiplication by the $K$ summands reaches all the rest. The two sets of modules intersect only at $F$.
 
 Apply EMS §5 to the order-$p$ action on the first holomorphic theory. Initially allow type $t$. The first set of modules is the untwisted row. The second set contains an integral module off that row. Its weight residue has the form
-$$ij/p+i^2t/p^2\bmod 1,\qquad p\nmid i.$$
+
+$$
+ij/p+i^2t/p^2\bmod 1,\qquad p\nmid i.
+$$
+
 Integrality forces $p\mid t$, including at two. In the resulting split labeling the integral points are exactly the two axes. Thus the second set is exactly the orbifold axis. Positivity holds as above. Uniqueness of multiplication finishes the identification. For $d=n$ the kernel on the source is the fixed algebra of the order-$p$ subgroup of the original cyclic action, since the common vertical labels are exactly the multiples of $p$.
 
 Consequently we may subdivide every move into prime moves. This can increase length and is used only for the detour question. Now apply the last-nonquiet argument to the **subdivided** path. It suffices to recognize quiet successors of Leech by a prime move and prove that any prime move between quiet theories preserves the isomorphism class.
@@ -81,7 +95,11 @@ Consequently we may subdivide every move into prime moves. This can increase len
 Suppose $U_1=0$ and the generator twist has lowest weight $1-1/n$. The source itself may have currents. We claim that one conformal automorphism of $U$ transports **every** $W_{ab}$ to $W_{ba}$. In particular $E(H_d)\cong E(H_{n/d})$ for every divisor.
 
 Tensor $U$ with the rank-one lattice VOA of squared generator length $2n$. Write a simple module as $(i,j,p)$, where $W_{ij}$ is its first factor and $p\bmod 2n$ its lattice label. Its weight residue is
-$$Q(i,j,p)=ij/n+p^2/(4n).$$
+
+$$
+Q(i,j,p)=ij/n+p^2/(4n).
+$$
+
 The lattice current $H$ measures **integer** charge by $H_0$. In the last factor each charge congruent to $p$ has one Heisenberg highest line.
 
 We check the extension hypotheses. Both factors are strongly rational with positive nonvacuum simples. For the lattice this follows from its dual cosets and [Dong–Li–Mason, Theorem 3.16](https://arxiv.org/pdf/q-alg/9508018) with [Abe–Buhl–Dong, Theorem 4.5](https://arxiv.org/pdf/math/0204021). Regularity passes to the product by decomposing first for one factor and then the other. The multiplicity spaces carry weak modules by commuting actions and truncation. Thus simples are tensors. Forms tensor and the $C_2$ quotient is a quotient of the tensor of the finite quotients. Fusion adds labels by §1, lattice fusion and [Abe–Dong–Li, Theorem 2.10](https://arxiv.org/pdf/math/0310425#page=7) (factor multiplicities at most one).
@@ -90,7 +108,9 @@ Put $A=(1,-1,2)$ and $B=(1,0,1)$. Then $Q(A)=0$ and $Q(A+B)-Q(A)-Q(B)=0$. By [EM
 
 The charge-zero highest space of $E$ is exactly $U$, since $2j=0\bmod 2n$ forces $j=0\bmod n$. Its neutral currents therefore span just $\mathbb C H$. A twisted ground vector belongs to $W_{1,-1}$ by its weight. With lattice charge two it gives a current $e$ in summand $A$, since the lattice adds $1/n$. The nondegenerate invariant form supplies an opposite current $f$ pairing nontrivially with it (zero modes are skew and grades pair only with themselves). Invariance gives $([e,f],H)=2(e,f)\ne0$. Hence we can normalize $[e,f]=H$. Together with $[H,e]=2e$ and $[H,f]=-2f$ this gives the reflection
 
-$$w=\exp(e_0)\exp(-f_0)\exp(e_0),\qquad wH=-H.$$
+$$
+w=\exp(e_0)\exp(-f_0)\exp(e_0),\qquad wH=-H.
+$$
 
 On $E$ this is a conformal automorphism. On $M$ the same exponentials implement it by the zero-mode commutator formula on finite grades. Thus $w$ preserves the neutral highest subalgebra of $E$, acting there by some conformal automorphism $\alpha$ of $U$ (subtract the invariant lattice conformal vector from the total one).
 
@@ -101,11 +121,17 @@ In $M$ the summand $B+jA$ has charges congruent to $1+2j$ modulo $2n$. At exact 
 Order two was settled in the minimum proof. Suppose $p$ is odd and the destination is quiet. The lattice projection $\sigma$ of the generator $g$ is fixed-point-free of order $p$ by §2. Lift $-\sigma$ to $t$. All its eigenvalues on currents are primitive $2p$th roots, with common multiplicity $c=24/(p-1)$ by rationality. By §2 the lift has order $2p$, its $p$th power lifts inversion, and its $(p+1)$st power is conjugate to $g$ since $(-\sigma)^{p+1}=\sigma$.
 
 All nonidentity powers act without fixed vectors, hence their twists have positive weight by [MS §3.1, vacuum anomaly formula](https://arxiv.org/pdf/1910.04947#page=9). There is no fixed-space momentum term. For $t$ itself the characteristic polynomial is
+
 $$
 \left(\frac{(X^{2p}-1)(X-1)}{(X^p-1)(X^2-1)}\right)^c.
 $$
+
 Writing $f(d)=d-1/d$, the formula gives
-$$h_t=\frac c{24}\big(f(2p)-f(p)-f(2)\big)=1-\frac1{2p}.$$
+
+$$
+h_t=\frac c{24}\big(f(2p)-f(p)-f(2)\big)=1-\frac1{2p}.
+$$
+
 Thus the move exists, the fixed algebra is quiet and the mirror applies.
 
 In the grid for $t$, the neighbor lemma identifies $E(H_2)$ with the order-$p$ orbifold by $\langle g\rangle$ and $E(H_p)$ with the inversion orbifold. The choice of generator of a prime subgroup is immaterial since there is only one other integral axis over its fixed algebra. The mirror interchanges these two extensions. The destination is therefore Moonshine. The auxiliary product with inversion comes from the parallel work on odd Leech recognition.
@@ -113,22 +139,36 @@ In the grid for $t$, the neighbor lemma identifies $E(H_2)$ with the order-$p$ o
 ### 6. Prime moves between quiet theories
 
 Here the source can be any quiet holomorphic theory in our class at central charge 24. We prove that the generator twist has weight $1-1/p$ without knowing any trace coefficients in positive powers of $q$. Write $p$ for the prime, $\zeta=e^{2\pi i/p}$ and $q=e^{2\pi i\tau}$. Put
-$$T_{ab}=\sum_j\zeta^{bj}\,\mathrm{tr}_{W_{aj}}q^{L_0-1}.$$
+
+$$
+T_{ab}=\sum_j\zeta^{bj}\,\mathrm{tr}_{W_{aj}}q^{L_0-1}.
+$$
+
 Under $S,T$ the functions transform by the right action on $(a,b)$. This follows by finite Fourier inversion from EMS Theorem 5.13 at type zero and the weight residues (central charge 24). Writing $C_{aj}$ for the characters, the two identities are
-$
+
+$$
 T_{ab}(-1/\tau)=p^{-1}\sum_{j,k,\ell}\zeta^{j(b-k)-a\ell}C_{k\ell}(\tau)
-=T_{b,-a}(\tau),\qquad T_{ab}(\tau+1)=T_{a,b+a}(\tau).
-$ All constant coefficients vanish. Indeed a weight-one state must lie on an axis since $p$ is prime, and both axes are quiet.
+=T_{b,-a}(\tau),
+$$
+
+$$
+T_{ab}(\tau+1)=T_{a,b+a}(\tau).
+$$
+
+All constant coefficients vanish. Indeed a weight-one state must lie on an axis since $p$ is prime, and both axes are quiet.
 
 For each unit $r\bmod p$ form
+
 $$
 D_r(\tau)=\sum_{(a,b)\ne(0,0)}
  T_{ab}(\tau)\,P\!\left(\frac{r(a\tau+b)}p,\tau\right),
 \qquad P(z,\tau)=\frac{\wp(z;\mathbb Z+\mathbb Z\tau)}{(2\pi i)^2}.
 $$
+
 The torsion values transform by the **same** permutations with weight two, by lattice scaling. Thus $D_r$ has weight two for the full modular group. It is holomorphic in the upper half-plane since the torsion points are nonzero and the traces are holomorphic. It is meromorphic at infinity. Its constant term vanishes. Indeed a primitive on the upper half-plane changes by additive constants under the modular group. These constants form a homomorphism into $(\mathbb C,+)$ and vanish since $S$ and $ST$ have finite order and generate. Integrate over a horizontal period. Compare the weight-two pairing in [Möller–Scheithauer, Proposition 5.1](https://arxiv.org/pdf/1910.04947).
 
 Here is the entire constant-term calculation. With $x=e^{2\pi iz}$ use the [Fourier expansion](https://dlmf.nist.gov/23.8#E1), equivalently obtained by summing the defining series over horizontal translates,
+
 $$
 P=\frac1{12}+\frac{x}{(1-x)^2}
  +\sum_{m,d\ge1}d\,q^{md}(x^d+x^{-d}-2).
@@ -139,9 +179,11 @@ $$
 * Let $u_a$ be the least positive residue of $ra$ and put $x=q^{u_a/p}\zeta^{rb}$. Below exponent one, the nonconstant terms come from $\sum_{d>0}d x^d$ and $\sum_{d>0}d(q/x)^d$. In the first series set $k=d u_a<p$. The trace phase is $\zeta^{-bdr}$, exactly canceling the phase of $x^d$. Summation over $b$ contributes a factor $p$. The second series gives the same total by replacing $a$ by $-a$ and using contragredience. Both terms occur even at two.
 
 Divide the zero constant term by $2p$. For **each** unit $r$ we get
+
 $$
 \boxed{\displaystyle\sum_{a\ne0}\ \sum_{1\le d u_a<p} d\,m(a,d u_a)=1.}
 $$
+
 Fix $a$ and take $r=a^{-1}$. Then $u_a=1$. Nonnegativity gives $k\,m(a,k)\le1$ throughout this row. Thus every $k>1$ disappears in every row. Return to the same equation. Now $d=u_a=1$ is necessary for a contribution, selecting just that row, and $m(a,1)=1$. In particular the generator twist has lowest weight $1-1/p$. The mirror interchanges the two axes, proving the prime quiet claim. Following the quiet tail finishes the proof.
 
 **Corollary.** In the classical class of §1 any two quiet vertices connected at central charge 24 are isomorphic, even if the edges are regarded as undirected. Subdivide and orient the path using reversibility of prime moves. If all vertices are quiet, apply §6 throughout. Otherwise apply §5 on both sides of the nonquiet part, reversing prime moves on the initial side. Both endpoints are then Moonshine.
