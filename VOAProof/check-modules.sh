@@ -598,7 +598,8 @@ if [[ $mode != core ]]; then
     PositiveRestriction \
     PositivePower \
     GradeContract \
-    GradeVacuum; do check "$m"; done
+    GradeVacuum \
+    GradeHorizontal; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

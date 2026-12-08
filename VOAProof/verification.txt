@@ -3798,3 +3798,5 @@ Checking GradeContract
 Checking GradeVacuum
 'MonsterRoute.OppositeTensor.Grade.neutral_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Grade.vacuum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeHorizontal
+'MonsterRoute.OppositeTensor.Grade.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
