@@ -570,7 +570,9 @@ if [[ $mode != core ]]; then
     TracePieces \
     ActualTests \
     ThreeExtensions \
-    CubeKernel; do check "$m"; done
+    CubeKernel \
+    CubePermutation \
+    CurrentFromExtensions; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

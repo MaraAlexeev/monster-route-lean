@@ -3698,3 +3698,10 @@ Checking CubeKernel
 'MonsterRoute.Three.altK_column' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Three.altK_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Three.additive_of_altK' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubePermutation
+'MonsterRoute.Three.mix_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.mix_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.mix_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurrentFromExtensions
+'MonsterRoute.Three.derived_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.current_from_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
