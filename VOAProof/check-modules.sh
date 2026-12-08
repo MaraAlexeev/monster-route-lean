@@ -574,7 +574,8 @@ if [[ $mode != core ]]; then
     CubePermutation \
     CurrentFromExtensions \
     CubeLabel \
-    CubeInversion; do check "$m"; done
+    CubeInversion \
+    LayerDecomposition; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
