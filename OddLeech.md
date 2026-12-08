@@ -22,7 +22,39 @@ The smaller algebra $D$ replaces the old stationary algebra $V_\Lambda^{\langle 
 
 $$f(x+1/2)=1/4+f(2x)/2-f(x)$$
 
-then gives the formula after summation. At odd prime order $p$, $w=1+1/p$, so the new weight is exactly $1-1/(2p)$. This gives $5/6$ for order three. The same energy argument applies whenever $a=n+1$. Oddness by itself does not establish that equality.
+then gives the formula after summation. For every odd order in this problem, the mixed weight is **exactly** $1-1/(2n)$. At order three this gives $5/6$. The key is to show that the integer $a$ exceeds $n$ by just one.
+
+### Why the excess is one
+
+A rotation on 24 currents has 24 eigenvalues. Integrality collects them into whole blocks of primitive roots of unity. A block of order $d$ uses $\varphi(d)$ dimensions. There are 137 ways to spend 24 dimensions using odd blocks of order greater than one. The [full period theorem](VOAProof/FullPeriod.lean) requires a block of order $n$ itself. This leaves 28.
+
+Write the eigenvalues as $\exp(2\pi i r/n)$ with $0\le r<n$. The energy test
+
+$$4na=\sum_r r(n-r),\qquad a\in\mathbb Z,\quad a>n$$
+
+leaves thirteen possibilities, counting angles with multiplicity. Four of them would give $a-n>1$. Here the geometry of the shortest Leech vectors decides the question.
+
+Take one shortest vector $v$ on each line and put $x=\langle v,gv\rangle$. Unless the line returns to itself, $x$ is one of $0,\pm1,\pm2$. Thus
+
+$$\frac{x(x^2-1)(x^2-4)}{720}$$
+
+vanishes except on returning lines, where it gives $+1$ or $-1$ according to the sign of the return. The [shell moments](VOAProof/SignedLines.lean) compute the sum from the spectrum alone. An odd turn cannot reverse a line. It fixes no vector on a shortest line because the destination has no currents. Its square generates the same group. Both sums must vanish. Yet the four exceptional spectra predict respectively 125, 49, 6 and 8 for **each** sum. Lean uses just the vanishing of their sum to exclude all four.
+
+Here is the resulting list. An exponent denotes multiplicity of a whole block.
+
+| Order | Blocks |
+|---|---|
+| 3 | $3^{12}$ |
+| 5 | $5^6$ |
+| 7 | $7^4$ |
+| 9 | $3^3\,9^3$ |
+| 13 | $13^2$ |
+| 15 | $3^4\,15^2$ |
+| 21 | $7^2\,21$ |
+| 25 | $5\,25$ |
+| 33 | $3^2\,33$ |
+
+Every row gives $a=n+1$. These are necessary conditions. Existence and conjugacy do not follow from this table. In [OddOrders](VOAProof/OddOrders.lean), `classify` proves the restriction, `odd_ready` combines the common algebra with the mixed weight formula, and `odd_at_two` removes the separate energy hypothesis from the conditional comparison. The [short arithmetic check](Energy/odd_orders.py) reproduces the counts. Lean verifies the enumeration independently in its kernel.
 
 ## What remains
 

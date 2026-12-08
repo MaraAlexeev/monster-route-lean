@@ -129,6 +129,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `spectrum` in [ExactSpectrum](VOAProof/ExactSpectrum.lean) | All occupied weights of a fixed-point-free twist in the abelian rank-24 case | An eigenframe and a lowest weight on the fractional grid |
 | `leech_spectrum` in [LeechEnergy](VOAProof/LeechEnergy.lean) | Every current-free Leech move passes the rotation test. The energy bound is sharp exactly at order two | None |
 | `prime_reduction`, `prime_levels` in [PrimeEnergy](VOAProof/PrimeEnergy.lean) and [PrimeLevels](VOAProof/PrimeLevels.lean) | Five possible prime orders. The eligible generator twist has every level strictly above one on the fractional grid and no others | None |
+| `classify` in [OddOrders](VOAProof/OddOrders.lean) | Each possible odd order has a single candidate current spectrum and twist weight $1+1/n$. |
 | `reading_reduction` in [CoefficientRoute](VOAProof/CoefficientRoute.lean) | Recognition is equivalent to matching a single matrix coefficient as a function of the fixed state. In the prime Leech cases one can work at weight two | None |
 | `quartic_bound`, `quiet_angles` in [QuarticBound](VOAProof/QuarticBound.lean) and [AngleObstruction](VOAProof/AngleObstruction.lean) | A fourth-degree trace inequality holds for every signed power of the lattice turn | None |
 | `consecutive`, `integral_levels` in [GridRoute](VOAProof/GridRoute.lean) | For a current-free Leech move, the order is at most 78. The generator twist starts one to five ticks above one and has no subsequent gaps | None |
@@ -631,7 +632,7 @@ There is a stronger result for every source in this graph. The finite list of tr
 
 ## A shared algebra for odd Leech turns
 
-For every odd-order Leech move with a current-free destination, Lean now finds the **same fixed algebra** inside that destination and Moonshine. If the turn has order $n$, the two symmetries fixing this algebra have order $2n$. At odd prime order the mixed twist, if it exists, has exactly the energy needed for a reflection. For order three this is $5/6$. If a good cyclic move for the mixed turn exists, [its destination must be Leech](OddLeech.md#what-a-mixed-move-would-force). The [common algebra argument](OddLeech.md) explains the construction and the remaining problem of matching the moving pieces.
+For every odd-order Leech move with a current-free destination, Lean now finds the **same fixed algebra** inside that destination and Moonshine. If the turn has order $n$, the two symmetries fixing this algebra have order $2n$. The [signed count of returning lines](OddLeech.md#why-the-excess-is-one) leaves just nine candidate orders, $3,5,7,9,13,15,21,25,33$. At every one the mixed twist, if it exists, has exactly the energy needed for a reflection. For order three this is $5/6$. If a good cyclic move for the mixed turn exists, [its destination must be Leech](OddLeech.md#what-a-mixed-move-would-force). The [common algebra argument](OddLeech.md) explains the construction and the remaining problem of matching the moving pieces.
 
 ## What still needs proof
 
@@ -643,7 +644,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [combined verification record](VOAProof/verification.txt) covers 541 local modules with Lean 4.35.0-rc3. It printed 1019 axiom lists. The record includes incremental checks. Five earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [combined verification record](VOAProof/verification.txt) covers 542 local modules with Lean 4.35.0-rc3. It printed 1026 axiom lists. The record includes incremental checks. Five earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

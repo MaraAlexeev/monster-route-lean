@@ -106,7 +106,8 @@ if [[ $mode != core ]]; then
     StripTransport StripSeed StripProduct TwistDenominator \
     StripComparison SourceTower PowerSector CoprimeCrossing ChargedSectors \
     PartialExtension MixedCurrents MixedSelf MixedExchange MixedHalf \
-    AxisLocality; do check "$m"; done
+    AxisLocality \
+    OddOrders; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
