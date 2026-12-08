@@ -2267,3 +2267,7 @@ Checking ThreePoint
 'MonsterRoute.PowerSectors.dual_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.rotate_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.three_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedJacobi
+'MonsterRoute.PowerSectors.column_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.cut_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.paired_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]

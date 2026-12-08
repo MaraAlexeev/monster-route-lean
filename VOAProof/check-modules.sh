@@ -111,7 +111,8 @@ if [[ $mode != core ]]; then
     ReverseHalf ReverseRoute MixedAdmissible PlusRelations PlusModules PlusTest OddOrbifold PlusRoute \
     LeadingReturn PrimeFrameMove \
     HalfJacobi HalfFields HalfQuotient HalfCyclic HalfGrading HalfSeed HalfColumn \
-    ThreePoint; do check "$m"; done
+    ThreePoint \
+    MixedJacobi; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

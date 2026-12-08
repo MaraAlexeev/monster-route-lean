@@ -91,3 +91,9 @@ $$
 For $h=1-1/n$, the only possible numerator is $k=(d-m)n-1$. It never vanishes. Read the recurrence upwards. Once a coefficient is nonzero, every subsequent degree has a nonzero coefficient. Positivity bounds the degrees below, so the first nonzero coefficient is killed by $L_1$. This is the content of `fricke_series`.
 
 The tensors here are matrix elements with a specified ordering of the insertions. To use them as fields with the inputs at other positions one must account for the change of local coordinates. We still need compatibility when composing operations with several moving insertions.
+
+### What happens when another fixed state enters
+
+[MixedJacobi](VOAProof/MixedJacobi.lean) verifies an identity with a further insertion $a$ of the common fixed algebra. Test a three-point coefficient against a product $a_l u$. The Jacobi identity expresses this in terms of two possible orders of action. In one term $a$ acts in $W$ after the projection has been inverted. In the other it acts on $x$ before taking the three-point coefficient. The precise binomial factors and shifts are in `paired_jacobi`, which allows all three integer mode parameters.
+
+The proof chooses a common truncation bound, applies twisted Jacobi in the original row and transports the fixed action through $P$. The inverse used here exists by `column_inverse`. The formula only evaluates it on column zero. This proves compatibility with a fixed insertion. It leaves the identity with a general moving insertion open.
