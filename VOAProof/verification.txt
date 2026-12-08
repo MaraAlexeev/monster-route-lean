@@ -1,8 +1,3 @@
-Local endpoint build, 7 December 2026
-LeanVOA v1.1
-Reproduce with ./verify.sh /path/to/Lean_VOA endpoint. Three modules added during the build were compiled separately in the same fresh directory. Their compiler output follows the main report.
-The optional WithCFSG.lean was not checked locally.
-
 Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
 Checking Route
 'Route.regular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -107,7 +102,7 @@ Checking Separation
 Checking InvolutionMaps
 'MonsterRoute.involution_map' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CyclicSectors
-CyclicSectors.lean:35:2: warning: Try this: 
+CyclicSectors.lean:35:2: warning: Try this:
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -115,7 +110,7 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-CyclicSectors.lean:36:2: warning: Try this: 
+CyclicSectors.lean:36:2: warning: Try this:
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -124,6 +119,20 @@ But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 'MonsterRoute.SectorData.canonical_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleRoots
+'MonsterRoute.root_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.extend_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.cycle_from_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StartSemisimple
+StartSemisimple.lean:131:15: warning: This simp argument is unused:
+  ite_eq_left rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'MonsterRoute.triple_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.no_direct_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking MoonshineStep
 'MonsterRoute.inversionEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.moon_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -190,7 +199,7 @@ constructor:
       ∀ (g : Aut (start 3)), 0 < orderOf g → ∀ (a : ExtendsFixed g leechVOA), (∃ d, g = charG d) ∨ RootCycle g) :
     Frontier d inv
 Checking Recognition
-Recognition.lean:113:2: warning: Try this: 
+Recognition.lean:113:2: warning: Try this:
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -233,24 +242,6 @@ constructor:
     (normalForm :
       ∀ (g : Aut (start 3)), 0 < orderOf g → ∀ (a : ExtendsFixed g leechVOA), (∃ c, g = charG c) ∨ RootCycle g) :
     ClassificationInputs d
-
-Additional modules checked in the same fresh build directory
-Checking SimpleRoots
-'MonsterRoute.root_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MonsterRoute.extend_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MonsterRoute.cycle_from_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking StartSemisimple
-StartSemisimple.lean:131:15: warning: This simp argument is unused:
-  ite_eq_left rfl
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-'MonsterRoute.triple_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MonsterRoute.no_direct_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-Additional modules checked in the same fresh build directory
 Checking Distance
 'MonsterRoute.reverse_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.from_moon_of_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -268,3 +259,108 @@ MonsterRoute.cycle_from_lines (g : Aut (start 3)) (r : ℕ) (hr : 0 < r) (axis :
     ∀ (a : Alcove.E) (ha : (Alcove.B a) a = 2) (j : Fin r),
       (act g ^ ↑j) (p (vec (axis ⟨0, hr⟩) a ha)) = p (vec (axis j) a ha))
   (lines : SimpleReturn (axis ⟨0, hr⟩) (currentAction (g ^ r)) p) : RootCycle g
+Checking Classes
+'MonsterRoute.Canonical.theory_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.group_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Orbifolds
+'MonsterRoute.Canonical.Edge.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Path.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InversionEdge
+'MonsterRoute.Canonical.inversion_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.inversion_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Membership
+'MonsterRoute.Canonical.lattice_strongFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.moon_selfDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ModuleInputs.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.bounds_to_moon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurrentSpectrum
+'MonsterRoute.Spectrum.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Spectrum.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteQuiet
+'MonsterRoute.finite_quiet_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThermalBound
+'MonsterRoute.Thermal.first_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CharacterBound
+'MonsterRoute.Thermal.low_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftWeights
+'MonsterRoute.Neighbour.coprime_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.positive_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.dual_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.integral_is_too_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowCharge
+'MonsterRoute.Canonical.scalar_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.low_currents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftModels
+'MonsterRoute.Canonical.range_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.shift_sectors_of_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CanonicalRoute
+'MonsterRoute.Canonical.lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.copies_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.exact_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.endpoint_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.optimal_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.minimum_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.from_moon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.lower_bounds {m : ℕ} {ns : List ℕ} {y : Point} (pos : 0 < m) (p : Path (startAt m) ns y)
+  (fin : FinSym y) : 3 ≤ m ∧ (m = 3 → 2 ≤ ns.length)
+MonsterRoute.Canonical.copies_bound {m : ℕ} {ns : List ℕ} {y : Point} (pos : 0 < m) (p : Path (startAt m) ns y)
+  (fin : FinSym y) : 3 ≤ m
+MonsterRoute.Canonical.exact_minima (members : ModuleInputs) (shift : ShiftSectors) :
+  IsLeast counts 3 ∧ IsLeast lengths 2
+MonsterRoute.Canonical.endpoint_unique (split : Charge24) (id : QuietIdentifications) {ns : List ℕ} {y : Point}
+  (p : Path (startAt 3) ns y) (fin : FinSym y) : y = moonPoint
+MonsterRoute.Canonical.optimal_orders (split : Charge24) (coords : Coordinates) {a b : ℕ} {x y : Point}
+  (s : Edge (startAt 3) a x) (t : Edge x b y) (fin : FinSym y) : x = leechPoint ∧ 30 ≤ a ∧ 2 ≤ b
+MonsterRoute.Canonical.minimum_length_bound {ns : List ℕ} {y : Point} (p : Path (startAt 3) ns y) (fin : FinSym y) :
+  2 ≤ ns.length
+MonsterRoute.Canonical.route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (members : ModuleInputs)
+  (shift : ShiftSectors) (split : Charge24) (id : QuietIdentifications) (coords : Coordinates) : Goal G
+structure MonsterRoute.Canonical.ModuleInputs : Prop
+number of parameters: 0
+fields:
+  MonsterRoute.Canonical.ModuleInputs.startRat : AdmissiblyRational (start 3)
+  MonsterRoute.Canonical.ModuleInputs.startHol : Holomorphic (start 3)
+  MonsterRoute.Canonical.ModuleInputs.leechRat : AdmissiblyRational leechVOA
+  MonsterRoute.Canonical.ModuleInputs.leechHol : Holomorphic leechVOA
+  MonsterRoute.Canonical.ModuleInputs.moonC2 : C2Cofinite VnatVOA
+  MonsterRoute.Canonical.ModuleInputs.moonRat : AdmissiblyRational VnatVOA
+  MonsterRoute.Canonical.ModuleInputs.moonHol : Holomorphic VnatVOA
+constructor:
+  MonsterRoute.Canonical.ModuleInputs.mk (startRat : AdmissiblyRational (start 3)) (startHol : Holomorphic (start 3))
+    (leechRat : AdmissiblyRational leechVOA) (leechHol : Holomorphic leechVOA) (moonC2 : C2Cofinite VnatVOA)
+    (moonRat : AdmissiblyRational VnatVOA) (moonHol : Holomorphic VnatVOA) : ModuleInputs
+def MonsterRoute.Canonical.ShiftSectors : Prop :=
+∃ ζ, IsPrimitiveRoot ζ 30 ∧ ∀ (i : ℕ), 0 < i → i < 30 → Sector 30 i shiftEmbedding leechDual (ζ ^ i)
+def MonsterRoute.Canonical.Charge24 : Prop :=
+∀ (X : Obj), Good X → X.V.centralCharge = 24 → X.ss ∨ Iso X (pack leechVOA) ∨ X.quiet
+structure MonsterRoute.Canonical.QuietIdentifications : Prop
+number of parameters: 0
+fields:
+  MonsterRoute.Canonical.QuietIdentifications.leech : ∀ {n : ℕ} {y : Point},
+      Edge leechPoint n y → Quiet y → y = moonPoint
+  MonsterRoute.Canonical.QuietIdentifications.moon : ∀ {n : ℕ} {y : Point}, Edge moonPoint n y → Quiet y → y = moonPoint
+constructor:
+  MonsterRoute.Canonical.QuietIdentifications.mk
+    (leech : ∀ {n : ℕ} {y : Point}, Edge leechPoint n y → Quiet y → y = moonPoint)
+    (moon : ∀ {n : ℕ} {y : Point}, Edge moonPoint n y → Quiet y → y = moonPoint) : QuietIdentifications
+def MonsterRoute.Canonical.Coordinates : Prop :=
+∀ (g : Aut (start 3)),
+  0 < orderOf g →
+    ∀ (a : ExtendsFixed g leechVOA),
+      (∃ d, g = charG d) ∨
+        ∃ r,
+          ∃ (hr : 0 < r),
+            ∃ axis p,
+              Function.Injective axis ∧
+                r ∣ orderOf g ∧
+                  (∀ (a : Alcove.E) (ha : (Alcove.B a) a = 2) (j : Fin r),
+                      (act g ^ ↑j) (p (vec (axis ⟨0, hr⟩) a ha)) = p (vec (axis j) a ha)) ∧
+                    SimpleReturn (axis ⟨0, hr⟩) (currentAction (g ^ r)) p
+def MonsterRoute.Canonical.Goal : (G : Type) → [Group G] → Prop :=
+fun G [Group G] =>
+  (Path (startAt 3) [30, 2] moonPoint ∧ FinSym moonPoint) ∧
+    (∀ (m : ℕ) (ns : List ℕ) (y : Point), 0 < m → Path (startAt m) ns y → FinSym y → 3 ≤ m) ∧
+      (∀ (ns : List ℕ) (y : Point), Path (startAt 3) ns y → FinSym y → y = moonPoint ∧ HasGroup y G ∧ 2 ≤ ns.length) ∧
+        ∀ (a b : ℕ) (x y : Point), Edge (startAt 3) a x → Edge x b y → FinSym y → x = leechPoint ∧ 30 ≤ a ∧ 2 ≤ b

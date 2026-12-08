@@ -12,7 +12,11 @@ targets=(VOA.Core.SimpleImage VOA.Core.DeformationLiftedModes VOA.Core.Screening
   VOA.Foundations.LatticeCocycle VOA.Examples.LatticeGenInstance VOA.Moonshine.LatticeMorphRigid
   VOA.AffineGeneral.LatticeV1Simple VOA.Moonshine.PlusWeightOne VOA.Moonshine.TrialityTheta VOA.Moonshine.SigmaExistGeneric)
 if [[ $mode != core ]]; then
-  targets+=(VOA.Classification.COne.LatticeSimple VOA.Moonshine.AutFaithfulVnat VOA.Moonshine.MoonshineLRFiniteAut)
+  targets+=(VOA.Classification.COne.LatticeSimple VOA.Moonshine.AutFaithfulVnat VOA.Moonshine.MoonshineLRFiniteAut
+    VOA.Modules.StronglyRational VOA.Modules.Rationality VOA.Classification.COne.LatticeC2
+    VOA.Classification.COne.DongMasonCOne VOA.Examples.AffineSl2QuasiLisse
+    VOA.Modules.ZhuVermaAnArchVhatJac3 VOA.Modules.PoissonDescent
+    VOA.Modularity.ZhuModularityCanonical VOA.Modularity.TraceNonvanish VOA.Modularity.BuhlSpanningC2)
 fi
 lake build "${targets[@]}"
 if [[ $mode == cfsg ]]; then

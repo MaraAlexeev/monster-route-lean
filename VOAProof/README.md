@@ -1,4 +1,6 @@
-# The Monster route in LeanVOA
+# Earlier construction and comparison results
+
+> Start with the [current theorem and proof status](../README.md) and [CanonicalRoute](CanonicalRoute.lean). The configurable family and its outstanding hypotheses below describe the earlier framework. The current graph fixes the objects and steps and proves both numerical lower bounds.
 
 **The construction and a restricted minimum are checked. The general shortest-route theorem remains conditional.** This directory extends the two standard-library files one level up. It uses the actual lattice and Moonshine vertex operator algebras (VOAs) of [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1).
 

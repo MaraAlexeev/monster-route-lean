@@ -1,4 +1,4 @@
-import Endpoint
+import CanonicalRoute
 import MoonshineCFSG.MoonshineLRCFSGBridge
 
 /-! Optional target, built in LeanVOA's separate MoonshineCFSG environment.
@@ -24,6 +24,14 @@ theorem route_with_monster {T : Type} (d : Family T (pack VnatVOA))
     (h : Frontier d inversionEmbedding) : Optimum d MonsterGriess.AutO :=
   route_with_group d h monster_group
 
+theorem canonical_route_with_monster
+    (members : Canonical.ModuleInputs) (shift : Canonical.ShiftSectors)
+    (split : Canonical.Charge24) (id : Canonical.QuietIdentifications)
+    (coords : Canonical.Coordinates) : Canonical.Goal MonsterGriess.AutO :=
+  Canonical.route monster_group members shift split id coords
+
+#print axioms canonical_route_with_monster
+#check canonical_route_with_monster
 #print axioms monster_group
 #print axioms chain_with_monster
 #print axioms route_with_monster

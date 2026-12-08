@@ -1,0 +1,34 @@
+"""Check coverage and reject unexpected dependencies in a Lean build transcript.
+
+This complements the compiler. It does not infer whether theorem hypotheses
+are true. Read the printed types for the mathematical scope of each claim.
+"""
+from pathlib import Path
+import re
+import sys
+
+here = Path(__file__).resolve().parent
+report = Path(sys.argv[1]).read_text()
+mode = sys.argv[2]
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+if re.search(r"\berror(?:\(|:)|sorryAx|ofReduceBool|ofReduceNat|declaration uses .sorry.", report):
+    raise SystemExit("Compiler error or unexpected dependency in the transcript")
+entries = re.findall(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", report, re.M)
+for name, deps in entries:
+    unexpected = {s.strip() for s in deps.split(",")} - allowed
+    if unexpected:
+        raise SystemExit(f"{name} has unexpected dependencies {unexpected}")
+checked = re.findall(r"^Checking (\w+)$", report, re.M)
+if not entries or not checked or len(checked) != len(set(checked)):
+    raise SystemExit("Missing checks or duplicate module names")
+if mode in {"endpoint", "cfsg"}:
+    expected = {p.stem for d in (here, here.parent) for p in d.glob("*.lean")}
+    if mode == "endpoint":
+        expected.remove("WithCFSG")
+    if expected != set(checked):
+        raise SystemExit(f"Module coverage mismatch {expected ^ set(checked)}")
+    names = {name for name, _ in entries}
+    for name in ("lower_bounds", "exact_minima", "route"):
+        if "MonsterRoute.Canonical." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+print(f"Checked {len(checked)} modules and {len(entries)} printed axiom lists ({mode}).")

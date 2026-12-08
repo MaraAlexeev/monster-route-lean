@@ -22,10 +22,10 @@ for m in Powers Start Extension Currents Fixed LatticeAut Distinguish Reduction 
   Regular Cycles Neighbour ShiftLattice Dual SelfDual Factor ShiftStep Certificate Gram Identify \
   Isometry Sectors Characters Normal Frontier Transport Reverse Separation InvolutionMaps CyclicSectors SimpleRoots StartSemisimple; do check "$m"; done
 if [[ $mode != core ]]; then
-  for m in MoonshineStep TwistedLowering TwistedSimple TwistedWeights Inversion Boundary Endpoint Recognition Distance; do check "$m"; done
+  for m in MoonshineStep TwistedLowering TwistedSimple TwistedWeights Inversion Boundary Endpoint Recognition Distance \
+    Classes Orbifolds InversionEdge Membership CurrentSpectrum FiniteQuiet ThermalBound CharacterBound \
+    ShiftWeights ShiftModels LowCharge CanonicalRoute; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
-if grep -Eq 'sorryAx|ofReduceBool|ofReduceNat|declaration uses .sorry.' "$out/report.txt"; then
-  echo 'Unexpected proof dependency. Inspect the report.' >&2; exit 1
-fi
+python3 "$here/audit.py" "$out/report.txt" "$mode"
 echo "Finished $mode. Report and compiled modules are in $out"
