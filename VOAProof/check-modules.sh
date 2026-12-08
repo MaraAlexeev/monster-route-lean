@@ -495,7 +495,10 @@ if [[ $mode != core ]]; then
     OscillatorSpace \
     OscillatorModes \
     CurrentPeaks \
-    ExactMomenta; do check "$m"; done
+    ExactMomenta \
+    OrdinaryRecognition \
+    GridSpace \
+    GridPlacement; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

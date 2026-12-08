@@ -1033,6 +1033,15 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Oscillators.exactly","Oscillators.residue_label"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Canonical.Quartic.separates","Canonical.Quartic.odd_from_fixed_comparison","Canonical.Quartic.three_from_fixed_comparison"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.place_exact","Oscillators.integral_cell"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.ordinary_at","Oscillators.twisted_at"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

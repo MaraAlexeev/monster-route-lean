@@ -179,3 +179,5 @@ This argument still needs the ordinary tensor comparison and the axes with their
 ## Two ordinary comparisons
 
 [OrdinaryRoute](VOAProof/OrdinaryRoute.lean) combines these steps for every odd order. The inputs are separation of the power twists, an ordinary comparison for Leech plus, and one for the fixed algebra of the commuting product, as specified in [LeechInput](VOAProof/LeechInput.lean). [JoinReads](VOAProof/JoinReads.lean) calibrates the two labels using existing destinations. [JoinedPlacement](VOAProof/JoinedPlacement.lean) constructs the mixed placements and accounts for their weights. This route leaves the construction of the ordinary tensor comparisons open.
+
+[OrdinaryRecognition](VOAProof/OrdinaryRecognition.lean) discharges separation using the branch theorem. Thus only the two ordinary comparisons are needed on this approach, including at order three.

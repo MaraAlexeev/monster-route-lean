@@ -3398,3 +3398,13 @@ Checking CurrentPeaks
 Checking ExactMomenta
 'MonsterRoute.Oscillators.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Oscillators.residue_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryRecognition
+'MonsterRoute.Canonical.Quartic.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.odd_from_fixed_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_from_fixed_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridSpace
+'MonsterRoute.Oscillators.place_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.integral_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridPlacement
+'MonsterRoute.Oscillators.ordinary_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.twisted_at' depends on axioms: [propext, Classical.choice, Quot.sound]
