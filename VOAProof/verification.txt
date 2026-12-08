@@ -3320,3 +3320,9 @@ Note: This linter can be disabled with `set_option linter.unusedSectionVars fals
 'MonsterRoute.OppositeTensor.Phases.Axis.read_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking EnlargeTwist
 'MonsterRoute.Fractional.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PullPair
+'MonsterRoute.Opposite.pull_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.pull_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CellScalar
+'MonsterRoute.Opposite.project_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.cell_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]

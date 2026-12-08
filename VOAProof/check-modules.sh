@@ -462,7 +462,9 @@ if [[ $mode != core ]]; then
     OrbitSpectrum \
     AxisWeights \
     MarkedAxis \
-    EnlargeTwist; do check "$m"; done
+    EnlargeTwist \
+    PullPair \
+    CellScalar; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

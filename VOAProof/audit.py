@@ -973,6 +973,12 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ['Canonical.Quartic.odd_from_transverse', 'Canonical.Quartic.three_from_transverse', 'OppositeTensor.Phases.Axis.generates', 'OppositeTensor.Phases.Axis.spectrum', 'OppositeTensor.Phases.Axis.weight_char', 'OppositeTensor.Phases.Axis.integral_only', 'OppositeTensor.Phases.Axis.read_at', 'Fractional.enlarge']:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.pull_pair","Opposite.pull_act"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.project_total","Opposite.cell_scalar"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
