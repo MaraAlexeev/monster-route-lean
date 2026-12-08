@@ -13,6 +13,7 @@ targets=(VOA.Core.SimpleImage VOA.Core.DeformationLiftedModes VOA.Core.Screening
   VOA.AffineGeneral.LatticeV1Simple VOA.Moonshine.PlusWeightOne VOA.Moonshine.TrialityTheta VOA.Moonshine.SigmaExistGeneric)
 if [[ $mode != core ]]; then
   targets+=(VOA.LatticesAndCodes.Codes.GolayEnumerator VOA.Classification.COne.LatticeSimple VOA.Moonshine.AutFaithfulVnat VOA.Moonshine.MoonshineLRFiniteAut
+    VOA.Modules.RationalityLattice VOA.Classification.COne.LatticeRational2
     VOA.Modules.StronglyRational VOA.Modules.Rationality VOA.Classification.COne.LatticeC2
     VOA.Classification.COne.DongMasonCOne VOA.Examples.AffineSl2QuasiLisse
     VOA.Modules.ZhuVermaAnArchVhatJac3 VOA.Modules.PoissonDescent

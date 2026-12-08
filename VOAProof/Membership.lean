@@ -28,30 +28,6 @@ theorem moon_selfDual : VnatVOA.SelfDual := by
   rw [VnatVOA_grading_one,Submodule.mem_bot] at hv
   rw [hv,map_zero]
 
-/-- These are the module-theoretic facts still required for membership.
-No membership for a hypothetical competitor is assumed. It must satisfy
-Good by the definition of the graph. -/
-structure ModuleInputs : Prop where
-  startRat : AdmissiblyRational (start 3)
-  startHol : Holomorphic (start 3)
-  leechRat : AdmissiblyRational leechVOA
-  leechHol : Holomorphic leechVOA
-  moonC2 : C2Cofinite VnatVOA
-  moonRat : AdmissiblyRational VnatVOA
-  moonHol : Holomorphic VnatVOA
-
-theorem ModuleInputs.initial (h : ModuleInputs) : Good (pack (start 3)) :=
-  ⟨(start_strongFinite 3).vacuum_ne_zero,⟨start_strongFinite 3,h.startRat⟩,h.startHol⟩
-
-theorem ModuleInputs.lattice (h : ModuleInputs) : Good (pack leechVOA) :=
-  ⟨leech_strongFinite.vacuum_ne_zero,⟨leech_strongFinite,h.leechRat⟩,h.leechHol⟩
-
-theorem ModuleInputs.moon (h : ModuleInputs) : Good (pack VnatVOA) :=
-  ⟨VnatVOA_vacuum_ne_zero,⟨⟨VnatVOA_isSimple,moon_selfDual,h.moonC2⟩,h.moonRat⟩,h.moonHol⟩
-
-theorem ModuleInputs.inversion (h : ModuleInputs) : Edge leechPoint 2 moonPoint :=
-  inversion_edge h.lattice h.moon
-
 theorem not_quiet_start : ¬ Quiet (startAt 3) :=
   fun q => lattice_current _ _ _ (by rw [e8_power_rank]; decide)
     (show (start 3).grading 1 = ⊥ from quiet_iff.mp q)
@@ -86,6 +62,5 @@ theorem bounds_to_moon {m ns} (p : Path (startAt m) ns moonPoint) :
 
 #print axioms lattice_strongFinite
 #print axioms moon_selfDual
-#print axioms ModuleInputs.inversion
 #print axioms bounds_to_moon
 end MonsterRoute.Canonical

@@ -28,7 +28,8 @@ if [[ $mode != core ]]; then
     SolvableTrace SecondTrace CurrentTrichotomy Heisenberg24 GroundStates Charges24 Sugawara24 ChargeNorm ChargeProducts OppositeCharges Shell24 ChargeLattice ShellIsometry \
     Quintic Divergence ShellMoments ShortGeneration KissingFace KissingAxes AxisCoordinates ShellPerfect \
     IntegralCoordinates BinaryShadow CodeBridge WeightTable Dodecad Pentagons Biplane Design Labels GolayUnique LeechUnique \
-    LeadingAlgebra CocycleSplit NormalizeLines ChargeRecursion OscillatorSpan MatchedCurrents ParallelStates PairingMatch Reconstruction CanonicalRoute; do check "$m"; done
+    LeadingAlgebra CocycleSplit NormalizeLines ChargeRecursion OscillatorSpan MatchedCurrents ParallelStates PairingMatch Reconstruction \
+    VacuumCopies ModuleVacuum JointSpectrum ModuleOscillators IntegralSpectrum HighestCharge LatticeCopies ConcreteLattice RouteMembers QuietInversion ShiftLift ShiftSelection FockCriterion CanonicalRoute; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"

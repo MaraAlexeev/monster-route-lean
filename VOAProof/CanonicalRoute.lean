@@ -1,4 +1,5 @@
-import Membership
+import RouteMembers
+import QuietInversion
 import ShiftModels
 import SimpleRoots
 import Endpoint
@@ -19,7 +20,7 @@ theorem shift_cyclic (s : ShiftSectors) : Cyclic 30 shiftEmbedding := by
 theorem constructed (m : ModuleInputs) (s : ShiftSectors) :
     Path (startAt 3) [30,2] moonPoint := by
   have first : Edge (startAt 3) 30 leechPoint :=
-    ⟨_,_,m.initial,m.lattice,rfl,rfl,principalShift,shiftEmbedding,shift_cyclic s⟩
+    ⟨_,_,initial_good 3,leech_good,rfl,rfl,principalShift,shiftEmbedding,shift_cyclic s⟩
   exact .cons first (.cons m.inversion (.nil m.inversion.members.2))
 
 theorem moon_finite : FinSym moonPoint := finite_iff.mpr ConwayNorton.M8.finite_autVnat
@@ -53,22 +54,21 @@ theorem abelian_unique (X Y : Obj) (hx : Good X) (hy : Good Y)
   obtain ⟨j,h⟩ := M.unique N
   exact ⟨j,h⟩
 
-/-- To name the unique theory, it suffices that the concrete Leech VOA
-belongs to the graph. This is already needed for the proposed path. -/
-theorem leech_of_membership (mem : Good (pack leechVOA)) : LeechRecognition := by
+/-- The concrete Leech theory realizes the unique abelian case. -/
+theorem recognize_leech : LeechRecognition := by
   intro X h c ab d
   have dim : Thermal.dims leechVOA 1 = 24 :=
     (matches_leech X h c d 1).symm.trans d
-  obtain ⟨j,_⟩ := abelian_unique (pack leechVOA) X mem h leechVOA_centralCharge c
+  obtain ⟨j,_⟩ := abelian_unique (pack leechVOA) X leech_good h leechVOA_centralCharge c
     leech_comm ab dim d
   exact ⟨j⟩
 
-theorem charge24_of_leech (l : LeechRecognition) : Charge24 := by
+theorem classify_currents : Charge24 := by
   intro X h c
   rcases current_trichotomy X h c with q | ss | ⟨ab,d⟩
   · exact Or.inr (Or.inr q)
   · exact Or.inl ss
-  · exact Or.inr (Or.inl ((leech_recognition h).mpr (l X h c ab d)))
+  · exact Or.inr (Or.inl ((leech_recognition h).mpr (recognize_leech X h c ab d)))
 
 /-- It suffices to construct a conformal copy of Moonshine in each
 current-free successor. Surjectivity follows from the character calculation. -/
@@ -116,21 +116,21 @@ theorem quiet_blocks_ss {X Y : Obj} {n} (pos : 2 ≤ n) (e : Witness X Y n)
   obtain ⟨g,rfl,⟨j⟩⟩ := e
   exact fun a => semisimple_survives j (by omega) a.1 a.2 (quiet_iff.mp q)
 
-theorem before_quiet (split : Charge24) {x y n} (e : Edge x n y)
+theorem before_quiet {x y n} (e : Edge x n y)
     (charge : ∀ X, point X = x → X.V.vacuum ≠ 0 → X.V.centralCharge = 24)
     (q : Quiet y) : x = leechPoint ∨ Quiet x := by
   obtain ⟨X,h,rfl⟩ := e.members.1
   obtain ⟨Y,rfl⟩ := representative y
-  rcases split X h (charge X rfl h.1) with ss | l | z
+  rcases classify_currents X h (charge X rfl h.1) with ss | l | z
   · exact (quiet_blocks_ss e.order e.both.1 q ss).elim
   · exact Or.inl (same.mpr l)
   · exact Or.inr (quiet_iff.mpr z)
 
-theorem from_moon (split : Charge24) (id : QuietIdentifications) {n y}
+theorem from_moon (id : QuietIdentifications) {n y}
     (e : Edge moonPoint n y) : y = leechPoint ∨ y = moonPoint := by
   obtain ⟨Y,h,rfl⟩ := e.members.2
   have c : Y.V.centralCharge = VnatVOA.centralCharge := e.conserve h.1
-  rcases split Y h (c.trans moon_charge) with ss | l | q
+  rcases classify_currents Y h (c.trans moon_charge) with ss | l | q
   · exact (quiet_blocks_ss e.order e.both.2 quiet_moon ss).elim
   · exact Or.inl (same.mpr l)
   · exact Or.inr (id.afterMoon e (quiet_iff.mpr q))
@@ -148,7 +148,7 @@ theorem Edge.stays {x y n} (s : Edge x n y) (h : At24 x) : At24 y := by
   rw [← eq] at s
   exact (s.conserve nz).trans (h X rfl hx.1)
 
-theorem quiet_endpoint (split : Charge24) (id : QuietIdentifications) {x ns y}
+theorem quiet_endpoint (id : QuietIdentifications) {x ns y}
     (p : Path x ns y) (c : At24 x) (initial : Quiet x → x = moonPoint) :
     Quiet y → y = moonPoint := by
   induction p with
@@ -156,7 +156,7 @@ theorem quiet_endpoint (split : Charge24) (id : QuietIdentifications) {x ns y}
   | cons e _ ih =>
     apply ih (e.stays c)
     intro q
-    rcases before_quiet split e c q with l | z
+    rcases before_quiet e c q with l | z
     · rw [l] at e
       exact id.afterLeech e q
     · rw [initial z] at e
@@ -290,8 +290,7 @@ theorem forced_passage {w y} (p : Walk (startAt 3) w y) (fin : FinSym y) :
   obtain ⟨m,t⟩ := last_active p initial24 (quiet_of_finite mem fin)
   exact ⟨m,t.resolve_left (fun h => not_quiet_start h.1)⟩
 
-/-- Even before membership of the concrete examples is settled, two
-successful walks cannot have different last theories with currents. -/
+/-- Two successful walks have the same last theory with currents. -/
 theorem LeechProfile.unique {x y} (a : LeechProfile x) (b : LeechProfile y) : x = y := by
   obtain ⟨X,h,rfl,ax,dx,_,_,_,⟨_,cx,_⟩,_⟩ := a
   obtain ⟨Y,k,rfl,ay,dy,_,_,_,⟨_,cy,_⟩,_⟩ := b
@@ -308,13 +307,13 @@ theorem common_passage {w y} (p : Walk (startAt 3) w y) (fin : FinSym y) :
   have e : x = a.1 := h.unique ha
   exact ⟨pre,n,post,e ▸ eq,t⟩
 
-theorem forced_leech (mem : Good (pack leechVOA)) {w y}
+theorem forced_leech {w y}
     (p : Walk (startAt 3) w y) (fin : FinSym y) :
     ∃ pre n post, w = pre ++ (leechPoint,n) :: post ∧ ∀ z ∈ post, MoonProfile z.1 := by
   obtain ⟨_,pre,⟨x,n⟩,post,eq,h,t⟩ := forced_passage p fin
   obtain ⟨X,hX,e,ab,d,_,_,_,⟨_,c,_⟩,_⟩ := h
   have id : x = leechPoint := e.symm.trans (same.mpr ((leech_recognition hX).mpr
-    (leech_of_membership mem X hX c ab d)))
+    (recognize_leech X hX c ab d)))
   exact ⟨pre,n,post,id ▸ eq,t⟩
 
 /-- Both graded dimension sequences on every two-step solution are
@@ -357,7 +356,7 @@ def characterOrders : Set (ℕ × ℕ) :=
 /-- Componentwise minimality uses only the two construction inputs. -/
 theorem least_character_orders (m : ModuleInputs) (s : ShiftSectors) :
     IsLeast characterOrders (30,2) := by
-  refine ⟨⟨m.initial,pack leechVOA,moonPoint,m.lattice,m.inversion,moon_finite,
+  refine ⟨⟨initial_good 3,pack leechVOA,moonPoint,leech_good,m.inversion,moon_finite,
     phase zeta,shiftEmbedding,shift_cyclic s⟩,?_⟩
   rintro ⟨a,b⟩ ⟨h,X,y,k,t,f,d,e,cy⟩
   have step : Edge (startAt 3) a (point X) :=
@@ -374,11 +373,23 @@ theorem first_order (coords : Coordinates) {n} (e : Edge (startAt 3) n leechPoin
   · subst g; exact character_cycle d pos
   · exact root_cycle_toral pos (cycle_from_lines g r hr axis p inj dvd moves lines)
 
-theorem optimal_orders (split : Charge24) (coords : Coordinates) {a b x y}
+theorem middle_leech {a b x y}
+    (s : Edge (startAt 3) a x) (t : Edge x b y) (fin : FinSym y) : x = leechPoint :=
+  (before_quiet t (s.stays initial24) (quiet_of_finite t.members.2 fin)).resolve_right
+    (no_quiet_neighbor s)
+
+/-- If the second order is two, every representative of the endpoint
+contains a conformal copy of the very same fixed algebra used in Moonshine. -/
+theorem two_step_plus {a x} {Y : Obj} (s : Edge (startAt 3) a x)
+    (t : Edge x 2 (point Y)) (fin : FinSym (point Y)) :
+    Nonempty (ExtendsFixed leechTheta Y.V) := by
+  have eq := middle_leech s t fin
+  exact contains_plus (eq ▸ t) (quiet_iff.mp (quiet_of_finite t.members.2 fin))
+
+theorem optimal_orders (coords : Coordinates) {a b x y}
     (s : Edge (startAt 3) a x) (t : Edge x b y) (fin : FinSym y) :
     x = leechPoint ∧ 30 ≤ a ∧ 2 ≤ b := by
-  have q := quiet_of_finite t.members.2 fin
-  have eq := (before_quiet split t (s.stays initial24) q).resolve_right (no_quiet_neighbor s)
+  have eq := middle_leech s t fin
   exact ⟨eq,first_order coords (eq ▸ s),t.order⟩
 
 /-- The two lower bounds need no assumptions about the existence of
@@ -402,9 +413,9 @@ theorem exact_minima (members : ModuleInputs) (shift : ShiftSectors) :
   · rintro d ⟨_,_,q,f,rfl⟩
     exact minimum_length_bound q f
 
-theorem endpoint_unique (split : Charge24) (id : QuietIdentifications) {ns y}
+theorem endpoint_unique (id : QuietIdentifications) {ns y}
     (p : Path (startAt 3) ns y) (fin : FinSym y) : y = moonPoint :=
-  quiet_endpoint split id p initial24 (fun q => (not_quiet_start q).elim)
+  quiet_endpoint id p initial24 (fun q => (not_quiet_start q).elim)
     (quiet_of_finite p.members.2 fin)
 
 /-- The original four conclusions on the fixed graph. Membership is
@@ -421,11 +432,10 @@ def Goal (G : Type) [Group G] : Prop :=
 theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
     (members : ModuleInputs) (shift : ShiftSectors)
     (id : QuietIdentifications) (coords : Coordinates) : Goal G := by
-  have split := charge24_of_leech (leech_of_membership members.lattice)
   refine ⟨⟨constructed members shift,moon_finite⟩,fun _ _ _ => copies_bound,?_,
-    fun _ _ _ _ => optimal_orders split coords⟩
+    fun _ _ _ _ => optimal_orders coords⟩
   intro ns y p fin
-  have eq := endpoint_unique split id p fin
+  have eq := endpoint_unique id p fin
   exact ⟨eq,eq.symm ▸ (show HasGroup moonPoint G from group_iff.mpr iso),
     minimum_length_bound p fin⟩
 
@@ -433,9 +443,9 @@ theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
 #check two_step_profiles
 #print axioms abelian_unique
 #check abelian_unique
-#print axioms leech_of_membership
-#check leech_of_membership
-#print axioms charge24_of_leech
+#print axioms recognize_leech
+#check recognize_leech
+#print axioms classify_currents
 #print axioms endpoint_character
 #print axioms Path.record
 #print axioms LeechProfile.unique
@@ -462,6 +472,10 @@ theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
 #print axioms copies_bound
 #print axioms exact_minima
 #print axioms endpoint_unique
+#print axioms two_step_plus
+#check two_step_plus
+#print axioms middle_leech
+#check middle_leech
 #print axioms optimal_orders
 #print axioms minimum_length_bound
 #print axioms from_moon

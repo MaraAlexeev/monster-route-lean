@@ -32,7 +32,10 @@ if mode in {"endpoint", "cfsg"}:
                  "endpoint_character", "middle_structure", "two_step_profiles",
                  "character_first_order", "least_character_orders", "forced_passage",
                  "Frame.sugawara", "Frame.shell_basis", "shortest_count", "Frame.lattice_geometry",
-                 "highest_line", "charge_isometry", "common_passage", "forced_leech", "abelian_unique", "leech_of_membership",
+                 "highest_line", "charge_isometry", "common_passage", "forced_leech", "abelian_unique", "recognize_leech", "classify_currents",
+                 "initial_good", "leech_good", "middle_leech", "inversion_forced", "contains_plus", "two_step_plus", "unimodular_modules",
+                 "LatticeData.module_properties", "LatticeData.spectrum", "LatticeData.highest_basis",
+                 "shift_of_fock", "Copies.holomorphic", "Copies.rational", "joint_decompose", "oscillator_span",
                  "Frame.Lines.cocycle", "Frame.leech_products", "Frame.LeechLines.recursion",
                  "Frame.total", "Model.align_pair", "Model.compare_inj", "Model.unique",
                  "Kissing.System.interpolate", "Kissing.System.moments", "Kissing.generated",
@@ -41,6 +44,9 @@ if mode in {"endpoint", "cfsg"}:
                  "Kissing.golay_unique", "leech_shell", "leech_unique", "kissing_unique",
                  "Frame.leech_isometry"):
         if "MonsterRoute.Canonical." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("lift_fixed", "rotation_on_weight", "lift_equivariant", "selected_of_support"):
+        if "MonsterRoute.Neighbour." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     if mode == "cfsg" and "MonsterRoute.canonical_route_with_monster" not in names:
         raise SystemExit("Missing named Monster theorem in the CFSG report")

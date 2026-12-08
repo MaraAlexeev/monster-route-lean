@@ -272,7 +272,6 @@ Checking InversionEdge
 Checking Membership
 'MonsterRoute.Canonical.lattice_strongFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.moon_selfDual' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MonsterRoute.Canonical.ModuleInputs.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.bounds_to_moon' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CurrentSpectrum
 'MonsterRoute.Spectrum.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -473,6 +472,38 @@ Checking PairingMatch
 'MonsterRoute.Canonical.Model.compare_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Reconstruction
 'MonsterRoute.Canonical.Model.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VacuumCopies
+'MonsterRoute.Canonical.Copies.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Copies.holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ModuleVacuum
+'MonsterRoute.Canonical.ModuleVacuum.intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointSpectrum
+'MonsterRoute.Canonical.joint_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ModuleOscillators
+'MonsterRoute.Canonical.oscillator_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntegralSpectrum
+'MonsterRoute.Canonical.LatticeData.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HighestCharge
+'MonsterRoute.Canonical.LatticeData.highest_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LatticeCopies
+'MonsterRoute.Canonical.LatticeData.module_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ConcreteLattice
+'MonsterRoute.Canonical.unimodular_modules' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RouteMembers
+'MonsterRoute.Canonical.initial_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.leech_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ModuleInputs.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuietInversion
+'MonsterRoute.Canonical.inversion_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.contains_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftLift
+'MonsterRoute.Neighbour.lift_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.rotation_on_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftSelection
+'MonsterRoute.Neighbour.lift_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.selected_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FockCriterion
+'MonsterRoute.Canonical.shift_of_fock' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CanonicalRoute
 'MonsterRoute.Canonical.two_step_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.two_step_profiles {a b : ℕ} {x y : Point} (s : Edge (startAt 3) a x) (t : Edge x b y)
@@ -483,9 +514,9 @@ MonsterRoute.Canonical.two_step_profiles {a b : ℕ} {x y : Point} (s : Edge (st
 MonsterRoute.Canonical.abelian_unique (X Y : Obj) (hx : Good X) (hy : Good Y) (cx : X.V.centralCharge = 24)
   (cy : Y.V.centralCharge = 24) (ax : X.comm) (ay : Y.comm) (dx : Module.finrank ℂ ↥(X.V.grading 1) = 24)
   (dy : Module.finrank ℂ ↥(Y.V.grading 1) = 24) : Iso X Y
-'MonsterRoute.Canonical.leech_of_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
-MonsterRoute.Canonical.leech_of_membership (mem : Good (pack leechVOA)) : LeechRecognition
-'MonsterRoute.Canonical.charge24_of_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.recognize_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.recognize_leech : LeechRecognition
+'MonsterRoute.Canonical.classify_currents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.endpoint_character' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Path.record' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.LeechProfile.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -496,8 +527,7 @@ MonsterRoute.Canonical.common_passage {w : List (Point × ℕ)} {y : Point} (p :
       ∀ {w' : List (Point × ℕ)} {y' : Point},
         Walk (startAt 3) w' y' → FinSym y' → ∃ pre n post, w' = pre ++ (x, n) :: post ∧ ∀ z ∈ post, MoonProfile z.1
 'MonsterRoute.Canonical.forced_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
-MonsterRoute.Canonical.forced_leech (mem : Good (pack leechVOA)) {w : List (Point × ℕ)} {y : Point}
-  (p : Walk (startAt 3) w y) (fin : FinSym y) :
+MonsterRoute.Canonical.forced_leech {w : List (Point × ℕ)} {y : Point} (p : Walk (startAt 3) w y) (fin : FinSym y) :
   ∃ pre n post, w = pre ++ (leechPoint, n) :: post ∧ ∀ z ∈ post, MoonProfile z.1
 'MonsterRoute.Canonical.forced_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.forced_passage {w : List (Point × ℕ)} {y : Point} (p : Walk (startAt 3) w y) (fin : FinSym y) :
@@ -554,6 +584,12 @@ MonsterRoute.Canonical.character_first_order {a b : ℕ} {y : Point} {X : Obj} (
 'MonsterRoute.Canonical.copies_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.exact_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.endpoint_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.two_step_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.two_step_plus {a : ℕ} {x : Point} {Y : Obj} (s : Edge (startAt 3) a x) (t : Edge x 2 (point Y))
+  (fin : FinSym (point Y)) : Nonempty (ExtendsFixed leechTheta Y.V)
+'MonsterRoute.Canonical.middle_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.middle_leech {a b : ℕ} {x y : Point} (s : Edge (startAt 3) a x) (t : Edge x b y)
+  (fin : FinSym y) : x = leechPoint
 'MonsterRoute.Canonical.optimal_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.minimum_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.from_moon' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -564,10 +600,10 @@ MonsterRoute.Canonical.copies_bound {m : ℕ} {ns : List ℕ} {y : Point} (pos :
   (fin : FinSym y) : 3 ≤ m
 MonsterRoute.Canonical.exact_minima (members : ModuleInputs) (shift : ShiftSectors) :
   IsLeast counts 3 ∧ IsLeast lengths 2
-MonsterRoute.Canonical.endpoint_unique (split : Charge24) (id : QuietIdentifications) {ns : List ℕ} {y : Point}
-  (p : Path (startAt 3) ns y) (fin : FinSym y) : y = moonPoint
-MonsterRoute.Canonical.optimal_orders (split : Charge24) (coords : Coordinates) {a b : ℕ} {x y : Point}
-  (s : Edge (startAt 3) a x) (t : Edge x b y) (fin : FinSym y) : x = leechPoint ∧ 30 ≤ a ∧ 2 ≤ b
+MonsterRoute.Canonical.endpoint_unique (id : QuietIdentifications) {ns : List ℕ} {y : Point} (p : Path (startAt 3) ns y)
+  (fin : FinSym y) : y = moonPoint
+MonsterRoute.Canonical.optimal_orders (coords : Coordinates) {a b : ℕ} {x y : Point} (s : Edge (startAt 3) a x)
+  (t : Edge x b y) (fin : FinSym y) : x = leechPoint ∧ 30 ≤ a ∧ 2 ≤ b
 MonsterRoute.Canonical.minimum_length_bound {ns : List ℕ} {y : Point} (p : Path (startAt 3) ns y) (fin : FinSym y) :
   2 ≤ ns.length
 MonsterRoute.Canonical.route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (members : ModuleInputs)
@@ -575,17 +611,12 @@ MonsterRoute.Canonical.route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut Vn
 structure MonsterRoute.Canonical.ModuleInputs : Prop
 number of parameters: 0
 fields:
-  MonsterRoute.Canonical.ModuleInputs.startRat : AdmissiblyRational (start 3)
-  MonsterRoute.Canonical.ModuleInputs.startHol : Holomorphic (start 3)
-  MonsterRoute.Canonical.ModuleInputs.leechRat : AdmissiblyRational leechVOA
-  MonsterRoute.Canonical.ModuleInputs.leechHol : Holomorphic leechVOA
   MonsterRoute.Canonical.ModuleInputs.moonC2 : C2Cofinite VnatVOA
   MonsterRoute.Canonical.ModuleInputs.moonRat : AdmissiblyRational VnatVOA
   MonsterRoute.Canonical.ModuleInputs.moonHol : Holomorphic VnatVOA
 constructor:
-  MonsterRoute.Canonical.ModuleInputs.mk (startRat : AdmissiblyRational (start 3)) (startHol : Holomorphic (start 3))
-    (leechRat : AdmissiblyRational leechVOA) (leechHol : Holomorphic leechVOA) (moonC2 : C2Cofinite VnatVOA)
-    (moonRat : AdmissiblyRational VnatVOA) (moonHol : Holomorphic VnatVOA) : ModuleInputs
+  MonsterRoute.Canonical.ModuleInputs.mk (moonC2 : C2Cofinite VnatVOA) (moonRat : AdmissiblyRational VnatVOA)
+    (moonHol : Holomorphic VnatVOA) : ModuleInputs
 def MonsterRoute.Canonical.ShiftSectors : Prop :=
 ∃ ζ, IsPrimitiveRoot ζ 30 ∧ ∀ (i : ℕ), 0 < i → i < 30 → Sector 30 i shiftEmbedding leechDual (ζ ^ i)
 def MonsterRoute.Canonical.LeechRecognition : Prop :=
