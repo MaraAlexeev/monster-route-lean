@@ -176,7 +176,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Plane.bracket", "Plane.roots", "glue_isotropic", "glue_selects",
                  "opposite_partner", "Core.no_current", "Core.plane", "Core.reflection",
                  "Core.exchange", "fixed_quiet", "Copies.auxiliary", "Core.energy",
-                 "Core.fricke_current", "ExtensionData.auxiliary", "ExtensionData.destination"):
+                 "Core.fricke_current", "MixedCopies.identify", "ExtensionData.auxiliary", "ExtensionData.destination"):
         if "MonsterRoute.Reflection." + name not in names:
             raise SystemExit(f"Missing reflection report for {name}")
     for name in ("atom_profile", "moment_profile", "moment_sum", "repeat_limit", "term_sum",
@@ -237,7 +237,10 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "leech_iff_nonfricke", "full_of_fricke_products"):
         if "MonsterRoute.Modular." + name not in names:
             raise SystemExit(f"Missing modular function report for {name}")
-    for name in ("one_twist", "one_turn",
+    for name in ("one_twist", "one_turn", "lift_over", "lift_coprime", "coprime_lift_unique", "common_copy_over",
+                 "Lifts.commuting_inversion", "odd_common", "Quartic.mixed_weight",
+                 "Quartic.prime_mixed_weight", "Quartic.mixed_ready",
+                 "Quartic.mixed_identifies", "Quartic.mixed_at_two", "Quartic.mixed_at_two_of_one",
                  "Quartic.radial5", "Quartic.signed_sum", "Quartic.line_cancel",
                  "Quartic.PeriodSearch.tree_sound", "Quartic.PeriodSearch.exhausted",
                  "Quartic.signed_cancel_square", "Quartic.odd_eq", "Quartic.force_block",
@@ -256,7 +259,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("rebracket", "assoc", "Based.inverse", "phase_span", "phases", "Covers.powers",
                  "scalar_return", "closes", "close_graph", "paired", "seed", "Match.dual_seed",
-                 "Match.rigid", "FixedCopy.compare", "Presentation.equivalent", "Presentation.unique"):
+                 "Match.rigid", "FixedCopy.compare", "kernel_period", "kernel_power", "primitive_live", "joint_live", "Presentation.equivalent", "Presentation.unique"):
         if "MonsterRoute.Products." + name not in names:
             raise SystemExit(f"Missing cyclic rigidity report for {name}")
     for name in ("translated", "energy_comm", "shifts", "above", "relation", "Relation.reduce",

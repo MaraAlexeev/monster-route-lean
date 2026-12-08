@@ -625,6 +625,10 @@ Finally, [twisted Jacobi](VOAProof/GroundAction.lean) reduces a $C_2$ product on
 
 There is a stronger result for every source in this graph. The finite list of trace vectors for a given symmetry has **at most one entry**. The [proof by rescaling the equations](Traces.md) uses both $C_2$-cofiniteness and holomorphicity. In particular, the Moonshine comparison can use any single reference for a realized symmetry. No comparison of trace values is needed.
 
+## A shared algebra for odd Leech turns
+
+For every odd-order Leech move with a current-free destination, Lean now finds the **same fixed algebra** inside that destination and Moonshine. If the turn has order $n$, the two symmetries fixing this algebra have order $2n$. At odd prime order the mixed twist, if it exists, has exactly the energy needed for a reflection. For order three this is $5/6$. The [common algebra argument](OddLeech.md) explains the construction and the remaining problem of matching the moving pieces.
+
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** [GridRoute](VOAProof/GridRoute.lean) separates the two questions. For each realized Leech turn of order 3 through 78 in the finite list of representatives, find the fixed algebra inside Moonshine and match one weight-two matrix coefficient on all its homogeneous states. For Moonshine itself, identify each current-free successor outside the sign conjugacy class. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) are relevant to the first question. Lean proves the [numerical conditions](Energy/README.md) and shows that one matching first sector per applicable class suffices. The sector identifications themselves still need proofs.
@@ -635,7 +639,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 516 local modules with Lean 4.35.0-rc3. It printed 955 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [combined verification record](VOAProof/verification.txt) covers 525 local modules with Lean 4.35.0-rc3. It printed 973 axiom lists. The record includes incremental checks. Five earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
@@ -645,7 +649,7 @@ git clone --depth 1 --branch v1.1 https://github.com/Fedor-Popov/Lean_VOA.git
 ./VOAProof/verify.sh ./Lean_VOA endpoint
 ```
 
-For the [second checked build](VOAProof/Bridge/verification.txt), replace `endpoint` by `mirror`. This checks the same proofs alongside the rational group comparison. LeanVOA maintains two copies of some Griess modules. The [staging script](VOAProof/Bridge/stage.py) redirects three imports in temporary copies so the two proofs share the very same types. The verification record combines compiler output from the main pass and supplementary modules in dependency order. The audit checks coverage across the combined record.
+The [mirror transcript](VOAProof/Bridge/verification.txt) currently covers the version before the odd-order comparison. To check the current sources, replace `endpoint` by `mirror`. This checks the same proofs alongside the rational group comparison. LeanVOA maintains two copies of some Griess modules. The [staging script](VOAProof/Bridge/stage.py) redirects three imports in temporary copies so the two proofs share the very same types. The verification record combines compiler output from the main pass and supplementary modules in dependency order. The audit checks coverage across the combined record.
 
 The build uses the upstream toolchain and can take substantial time and disk space. The separate `cfsg` mode is much larger. Use a case-sensitive filesystem for the pinned CFSG checkout. In commit `5437cdc3`, the Baby Monster certificates distinguish `Fu/data/W.bin` from `w.bin` and `Max2/data/R4.bin` from `r4.bin`. On a case-insensitive volume the local build attempt kept the lowercase blobs in place, extracted the uppercase blobs with `git show HEAD:<path>` under distinct names, and changed the corresponding file references in `Fu/Data0.lean` and `Max2/Data2.lean`. No certificate contents were changed. This workaround is confined to the external checkout. Some upstream certificate readers resolve data paths from the working directory. If running the bridge from `MoonshineCFSG`, make the dependency’s `CFSG` and `Certificates` directories visible there under those names. Relative symlinks to `../.lake/packages/cfsg/CFSG` and `../.lake/packages/cfsg/Certificates` work in the v1.1 layout.
 
@@ -657,7 +661,7 @@ This project builds on [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tr
 
 Mara Alexeev asked why the Monster should exist and whether an explanation could be proved in Lean. OpenAI’s Codex helped turn that question into the precise problem about cyclic moves studied here. The agent examined the literature and existing formalizations, developed proof arguments, wrote and revised the Lean code, ran the checks, and prepared the exposition. Its contributions include the optimal route argument, the analysis of the Moonshine function at cusp zero, and the proof that a reflection matching the twisted sector cannot extend to the original algebra.
 
-The project record identifies **OpenAI GPT-6.2 Astra** (`gpt-6.2-astra`) throughout the work to date. It records Codex Desktop with CLI version `0.174.0-alpha.17`. No finer model snapshot identifier is recorded. This attribution covers the work in this repository. The underlying libraries and mathematical results have their own authors.
+The project record identifies **OpenAI GPT-6.2 Astra** (`gpt-6.2-astra`) throughout the work to date. It records Codex Desktop with CLI version `0.174.0-alpha.17`. A second agent using the same model developed the common fixed algebra for odd Leech turns and the mixed energy proof. No finer model snapshot identifier is recorded. This attribution covers the work in this repository. The underlying libraries and mathematical results have their own authors.
 
 Lean checked the formal proofs under their stated hypotheses. The [outstanding steps](#what-still-needs-proof) remain part of the problem.
 

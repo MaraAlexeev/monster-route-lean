@@ -84,6 +84,7 @@ if [[ $mode != core ]]; then
     HeatProfile ShiftedMoments LambertScale LambertLimit ThermalCoefficients SeriesReading FormalRows LimitRows RepeatSeries ThermalSeries FractionalBracket \
     LevelCycle TraceDelay ShiftSides ModeTrace SideSeries CircleTrace Ward \
     SquareHeads HeadProduct ScaleHead FilteredCircle CuspProduct CircleWindow FullWindow WindowRows SpanProduct LimitProduct TraceRank UniqueTwist HolomorphicZhu OneTurn \
+    CyclicKernel CentralizerLift CommutingInversion CoprimeLift CyclicSupport OddCommon MixedEnergy MixedReflection MixedRoute \
     RowIsolation UniversalRatio DiskSeries InitialRatio WindowEquations FiniteReading EnergyReading EnergyCases \
     ColdLimit ColdRatio ColdReading Propagate UniversalWard CommonDenominator ScalarSolution NumericalExistence \
     LevelRecurrence CharacterLevels CharacterTest CurrentReading PowerReadings ReturnPeriod PrimeReturns \

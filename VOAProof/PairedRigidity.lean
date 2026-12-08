@@ -17,12 +17,13 @@ local infixl:70 " ⊙ " => join V W
 variable {V W} {g : Aut V} {z : Aut W} {n : ℕ} {a b : ℂ}
   {U X Y : Submodule ℂ (A × B)}
 
-theorem paired (c : Cycle g z n) (pr : IsPrimitiveRoot a n)
+theorem paired_over (c : Cycle g z n) (pr : IsPrimitiveRoot a n)
     (u : Covers g z 1 U) (x : Covers g z a X) (y : Covers g z a⁻¹ Y)
     (hx : Based V W U X) (hy : Based V W U Y)
     (lx : Live X) (ly : Live Y) (f : Faithful U)
     (vac : (V.vacuum,W.vacuum) ∈ U) (om : (V.conformalVector,W.conformalVector) ∈ U)
-    (xy : X ⊙ Y ≤ U) : ∃ j : Inclusion V W, Function.Bijective j.f := by
+    (xy : X ⊙ Y ≤ U) : ∃ j : Inclusion V W, Function.Bijective j.f ∧
+      (∀ x y, (x,y) ∈ U → j.f x = y) ∧ ∀ x, j.f (g x) = z (j.f x) := by
   have nz := pr.ne_zero c.pos.ne'
   have inv : X ⊙ Y = U := by
     have d := x.product y c pr.pow_eq_one nz (inv_ne_zero nz) ly
@@ -39,15 +40,25 @@ theorem paired (c : Cycle g z n) (pr : IsPrimitiveRoot a n)
   have faithful := return_faithful (hx.inverse hy inv n) rev f
   obtain ⟨d,nd,ret⟩ := scalar_return c u last faithful om (hx.left_unit n)
   obtain ⟨t,nt,wrap⟩ := closes c.pos nd ret
-  exact close_graph c pr hx f vac om wrap (fun i => (xp i).scaled (pow_ne_zero _ nt))
+  exact close_graph_over c pr hx f vac om wrap (fun i => (xp i).scaled (pow_ne_zero _ nt))
 
-theorem seed (c : Cycle g z n) (pr : IsPrimitiveRoot a n)
+theorem paired (c : Cycle g z n) (pr : IsPrimitiveRoot a n)
+    (u : Covers g z 1 U) (x : Covers g z a X) (y : Covers g z a⁻¹ Y)
+    (hx : Based V W U X) (hy : Based V W U Y)
+    (lx : Live X) (ly : Live Y) (f : Faithful U)
+    (vac : (V.vacuum,W.vacuum) ∈ U) (om : (V.conformalVector,W.conformalVector) ∈ U)
+    (xy : X ⊙ Y ≤ U) : ∃ j : Inclusion V W, Function.Bijective j.f := by
+  obtain ⟨j,b,_⟩ := paired_over c pr u x y hx hy lx ly f vac om xy
+  exact ⟨j,b⟩
+
+theorem seed_over (c : Cycle g z n) (pr : IsPrimitiveRoot a n)
     (u : Covers g z 1 U) (x : Covers g z a X) (hx : Based V W U X)
     (lx : Live X) (f : Faithful U)
     (vac : (V.vacuum,W.vacuum) ∈ U) (om : (V.conformalVector,W.conformalVector) ∈ U)
     (p : P) (hp : p.1 ∈ part g a⁻¹) (hq : p.2 ∈ part z a⁻¹) (np : p.1 ≠ 0) (nq : p.2 ≠ 0)
     (pair : ∀ v ∈ X, ∀ i, m v i p ∈ U) :
-    ∃ j : Inclusion V W, Function.Bijective j.f := by
+    ∃ j : Inclusion V W, Function.Bijective j.f ∧
+      (∀ x y, (x,y) ∈ U → j.f x = y) ∧ ∀ x, j.f (g x) = z (j.f x) := by
   let D := Submodule.span ℂ ({p} : Set (A × B))
   let Y := (U ⊙ D) ⊙ U
   have pd : p ∈ D := Submodule.subset_span rfl
@@ -96,7 +107,7 @@ theorem seed (c : Cycle g z n) (pr : IsPrimitiveRoot a n)
       obtain ⟨⟨s,t⟩,h,e⟩ := inc hv
       change t = v at e
       exact ⟨s,e ▸ h⟩
-  apply paired c pr u x cover hx ⟨hx.unit,lu,ru⟩ lx ⟨⟨p,vd p pd,np⟩,⟨p,vd p pd,nq⟩⟩ f vac om
+  apply paired_over c pr u x cover hx ⟨hx.unit,lu,ru⟩ lx ⟨⟨p,vd p pd,np⟩,⟨p,vd p pd,nq⟩⟩ f vac om
   have small : X ⊙ D ≤ U := by
     apply bound
     intro v hv w hw i
@@ -106,6 +117,16 @@ theorem seed (c : Cycle g z n) (pr : IsPrimitiveRoot a n)
   unfold Y
   rw [← assoc,← assoc,hx.r]
   exact (mono V W small le_rfl).trans hx.unit.le
+
+theorem seed (c : Cycle g z n) (pr : IsPrimitiveRoot a n)
+    (u : Covers g z 1 U) (x : Covers g z a X) (hx : Based V W U X)
+    (lx : Live X) (f : Faithful U)
+    (vac : (V.vacuum,W.vacuum) ∈ U) (om : (V.conformalVector,W.conformalVector) ∈ U)
+    (p : P) (hp : p.1 ∈ part g a⁻¹) (hq : p.2 ∈ part z a⁻¹) (np : p.1 ≠ 0) (nq : p.2 ≠ 0)
+    (pair : ∀ v ∈ X, ∀ i, m v i p ∈ U) :
+    ∃ j : Inclusion V W, Function.Bijective j.f := by
+  obtain ⟨j,b,_⟩ := seed_over c pr u x hx lx f vac om p hp hq np nq pair
+  exact ⟨j,b⟩
 
 #print axioms paired
 #print axioms seed

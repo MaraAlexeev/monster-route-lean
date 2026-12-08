@@ -81,9 +81,10 @@ theorem phase_bij (c : Cycle g z n) (nz : a ≠ 0) :
     rw [one_mul] at inc
     exact fun _ h => inc h
 
-theorem compare (v : StronglyRational V) (w : StronglyRational W)
+theorem compare_over (v : StronglyRational V) (w : StronglyRational W)
     (hn : 1 < n) (per : g^n = 1) (per' : z^n = 1) (pr : IsPrimitiveRoot a n) :
-    ∃ j : Inclusion V W, Function.Bijective j.f := by
+    ∃ j : Inclusion V W, Function.Bijective j.f ∧
+      (∀ u, j.f (I.j.f u) = J.j.f u) ∧ ∀ x, j.f (g x) = z (j.f x) := by
   have pos : 0 < n := by omega
   have nz := pr.ne_zero pos.ne'
   have na := pr.ne_one hn
@@ -100,8 +101,11 @@ theorem compare (v : StronglyRational V) (w : StronglyRational W)
   have bij := I.phase_bij J p actp phase live ⟨pos,per,per',v.simple,w.simple⟩ nz
   obtain ⟨x,hx,ne⟩ := live
   have occ : ∃ x ∈ part g a, x ≠ 0 := ⟨x,hx,fun h => ne (h.symm ▸ map_zero p)⟩
-  suffices Nonempty (Match g z a) from this.elim (fun d => d.rigid v w pos per per' pr occ)
-  refine ⟨⟨F,?_,?_,?_,?_,?_⟩⟩
+  suffices ∃ d : Match g z a, d.f = F by
+    obtain ⟨d,eq⟩ := this
+    obtain ⟨j,b,ext,h⟩ := d.rigid_over v w pos per per' pr occ
+    exact ⟨j,b,fun u => (ext _ (fixed.mpr (I.fx u))).trans (eq.symm ▸ base u),h⟩
+  refine ⟨⟨F,?_,?_,?_,?_,?_⟩,rfl⟩
   · simpa only [I.j.hom.map_vacuum,J.j.hom.map_vacuum] using base R.vacuum
   · simpa only [I.j.conformal,J.j.conformal] using base R.conformalVector
   · intro u hu i y
@@ -128,6 +132,12 @@ theorem compare (v : StronglyRational V) (w : StronglyRational W)
       fun y hy => by
         obtain ⟨t,ht,h⟩ := bij.2.2 hy
         exact ⟨t,ht,(gen t ht).trans h⟩⟩
+theorem compare (v : StronglyRational V) (w : StronglyRational W)
+    (hn : 1 < n) (per : g^n = 1) (per' : z^n = 1) (pr : IsPrimitiveRoot a n) :
+    ∃ j : Inclusion V W, Function.Bijective j.f := by
+  obtain ⟨j,b,_⟩ := I.compare_over J p actp phase live v w hn per per' pr
+  exact ⟨j,b⟩
+
 end FixedCopy
 #print axioms FixedCopy.compare
 #check FixedCopy.compare

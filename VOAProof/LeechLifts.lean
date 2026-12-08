@@ -56,8 +56,8 @@ private theorem quotient_mul {g k : G} (same : action g = action k) (a b : Λ) :
   apply mul_left_cancel₀ (latticeCocycle_ne_zero leech a b)
   linear_combination (scalar g a * scalar g b) * t - (scalar k a * scalar k b) * factors g a b
 
-theorem same_lift {g k : G} (free : Free g) (same : action g = action k) :
-    ∃ u : G, ∀ x, u (g x) = k (u x) := by
+theorem same_lift_diagonal {g k : G} (free : Free g) (same : action g = action k) :
+    ∃ u : G, (∀ a, image u a = a) ∧ ∀ x, u (g x) = k (u x) := by
   let d : Λ →+ C :=
     { toFun := fun a => Additive.ofMul (Units.mk0 (scalar k a / scalar g a)
         (div_ne_zero (scalar_ne _ _) (scalar_ne _ _)))
@@ -84,7 +84,14 @@ theorem same_lift {g k : G} (free : Free g) (same : action g = action k) :
     rw [Aut.mul_apply,Aut.mul_apply,on_exp,diag,map_smul,diag,map_smul,on_exp,smul_smul,smul_smul,t,p]
     congr 1
     field_simp [scalar_ne g a]
-  exact ⟨u,fun x => congrArg (fun v : G => v x) eq⟩
+  refine ⟨u,fun a => image_spec _ ?_,fun x => congrArg (fun v : G => v x) eq⟩
+  rw [diag]
+  exact (chargeSec leech a).smul_mem _ (mem_chargeSec leech a _)
+
+theorem same_lift {g k : G} (free : Free g) (same : action g = action k) :
+    ∃ u : G, ∀ x, u (g x) = k (u x) := by
+  obtain ⟨u,_,h⟩ := same_lift_diagonal free same
+  exact ⟨u,h⟩
 
 theorem exact_order {g : G} (free : Free g) : orderOf g = orderOf (action g) :=
   Nat.dvd_antisymm

@@ -123,10 +123,11 @@ theorem graph_right (b) : (D.graph b ⊙ D.graph 1) = D.graph b := by
     simpa [act,V.smul_vacuum_neg_one,W.smul_vacuum_neg_one] using basic V W hp v (-1)
 
 include D in
-theorem rigid (v : StronglyRational V) (w : StronglyRational W)
+theorem rigid_over (v : StronglyRational V) (w : StronglyRational W)
     (pos : 0 < n) (per : g^n = 1) (per' : z^n = 1) (pr : IsPrimitiveRoot a n)
     (occupied : ∃ x ∈ part g a, x ≠ 0) :
-    ∃ j : Inclusion V W, Function.Bijective j.f := by
+    ∃ j : Inclusion V W, Function.Bijective j.f ∧
+      (∀ x ∈ part g 1, j.f x = D.f x) ∧ ∀ x, j.f (g x) = z (j.f x) := by
   have c : Cycle g z n := ⟨pos,per,per',v.simple,w.simple⟩
   obtain ⟨F,inv,rad,p⟩ := DoubleCover.normalized v
   obtain ⟨Q,iq,rq,q⟩ := DoubleCover.normalized w
@@ -134,7 +135,11 @@ theorem rigid (v : StronglyRational V) (w : StronglyRational W)
   obtain ⟨x,hx,ne⟩ := occupied
   have h : (x,D.f x) ∈ D.graph a := D.graph_mem.mpr ⟨hx,rfl⟩
   have nf : D.f x ≠ 0 := fun e => ne (D.gen.2.1 hx (Submodule.zero_mem _) (e.trans (map_zero D.f).symm))
-  apply seed c pr (D.cover D.base) (D.cover D.gen)
+  suffices ∃ j : Inclusion V W, Function.Bijective j.f ∧
+      (∀ x y, (x,y) ∈ D.graph 1 → j.f x = y) ∧ ∀ x, j.f (g x) = z (j.f x) by
+    obtain ⟨j,b,ext,eq⟩ := this
+    exact ⟨j,b,fun x hx => ext x _ (D.graph_mem.mpr ⟨hx,rfl⟩),eq⟩
+  apply seed_over c pr (D.cover D.base) (D.cover D.gen)
     ⟨D.graph_left _,D.graph_left _,D.graph_right _⟩ ⟨⟨_,h,ne⟩,⟨_,h,nf⟩⟩ _
     (D.graph_mem.mpr ⟨fixed.mpr g.map_vacuum,D.vac⟩)
     (D.graph_mem.mpr ⟨fixed.mpr g.map_omega,D.om⟩) (y,t) hy ht ny nt
@@ -149,6 +154,14 @@ theorem rigid (v : StronglyRational V) (w : StronglyRational W)
     · intro b hb
       obtain ⟨s,e⟩ := D.graph_mem.mp hb
       exact D.base.2.1 s (Submodule.zero_mem _) (e.trans (map_zero D.f).symm)
+include D in
+theorem rigid (v : StronglyRational V) (w : StronglyRational W)
+    (pos : 0 < n) (per : g^n = 1) (per' : z^n = 1) (pr : IsPrimitiveRoot a n)
+    (occupied : ∃ x ∈ part g a, x ≠ 0) :
+    ∃ j : Inclusion V W, Function.Bijective j.f := by
+  obtain ⟨j,b,_⟩ := D.rigid_over v w pos per per' pr occupied
+  exact ⟨j,b⟩
+
 end Match
 #print axioms Match.rigid
 #check Match.rigid

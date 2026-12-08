@@ -1,0 +1,128 @@
+Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+Incremental checks using existing dependency artifacts. No full rebuild.
+Checking LeechLifts
+'MonsterRoute.Canonical.Lifts.same_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.finite_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicGraph
+'MonsterRoute.Products.close_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedRigidity
+'MonsterRoute.Products.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicRigidity
+'MonsterRoute.Products.Match.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Products.Match.rigid {A B : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+  {V : VertexOperatorAlgebra A} {W : VertexOperatorAlgebra B} {g : Aut V} {z : Aut W} {n : ℕ} {a : ℂ} (D : Match g z a)
+  (v : StronglyRational V) (w : StronglyRational W) (pos : 0 < n) (per : g ^ n = 1) (per' : z ^ n = 1)
+  (pr : IsPrimitiveRoot a n) (occupied : ∃ x ∈ part g a, x ≠ 0) : ∃ j, Function.Bijective ⇑j.f
+Checking OneIntertwiner
+'MonsterRoute.Products.FixedCopy.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Products.FixedCopy.compare {A B : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+  {V : VertexOperatorAlgebra A} {W : VertexOperatorAlgebra B} {g : Aut V} {z : Aut W} {n : ℕ} {a : ℂ} {C : Type}
+  [AddCommGroup C] [Module ℂ C] {R : VertexOperatorAlgebra C} (I : FixedCopy R g) (J : FixedCopy R z) (p : A →ₗ[ℂ] B)
+  (actp : ∀ (u : C) (i : ℤ) (x : A), p (V.smul (I.j.f u) i x) = W.smul (J.j.f u) i (p x))
+  (phase : ∀ x ∈ part g a, p x ∈ part z a) (live : ∃ x ∈ part g a, p x ≠ 0) (v : StronglyRational V)
+  (w : StronglyRational W) (hn : 1 < n) (per : g ^ n = 1) (per' : z ^ n = 1) (pr : IsPrimitiveRoot a n) :
+  ∃ j, Function.Bijective ⇑j.f
+Checking CyclicKernel
+'MonsterRoute.Products.kernel_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.kernel_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CentralizerLift
+'MonsterRoute.Canonical.lift_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CommutingInversion
+'MonsterRoute.Canonical.Lifts.commuting_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoprimeLift
+'MonsterRoute.Canonical.common_copy_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.lift_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.common_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicSupport
+'MonsterRoute.Products.primitive_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.joint_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.coprime_lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddCommon
+'MonsterRoute.Canonical.odd_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.odd_common {Y : Obj} {g : Aut leechVOA} {n : ℕ} {e : ExtendsFixed g Y.V} (hy : Good Y)
+  (quiet : Y.quiet) (cy : Cyclic n e) (odd : Odd n) :
+  ∃ h,
+    Commute g h ∧
+      orderOf h = 2 ∧
+        (∀ (a : leech.carrier), image h a = -a) ∧
+          orderOf (g * h) = 2 * n ∧
+            (∃ w, orderOf w = 2 * n ∧ Nonempty (FixedCopy (fixedTheory (g * h)) w)) ∧
+              ∃ w, orderOf w = 2 * n ∧ Nonempty (FixedCopy (fixedTheory (g * h)) w)
+Checking MixedEnergy
+'MonsterRoute.Canonical.Quartic.mixed_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.prime_mixed_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedReflection
+'MonsterRoute.Reflection.MixedCopies.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedRoute
+'MonsterRoute.Canonical.Quartic.mixed_at_two_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.mixed_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.mixed_identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.mixed_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Quartic.mixed_at_two {Y : Obj} {g : Aut leechVOA} {e : ExtendsFixed g Y.V} (hy : Good Y)
+  (quiet : Y.quiet) (cy : Cyclic (orderOf g) e) (prime : Nat.Prime (orderOf g)) (odd : Odd (orderOf g))
+  (build :
+    ∀ (h : Aut leechVOA) (j : ExtendsFixed h VnatVOA),
+      Commute g h →
+        orderOf h = 2 →
+          (∀ (a : leech.carrier), image h a = -a) →
+            Cyclic 2 j →
+              orderOf (g * h) = 2 * orderOf g →
+                ∀ (z : Aut Y.V) (w : Aut VnatVOA),
+                  orderOf z = 2 * orderOf g →
+                    orderOf w = 2 * orderOf g →
+                      ∀ (I : FixedCopy (fixedTheory (g * h)) z) (J : FixedCopy (fixedTheory (g * h)) w),
+                        overBase e I → overBase j J → MixedInput I J (2 * orderOf g))
+  (s : Sample g (orderOf g)) : atTwo s
+
+Additional joint import check
+import MixedRoute
+import CyclicSupport
+#print axioms MonsterRoute.Products.graph_iso_over
+#print axioms MonsterRoute.Products.close_graph_over
+#print axioms MonsterRoute.Products.paired_over
+#print axioms MonsterRoute.Products.seed_over
+#print axioms MonsterRoute.Products.Match.rigid_over
+#print axioms MonsterRoute.Products.FixedCopy.compare_over
+#print axioms MonsterRoute.Canonical.Lifts.same_lift_diagonal
+#check MonsterRoute.Canonical.lift_coprime
+#check MonsterRoute.Canonical.Quartic.mixed_ready
+#check MonsterRoute.Canonical.Quartic.mixed_at_two_of_one
+
+'MonsterRoute.Products.graph_iso_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.close_graph_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.paired_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.seed_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.Match.rigid_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.FixedCopy.compare_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.same_lift_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.lift_coprime {X Y : MonsterRoute.Obj} {g h : VOA.Aut X.V} {n m : ℕ}
+  {e : MonsterRoute.ExtendsFixed g Y.V} (hx : MonsterRoute.Canonical.Good X) (hy : MonsterRoute.Canonical.Good Y)
+  (cy : MonsterRoute.Canonical.Cyclic n e) (comm : Commute g h) (oh : orderOf h = m) (hm : 1 < m) (cop : n.Coprime m) :
+  ∃ z H,
+    orderOf z = n ∧
+      orderOf H = m ∧
+        Commute z H ∧ (∀ (x : Y.A), z.toLinearEquiv x = x ↔ x ∈ e.f.range) ∧ MonsterRoute.Canonical.agrees e h H
+MonsterRoute.Canonical.Quartic.mixed_ready {Y : MonsterRoute.Obj} {g : VOA.Aut VOA.Moonshine.leechVOA} {n : ℕ}
+  {e : MonsterRoute.ExtendsFixed g Y.V} (hy : MonsterRoute.Canonical.Good Y) (quiet : Y.quiet)
+  (cy : MonsterRoute.Canonical.Cyclic n e) (prime : Nat.Prime n) (odd : Odd n) :
+  ∃ h j,
+    Commute g h ∧
+      orderOf h = 2 ∧
+        (∀ (a : VOA.Moonshine.leech.carrier), MonsterRoute.Canonical.Lifts.image h a = -a) ∧
+          MonsterRoute.Canonical.Cyclic 2 j ∧
+            orderOf (g * h) = 2 * n ∧
+              (∃ z, orderOf z = 2 * n ∧ ∃ I, MonsterRoute.Canonical.overBase e I) ∧
+                (∃ w, orderOf w = 2 * n ∧ ∃ J, MonsterRoute.Canonical.overBase j J) ∧
+                  ∀ (s : MonsterRoute.Fractional.Sample (g * h) (2 * n)), s.w = 1 - 1 / ↑(2 * n)
+MonsterRoute.Canonical.Quartic.mixed_at_two_of_one {Y : MonsterRoute.Obj} {g h : VOA.Aut VOA.Moonshine.leechVOA}
+  {e : MonsterRoute.ExtendsFixed g Y.V} {z : VOA.Aut Y.V} {w : VOA.Aut VOA.Moonshine.AutMonster.VnatVOA}
+  (hy : MonsterRoute.Canonical.Good Y) (quiet : Y.quiet) (cy : MonsterRoute.Canonical.Cyclic (orderOf g) e)
+  (odd : Odd (orderOf g)) (s : MonsterRoute.Fractional.Sample g (orderOf g)) (energy : s.w = 1 + 1 / ↑(orderOf g))
+  (oh : orderOf h = 2) (inv : ∀ (a : VOA.Moonshine.leech.carrier), MonsterRoute.Canonical.Lifts.image h a = -a)
+  (ot : orderOf (g * h) = 2 * orderOf g) (oz : orderOf z = 2 * orderOf g) (ow : orderOf w = 2 * orderOf g)
+  {I : MonsterRoute.Products.FixedCopy (MonsterRoute.Canonical.fixedTheory (g * h)) z}
+  {J : MonsterRoute.Products.FixedCopy (MonsterRoute.Canonical.fixedTheory (g * h)) w}
+  (input : MonsterRoute.Canonical.Quartic.MixedInput I J (2 * orderOf g)) : MonsterRoute.Canonical.Quartic.atTwo s

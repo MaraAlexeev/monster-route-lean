@@ -18,11 +18,11 @@ local infixl:70 " ⊙ " => join V W
 variable {V W} {g : Aut V} {z : Aut W} {n : ℕ} {a b : ℂ}
   {U X Y : Submodule ℂ (A × B)}
 
-theorem graph_iso (p : V.IsSimple) (q : W.IsSimple) (S : Space)
+theorem graph_iso_over (p : V.IsSimple) (q : W.IsSimple) (S : Space)
     (all : ∀ x, ∃ y, (x,y) ∈ S) (all' : ∀ y, ∃ x, (x,y) ∈ S)
     (vac : (V.vacuum,W.vacuum) ∈ S) (om : (V.conformalVector,W.conformalVector) ∈ S)
     (mul : S ⊙ S ≤ S) (no : (V.vacuum,0) ∉ S) (no' : (0,W.vacuum) ∉ S) :
-    ∃ f : Inclusion V W, Function.Bijective f.f := by
+    ∃ f : Inclusion V W, Function.Bijective f.f ∧ ∀ x y, (x,y) ∈ S → f.f x = y := by
   have faith : Faithful S := by
     constructor
     · let K := S.comap (LinearMap.inr ℂ A B)
@@ -57,10 +57,18 @@ theorem graph_iso (p : V.IsSimple) (q : W.IsSimple) (S : Space)
     intro x h
     exact faith.2 x (show (x,0) ∈ S from (show f x = 0 from h) ▸ hf x)
   refine ⟨⟨F,inj,⟨faith.unique (hf _) vac,fun x i y => faith.unique (hf _)
-    (mul (basic V W (hf x) (hf y) i))⟩,faith.unique (hf _) om⟩,inj,?_⟩
+    (mul (basic V W (hf x) (hf y) i))⟩,faith.unique (hf _) om⟩,⟨inj,?_⟩,fun x _ h => faith.unique (hf x) h⟩
   intro y
   obtain ⟨x,hx⟩ := all' y
   exact ⟨x,faith.unique (hf x) hx⟩
+
+theorem graph_iso (p : V.IsSimple) (q : W.IsSimple) (S : Space)
+    (all : ∀ x, ∃ y, (x,y) ∈ S) (all' : ∀ y, ∃ x, (x,y) ∈ S)
+    (vac : (V.vacuum,W.vacuum) ∈ S) (om : (V.conformalVector,W.conformalVector) ∈ S)
+    (mul : S ⊙ S ≤ S) (no : (V.vacuum,0) ∉ S) (no' : (0,W.vacuum) ∉ S) :
+    ∃ f : Inclusion V W, Function.Bijective f.f := by
+  obtain ⟨j,b,_⟩ := graph_iso_over p q S all all' vac om mul no no'
+  exact ⟨j,b⟩
 
 theorem sum_closed (R : ℕ → Space) (h : ∀ i j, (R i ⊙ R j) = R (i+j)) :
     ((⨆ i, R i) ⊙ (⨆ i, R i)) ≤ ⨆ i, R i := by
@@ -77,12 +85,13 @@ theorem sum_closed (R : ℕ → Space) (h : ∀ i j, (R i ⊙ R j) = R (i+j)) :
     exact t hy
   exact inc hx
 
-theorem close_graph (c : Cycle g z n) (pr : IsPrimitiveRoot a n) (h : Based V W U X)
+theorem close_graph_over (c : Cycle g z n) (pr : IsPrimitiveRoot a n) (h : Based V W U X)
     (f : Faithful U) (vac : (V.vacuum,W.vacuum) ∈ U)
     (om : (V.conformalVector,W.conformalVector) ∈ U)
     {t : ℂ} (ret : wheel V W U X t n = U)
     (cov : ∀ i, Covers g z (a^i) (wheel V W U X t i)) :
-    ∃ j : Inclusion V W, Function.Bijective j.f := by
+    ∃ j : Inclusion V W, Function.Bijective j.f ∧
+      (∀ x y, (x,y) ∈ U → j.f x = y) ∧ ∀ x, j.f (g x) = z (j.f x) := by
   let R := wheel V W U X t
   let S := ⨆ i, R i
   have inc (i) : R i ≤ S := le_iSup R i
@@ -104,7 +113,19 @@ theorem close_graph (c : Cycle g z n) (pr : IsPrimitiveRoot a n) (h : Based V W 
       change (avg g n 1 p.1,avg z n 1 p.2) ∈ U
       rw [avg_other (one_pow n) one_ne_zero r e u,avg_other (one_pow n) one_ne_zero r e v]
       exact U.zero_mem
-  apply graph_iso c.simple c.simple' S _ _ (base vac) (base om) (sum_closed R (wheel_mul h t))
+  suffices ∃ j : Inclusion V W, Function.Bijective j.f ∧ ∀ x y, (x,y) ∈ S → j.f x = y by
+    obtain ⟨j,b,ext⟩ := this
+    refine ⟨j,b,fun x y hxy => ext x y (base hxy),?_⟩
+    let K := LinearMap.ker (j.f.comp g.toLinearEquiv.toLinearMap -
+      z.toLinearEquiv.toLinearMap.comp j.f)
+    have top := phases c.pos pr c.per K (by
+      intro i x hx
+      obtain ⟨y,hy⟩ := (cov i).fst x hx
+      have eq := ext x y (inc i hy)
+      change j.f (g x) - z (j.f x) = 0
+      rw [mem.mp hx,map_smul,eq,mem.mp ((cov i).phase _ hy).2,sub_self])
+    exact fun x => sub_eq_zero.mp (show x ∈ K by rw [top]; trivial)
+  apply graph_iso_over c.simple c.simple' S _ _ (base vac) (base om) (sum_closed R (wheel_mul h t))
   · intro bad
     have p : (avg g n 1 V.vacuum,avg z n 1 0) ∈ U := filter bad
     rw [map_zero,avg_self c.pos one_ne_zero (fixed.mpr g.map_vacuum)] at p
@@ -129,6 +150,15 @@ theorem close_graph (c : Cycle g z n) (pr : IsPrimitiveRoot a n) (h : Based V W 
     obtain ⟨⟨u,v⟩,hm,e⟩ := (show y ∈ S.map (LinearMap.snd ℂ A B) by rw [top]; trivial)
     change v = y at e
     exact ⟨u,e ▸ hm⟩
+
+theorem close_graph (c : Cycle g z n) (pr : IsPrimitiveRoot a n) (h : Based V W U X)
+    (f : Faithful U) (vac : (V.vacuum,W.vacuum) ∈ U)
+    (om : (V.conformalVector,W.conformalVector) ∈ U)
+    {t : ℂ} (ret : wheel V W U X t n = U)
+    (cov : ∀ i, Covers g z (a^i) (wheel V W U X t i)) :
+    ∃ j : Inclusion V W, Function.Bijective j.f := by
+  obtain ⟨j,b,_⟩ := close_graph_over c pr h f vac om ret cov
+  exact ⟨j,b⟩
 
 #print axioms close_graph
 end MonsterRoute.Products
