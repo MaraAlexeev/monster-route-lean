@@ -475,7 +475,10 @@ if [[ $mode != core ]]; then
     Calibrate \
     AlignColumn \
     ExtendOpposite \
-    RotatePair; do check "$m"; done
+    RotatePair \
+    ExchangeLift \
+    ProductPhase \
+    MatchReturns; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

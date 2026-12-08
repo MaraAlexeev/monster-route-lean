@@ -3345,3 +3345,9 @@ Checking ExtendOpposite
 Checking RotatePair
 'MonsterRoute.Opposite.rotate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Opposite.opposite_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExchangeLift
+'MonsterRoute.Opposite.twist_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductPhase
+'MonsterRoute.Opposite.product_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MatchReturns
+'MonsterRoute.Opposite.extend_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
