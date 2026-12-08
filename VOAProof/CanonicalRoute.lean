@@ -3,7 +3,8 @@ import ShiftModels
 import SimpleRoots
 import Endpoint
 import FiniteQuiet
-import LowCharge
+import Rigidity24
+import Charges24
 
 /-! The route problem on the full, fixed quotient graph. There is no
 parameter for a family, a step predicate, an endpoint, or a charge map.
@@ -34,10 +35,36 @@ def Charge24 : Prop :=
   ∀ X : Obj, Good X → X.V.centralCharge = 24 →
     X.ss ∨ Iso X (pack leechVOA) ∨ X.quiet
 
-/-- Only successors without currents need identification in either case. -/
+/-- The Lie alternatives are proved. The missing part is reconstruction
+of the VOA in the abelian case. -/
+def LeechRecognition : Prop :=
+  ∀ X : Obj, Good X → X.V.centralCharge = 24 → X.comm →
+    Module.finrank ℂ (X.V.grading 1) = 24 → Nonempty (Inclusion leechVOA X.V)
+
+theorem charge24_of_leech (l : LeechRecognition) : Charge24 := by
+  intro X h c
+  rcases current_trichotomy X h c with q | ss | ⟨ab,d⟩
+  · exact Or.inr (Or.inr q)
+  · exact Or.inl ss
+  · exact Or.inr (Or.inl ((leech_recognition h).mpr (l X h c ab d)))
+
+/-- It suffices to construct a conformal copy of Moonshine in each
+current-free successor. Surjectivity follows from the character calculation. -/
 structure QuietIdentifications : Prop where
-  leech : ∀ {n y}, Edge leechPoint n y → Quiet y → y = moonPoint
-  moon : ∀ {n y}, Edge moonPoint n y → Quiet y → y = moonPoint
+  leech : ∀ {n} (Y : Obj), Good Y → Edge leechPoint n (point Y) → Y.quiet →
+    Nonempty (Inclusion VnatVOA Y.V)
+  moon : ∀ {n} (Y : Obj), Good Y → Edge moonPoint n (point Y) → Y.quiet →
+    Nonempty (Inclusion VnatVOA Y.V)
+
+theorem QuietIdentifications.afterLeech (id : QuietIdentifications) {n y}
+    (e : Edge leechPoint n y) (q : Quiet y) : y = moonPoint := by
+  obtain ⟨Y,h,rfl⟩ := e.members.2
+  exact (moon_recognition h).mpr (id.leech Y h e (quiet_iff.mp q))
+
+theorem QuietIdentifications.afterMoon (id : QuietIdentifications) {n y}
+    (e : Edge moonPoint n y) (q : Quiet y) : y = moonPoint := by
+  obtain ⟨Y,h,rfl⟩ := e.members.2
+  exact (moon_recognition h).mpr (id.moon Y h e (quiet_iff.mp q))
 
 /-- The remaining Lie conjugacy question. Once in these coordinates,
 the character on all roots follows from the simple root lines. -/
@@ -84,7 +111,7 @@ theorem from_moon (split : Charge24) (id : QuietIdentifications) {n y}
   rcases split Y h (c.trans moon_charge) with ss | l | q
   · exact (quiet_blocks_ss e.order e.both.2 quiet_moon ss).elim
   · exact Or.inl (same.mpr l)
-  · exact Or.inr (id.moon e (quiet_iff.mpr q))
+  · exact Or.inr (id.afterMoon e (quiet_iff.mpr q))
 
 def At24 (x : Point) := ∀ X, point X = x → X.V.vacuum ≠ 0 → X.V.centralCharge = 24
 
@@ -109,9 +136,170 @@ theorem quiet_endpoint (split : Charge24) (id : QuietIdentifications) {x ns y}
     intro q
     rcases before_quiet split e c q with l | z
     · rw [l] at e
-      exact id.leech e q
+      exact id.afterLeech e q
     · rw [initial z] at e
-      exact id.moon e q
+      exact id.afterMoon e q
+
+/-- The entire character, including all weight multiplicities, is
+forced for any finite endpoint. No recognition input is used. -/
+theorem endpoint_character {ns y} (p : Path (startAt 3) ns y) (fin : FinSym y) :
+    ∃ Y, Good Y ∧ point Y = y ∧ MoonshineCharacter Y.V ∧
+      (∀ n : ℕ, Thermal.dims Y.V n = Thermal.dims VnatVOA n) ∧
+      Module.finrank ℂ (Y.V.grading 2) = 196884 := by
+  obtain ⟨Y,h,rfl⟩ := p.members.2
+  have c : Y.V.centralCharge = 24 :=
+    (p.charge _ _ rfl rfl h.1).trans (initial24 _ rfl (start_strongFinite 3).vacuum_ne_zero)
+  have q := finite_quiet_strong Y.V h.2.1 (finite_iff.mp fin)
+  refine ⟨Y,h,rfl,moonshine_character Y.V h.2.1 h.2.2 c q,?_,
+    all_weight_two Y.V h.2.1 h.2.2 c⟩
+  intro n
+  exact Nat.cast_injective (R := ℂ)
+    (((character24 Y.V h.2.1 h.2.2 c q).2 n).trans (moon_dims n).symm)
+
+/-- Any two-step solution has 24 commuting currents in the middle. -/
+theorem middle_currents {a b y} {X : Obj} (h : Good X)
+    (s : Edge (startAt 3) a (point X)) (t : Edge (point X) b y) (fin : FinSym y) :
+    X.comm ∧ Module.finrank ℂ (X.V.grading 1) = 24 := by
+  obtain ⟨Y,rfl⟩ := representative y
+  rcases current_trichotomy X h (s.stays initial24 X rfl h.1) with q | ss | ab
+  · exact (no_quiet_neighbor s (quiet_iff.mpr q)).elim
+  · exact (quiet_blocks_ss t.order t.both.1 (quiet_of_finite t.members.2 fin) ss).elim
+  · exact ab
+
+/-- The middle theory has a full Heisenberg frame. Its weight-two
+ground space has dimension 196560, and the simultaneous charges span
+the dual. This does not yet identify a lattice or its vertex products. -/
+theorem middle_structure {a b y} {X : Obj} (h : Good X)
+    (s : Edge (startAt 3) a (point X)) (t : Edge (point X) b y) (fin : FinSym y) :
+    X.comm ∧ Module.finrank ℂ (X.V.grading 1) = 24 ∧ Nonempty (Frame X.V) ∧
+    Module.finrank ℂ (ground X.V) = 196560 ∧
+    Submodule.span ℂ (charges X.V) = ⊤ ∧
+    ∀ n, Thermal.dims X.V n = Thermal.dims leechVOA n := by
+  obtain ⟨ab,d⟩ := middle_currents h s t fin
+  have c := s.stays initial24 X rfl h.1
+  exact ⟨ab,d,frame_exists X.V h.2.1 ab d,ground_count h.2.1 h.2.2 c ab d,
+    charges_span X.V h.2.1 h.2.2 c ab d,matches_leech X h c d⟩
+
+/-- Record the actual intermediate points. A list of orders alone could
+describe many different paths. The final point is recorded separately. -/
+inductive Walk : Point → List (Point × ℕ) → Point → Prop where
+  | nil {x} : Member x → Walk x [] x
+  | cons {x y z n w} : Edge x n y → Walk y w z → Walk x ((x,n)::w) z
+
+theorem Path.record {x ns y} (p : Path x ns y) :
+    ∃ w, Walk x w y ∧ w.map Prod.snd = ns := by
+  induction p with
+  | nil m => exact ⟨[], .nil m, rfl⟩
+  | cons e _ ih =>
+    obtain ⟨w,t,rfl⟩ := ih
+    exact ⟨_ , .cons e t, rfl⟩
+
+def MoonProfile (x : Point) : Prop :=
+  ∃ X, Good X ∧ point X = x ∧ X.quiet ∧
+    ∀ n, Thermal.dims X.V n = Thermal.dims VnatVOA n
+
+def LeechProfile (x : Point) : Prop :=
+  ∃ X, Good X ∧ point X = x ∧ X.comm ∧ Module.finrank ℂ (X.V.grading 1) = 24 ∧
+    Nonempty (Frame X.V) ∧ Module.finrank ℂ (ground X.V) = 196560 ∧
+    Submodule.span ℂ (charges X.V) = ⊤ ∧
+    ∀ n, Thermal.dims X.V n = Thermal.dims leechVOA n
+
+private theorem moon_profile {x} (c : At24 x) (m : Member x) (q : Quiet x) :
+    MoonProfile x := by
+  obtain ⟨X,h,rfl⟩ := m
+  refine ⟨X,h,rfl,quiet_iff.mp q,fun n => Nat.cast_injective (R := ℂ) ?_⟩
+  exact ((character24 X.V h.2.1 h.2.2 (c X rfl h.1) (quiet_iff.mp q)).2 n).trans
+    (moon_dims n).symm
+
+private theorem last_active {x w y} (p : Walk x w y) (c : At24 x) (q : Quiet y) :
+    MoonProfile y ∧
+    ((Quiet x ∧ ∀ z ∈ w, MoonProfile z.1) ∨
+      ∃ pre a post, w = pre ++ a :: post ∧ LeechProfile a.1 ∧
+        ∀ z ∈ post, MoonProfile z.1) := by
+  induction p with
+  | nil m => exact ⟨moon_profile c m q, Or.inl ⟨q,by simp⟩⟩
+  | @cons x b y n w e _ ih =>
+    obtain ⟨m,tail⟩ := ih (e.stays c) q
+    refine ⟨m,?_⟩
+    rcases tail with ⟨qb,all⟩ | ⟨pre,a,post,rfl,l,t⟩
+    · by_cases qx : Quiet x
+      · refine Or.inl ⟨qx,?_⟩
+        intro z hz
+        rcases List.mem_cons.mp hz with rfl | hz
+        · exact moon_profile c e.members.1 qx
+        · exact all z hz
+      refine Or.inr ⟨[],(x,n),w,rfl,?_,all⟩
+      obtain ⟨X,h,rfl⟩ := e.members.1
+      obtain ⟨B,rfl⟩ := representative b
+      have ch := c X rfl h.1
+      rcases current_trichotomy X h ch with z | ss | ⟨ab,d⟩
+      · exact (qx (quiet_iff.mpr z)).elim
+      · exact (quiet_blocks_ss e.order e.both.1 qb ss).elim
+      · exact ⟨X,h,rfl,ab,d,frame_exists X.V h.2.1 ab d,ground_count h.2.1 h.2.2 ch ab d,
+          charges_span X.V h.2.1 h.2.2 ch ab d,matches_leech X h ch d⟩
+    · exact Or.inr ⟨(x,n)::pre,a,post,rfl,l,t⟩
+
+/-- On every recorded walk of any length to finite symmetry, the last
+point with currents has the Leech profile. Every subsequent point has
+the entire Moonshine character, even if its own symmetry is infinite. -/
+theorem forced_passage {w y} (p : Walk (startAt 3) w y) (fin : FinSym y) :
+    MoonProfile y ∧ ∃ pre a post, w = pre ++ a :: post ∧ LeechProfile a.1 ∧
+      ∀ z ∈ post, MoonProfile z.1 := by
+  have mem : Member y := by
+    suffices ∀ {x w z}, Walk x w z → Member z from this p
+    intro x w z t
+    induction t with
+    | nil m => exact m
+    | cons _ _ ih => exact ih
+  obtain ⟨m,t⟩ := last_active p initial24 (quiet_of_finite mem fin)
+  exact ⟨m,t.resolve_left (fun h => not_quiet_start h.1)⟩
+
+/-- Both graded dimension sequences on every two-step solution are
+forced. This is independent of existence of even one such solution. -/
+theorem two_step_profiles {a b x y} (s : Edge (startAt 3) a x) (t : Edge x b y)
+    (fin : FinSym y) :
+    (∃ X, Good X ∧ point X = x ∧ X.comm ∧
+      ∀ n, Thermal.dims X.V n = Thermal.dims leechVOA n) ∧
+    (∃ Y, Good Y ∧ point Y = y ∧
+      ∀ n, Thermal.dims Y.V n = Thermal.dims VnatVOA n) := by
+  obtain ⟨X,h,rfl⟩ := s.members.2
+  obtain ⟨ab,d⟩ := middle_currents h s t fin
+  obtain ⟨Y,k,eq,_,dims,_⟩ := endpoint_character (.cons s (.cons t (.nil t.members.2))) fin
+  exact ⟨⟨X,h,rfl,ab,matches_leech X h (s.stays initial24 X rfl h.1) d⟩,⟨Y,k,eq,dims⟩⟩
+
+/-- In particular, no lattice character can improve the first order in
+a two-step solution, even before recognizing the intermediate VOA. -/
+theorem toral_first_order {a b y} {X : Obj} (h : Good X)
+    (s : Edge (startAt 3) a (point X)) (t : Edge (point X) b y) (fin : FinSym y)
+    (g : Aut (start 3)) (ord : orderOf g = a) (e : ExtendsFixed g X.V) (cyc : ToralCycle g) :
+    30 ≤ a := by
+  obtain ⟨r,l,hr,dvd⟩ := cycle_labels_of_comm e (middle_currents h s t fin).1 cyc
+  rw [ord] at dvd
+  exact (Route.cycle_bound hr l (by have := s.order; omega) dvd).1
+
+theorem character_first_order {a b y} {X : Obj} (h : Good X)
+    (s : Edge (startAt 3) a (point X)) (t : Edge (point X) b y) (fin : FinSym y)
+    (d : triple.carrier →+ Additive ℂˣ) (ord : orderOf (charG d) = a)
+    (e : ExtendsFixed (charG d) X.V) : 30 ≤ a :=
+  toral_first_order h s t fin _ ord e
+    (character_cycle d (by have := s.order; omega))
+
+/-- Require the character itself to realize the first cyclic move. The
+intermediate theory and the finite endpoint are both allowed to vary. -/
+def characterOrders : Set (ℕ × ℕ) :=
+  {o | Good (pack (start 3)) ∧ ∃ (X : Obj) (y : Point), Good X ∧
+    Edge (point X) o.2 y ∧ FinSym y ∧
+    ∃ (d : triple.carrier →+ Additive ℂˣ) (e : ExtendsFixed (charG d) X.V), Cyclic o.1 e}
+
+/-- Componentwise minimality uses only the two construction inputs. -/
+theorem least_character_orders (m : ModuleInputs) (s : ShiftSectors) :
+    IsLeast characterOrders (30,2) := by
+  refine ⟨⟨m.initial,pack leechVOA,moonPoint,m.lattice,m.inversion,moon_finite,
+    phase zeta,shiftEmbedding,shift_cyclic s⟩,?_⟩
+  rintro ⟨a,b⟩ ⟨h,X,y,k,t,f,d,e,cy⟩
+  have step : Edge (startAt 3) a (point X) :=
+    ⟨_,_,h,k,rfl,rfl,charG d,e,cy⟩
+  exact ⟨character_first_order k step t f d cy.2.1 e,t.order⟩
 
 theorem first_order (coords : Coordinates) {n} (e : Edge (startAt 3) n leechPoint) :
     30 ≤ n := by
@@ -169,7 +357,8 @@ def Goal (G : Type) [Group G] : Prop :=
 
 theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
     (members : ModuleInputs) (shift : ShiftSectors)
-    (split : Charge24) (id : QuietIdentifications) (coords : Coordinates) : Goal G := by
+    (leech : LeechRecognition) (id : QuietIdentifications) (coords : Coordinates) : Goal G := by
+  have split := charge24_of_leech leech
   refine ⟨⟨constructed members shift,moon_finite⟩,fun _ _ _ => copies_bound,?_,
     fun _ _ _ _ => optimal_orders split coords⟩
   intro ns y p fin
@@ -177,6 +366,24 @@ theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   exact ⟨eq,eq.symm ▸ (show HasGroup moonPoint G from group_iff.mpr iso),
     minimum_length_bound p fin⟩
 
+#print axioms two_step_profiles
+#check two_step_profiles
+#print axioms charge24_of_leech
+#print axioms endpoint_character
+#print axioms Path.record
+#print axioms forced_passage
+#check forced_passage
+#print LeechProfile
+#print MoonProfile
+#print axioms middle_structure
+#check middle_structure
+#print axioms middle_currents
+#print axioms least_character_orders
+#check least_character_orders
+#print axioms character_first_order
+#check endpoint_character
+#check middle_currents
+#check character_first_order
 #print axioms lower_bounds
 #print axioms copies_bound
 #print axioms exact_minima
@@ -194,7 +401,7 @@ theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
 #check route
 #print ModuleInputs
 #print ShiftSectors
-#print Charge24
+#print LeechRecognition
 #print QuietIdentifications
 #print Coordinates
 #print Goal

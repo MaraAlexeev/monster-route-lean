@@ -28,7 +28,9 @@ if mode in {"endpoint", "cfsg"}:
     if expected != set(checked):
         raise SystemExit(f"Module coverage mismatch {expected ^ set(checked)}")
     names = {name for name, _ in entries}
-    for name in ("lower_bounds", "exact_minima", "route"):
+    for name in ("lower_bounds", "exact_minima", "route", "current_trichotomy",
+                 "endpoint_character", "middle_structure", "two_step_profiles",
+                 "character_first_order", "least_character_orders", "forced_passage"):
         if "MonsterRoute.Canonical." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
 print(f"Checked {len(checked)} modules and {len(entries)} printed axiom lists ({mode}).")

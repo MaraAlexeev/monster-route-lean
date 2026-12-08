@@ -16,7 +16,11 @@ if [[ $mode != core ]]; then
     VOA.Modules.StronglyRational VOA.Modules.Rationality VOA.Classification.COne.LatticeC2
     VOA.Classification.COne.DongMasonCOne VOA.Examples.AffineSl2QuasiLisse
     VOA.Modules.ZhuVermaAnArchVhatJac3 VOA.Modules.PoissonDescent
-    VOA.Modularity.ZhuModularityCanonical VOA.Modularity.TraceNonvanish VOA.Modularity.BuhlSpanningC2)
+    VOA.Modularity.ZhuModularityCanonical VOA.Modularity.TraceNonvanish VOA.Modularity.BuhlSpanningC2
+    VOA.Moonshine.JAnalyticQExpansion VOA.Moonshine.Character VOA.Modularity.QEvalHolomorphic VOA.Core.InvariantFormPStep
+    VOA.Modularity.BlockGrowth VOA.Modularity.SqGradedBlock VOA.Modularity.ZhuRecursionClose
+    Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula Mathlib.Algebra.Lie.LieTheorem
+    Mathlib.Algebra.Lie.CartanCriterion)
 fi
 lake build "${targets[@]}"
 if [[ $mode == cfsg ]]; then
