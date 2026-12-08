@@ -2772,3 +2772,9 @@ Checking MixedTerminal
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.mixed_right' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+Checking MiddleColumn
+'MonsterRoute.Canonical.Quartic.middle_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.middle_recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TaylorJets
+'MonsterRoute.Fractional.Jet.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Jet.select' depends on axioms: [propext, Classical.choice, Quot.sound]

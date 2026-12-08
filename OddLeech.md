@@ -132,3 +132,9 @@ The test can be restricted further. [MixedNeutral](VOAProof/MixedNeutral.lean) a
 [CyclicDescent](VOAProof/CyclicDescent.lean) proves that the algebra fixed by any finite cyclic symmetry of a simple, C₂-cofinite theory is itself C₂-cofinite. At prime order, the proof controls products of opposite phases in high degrees. For composite order, take fixed points first under a subgroup of prime order and then under the induced symmetry. This supplies finiteness even when the cyclic order has repeated factors.
 
 For the order-six comparison, [OpenSquare](VOAProof/OpenSquare.lean) separates the operator identity into four tests. [SquareWindow](VOAProof/SquareWindow.lean) proves that on any given finite-dimensional linear family of candidates, some finite range of grades suffices for the square identity. The bound comes from stabilization of kernels. We still need suitable candidates and a proof of the tests.
+
+## Reading just the middle column
+
+[MiddleColumn](VOAProof/MiddleColumn.lean) gives a direct use of the general return construction here. Suppose the forward move of order $2n$ for the product of the odd turn and inversion has been realized. Its projections determine a rectangular array with $2n$ columns, including explicit candidates for multiplication in each column.
+
+Only column $n$ is needed for this comparison. If its fields satisfy twisted Jacobi, Lean constructs the reverse middle sector with the required identification of the common algebra. The earlier recognition theorem then identifies the quiet successor with Moonshine. The forward mixed move and the multiplication identity in this one column remain to be established.

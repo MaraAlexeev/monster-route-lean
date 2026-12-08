@@ -30,8 +30,8 @@ def Returns (Y : B →ₗ[ℂ] ℤ → End ℂ (T.space j)) (out : T.space j →
 
 variable {M : TwistedModule (T.z^C.c) n (T.space j)} {out : T.space j →ₗ[ℂ] A}
 
-theorem probe_result (ret : Returns (T := T) M.YM out) (i : Fin n) (q : ℤ) (y : T.space j) :
-    out (M.YM (C.probe i).u q y) =
+theorem read_probe {Y : B →ₗ[ℂ] ℤ → End ℂ (T.space j)} (ret : Returns (T := T) Y out) (i : Fin n) (q : ℤ) (y : T.space j) :
+    out (Y (C.probe i).u q y) =
       observe (T.rows i).Z (T.rows i).R j (C.probe i).u (y i) q := by
   conv_lhs => rw [← T.sum_put y,map_sum,map_sum]
   rw [sum_eq_single i]
@@ -48,6 +48,11 @@ theorem probe_result (ret : Returns (T := T) M.YM out) (i : Fin n) (q : ℤ) (y 
       avg_other (rt k) (inv_ne_zero (T.nz k)) (rt i) diff (C.probe i).phase,
       map_zero,LinearMap.zero_apply]
   · simp
+
+theorem probe_result (ret : Returns (T := T) M.YM out) (i : Fin n) (q : ℤ) (y : T.space j) :
+    out (M.YM (C.probe i).u q y) =
+      observe (T.rows i).Z (T.rows i).R j (C.probe i).u (y i) q :=
+  C.read_probe ret i q y
 
 theorem arrow_forced (grade : M.weight = T.grade j) (ret : Returns (T := T) M.YM out)
     (i k : Fin n) (v : B) (q : ℤ) (x : T.cell j k) :

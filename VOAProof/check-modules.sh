@@ -271,7 +271,9 @@ if [[ $mode != core ]]; then
     ReverseColumns \
     TerminalModes \
     TerminalJacobi \
-    MixedTerminal; do check "$m"; done
+    MixedTerminal \
+    MiddleColumn \
+    TaylorJets; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
