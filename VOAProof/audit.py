@@ -186,10 +186,12 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "halves", "circle_trace", "ward", "square_span", "head_diff", "head_product",
                  "heads_span", "weighted_leading", "circle_first", "product_eq", "low_window",
                  "full_window", "reached_all", "span_product", "limit_product", "trace_rank",
-                 "proportional", "unique_twist", "holomorphic_dimension"):
+                 "proportional", "unique_twist", "holomorphic_dimension", "eliminate",
+                 "universal_ratio", "evaluate_coefficient", "read_truncated", "window_ratio",
+                 "certifies_sound", "certifies_complete", "energy_iff"):
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
-    for name in ("one_twist", "one_turn", "full_of_one"):
+    for name in ("one_twist", "one_turn", "full_of_one", "unit_destination", "sign_test", "full_of_energy"):
         if "MonsterRoute.Canonical." + name not in names:
             raise SystemExit(f"Missing uniqueness report for {name}")
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",

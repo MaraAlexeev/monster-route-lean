@@ -1678,3 +1678,29 @@ MonsterRoute.Canonical.one_turn {X Y Z : Obj} {N : ℕ} (h : Good X) {a : Aut X.
 'MonsterRoute.Canonical.full_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.full_of_one {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (l : FrameIdentifications)
   (m : OneReference) : Goal G
+Checking RowIsolation
+'MonsterRoute.Heat.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalRatio
+'MonsterRoute.Heat.universal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DiskSeries
+'MonsterRoute.Heat.evaluate_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InitialRatio
+'MonsterRoute.Heat.read_truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WindowEquations
+'MonsterRoute.Heat.window_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteReading
+'MonsterRoute.Heat.certifies_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.certifies_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EnergyReading
+'MonsterRoute.Heat.energy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Heat.energy_iff {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A} {g : Aut V} {N : ℕ}
+  (s : Sample g N) (pos : 0 < N) (per : g ^ N = 1) (sr : StronglyRational V) (hol : Holomorphic V) (a : ℂ) :
+  energy_test g N a ↔ a = s.w
+Checking EnergyCases
+'MonsterRoute.Canonical.unit_destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.unit_destination {Y : Obj} {N : ℕ} {g : Aut VnatVOA} (hy : Good Y) {e : ExtendsFixed g Y.V}
+  (cy : Cyclic N e) (test : energy_test g N 1) : point Y = leechPoint
+'MonsterRoute.Canonical.sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_energy {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : FrameIdentifications) (m : EnergyCases) : Goal G

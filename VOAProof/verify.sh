@@ -46,6 +46,7 @@ if [[ $mode != core ]]; then
     Mathlib.NumberTheory.LSeries.HurwitzZetaValues Mathlib.Analysis.SpecialFunctions.ExpDeriv
     Mathlib.Analysis.Normed.Group.Tannery Mathlib.RingTheory.PowerSeries.Basic
     Mathlib.Analysis.Normed.Ring.InfiniteSum Mathlib.Analysis.Normed.Module.FiniteDimension
+    Mathlib.LinearAlgebra.Matrix.DotProduct Mathlib.RingTheory.PowerSeries.Order Mathlib.RingTheory.PowerSeries.Inverse
     Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Determinant
     Mathlib.LinearAlgebra.Matrix.Nondegenerate VOA.Modularity.ZhuNormalization
     VOA.Modularity.ExpLogBinomial VOA.Modules.Translation

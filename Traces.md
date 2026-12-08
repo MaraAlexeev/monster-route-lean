@@ -128,3 +128,35 @@ The ordinary Zhu algebra of a strongly rational holomorphic source has just one 
 Finally, any actual move supplies a lowest irreducible twist and uses its integral part as a primitive sector. The theorem identifies that sector for any two moves with the same source and symmetry. [Cyclic rigidity](VOAProof/GeneratorTest.lean) then identifies their entire destinations. The graph theorem is [one_turn](VOAProof/OneTurn.lean).
 
 This result concerns uniqueness for **one specified symmetry**. Determining the destination for different symmetries remains the main problem.
+
+## Reading the lowest energy before building the twist
+
+Imagine a sealed box containing a collection of tuning forks. You know some equations relating the sounds they can make. Can you find the lowest note without opening the box? Here the box is the twisted theory. The equations come from the original theory and the chosen symmetry. We can determine the first energy even though we do not yet know how many states have that energy.
+
+For Moonshine, one answer is particularly revealing. If the first energy is **one**, the corresponding states pass straight through the rule that keeps whole-number energies. The destination has currents again. The classification already proved along the route then forces it to be Leech.
+
+### 5. Eliminate without dividing
+
+In a window $E_D$ containing the conformal vector $\omega$, write $Z(v)$ for the formal trace of $v$. Write $R$ for the ring of scalar series converging at every real $0<Q<1$. Only the coefficients of the equations have to belong to this ring.
+
+The vacuum row together with the Ward rows detects every functional over $R$, by the same determinant argument as above. Consequently a finite selection of rows forces
+
+$$
+d Z(\omega)=c Z(\mathbf 1),\qquad c,d\in R,\quad d\ne 0.
+$$
+
+One way to see this is to pass to the fraction field, select a basis of rows, express the conformal vector in this basis and clear denominators. [The Lean proof](VOAProof/UniversalRatio.lean) eliminates coordinates directly. This keeps the displayed identity valid even after reducing all coefficients modulo a power of $Q$. Division at that stage could destroy information.
+
+### 6. Stop at the first nonzero coefficient
+
+Let $k$ be the first index at which $d_k\ne0$. The constant coefficient of $Z(\mathbf 1)$ counts the lowest states. Write this positive integer as $b$. The constant coefficient of $Z(\omega)$ is $bh$, since the energy operator acts by the same number $h$ on each of them. Comparison below degree $k$ first forces $c_j=0$ for $j<k$. At degree $k$ we get
+
+$$
+d_k b h = c_k b,\qquad h=c_k/d_k.
+$$
+
+In particular, *every* solution through degree $k$ with vacuum constant one gives the same constant $h$ on $\omega$. Such a solution exists when the twist does, by dividing its truncated traces by $b$.
+
+This gives a certificate one can check by finite linear algebra. Choose a window, finitely many of its equations and a truncation. Check that the vacuum constant can be one. Then check that the proposed relation between the two constant terms holds on the whole solution space. [FiniteReading](VOAProof/FiniteReading.lean) verifies these checks mathematically. [EnergyReading](VOAProof/EnergyReading.lean) proves both directions. Given a lowest irreducible twist, a number passes some such test exactly when it is its lowest energy.
+
+The existential qualification matters. We have no numerical bound here on the window or the truncation. Nor does passing a finite test prove the existence of a twist. For a symmetry actually used by a move, existence comes with the move. [EnergyCases](VOAProof/EnergyCases.lean) then proves the return to Leech when the answer is one.

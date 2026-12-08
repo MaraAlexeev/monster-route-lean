@@ -45,6 +45,8 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 
 **How can one turn determine so much?** [What survives at high temperature](Traces.md) starts with a way of adding up round trips. Taking a limit makes the equations forget which symmetry we used. That lets us prove uniqueness for each one.
 
+**Can we tell when the continuous motions will come back?** Sometimes we can read the answer before rebuilding anything. [A finite collection of equations](Traces.md#reading-the-lowest-energy-before-building-the-twist) determines the first energy in a new sector. When we start at Moonshine and that number is one, every allowed move with that symmetry returns to Leech. We still need to work out the numbers for individual symmetries.
+
 ## The mathematical question
 
 Start with copies of the E₈ lattice theory. At each move, choose a cyclic symmetry, keep the states it fixes and extend the theory using twisted states. How soon can all the continuous symmetries disappear, leaving a finite group?
@@ -121,6 +123,8 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `finite_classification`, `moon_cutoff` in [FiniteTraces](VOAProof/FiniteTraces.lean) | A finite vector of normalized traces distinguishes the irreducible twists of any one symmetry. Only finitely many such vectors occur for a fixed turn | None |
 | `unique_twist` in [UniqueTwist](VOAProof/UniqueTwist.lean) | For one symmetry and period, any two irreducible lowest twists agree | Nonzero vacuum, $C_2$-cofiniteness and one-dimensional Zhu algebra |
 | `one_turn` in [OneTurn](VOAProof/OneTurn.lean) | Throughout the graph, any two moves using the same source symmetry have the same destination | None beyond the move and membership rules |
+| `energy_iff` in [EnergyReading](VOAProof/EnergyReading.lean) | A finite test using the original algebra and symmetry characterizes the lowest energy | A lowest irreducible twist exists at the specified period |
+| `unit_destination` in [EnergyCases](VOAProof/EnergyCases.lean) | Every move from Moonshine passing the energy-one test lands at Leech | The test must be established for the given symmetry |
 | `full_of_one` in [OneTurn](VOAProof/OneTurn.lean) | One reference per realized Moonshine symmetry outside the sign class suffices | Group comparison, Leech frame identifications and the reference constructions |
 | `glue_isotropic`, `glue_selects` in [IsotropicLabels](VOAProof/IsotropicLabels.lean) | The two extra lattice directions give an isotropic subgroup and isolate the desired sectors | None |
 | `place_by_reflection` in [ReflectedSector](VOAProof/ReflectedSector.lean) | Reflection matches the twisted sector with an ordinary one, including the change of fixed coordinates | The ambient VOA, currents and charged spaces |
@@ -590,14 +594,14 @@ There is a stronger result for every source in this graph. The finite list of tr
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** [GridRoute](VOAProof/GridRoute.lean) separates the two questions. For each realized Leech turn of order 3 through 78 in the finite list of representatives, find the fixed algebra inside Moonshine and match one weight-two matrix coefficient on all its homogeneous states. For Moonshine itself, identify each current-free successor outside the sign conjugacy class. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) are relevant to the first question. Lean proves the [numerical conditions](Energy/README.md) and shows that one matching first sector per applicable class suffices. The sector identifications themselves still need proofs.
-- **The reflection construction.** [OneTurn](VOAProof/OneTurn.lean) gives one sufficient way to handle the Moonshine comparisons. For each realized symmetry outside the sign class, provide a single twist with either a Leech placement or the Fricke weight and compatible projective fields with the specified summands. Lean constructs the ambient algebra from those fields. Producing the references remains open here.
+- **The reflection construction.** [OneTurn](VOAProof/OneTurn.lean) gives one sufficient way to handle the Moonshine comparisons. For each realized symmetry outside the sign class, provide a single twist with either a Leech placement or the Fricke weight and compatible projective fields with the specified summands. Lean constructs the ambient algebra from those fields. [EnergyCases](VOAProof/EnergyCases.lean) lets us replace the Leech placement by a certificate that the first energy is one. Establishing the alternatives for all relevant symmetries remains open here.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The [checked group comparison](VOAProof/Bridge/WithGeneration.lean) proves the sharp route with this group under one precise hypothesis. The visible subgroup together with triality must generate the rational Griess group. The upstream bridge supplies that theorem. The final [local import](VOAProof/WithCFSG.lean) of its proof remains unverified here.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 424 local modules with Lean 4.35.0-rc3. It printed 753 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 432 local modules with Lean 4.35.0-rc3. It printed 764 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
