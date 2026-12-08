@@ -518,14 +518,14 @@ theorem row_of_lift (pos : 0 < n) (ord : orderOf g = n) (simple : V.IsSimple)
 
 /-- Retain the actual projection and its compatibility with the destination.
 The entire selected image is column zero, including for composite order. -/
-theorem sector_row_grid (hn : 1 < n) (ord : orderOf g = n) (simple : V.IsSimple)
+theorem sector_row_positive (hn : 1 < n) (ord : orderOf g = n) (simple : V.IsSimple)
     {e : ExtendsFixed g W} {z : Aut W} {b : ℂ} (edge : Sector n i e z b) :
     ∃ (t : Sample (g^i) n) (R : End ℂ t.carrier) (P : B →ₗ[ℂ] t.carrier),
-      (∀ w, t.twist.weight w ≠ ⊥ → ∃ m : ℕ, w = (m:ℂ)/n) ∧
+      0 < t.w.re ∧ (∀ w, t.twist.weight w ≠ ⊥ → ∃ m : ℕ, w = (m:ℂ)/n) ∧
       Row t R ∧ LinearMap.range P = piece t R ⟨0,by omega⟩ ∧
       (∀ u j x, P (W.smul (e.f u) j x) = t.twist.YM u.val ((n:ℤ)*j) (P x)) ∧
       (∀ x, P (z x) = b • P x) ∧ (∀ x, z x = b • x → P x = 0 → x = 0) := by
-  obtain ⟨M,ad,mo,T,P,ir,⟨a,_,live,all⟩,act,phase,inj,⟨y,_,ny⟩,_,sel⟩ := edge
+  obtain ⟨M,ad,mo,T,P,ir,⟨a,pa,live,all⟩,act,phase,inj,⟨y,_,ny⟩,_,sel⟩ := edge
   have low : Bottom T ((a:ℂ)/n) := by
     intro v hv
     obtain ⟨j,rfl⟩ := all v hv
@@ -541,13 +541,28 @@ theorem sector_row_grid (hn : 1 < n) (ord : orderOf g = n) (simple : V.IsSimple)
   have per : g^n = 1 := by rw [← ord,pow_orderOf_eq_one]
   obtain ⟨R,h,f⟩ := selected_lift t hn per grid (S := LinearMap.range P) sel
     ⟨P y,LinearMap.mem_range_self P y,ny⟩
-  refine ⟨t,R,P,grid,row_of_lift t R (by omega) ord simple h ny
+  have positive : 0 < t.w.re := by
+    change 0 < ((a:ℂ)/n).re
+    rw [show (a:ℂ)/n = ((a:ℝ)/n : ℝ) by push_cast; rfl,Complex.ofReal_re]
+    have pn : 0 < n := by omega
+    positivity
+  refine ⟨t,R,P,positive,grid,row_of_lift t R (by omega) ord simple h ny
     ((f _).mp (LinearMap.mem_range_self P y)),?_,act,phase,inj⟩
   apply Submodule.ext
   intro v
   change v ∈ LinearMap.range P ↔ v ∈ R.eigenspace (Fractional.root n ^ 0)
   rw [pow_zero,End.mem_eigenspace_iff,one_smul]
   exact f _
+
+theorem sector_row_grid (hn : 1 < n) (ord : orderOf g = n) (simple : V.IsSimple)
+    {e : ExtendsFixed g W} {z : Aut W} {b : ℂ} (edge : Sector n i e z b) :
+    ∃ (t : Sample (g^i) n) (R : End ℂ t.carrier) (P : B →ₗ[ℂ] t.carrier),
+      (∀ w, t.twist.weight w ≠ ⊥ → ∃ m : ℕ, w = (m:ℂ)/n) ∧
+      Row t R ∧ LinearMap.range P = piece t R ⟨0,by omega⟩ ∧
+      (∀ u j x, P (W.smul (e.f u) j x) = t.twist.YM u.val ((n:ℤ)*j) (P x)) ∧
+      (∀ x, P (z x) = b • P x) ∧ (∀ x, z x = b • x → P x = 0 → x = 0) := by
+  obtain ⟨t,R,P,_,h⟩ := sector_row_positive hn ord simple edge
+  exact ⟨t,R,P,h⟩
 
 theorem sector_row (hn : 1 < n) (ord : orderOf g = n) (simple : V.IsSimple)
     {e : ExtendsFixed g W} {z : Aut W} {b : ℂ} (edge : Sector n i e z b) :

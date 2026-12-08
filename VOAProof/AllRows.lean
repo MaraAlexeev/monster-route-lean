@@ -46,16 +46,20 @@ structure ReturnGrid (e : ExtendsFixed g W) (n : ℕ) where
   Q : InvariantForm W
   rows : ∀ i, Prepared e z a F Q pos per i
 
-theorem all_rows (sv : StronglyRational V) (sw : StronglyRational W)
-    (cy : Cyclic n e) : Nonempty (ReturnGrid e n) := by
+def PositiveRows (T : ReturnGrid e n) : Prop :=
+  ∀ i : Fin n, i.val ≠ 0 → 0 < (T.rows i).X.w.re
+
+theorem positive_rows (sv : StronglyRational V) (sw : StronglyRational W)
+    (cy : Cyclic n e) : ∃ T : ReturnGrid e n, PositiveRows T := by
   obtain ⟨hn,ord,z,c,pr,oz,fx,edges⟩ := cy
   have pos : 0 < n := by omega
   have per : g^n = 1 := by rw [← ord,pow_orderOf_eq_one]
   have pz : z^n = 1 := by rw [← oz,pow_orderOf_eq_one]
   obtain ⟨F,iv,rd,nv⟩ := DoubleCover.normalized sv
   obtain ⟨Q,iq,rq,nw⟩ := DoubleCover.normalized sw
-  suffices rows : ∀ i, Nonempty (Prepared e z c F Q pos per i) from
-    ⟨⟨pos,per,z,c,pr,oz,fx,sw.simple,F,Q,fun i => Classical.choice (rows i)⟩⟩
+  suffices rows : ∀ i, ∃ R : Prepared e z c F Q pos per i, i.val ≠ 0 → 0 < R.X.w.re by
+    choose rs h using rows
+    exact ⟨⟨pos,per,z,c,pr,oz,fx,sw.simple,F,Q,rs⟩,h⟩
   rintro ⟨i,lt⟩
   have nb := pow_ne_zero i (pr.ne_zero pos.ne')
   have rb : (c^i)^n = 1 := by rw [pow_right_comm,pr.pow_eq_one,one_pow]
@@ -66,15 +70,16 @@ theorem all_rows (sv : StronglyRational V) (sw : StronglyRational W)
       pos per pz nb rb fx (original_row pos ord sv.simple) im act
       (by rw [pow_zero c]; exact ph) (by rw [pow_zero c]; exact inj)
     exact ⟨⟨ordinaryRow g pos sv.simple,originalLift g,L,data,Z,law,le_rfl,fun _ =>
-      ⟨LinearEquiv.refl ℂ A,fun _ => rfl,back,fun _ _ _ => rfl,fun _ _ => Iff.rfl⟩⟩⟩
-  obtain ⟨X,R,L,grid,row,im,act,ph,inj⟩ :=
-    sector_row_grid hn ord sv.simple (edges i (by omega) lt)
+      ⟨LinearEquiv.refl ℂ A,fun _ => rfl,back,fun _ _ _ => rfl,fun _ _ => Iff.rfl⟩⟩,fun ne => (ne rfl).elim⟩
+  obtain ⟨X,R,L,positive,_,row,im,act,ph,inj⟩ :=
+    sector_row_positive hn ord sv.simple (edges i (by omega) lt)
   obtain ⟨data,Z,law⟩ := products_of_maps sw iv rd iq rq (nv.trans nw.symm)
     pos per pz nb rb fx row im act ph inj
-  refine ⟨⟨X,R,L,data,Z,law,?_,fun eq => (hi eq).elim⟩⟩
-  obtain ⟨m,hm⟩ := grid X.w (fun eq => X.ne (eq.le X.mem))
-  rw [hm,show (m:ℂ)/n = ((m:ℝ)/n : ℝ) by push_cast; rfl,Complex.ofReal_re]
-  positivity
+  exact ⟨⟨X,R,L,data,Z,law,positive.le,fun eq => (hi eq).elim⟩,fun _ => positive⟩
+
+theorem all_rows (sv : StronglyRational V) (sw : StronglyRational W)
+    (cy : Cyclic n e) : Nonempty (ReturnGrid e n) :=
+  ⟨(positive_rows sv sw cy).choose⟩
 
 #print axioms all_rows
 end MonsterRoute.PowerSectors.Desc
