@@ -32,3 +32,15 @@ Applying this to the finitely many grades splits every epimorphism. The return t
 * The only splitting used to obtain $u$ was in the neutral grade. There is no appeal to rigidity of the unknown fixed theory or to a nonzero composite of unnormalized evaluation and coevaluation. This distinction matters in a nonsemisimple category.
 * For formalization, a partial section of the neutral projector on the original carriers suffices. In the last display precompose with $P_j(W)$. Its image after tensoring by $y$ is fixed by the neutral projector on $yW$. This gives a partial section of $P_j(W)$. Sum over $j$. To split $e$ the target projector is the identity since its target is the unit. This only uses McRae O5 with the identity automorphism, so every input there is fixed.
 * The result establishes regularity on paper. The [module table](CyclicTable.md) still needs positivity, twisted samples and more information on products. The stronger estimate $xx'=1$ for a primitive grade remains useful there.
+
+### The version checked in Lean
+
+Independent AI review passed the argument above and suggested a simpler implementation. For any occupied grade $j$ of $W$ split its projector $P_j(W)$, taking its image $X$. Naturality gives $M_X=z1_X$ for $z=\zeta^j$. Use *any* epic pairing $e:XY\to1$. The right input $Y$ can be an arbitrary generalized module. In the concrete category, [LeanVOA's logarithmic evaluation](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Classification/COne/McRaeM2TensorEvaluation.lean#L90) is nonzero on every nonzero finitely generated logarithmic module over the cofinite self-dual base. Simplicity of the unit makes this map epic. Neither irreducibility of $X$ nor a grade calculation on $Y$ is required.
+
+Write $E_W:X(YW)\to W$ for contraction by $e$. Naturality of $M$ gives
+$$
+ E_W(1_X M_{YW})=z^{-1} M_W E_W .
+$$
+Take the first $n$ powers, average and obtain $E_W(1_X P_0(YW))=P_j(W)E_W$. A partial section for $P_0$ applied to $e$ splits it, since its target is the unit. Apply the same neutral lift to $yf$ in the diagram above, now using $Y$ in place of $y$. The composite with $f$ is exactly $P_j(W)$ by the displayed identity. Sum these sections.
+
+Lean checks the [contraction identity](VOAProof/GradeContract.lean), [splitting](VOAProof/GradeVacuum.lean) and [application to horizontal pieces](VOAProof/GradeHorizontal.lean). The last theorem starts from a commutative associative product with split horizontal pieces, the epic opposite products preserved under tensoring, completeness of the projections, evaluation, preservation of epis, the identity fixed-input lift and the stated categorical instances. It constructs both the grading operator and the sections. See [horizontal products](HorizontalProducts.md) for the source of those data. Exhibiting the actual logarithmic category with those inputs, applying the upstream evaluation and fixed-input results, and returning to weak complements are still formal work.

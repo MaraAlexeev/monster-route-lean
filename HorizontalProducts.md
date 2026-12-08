@@ -19,3 +19,7 @@ The first identity makes $1_Dm$ monic, so $m$ is monic since tensor by $D$ is fa
 In particular the actual powers of $H=A_1$ can be taken to be $A_k$, periodically extended. They satisfy the period hypothesis including the closing product. Commutativity applied twice gives $m M_{X,Y}=m$, so every horizontal double crossing is the identity. Summing with the projections gives $M_{H,A}=1$. Along with the canonical inclusion and projection at zero this supplies the horizontal hypotheses for the neutral lift.
 
 The concrete adapter must identify the categorical multiplication on $V$ with its fields, exhibit the summand arrows, and check that these restricted products have the indicated composites on the actual carriers. The argument is prior to any use of regularity of $U$.
+
+## Existing Lean proofs
+
+Independent AI review passed the calculation above. The [ordinary eigenspaces](VOAProof/OrdinaryEigen.lean) already have inclusions, projections and the identification at zero. [AlgebraPieces](VOAProof/AlgebraPieces.lean) restricts the associativity diagram. [PhaseProduct](VOAProof/PhaseProduct.lean) already gives all product isomorphisms by cancellation when the opposite products are epic and remain so under tensoring, in a balanced category. The [new application](VOAProof/GradeHorizontal.lean) uses this proof, cancels the product after two crossings and sums over the pieces. Connecting those constructions to the very same logarithmic product is required.

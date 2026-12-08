@@ -1,5 +1,7 @@
 # Cyclic regularity for a holomorphic source
 
+The shorter [vacuum summand proof](VacuumSummand.md) is now preferred. It uses only the neutral lift. The arguments below retain the source checks and the separate primitive invertibility argument needed later.
+
 Private proof. Both versions passed independent AI review as paper arguments. This is the holomorphic cyclic case of [Carnahan–Miyamoto, Corollary 5.25](https://arxiv.org/pdf/1603.05645#page=34). The purpose of this proof is to start exactly where [CyclicFinite.strong_copy](VOAProof/CyclicDescent.lean) stops. The main point is that the neutral part can be understood *before* one knows semisimplicity or rigidity. A smaller fixed algebra in the induction always means a smaller **group**, so the holomorphic source never changes.
 
 **Claim.** If $V$ is strongly rational and holomorphic, and $s$ has finite order $n$, then $U=V^s$ is strongly rational.

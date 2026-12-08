@@ -75,12 +75,14 @@ The formal advantage is specific. One needs ordinary braided associativity and t
 
 ## Preferred version for translation after checking the existing proofs
 
-The positive quotient above can be avoided for noninvertible labels. Use the last version of [CyclicRegularity](CyclicRegularity.md) and carry **positivity** through a second induction on order. The induction statement assumes all samples for nonidentity powers have positive bottom. It makes **no type assumption**. This matters since one should not impose the generator denominator condition anew on every subgroup.
+The positive quotient above can be avoided for noninvertible labels. Use [the vacuum summand](VacuumSummand.md) for regularity and carry **positivity** through a separate induction on order. The induction statement assumes all samples for nonidentity powers have positive bottom. It makes **no type assumption**. This matters since one should not impose the generator denominator condition anew on every subgroup.
 
 For any simple $B$ over $U$, let $i$ be its grade.
 
 1. If $s^i$ has smaller order, restrict the induced action to fixed inputs as in the regularity proof. This gives a module for $V^{s^i}$ containing $B$ on restriction. Every nonidentity power of $s^i$ inherits the sample hypothesis. A sample with the shorter denominator pads to the original denominator by inserting zero modes, preserving the weights and all stable subspaces (compare [EnlargeTwist](VOAProof/EnlargeTwist.lean)). Thus the induction hypothesis gives positivity for $V^{s^i}$, with the order-one case furnished by holomorphicity and CFT type. By regularity a vector of nonpositive real weight in $B$ must lie at weight zero in a sum of vacuum copies over $V^{s^i}$. Projection onto one copy is a nonzero $U$-map on the simple $B$, hence injective. The image contains the common vacuum and therefore is $U$. This proves the desired conclusion.
 2. If $s^i$ generates, $B$ is **already invertible**. The proof with $xx'$ in CyclicRegularity applies to this particular $B$ since $e(i/n)$ is primitive. Therefore it suffices to construct a sample for the free orbit of an invertible. Its occupied weights include every weight of $B$. Apply the hypothesis directly. This settles positivity without ever inducing a moving-input field for a noninvertible.
+
+Lean now checks [positivity of samples for every subgroup](VOAProof/PositivePower.lean) and [identification of the vacuum under restriction](VOAProof/PositiveRestriction.lean). For the latter, translation kills the entire nonpositive real spectrum of any ordinary module of a nice algebra. This follows on simples and passes to their sum by [weight projection](VOAProof/WeightTransfer.lean). An embedding respects translation, so a nonzero vector at such a weight downstairs generates a copy of the adjoint.
 
 Now use the modular word argument to obtain every grade, then the pointed table and its pre-type and split variants. The prime test with positivity given skips the second induction altogether.
 
