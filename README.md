@@ -670,7 +670,7 @@ This project builds on [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tr
 
 ## Agent acknowledgment
 
-Mara Alexeev asked why the Monster should exist and whether an explanation could be proved in Lean. OpenAI’s Codex helped turn that question into the precise problem about cyclic moves studied here. The agent examined the literature and existing formalizations, developed proof arguments, wrote and revised the Lean code, ran the checks, and prepared the exposition. Its contributions include the optimal route argument, the analysis of the Moonshine function at cusp zero, and the proof that a reflection matching the twisted sector cannot extend to the original algebra. Further work classified the possible odd Leech spectra, found the two leading modes returning to the vacuum and constructed the three-point tensors on the actual twist rows. The agents also proved noncancellation and Möbius covariance of the return modes and removed the separate finiteness test from the odd Leech comparison.
+Mara Alexeev asked why the Monster should exist and whether an explanation could be proved in Lean. OpenAI’s Codex helped turn that question into the precise problem about cyclic moves studied here. The agent examined the literature and existing formalizations, developed proof arguments, wrote and revised the Lean code, ran the checks, and prepared the exposition. Its contributions include the optimal route argument, the analysis of the Moonshine function at cusp zero, and the proof that a reflection matching the twisted sector cannot extend to the original algebra. Further work classified the possible odd Leech spectra, found the two leading modes returning to the vacuum and constructed the three-point tensors on the actual twist rows. The agents also proved noncancellation and Möbius covariance of the return modes and removed the separate finiteness test from the odd Leech comparison. They developed the descendant coordinate change, reconstructed the entire column of candidate products from finitely many readings at each weight, and proved that the fields recover every prescribed return. They also proved cyclic C₂ descent and the irreducibility of each column conditional on joint Jacobi.
 
 The project record identifies **OpenAI GPT-6.2 Astra** (`gpt-6.2-astra`) throughout the work to date. It records Codex Desktop with CLI version `0.174.0-alpha.17`. A second agent using the same model developed the common fixed algebra for odd Leech turns, the mixed energy proof and the reduction of the reverse comparison to one column of fields. No finer model snapshot identifier is recorded. This attribution covers the work in this repository. The underlying libraries and mathematical results have their own authors.
 
@@ -684,7 +684,7 @@ All times are Eastern Standard Time (UTC−5). Elapsed time includes pauses and 
 |---|---|
 | First research question | December 7, 2026 at 21:24:21 |
 | Lean formalization requested | December 7, 2026 at 21:35:10 |
-| Latest proof commit covered by this acknowledgment, [`b7e41a0`](https://github.com/MaraAlexeev/monster-route-lean/commit/b7e41a077dfe0b8048b0983e41cc6e1404e1070b) | December 8, 2026 at 11:34:33 |
+| Latest proof commit covered by this acknowledgment, `8e69f82` | December 8, 2026 at 13:22:18 |
 | Completion date | The project is ongoing |
-| Elapsed from the first question through that commit | **14 hours, 10 minutes, 12 seconds** |
+| Elapsed from the first question through that commit | **15 hours, 57 minutes, 57 seconds** |
 | Total elapsed time at completion | Pending |
