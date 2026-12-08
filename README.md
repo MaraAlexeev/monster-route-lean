@@ -14,7 +14,9 @@ three copies of E₈  ── order 30 ──▶  Leech  ── order 2 ──▶
 
 **Lean also proves what every successful route must pass through.** Follow any such route from three copies and stop at the last theory with weight-one states (currents). Its dimensions in every grade agree with the Leech lattice theory. Every subsequent theory has the graded dimensions of Moonshine. This holds even for routes with detours.
 
-The striking count is at weight two. Of the **196,884** dimensions there, 324 come from oscillations of 24 commuting currents. That leaves **196,560** dimensions, the number of shortest vectors of the Leech lattice. Lean proves that the simultaneous charges span all 24 directions. We still have to recover the lattice and the products of its vertex operators. The count by itself does not give 196,560 distinct charges.
+**The last theory with currents carries an actual lattice.** Lean constructs it from the charges of the theory and proves it is even, positive definite and of rank 24. Its minimum squared length is four. It has exactly **196,560 distinct shortest vectors**.
+
+Where does that number come from? At weight two there are 196,884 dimensions. Oscillations of the currents account for 24 + 300 of them. This leaves 196,560 dimensions. Counting dimensions alone would allow several states to have the same charge. The vertex product pairs opposite charges and lets us separate them. Lean constructs a basis with one ground state of each shortest charge.
 
 **The full theorem is unfinished.** The bounds alone would also hold if no path existed. Proving that this particular path belongs to the graph, identifying every finite endpoint, and ruling out smaller first orders for arbitrary automorphisms still require work.
 
@@ -27,6 +29,9 @@ The striking count is at weight two. Of the **196,884** dimensions there, 324 co
 | `lower_bounds` | At least three copies, and at least two steps at three copies | None |
 | `forced_passage` | Locates the last theory with currents on every recorded route, with the graded dimensions described above | None |
 | `middle_structure`, `two_step_profiles` | In two moves that theory must be the middle one | None |
+| `Frame.lattice_geometry` in [ChargeLattice](VOAProof/ChargeLattice.lean) | Constructs the rank-24 lattice and counts its shortest vectors | None in the 24-dimensional abelian case at charge 24 |
+| `Frame.shell_basis` in [Shell24](VOAProof/Shell24.lean) | The shortest charges index a simultaneous eigenbasis of the weight-two ground space | Same setting |
+| `charge_isometry` in [ShellIsometry](VOAProof/ShellIsometry.lean) | Matching all inner products of shortest Leech vectors identifies the entire lattice | Such a matching |
 | `endpoint_character` | Every finite endpoint at three copies has the full Moonshine character | None |
 | `character_first_order` | For a lattice character followed by one more move to finite symmetry, the first order is at least 30 | None |
 | `constructed_chain` in [Endpoint](VOAProof/Endpoint.lean) | Both fixed algebras embed, with the specified orders and dual fixed spaces. Moonshine has finite symmetry | None |
@@ -62,6 +67,30 @@ The next step follows the ideas of Dong and Mason on [small central charges](htt
 1. [PrimaryTrace](VOAProof/PrimaryTrace.lean) proves trace vanishing for primary states of weight two. [QuadraticCurrent](VOAProof/QuadraticCurrent.lean) and [Killing24](VOAProof/Killing24.lean) deduce that the Killing form on currents equals the invariant pairing times (*d* − 24)/12.
 2. At *d* = 24 the Killing form vanishes. A [second trace](VOAProof/SecondTrace.lean) on weight two instead gives **32,760** times the pairing. A [solvable Lie algebra argument](VOAProof/SolvableTrace.lean) then forces every commutator to vanish. [CurrentTrichotomy](VOAProof/CurrentTrichotomy.lean) proves the three alternatives of zero, nonzero semisimple, or 24-dimensional abelian currents.
 3. Nonzero semisimple currents cannot all disappear in a single cyclic move. Consequently the last theory with currents has 24 commuting ones. [Heisenberg24](VOAProof/Heisenberg24.lean) builds dual bases and proves the oscillator relations. [GroundStates](VOAProof/GroundStates.lean) splits off 24 single and 300 symmetric double oscillators at weight two. [Charges24](VOAProof/Charges24.lean) proves the spanning result for actual simultaneous eigenvectors without assuming diagonalizability.
+4. [Sugawara24](VOAProof/Sugawara24.lean) recovers the conformal vector as half the quadratic sum over dual currents. Pairing with an arbitrary weight-two test state turns this identity into a trace calculation. [ChargeNorm](VOAProof/ChargeNorm.lean) then gives every highest-weight charge at grade *n* squared length 2*n*.
+5. [ChargeProducts](VOAProof/ChargeProducts.lean) uses the leading nonzero product to add charges. [OppositeCharges](VOAProof/OppositeCharges.lean) finds negatives via the invariant form. Polarization gives integral pairings. A nonzero charge cannot first occur in grade zero or one. The theorem `highest_line` proves multiplicity one for homogeneous highest states at **every** charge. For two such states the inner product determines the first nonzero mode. Swapping them changes that coefficient by the parity sign of their pairing. A coherent scalar normalization across all products still needs work.
+6. [Shell24](VOAProof/Shell24.lean) pairs a weight-two ground state with a state of opposite charge. The leading product is a nonzero multiple of the vacuum. These pairings distinguish the charges. Their common kernel is invariant, so if it were nonzero, Lie's theorem would give a simultaneous eigenvector in it. Pairing that vector with its opposite gives a contradiction. This proves the basis statement. Distinct nonopposite shortest vectors have inner products in {−2, −1, 0, 1, 2}.
+7. [ChargeLattice](VOAProof/ChargeLattice.lean) chooses a complex basis of 24 shortest charges. Pairing against it embeds the entire charge group in 24 integer coordinates. The basis gives the opposite rank bound. The result is a LeanVOA `IntegralLattice` built from the theory.
+
+## Where the geometry meets the literature
+
+Here is the next inference on paper. Divide the shortest vectors by two. They give 196,560 unit vectors in 24 dimensions with pairwise inner products at most 1/2. The uniqueness result discussed by [Cohn and Kumar](https://arxiv.org/abs/math/0607446) identifies this configuration with the Leech kissing configuration up to an orthogonal transformation.
+
+**That finite configuration theorem is an outstanding Lean step.** [ShellIsometry](VOAProof/ShellIsometry.lean) handles what follows. A matching preserving the inner products extends uniquely to the whole lattice. Lean uses generation by the shortest Leech vectors and the perfect integral pairing to prove surjectivity. Even a complete lattice isometry would leave the task of matching the vertex products. The theorem `leech_of_shell` displays those two inputs separately.
+
+## What happened to the original seven assumptions?
+
+The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitrary permissions. [Boundary](VOAProof/Boundary.lean) gives counterexamples to that version. Here is how each issue is handled in the fixed graph.
+
+| Old field | Current result |
+|---|---|
+| `low` | The needed obstruction is proved directly at charges 8 and 16. This bypasses full low-charge lattice classification. |
+| `split` | The Lie algebra alternatives and the lattice geometry are proved. Leech VOA recognition remains. |
+| `fromLeech` | A current-free successor has the full Moonshine character. Identifying its products remains. |
+| `fromMoon` | The trichotomy and reverse fixed-algebra obstruction reduce this to Leech recognition and the current-free Moonshine identification. |
+| `shiftAdmissible` | The fixed algebras, orders and shifted-weight calculations are checked. The twisted modules, their maps and endpoint membership remain. |
+| `inversionAdmissible` | The cyclic construction is proved. Its endpoints must still be shown to belong to the family. |
+| `normalForm` | The order bound is proved for lattice characters. The reduction of arbitrary relevant actions to root coordinates remains. |
 
 ## What still needs proof
 
@@ -76,7 +105,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 67 local modules with Lean 4.35.0-rc3. It printed 163 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 74 local modules with Lean 4.35.0-rc3. It printed 182 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
@@ -90,4 +119,4 @@ The build uses the upstream toolchain and can take substantial time and disk spa
 
 ## Acknowledgments
 
-This project builds on [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1), Mathlib and the work of many mathematicians. LeanVOA supplies the Moonshine construction, Zhu modularity and the finite automorphism theorem used here. The adapted root-space proof carries its original notice and [license](VOAProof/LeanVOA-LICENSE.txt).
+This project builds on [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1), Mathlib and the work of many mathematicians. LeanVOA supplies the Moonshine construction, Zhu modularity and the finite automorphism theorem used here. The argument for opposite charges also builds on [LeanVOA’s rank-one lattice reconstruction](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Classification/COne/LatticeReconstruction.lean). The adapted root-space proof carries its original notice and [license](VOAProof/LeanVOA-LICENSE.txt).

@@ -30,7 +30,11 @@ if mode in {"endpoint", "cfsg"}:
     names = {name for name, _ in entries}
     for name in ("lower_bounds", "exact_minima", "route", "current_trichotomy",
                  "endpoint_character", "middle_structure", "two_step_profiles",
-                 "character_first_order", "least_character_orders", "forced_passage"):
+                 "character_first_order", "least_character_orders", "forced_passage",
+                 "Frame.sugawara", "Frame.shell_basis", "shortest_count", "Frame.lattice_geometry",
+                 "highest_line", "charge_isometry", "leech_of_shell"):
         if "MonsterRoute.Canonical." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    if mode == "cfsg" and "MonsterRoute.canonical_route_with_monster" not in names:
+        raise SystemExit("Missing named Monster theorem in the CFSG report")
 print(f"Checked {len(checked)} modules and {len(entries)} printed axiom lists ({mode}).")

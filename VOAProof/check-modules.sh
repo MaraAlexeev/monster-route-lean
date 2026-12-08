@@ -25,7 +25,7 @@ if [[ $mode != core ]]; then
   for m in MoonshineStep TwistedLowering TwistedSimple TwistedWeights Inversion Boundary Endpoint Recognition Distance \
     Classes Orbifolds InversionEdge Membership CurrentSpectrum FiniteQuiet ThermalBound CharacterBound \
     ShiftWeights ShiftModels LowCharge Character24 Rigidity24 PrimaryTrace QuadraticCurrent Killing24 \
-    SolvableTrace SecondTrace CurrentTrichotomy Heisenberg24 GroundStates Charges24 CanonicalRoute; do check "$m"; done
+    SolvableTrace SecondTrace CurrentTrichotomy Heisenberg24 GroundStates Charges24 Sugawara24 ChargeNorm ChargeProducts OppositeCharges Shell24 ChargeLattice ShellIsometry CanonicalRoute; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"

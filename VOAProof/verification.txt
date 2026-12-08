@@ -334,18 +334,66 @@ Checking GroundStates
 Checking Charges24
 'MonsterRoute.Canonical.separating_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.charges_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sugawara24
+'MonsterRoute.Canonical.Frame.sugawara' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargeNorm
+'MonsterRoute.Canonical.Frame.norm_of_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.charge_norm_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargeProducts
+'MonsterRoute.Canonical.leading_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.even_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositeCharges
+'MonsterRoute.Canonical.spectrum_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.leading_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.highest_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.leading_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Shell24
+'MonsterRoute.Canonical.Frame.shortest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.shell_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.shortest_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.chargeGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.shell_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargeLattice
+'MonsterRoute.Canonical.Frame.lattice_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Frame.lattice_geometry {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
+  (F : Frame V) (sr : StronglyRational V) (hol : Holomorphic V) (c : V.centralCharge = 24) :
+  Geometry (F.lattice sr hol c)
+Checking ShellIsometry
+'MonsterRoute.Canonical.extend_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.charge_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.charge_isometry {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
+  (F : Frame V) (sr : StronglyRational V) (hol : Holomorphic V) (c : V.centralCharge = 24)
+  (matchShell : ShellMatch (F.lattice sr hol c)) :
+  ∃ e, ∀ (x y : leech.carrier), ((F.lattice sr hol c).form (e x)) (e y) = (leech.form x) y
 Checking CanonicalRoute
 'MonsterRoute.Canonical.two_step_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.two_step_profiles {a b : ℕ} {x y : Point} (s : Edge (startAt 3) a x) (t : Edge x b y)
   (fin : FinSym y) :
   (∃ X, Good X ∧ point X = x ∧ X.comm ∧ ∀ (n : ℕ), Thermal.dims X.V n = Thermal.dims leechVOA n) ∧
     ∃ Y, Good Y ∧ point Y = y ∧ ∀ (n : ℕ), Thermal.dims Y.V n = Thermal.dims VnatVOA n
+'MonsterRoute.Canonical.leech_of_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.leech_of_shell (geometry : ∀ (L : VOA.IntegralLattice), Frame.Geometry L → ShellMatch L)
+  (reconstruct :
+    ∀ (X : Obj) (h : Good X) (c : X.V.centralCharge = 24) (F : Frame X.V)
+      (e : leech.carrier ≃ₗ[ℤ] (F.lattice ⋯ ⋯ c).carrier),
+      (∀ (x y : leech.carrier), ((F.lattice ⋯ ⋯ c).form (e x)) (e y) = (leech.form x) y) →
+        Nonempty (Inclusion leechVOA X.V)) :
+  LeechRecognition
 'MonsterRoute.Canonical.charge24_of_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.endpoint_character' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Path.record' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.forced_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.forced_passage {w : List (Point × ℕ)} {y : Point} (p : Walk (startAt 3) w y) (fin : FinSym y) :
   MoonProfile y ∧ ∃ pre a post, w = pre ++ a :: post ∧ LeechProfile a.1 ∧ ∀ z ∈ post, MoonProfile z.1
+def MonsterRoute.Canonical.Frame.Geometry.{u_1} : VOA.IntegralLattice → Prop :=
+fun L =>
+  Module.finrank ℤ L.carrier = 24 ∧
+    L.Even ∧ L.PosDef ∧ (∀ (x : L.carrier), x ≠ 0 → 4 ≤ (L.form x) x) ∧ Nat.card { x // (L.form x) x = 4 } = 196560
+def MonsterRoute.Canonical.HasChargeLattice : Obj → Prop :=
+fun X =>
+  ∃ (h : Good X) (c : X.V.centralCharge = 24),
+    ∃ F, Frame.Geometry (F.lattice ⋯ ⋯ c) ∧ ∃ b, ∀ (i : ↑(charges X.V)), Highest X.V ↑i ↑↑(b i)
 def MonsterRoute.Canonical.LeechProfile : Point → Prop :=
 fun x =>
   ∃ X,
@@ -355,7 +403,8 @@ fun x =>
           Module.finrank ℂ ↥(X.V.grading 1) = 24 ∧
             Nonempty (Frame X.V) ∧
               Module.finrank ℂ ↥(ground X.V) = 196560 ∧
-                Submodule.span ℂ (charges X.V) = ⊤ ∧ ∀ (n : ℕ), Thermal.dims X.V n = Thermal.dims leechVOA n
+                Submodule.span ℂ (charges X.V) = ⊤ ∧
+                  HasChargeLattice X ∧ ∀ (n : ℕ), Thermal.dims X.V n = Thermal.dims leechVOA n
 def MonsterRoute.Canonical.MoonProfile : Point → Prop :=
 fun x => ∃ X, Good X ∧ point X = x ∧ X.quiet ∧ ∀ (n : ℕ), Thermal.dims X.V n = Thermal.dims VnatVOA n
 'MonsterRoute.Canonical.middle_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -365,7 +414,8 @@ MonsterRoute.Canonical.middle_structure {a b : ℕ} {y : Point} {X : Obj} (h : G
     Module.finrank ℂ ↥(X.V.grading 1) = 24 ∧
       Nonempty (Frame X.V) ∧
         Module.finrank ℂ ↥(ground X.V) = 196560 ∧
-          Submodule.span ℂ (charges X.V) = ⊤ ∧ ∀ (n : ℕ), Thermal.dims X.V n = Thermal.dims leechVOA n
+          Submodule.span ℂ (charges X.V) = ⊤ ∧
+            HasChargeLattice X ∧ ∀ (n : ℕ), Thermal.dims X.V n = Thermal.dims leechVOA n
 'MonsterRoute.Canonical.middle_currents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.least_character_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.least_character_orders (m : ModuleInputs) (s : ShiftSectors) : IsLeast characterOrders (30, 2)

@@ -4,7 +4,7 @@ import SimpleRoots
 import Endpoint
 import FiniteQuiet
 import Rigidity24
-import Charges24
+import ShellIsometry
 
 /-! The route problem on the full, fixed quotient graph. There is no
 parameter for a family, a step predicate, an endpoint, or a charge map.
@@ -40,6 +40,19 @@ of the VOA in the abelian case. -/
 def LeechRecognition : Prop :=
   ∀ X : Obj, Good X → X.V.centralCharge = 24 → X.comm →
     Module.finrank ℂ (X.V.grading 1) = 24 → Nonempty (Inclusion leechVOA X.V)
+
+/-- The geometric input only asks for a matching on the shortest
+vectors. The separate reconstruction input must respect vertex products. -/
+theorem leech_of_shell
+    (geometry : ∀ L : VOA.IntegralLattice.{0}, Frame.Geometry L → ShellMatch L)
+    (reconstruct : ∀ (X : Obj) (h : Good X) (c : X.V.centralCharge = 24) (F : Frame X.V)
+      (e : leech.carrier ≃ₗ[ℤ] (F.lattice h.2.1 h.2.2 c).carrier),
+      (∀ x y, (F.lattice h.2.1 h.2.2 c).form (e x) (e y) = leech.form x y) →
+      Nonempty (Inclusion leechVOA X.V)) : LeechRecognition := by
+  intro X h c ab d
+  obtain ⟨F⟩ := frame_exists X.V h.2.1 ab d
+  obtain ⟨e,t⟩ := charge_isometry F h.2.1 h.2.2 c (geometry _ (F.lattice_geometry h.2.1 h.2.2 c))
+  exact reconstruct X h c F e t
 
 theorem charge24_of_leech (l : LeechRecognition) : Charge24 := by
   intro X h c
@@ -166,19 +179,30 @@ theorem middle_currents {a b y} {X : Obj} (h : Good X)
   · exact (quiet_blocks_ss t.order t.both.1 (quiet_of_finite t.members.2 fin) ss).elim
   · exact ab
 
-/-- The middle theory has a full Heisenberg frame. Its weight-two
-ground space has dimension 196560, and the simultaneous charges span
-the dual. This does not yet identify a lattice or its vertex products. -/
+/-- These are the actual simultaneous charges of the theory, with
+the form obtained by polarizing the conformal weights. -/
+def HasChargeLattice (X : Obj) : Prop :=
+  ∃ (h : Good X) (c : X.V.centralCharge = 24) (F : Frame X.V),
+    Frame.Geometry (F.lattice h.2.1 h.2.2 c) ∧
+    ∃ b : Module.Basis (charges X.V) ℂ (ground X.V), ∀ i, Highest X.V i.val (b i).val
+
+theorem has_charge_lattice {X : Obj} (h : Good X) (c : X.V.centralCharge = 24)
+    (ab : X.comm) (d : Module.finrank ℂ (X.V.grading 1) = 24) : HasChargeLattice X := by
+  obtain ⟨F⟩ := frame_exists X.V h.2.1 ab d
+  exact ⟨h,c,F,F.lattice_geometry h.2.1 h.2.2 c,F.shell_basis h.2.1 h.2.2 c⟩
+
+/-- The middle theory determines a rank-24 even positive lattice
+with 196560 shortest vectors. Identifying the products is a further step. -/
 theorem middle_structure {a b y} {X : Obj} (h : Good X)
     (s : Edge (startAt 3) a (point X)) (t : Edge (point X) b y) (fin : FinSym y) :
     X.comm ∧ Module.finrank ℂ (X.V.grading 1) = 24 ∧ Nonempty (Frame X.V) ∧
     Module.finrank ℂ (ground X.V) = 196560 ∧
-    Submodule.span ℂ (charges X.V) = ⊤ ∧
+    Submodule.span ℂ (charges X.V) = ⊤ ∧ HasChargeLattice X ∧
     ∀ n, Thermal.dims X.V n = Thermal.dims leechVOA n := by
   obtain ⟨ab,d⟩ := middle_currents h s t fin
   have c := s.stays initial24 X rfl h.1
   exact ⟨ab,d,frame_exists X.V h.2.1 ab d,ground_count h.2.1 h.2.2 c ab d,
-    charges_span X.V h.2.1 h.2.2 c ab d,matches_leech X h c d⟩
+    charges_span X.V h.2.1 h.2.2 c ab d,has_charge_lattice h c ab d,matches_leech X h c d⟩
 
 /-- Record the actual intermediate points. A list of orders alone could
 describe many different paths. The final point is recorded separately. -/
@@ -201,7 +225,7 @@ def MoonProfile (x : Point) : Prop :=
 def LeechProfile (x : Point) : Prop :=
   ∃ X, Good X ∧ point X = x ∧ X.comm ∧ Module.finrank ℂ (X.V.grading 1) = 24 ∧
     Nonempty (Frame X.V) ∧ Module.finrank ℂ (ground X.V) = 196560 ∧
-    Submodule.span ℂ (charges X.V) = ⊤ ∧
+    Submodule.span ℂ (charges X.V) = ⊤ ∧ HasChargeLattice X ∧
     ∀ n, Thermal.dims X.V n = Thermal.dims leechVOA n
 
 private theorem moon_profile {x} (c : At24 x) (m : Member x) (q : Quiet x) :
@@ -236,7 +260,7 @@ private theorem last_active {x w y} (p : Walk x w y) (c : At24 x) (q : Quiet y) 
       · exact (qx (quiet_iff.mpr z)).elim
       · exact (quiet_blocks_ss e.order e.both.1 qb ss).elim
       · exact ⟨X,h,rfl,ab,d,frame_exists X.V h.2.1 ab d,ground_count h.2.1 h.2.2 ch ab d,
-          charges_span X.V h.2.1 h.2.2 ch ab d,matches_leech X h ch d⟩
+          charges_span X.V h.2.1 h.2.2 ch ab d,has_charge_lattice h ch ab d,matches_leech X h ch d⟩
     · exact Or.inr ⟨(x,n)::pre,a,post,rfl,l,t⟩
 
 /-- On every recorded walk of any length to finite symmetry, the last
@@ -368,11 +392,15 @@ theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
 
 #print axioms two_step_profiles
 #check two_step_profiles
+#print axioms leech_of_shell
+#check leech_of_shell
 #print axioms charge24_of_leech
 #print axioms endpoint_character
 #print axioms Path.record
 #print axioms forced_passage
 #check forced_passage
+#print Frame.Geometry
+#print HasChargeLattice
 #print LeechProfile
 #print MoonProfile
 #print axioms middle_structure
