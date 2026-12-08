@@ -471,3 +471,19 @@ Start with any identification. The new map, transported through its inverse, cou
 The scalar is nonzero. Choose a homogeneous vector surviving $H$, take a functional detecting its image, represent it by the invariant form of $W$, and average into the opposite phase. The value is unchanged. [AlignColumn](VOAProof/AlignColumn.lean) now gives the desired $D$.
 
 [ExtendOpposite](VOAProof/ExtendOpposite.lean) checks what this means after exchanging the inputs. Projection commutes with every translation term. In the adjoint formula the displayed pairing identifies each term of the finite descendant sum. The exchanged product therefore agrees coefficient by coefficient with the return operator built from $H$. A single normalization serves the entire row.
+
+## One product meets all three tests
+
+There were three reasons to choose the scale of an opposite-row product. It has to agree with the returns to the original theory. It must put the answer in the correct phase. And the reflection calculation needs the vacuum with coefficient one. The choices might have conflicted.
+
+[GridOpposites](VOAProof/GridOpposites.lean) starts with **any** grid with matched forms. For every row, including one that is its own inverse, it finds a product with the inverse row. After exchanging inputs on the specified branch, every return agrees exactly with the prescribed operator. In particular, taking both inputs in the shared column gives the original destination multiplication there.
+
+To see why phases work, write $r$ and $a$ for the lifts on the two rows. We need
+
+$$\langle D(ay),rx\rangle=\langle D(y),x\rangle.$$
+
+Averaging gives this identity on the shared column. Consider all $y$ for which it holds against every $x$. The adjoint formula and covariance of the two lifts make this space stable under every twisted mode. It contains a nonzero vector, so it is the entire inverse row. [ProductPhase](VOAProof/ProductPhase.lean) carries the identity through the full change of coordinate. In either order of the product the two input phases multiply to give the output phase.
+
+Finally, [GridPoles](VOAProof/GridPoles.lean) proves that for every realized Fricke move from Moonshine one can keep **that very operator** and get both singular terms. We rescale only the partner of the chosen ground vector. The identities with all the previously prescribed returns stay intact.
+
+This constructs the products of opposite rows over the common fixed algebra. Products of general nonopposite rows and their simultaneous exchange laws are still needed.

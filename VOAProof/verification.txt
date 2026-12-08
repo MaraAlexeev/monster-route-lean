@@ -3351,3 +3351,8 @@ Checking ProductPhase
 'MonsterRoute.Opposite.product_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking MatchReturns
 'MonsterRoute.Opposite.extend_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridOpposites
+'MonsterRoute.Opposite.grid_opposites' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridPoles
+'MonsterRoute.Opposite.compatible_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.realized_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
