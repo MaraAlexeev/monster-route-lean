@@ -539,6 +539,21 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.Desc.finite_window"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.RowProducts.directions"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fractional.Recovery.eval_bounded","Fractional.Recovery.weight_stop"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.RowProducts.reader","PowerSectors.Desc.Reader.component"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.Reader.block_forced","PowerSectors.Desc.Reader.block_grade"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.zeroTwist"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

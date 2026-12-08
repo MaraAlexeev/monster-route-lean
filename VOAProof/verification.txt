@@ -2594,3 +2594,16 @@ Checking ReturnConsequences
 'MonsterRoute.PowerSectors.Desc.RowProducts.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking FiniteWindow
 'MonsterRoute.PowerSectors.Desc.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BothDirections
+'MonsterRoute.PowerSectors.Desc.RowProducts.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundedPair
+'MonsterRoute.Fractional.Recovery.eval_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Recovery.weight_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DecodeReturn
+'MonsterRoute.PowerSectors.Desc.RowProducts.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.Reader.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InteriorBlock
+'MonsterRoute.PowerSectors.Desc.Reader.block_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.Reader.block_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ZeroTwist
+'MonsterRoute.PowerSectors.Desc.zeroTwist' depends on axioms: [propext, Classical.choice, Quot.sound]

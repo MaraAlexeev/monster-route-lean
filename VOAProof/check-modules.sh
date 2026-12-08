@@ -208,7 +208,12 @@ if [[ $mode != core ]]; then
     SixRoute \
     NormalizedReturns \
     ReturnConsequences \
-    FiniteWindow; do check "$m"; done
+    FiniteWindow \
+    BothDirections \
+    BoundedPair \
+    DecodeReturn \
+    InteriorBlock \
+    ZeroTwist; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
