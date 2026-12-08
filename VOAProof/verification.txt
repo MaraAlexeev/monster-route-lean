@@ -3482,3 +3482,13 @@ Checking TensorRecognition
 'MonsterRoute.Canonical.Quartic.odd_by_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Quartic.odd_by_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Quartic.three_by_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RoomGrades
+'MonsterRoute.Oscillators.pure_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.internal_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.live_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.negative_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.finite_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.finite_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.neutral_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.vacuum_line' depends on axioms: [propext, Classical.choice, Quot.sound]

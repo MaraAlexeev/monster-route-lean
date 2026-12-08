@@ -519,7 +519,8 @@ if [[ $mode != core ]]; then
     OrdinaryDictionary \
     AmbientAssociation \
     OrdinaryTensor \
-    TensorRecognition; do check "$m"; done
+    TensorRecognition \
+    RoomGrades; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

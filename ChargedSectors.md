@@ -521,3 +521,19 @@ The remaining question is whether these actions extend to a compatible multiplic
 Why is that enough? The partner has total weight one. The double pole gives a nonzero multiple of the distinguished vacuum, whatever the allowed scalar. The two zero modes read off the charges, and all higher positive current modes kill the two vectors. [GiveSummands](VOAProof/GiveSummands.lean) combines these facts with the three embeddings to supply the data for reflection.
 
 [RoomRoute](VOAProof/RoomRoute.lean) separates two assertions. For each realized Fricke move from Moonshine, `input_exists` supplies the grid, forms, opposite product and neutral embedding. The theorem `full_of_room` still requires an extension to compatible fields for one such choice per relevant symmetry, the Leech identifications and the group comparison. In particular, building this space and its opposite product leaves the exchange laws for general products open.
+
+## Why each energy level is finite
+
+The full space now has a proved integer grading. A monomial with $r_{c,j}$ copies of color $c$ at frequency $j+1$ contributes
+
+$$D=\sum_{c,j}(j+1)r_{c,j}.$$
+
+If the coefficient in the row has weight $h$, the total energy is
+
+$$k=h+\frac{p^2}{4n}+\frac{q^2}{4nm}+D.$$
+
+The phase rule cancels the fractional part of the charge contribution. Thus $k$ is integral. Looking at each coefficient separately reduces independence of the energy levels to independence of the weights in one row. Every vector splits as a finite sum of homogeneous vectors.
+
+All four terms have nonnegative real part. At a fixed level $k$ the two charges are bounded, and $D$ is at most $k$. No oscillator of frequency above $k$ occurs and each remaining multiplicity is at most $k$. [OscillatorDegree](VOAProof/OscillatorDegree.lean) proves finiteness by recording just this finite array. For each possible array and charge the remaining row weight is fixed and its space is finite-dimensional. [RoomGrades](VOAProof/RoomGrades.lean) embeds the entire level into this finite product.
+
+At energy zero both charges vanish and the polynomial is constant. Only the neutral highest space remains. The action of the fixed conformal vector identifies its weight-zero part with the vacuum line in the fixed algebra. These conclusions require no extension of the multiplication.
