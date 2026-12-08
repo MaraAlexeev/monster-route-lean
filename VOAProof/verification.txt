@@ -3645,3 +3645,9 @@ Checking ThreeLabels
 'MonsterRoute.Three.determine' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ThreeSpan
 'MonsterRoute.Three.span_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeCurrent
+'MonsterRoute.Torsion.Spectrum.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.prime_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RecoverSplit
+'MonsterRoute.Torsion.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.sum_row' depends on axioms: [propext, Classical.choice, Quot.sound]

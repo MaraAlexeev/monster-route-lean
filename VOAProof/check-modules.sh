@@ -552,7 +552,9 @@ if [[ $mode != core ]]; then
     ModuleCharacters \
     ThreeForms \
     ThreeLabels \
-    ThreeSpan; do check "$m"; done
+    ThreeSpan \
+    PrimeCurrent \
+    RecoverSplit; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
