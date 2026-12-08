@@ -187,3 +187,9 @@ This argument still needs the ordinary tensor comparison and the axes with their
 An ordinary comparison can start with each whole extension. [UngradedInput](VOAProof/UngradedInput.lean) asks for a tensor description of ordinary modules over the fixed algebra, including a multiplication with the given unit whose coefficients recover the ordinary extension product. The symmetry splits the extension into its eigenspaces. [OrdinaryAxis](VOAProof/OrdinaryAxis.lean) recovers the labelled products by restricting that multiplication. Simplicity and the exact order guarantee that every phase occurs.
 
 [UngradedRecognition](VOAProof/UngradedRecognition.lean) applies this argument twice, over Leech plus and over the indicated fixed algebra of the commuting product. It gives odd recognition conditional on the two ordinary comparisons, including their extension law. Constructing those comparisons remains open.
+
+## One tensor theorem would cover every odd order
+
+[OrdinaryTensor](VOAProof/OrdinaryTensor.lean) now derives the extension law from a correspondence between ordinary intertwining operators and morphisms in a braided tensor category. In particular, the correspondence has to identify the analytic comparison of two orders of multiplication with categorical associativity. [AmbientAssociation](VOAProof/AmbientAssociation.lean) proves the needed series relation for the multiplication of an existing extension.
+
+[TensorRecognition](VOAProof/TensorRecognition.lean) checks the implication for all odd orders. A theorem giving this correspondence for every strongly finite vertex operator algebra would suffice. The more precise version needs it only over Leech plus and the indicated fixed algebras of commuting products. Lean proves the strong finiteness needed here. The correspondence itself is still a hypothesis. Recognition identifies a destination when the move exists.

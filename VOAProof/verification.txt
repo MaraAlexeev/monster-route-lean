@@ -3455,3 +3455,30 @@ Checking RoomRoute
 'MonsterRoute.Oscillators.input_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Oscillators.axis_of_room' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Oscillators.full_of_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryDictionary
+'MonsterRoute.OppositeTensor.linearScalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Full.vacuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Dictionary.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Dictionary.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Dictionary.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.ungraded_of_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AmbientAssociation
+'MonsterRoute.AmbientSeries.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.AmbientSeries.complex_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Restriction.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Restriction.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryTensor
+'MonsterRoute.OppositeTensor.Ordinary.Correspondence.dictionary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Restriction.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.HasCorrespondence.tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+Optional adapter, checked against MovingMiddle artifacts on the main checkout.
+Checking TensorRecognition
+'MonsterRoute.Canonical.Quartic.odd_by_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.odd_by_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_by_strong' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1069,6 +1069,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Oscillators.input_exists","Oscillators.axis_of_room","Oscillators.full_of_room"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ['OppositeTensor.linearScalars', 'OppositeTensor.Ordinary.Full.vacuum_iff', 'OppositeTensor.Ordinary.Dictionary.assoc', 'OppositeTensor.Ordinary.Dictionary.comparison', 'OppositeTensor.Ordinary.Dictionary.models', 'Canonical.Quartic.ungraded_of_tensor', 'AmbientSeries.agreement', 'AmbientSeries.complex_agreement', 'OppositeTensor.Ordinary.Restriction.product', 'OppositeTensor.Ordinary.Restriction.exchange', 'OppositeTensor.Ordinary.Correspondence.dictionary', 'OppositeTensor.Ordinary.Restriction.algebra', 'OppositeTensor.Ordinary.HasCorrespondence.tensor', 'Canonical.Quartic.odd_by_comparison', 'Canonical.Quartic.odd_by_strong', 'Canonical.Quartic.three_by_strong']:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

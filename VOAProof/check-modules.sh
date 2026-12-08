@@ -515,7 +515,11 @@ if [[ $mode != core ]]; then
     RoomAxes \
     GiveSummands \
     RoomPair \
-    RoomRoute; do check "$m"; done
+    RoomRoute \
+    OrdinaryDictionary \
+    AmbientAssociation \
+    OrdinaryTensor \
+    TensorRecognition; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
