@@ -226,7 +226,8 @@ if [[ $mode != core ]]; then
     ReverseFixed \
     NeutralExpand \
     FixedTest \
-    InteriorFixed; do check "$m"; done
+    InteriorFixed \
+    OriginalRow; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

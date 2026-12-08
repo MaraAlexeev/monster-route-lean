@@ -40,6 +40,41 @@ structure RowProducts (e : ExtendsFixed g W) (z : Aut W) (b : ℂ)
   live : ∀ j y, y ∈ part z b⁻¹ → y ≠ 0 → ∀ x, x ∈ piece s r j → x ≠ 0 →
     ∃ q, Z.val q y x ≠ 0
 
+theorem products_of_maps (sw : StronglyRational W)
+    (iv : F.IsFullyInvariant) (rd : F.leftRadical = ⊥)
+    (iq : Q.IsFullyInvariant) (rq : Q.leftRadical = ⊥)
+    (norm : F.form V.vacuum V.vacuum = Q.form W.vacuum W.vacuum)
+    (pos : 0 < n) (per : g^n = 1) (pz : z^n = 1) (nb : b ≠ 0) (rb : b^n = 1)
+    (fx : ∀ u, z u = u ↔ u ∈ LinearMap.range e.f)
+    (row : Row s r) (im : LinearMap.range P = piece s r ⟨0,pos⟩)
+    (act : ∀ u j x, P (W.smul (e.f u) j x) = s.twist.YM u.val ((n:ℤ)*j) (P x))
+    (ph : ∀ w, P (z w) = b • P w) (inj : ∀ w, z w = b • w → P w = 0 → w = 0) :
+    ∃ (data : ThreePoints F Q s r P z b)
+      (Z : IntertwiningOperator (along e) (fixedRow s pos) (fixedSource g)),
+      RowProducts e z b F Q s r P pos per data Z := by
+  have pass := passage (e := e) pos pz nb rb row im act ph inj
+  have data := three_points (e := e) iv rd iq rq pos per pz nb rb row im act ph inj
+  have fix : ∀ u, z (e.f u) = e.f u := fun u => (fx _).mpr ⟨u,rfl⟩
+  obtain ⟨H,eq,left⟩ := column_hom pos pz nb rb row im act ph inj fix
+  have axis : AxisData e z b s r P pos H := by
+    refine ⟨pass,fix,act,?_,?_⟩
+    · intro w
+      have h : P w ∈ LinearMap.range P := ⟨w,rfl⟩
+      rw [im,piece,End.mem_eigenspace_iff] at h
+      simpa using h
+    · intro w bw
+      apply sub_eq_zero.mp
+      apply inj _ (mem.mp ((part z b).sub_mem (eq _).1 bw))
+      rw [map_sub,left _ ⟨w,rfl⟩,sub_self]
+  exact ⟨data,genuine pos per iv rd iq rq H 0 (-0-1),row,im,act,ph,inj,
+    fun _ hy _ bw => axis_product per iv rd iq rq axis 0 data eq norm pz nb rb fx hy bw,
+    fun _ na ra _ pd _ hy _ hx =>
+      all_modes pos per iv rd iq rq H 0 data na ra pass eq hy hx pz nb rb pd,
+    fun _ na ra _ hy _ hx _ =>
+      all_support pos per iv rd iq rq H 0 data na ra pass eq hy hx pz nb rb,
+    fun j _ hy ny _ hx nx =>
+      genuine_live pos per sw.simple iv rd iq rq pz nb rb fx row im inj H eq 0 (-0-1) j hy ny hx nx⟩
+
 theorem normalized_row (sv : StronglyRational V) (sw : StronglyRational W)
     (iv : F.IsFullyInvariant) (rd : F.leftRadical = ⊥)
     (iq : Q.IsFullyInvariant) (rq : Q.leftRadical = ⊥)
@@ -52,28 +87,7 @@ theorem normalized_row (sv : StronglyRational V) (sw : StronglyRational W)
       (Z : IntertwiningOperator (along e) (fixedRow t pos) (fixedSource g)),
       RowProducts e z b F Q t R L pos per data Z := by
   obtain ⟨t,R,L,row,im,act,ph,inj⟩ := sector_row hn ord sv.simple edge
-  have pass := passage (e := e) pos pz nb rb row im act ph inj
-  have data := three_points (e := e) iv rd iq rq pos per pz nb rb row im act ph inj
-  have fix : ∀ u, z (e.f u) = e.f u := fun u => (fx _).mpr ⟨u,rfl⟩
-  obtain ⟨H,eq,left⟩ := column_hom pos pz nb rb row im act ph inj fix
-  have axis : AxisData e z b t R L pos H := by
-    refine ⟨pass,fix,act,?_,?_⟩
-    · intro w
-      have h : L w ∈ LinearMap.range L := ⟨w,rfl⟩
-      rw [im,piece,End.mem_eigenspace_iff] at h
-      simpa using h
-    · intro w bw
-      apply sub_eq_zero.mp
-      apply inj _ (mem.mp ((part z b).sub_mem (eq _).1 bw))
-      rw [map_sub,left _ ⟨w,rfl⟩,sub_self]
-  exact ⟨t,R,L,data,genuine pos per iv rd iq rq H 0 (-0-1),row,im,act,ph,inj,
-    fun _ hy _ bw => axis_product per iv rd iq rq axis 0 data eq norm pz nb rb fx hy bw,
-    fun _ na ra _ pd _ hy _ hx =>
-      all_modes pos per iv rd iq rq H 0 data na ra pass eq hy hx pz nb rb pd,
-    fun _ na ra _ hy _ hx _ =>
-      all_support pos per iv rd iq rq H 0 data na ra pass eq hy hx pz nb rb,
-    fun j _ hy ny _ hx nx =>
-      genuine_live pos per sw.simple iv rd iq rq pz nb rb fx row im inj H eq 0 (-0-1) j hy ny hx nx⟩
+  exact ⟨t,R,L,products_of_maps sw iv rd iq rq norm pos per pz nb rb fx row im act ph inj⟩
 
 theorem normalized_returns (sv : StronglyRational V) (sw : StronglyRational W)
     (cy : Cyclic n e) :

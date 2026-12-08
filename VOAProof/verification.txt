@@ -2638,3 +2638,6 @@ Checking FixedTest
 'MonsterRoute.PowerSectors.Desc.Reader.fixed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking InteriorFixed
 'MonsterRoute.PowerSectors.Desc.Reader.fixed_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OriginalRow
+'MonsterRoute.PowerSectors.Desc.original_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.original_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
