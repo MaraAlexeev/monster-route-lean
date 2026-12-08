@@ -184,7 +184,12 @@ if [[ $mode != core ]]; then
     OrdinarySkew \
     FirstAxis \
     MiddleReading \
-    GenuineReturns; do check "$m"; done
+    GenuineReturns \
+    MirrorCycle \
+    MirrorSquare \
+    VacuumArrow \
+    TwoArrows \
+    StaticCircles; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

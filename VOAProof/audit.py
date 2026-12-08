@@ -494,6 +494,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.Desc.realized_intertwiners","PowerSectors.Desc.genuine_live"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ['Seeds.Pairing.Arrows.full_live', 'Seeds.Pairing.Arrows.adjacent', 'Seeds.Pairing.six', 'Seeds.Old.primary', 'Seeds.Old.old_local', 'Seeds.Old.live', 'Seeds.Old.lands', 'Seeds.Six.adjacent', 'Seeds.Six.first_current', 'Canonical.Static.Data.Realized.sound']:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

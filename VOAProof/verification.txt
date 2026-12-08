@@ -2532,3 +2532,18 @@ Checking MiddleReading
 Checking GenuineReturns
 'MonsterRoute.PowerSectors.Desc.realized_intertwiners' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.genuine_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MirrorCycle
+'MonsterRoute.Seeds.Pairing.Arrows.full_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MirrorSquare
+'MonsterRoute.Seeds.Pairing.Arrows.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Pairing.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VacuumArrow
+'MonsterRoute.Seeds.Old.primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Old.old_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Old.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Old.lands' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoArrows
+'MonsterRoute.Seeds.Six.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Six.first_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StaticCircles
+'MonsterRoute.Canonical.Static.Data.Realized.sound' depends on axioms: [propext, Classical.choice, Quot.sound]

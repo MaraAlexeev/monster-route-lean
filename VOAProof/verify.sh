@@ -12,7 +12,7 @@ targets=(VOA.Core.SimpleImage VOA.Core.DeformationLiftedModes VOA.Core.Screening
   VOA.Foundations.LatticeCocycle VOA.Examples.LatticeGenInstance VOA.Moonshine.LatticeMorphRigid
   VOA.AffineGeneral.LatticeV1Simple VOA.Moonshine.PlusWeightOne VOA.Moonshine.TrialityTheta VOA.Moonshine.SigmaExistGeneric)
 if [[ $mode != core ]]; then
-  targets+=(VOA.Huang.ATransformMain VOA.Core.InvariantFormFHL VOA.Huang.FusionTop VOA.Modules.LogTensorSkewEquiv VOA.Modules.LogTensorOrdinary
+  targets+=(VOA.Moonshine.SkewIntertwiner VOA.Huang.ATransformMain VOA.Core.InvariantFormFHL VOA.Huang.FusionTop VOA.Modules.LogTensorSkewEquiv VOA.Modules.LogTensorOrdinary
     VOA.Modules.LogTensorPrecompose VOA.Modules.LogTensorPostcompose VOA.Modules.LogTensorIntertwining VOA.Modules.SelfDualContragredient
     VOA.Core.LocalSystemBare VOA.Core.SuperNthProduct VOA.Core.ReconstructionExistence VOA.Core.QuotientVOA
     VOA.Core.FieldCombinatorics VOA.LatticesAndCodes.Codes.GolayEnumerator VOA.Classification.COne.LatticeSimple VOA.Moonshine.AutFaithfulVnat VOA.Moonshine.MoonshineLRFiniteAut
