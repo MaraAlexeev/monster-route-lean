@@ -3444,3 +3444,14 @@ Optional adapter, checked against MovingMiddle artifacts on the main checkout.
 Checking UngradedRecognition
 'MonsterRoute.Canonical.Quartic.odd_from_ungraded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Quartic.three_from_ungraded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RoomAxes
+'MonsterRoute.Oscillators.axis_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.axis_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GiveSummands
+'MonsterRoute.Oscillators.give_summands' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RoomPair
+'MonsterRoute.Oscillators.build_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RoomRoute
+'MonsterRoute.Oscillators.input_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.axis_of_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.full_of_room' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -511,7 +511,11 @@ if [[ $mode != core ]]; then
     UngradedInput \
     OrdinaryChange \
     AmbientSeries \
-    UngradedRecognition; do check "$m"; done
+    UngradedRecognition \
+    RoomAxes \
+    GiveSummands \
+    RoomPair \
+    RoomRoute; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
