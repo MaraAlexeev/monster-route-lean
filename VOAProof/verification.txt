@@ -2324,3 +2324,25 @@ Checking LineIndependence
 'MonsterRoute.Canonical.ZhuTest.rawO_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.ZhuTest.raw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.ZhuTest.raw_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DescendantChange
+'MonsterRoute.PowerSectors.Desc.change_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.change_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.change_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.change_ward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DescendantSeries
+'MonsterRoute.PowerSectors.Desc.actual_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.packet_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.packet_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InsertionModes
+'MonsterRoute.PowerSectors.Desc.raw_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.raw_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.minus_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.plus_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftSummation
+'MonsterRoute.PowerSectors.Desc.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.collapse_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MovingTranslation
+'MonsterRoute.PowerSectors.Desc.twist_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.input_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.input_y' depends on axioms: [propext, Classical.choice, Quot.sound]

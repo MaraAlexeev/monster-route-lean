@@ -115,7 +115,12 @@ if [[ $mode != core ]]; then
     MixedJacobi MixedLevel ColumnFactor LineTurn \
     OrderChange \
     ColumnAssembly ThinMove MixedConstruction RawRegularity HalfInterpolation HalfReturns ProbeResponses \
-    ProbeJacobi HalfForecast ProbePassage MixedRawTest RawOdd LineIndependence; do check "$m"; done
+    ProbeJacobi HalfForecast ProbePassage MixedRawTest RawOdd LineIndependence \
+    DescendantChange \
+    DescendantSeries \
+    InsertionModes \
+    ShiftSummation \
+    MovingTranslation; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

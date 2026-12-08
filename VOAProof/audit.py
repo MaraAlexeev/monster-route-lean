@@ -324,6 +324,21 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Fractional.Column.Table.unique", "Canonical.ZhuTest.raw_iff"):
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.change_live","PowerSectors.Desc.change_stable","PowerSectors.Desc.change_injective","PowerSectors.Desc.change_ward"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.actual_change","PowerSectors.Desc.packet_cut","PowerSectors.Desc.packet_law"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.raw_minus","PowerSectors.Desc.raw_plus","PowerSectors.Desc.minus_comm","PowerSectors.Desc.plus_comm","PowerSectors.Desc.passage"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.collapse","PowerSectors.Desc.collapse_other"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.twist_ladder","PowerSectors.Desc.input_x","PowerSectors.Desc.input_y"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
