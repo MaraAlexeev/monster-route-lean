@@ -3623,3 +3623,7 @@ Checking ScalarCharacters
 Checking ModuleGrades
 'MonsterRoute.Torsion.Spectrum.grades' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.quiet_of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuietPrime
+'MonsterRoute.Torsion.restriction_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.torsion_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.quiet_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

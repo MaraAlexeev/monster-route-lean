@@ -545,7 +545,8 @@ if [[ $mode != core ]]; then
     LambertModel \
     LatticeModel \
     ScalarCharacters \
-    ModuleGrades; do check "$m"; done
+    ModuleGrades \
+    QuietPrime; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
