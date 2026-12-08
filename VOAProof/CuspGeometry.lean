@@ -95,10 +95,10 @@ open Function UpperHalfPlane
 open scoped MatrixGroups
 open Matrix.SpecialLinearGroup
 
-theorem pole_expansion (a : disk 1) (nz : constantCoeff a.val ≠ 0)
+theorem pole_expansion_at (a : disk 1) (nz : constantCoeff a.val ≠ 0)
     (γ : GL (Fin 2) ℝ) (det : 0 < γ.det.val) (zero : γ 1 1 = 0)
     (symm : ∀ τ, laurent a (γ • τ) = laurent a τ) :
-    ∃ f : disk 1, ∃ r : ℝ, expansion a f r r := by
+    ∃ f : disk 1, ∃ r : ℝ, r = γ.det.val / (γ 1 0)^2 ∧ expansion a f r r := by
   have d := det
   rw [Matrix.GeneralLinearGroup.val_det_apply,Matrix.det_fin_two,zero,mul_zero] at d
   have c : γ 1 0 ≠ 0 := by intro h; simp [h] at d
@@ -108,7 +108,9 @@ theorem pole_expansion (a : disk 1) (nz : constantCoeff a.val ≠ 0)
   let η := Complex.exp (2*π*Complex.I*b)
   have unit : ‖η‖ = 1 := by simp [η,Complex.norm_exp,Complex.mul_re,Complex.mul_im]
   obtain ⟨f,n,h⟩ := shifted_series a nz unit
-  refine ⟨f,r,hr,n,?_⟩
+  have eq : r = γ.det.val / (γ 1 0)^2 := by
+    rw [Matrix.GeneralLinearGroup.val_det_apply,Matrix.det_fin_two,zero,mul_zero,zero_sub]
+  refine ⟨f,r,eq,hr,n,?_⟩
   intro x hx
   have p := dual_points hx
   have t : ((γ • upper x hx : ℍ):ℂ) = (r:ℂ)*point (dual x)+b := by
@@ -124,6 +126,13 @@ theorem pole_expansion (a : disk 1) (nz : constantCoeff a.val ≠ 0)
   simp only [nome,Nat.cast_one,div_one,Real.exp_neg,Complex.ofReal_inv,η]
   have e := Complex.ofReal_ne_zero.mpr (Real.exp_pos (r*dual x)).ne'
   field_simp
+
+theorem pole_expansion (a : disk 1) (nz : constantCoeff a.val ≠ 0)
+    (γ : GL (Fin 2) ℝ) (det : 0 < γ.det.val) (zero : γ 1 1 = 0)
+    (symm : ∀ τ, laurent a (γ • τ) = laurent a τ) :
+    ∃ f : disk 1, ∃ r : ℝ, expansion a f r r := by
+  obtain ⟨f,r,_,h⟩ := pole_expansion_at a nz γ det zero symm
+  exact ⟨f,r,h⟩
 
 def at_zero (a : disk 1) (τ : ℍ) := laurent a (ModularGroup.S • τ)
 

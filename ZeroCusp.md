@@ -2,7 +2,7 @@
 
 **Research note for checking.** The argument below proposes a way to remove the cusp hypothesis in [the weight theorem](VOAProof/MoonCusp.lean). Parts of it still need independent checking and formalization. The [Lean audit](VOAProof/verification.txt) remains the record of what the kernel has checked. Even a proof of this entire note would leave the comparisons of products between sectors.
 
-**What Lean checks here.** [CommonGrid](VOAProof/CommonGrid.lean) proves the comparison after changing denominators, the period in the bounded case, and the bound for a pole expansion. [LevelMoon](VOAProof/LevelMoon.lean) proves the level reduction under the hypothesized zero. [PoleRates](VOAProof/PoleRates.lean) proves the abstract growth argument and the estimate for a monic polynomial. [SignGap](VOAProof/SignGap.lean) proves the final strict inequality for sign characters in general. Connecting these facts is part of the problem.
+**What Lean checks here.** [CommonGrid](VOAProof/CommonGrid.lean) proves the comparison after changing denominators, the period in the bounded case, and the bound for a pole expansion. [LevelMoon](VOAProof/LevelMoon.lean) proves the level reduction under the hypothesized zero. [CuspRates](VOAProof/CuspRates.lean) measures growth after changing coordinates. [ReplicationBound](VOAProof/ReplicationBound.lean) and [SimplePoles](VOAProof/SimplePoles.lean) prove (2) for every power and classify the possible poles if the zero exists. This covers the conclusions of sections 1 and 2. [SignGap](VOAProof/SignGap.lean) proves the final strict inequality for sign characters in general. Connecting these facts is part of the problem.
 
 ## The idea in ordinary language
 
@@ -85,7 +85,7 @@ There are only two possibilities.
 * A summand indexed by $j$ reaches rate $pr$. Its column $(a+js,ps)$ is primitive, so the unscaled rate at that cusp is at least $p^2r$. The order is unchanged.
 * The first term reaches rate $pr$. Its column $(pa,s)$ has common divisor $p$, so the rate at denominator $s/p$ for the new power is at least $r$. Its order is at least $n/p$.
 
-In either case we have another violation, with the ratio of rate to denominator multiplied by at least $p$. Iterating doubles that ratio at every step. This contradicts boundedness of the rates over the finitely many powers, proving (2).
+In either case we have another violation, with the ratio of rate to denominator multiplied by at least $p$. At each step the ratio at least doubles. This contradicts boundedness of the rates over the finitely many powers, proving (2).
 
 On $X_0(N)$ a cusp can be represented with denominator $s\mid N$. Its width is $N/\gcd(s^2,N)$, obtained by conjugating a translation. Its pole order is therefore at most
 
@@ -93,7 +93,9 @@ $$
 \frac{s}{\gcd(s^2,N)}=\frac1{\gcd(s,N/s)}.
 $$
 
-So every pole is simple and occurs at an **exact divisor**, meaning $\gcd(s,N/s)=1$. At such a denominator there is only one cusp. These standard cusp descriptions also follow by reducing primitive columns modulo $N$ under upper triangular determinant-one matrices.
+So every pole is simple and occurs at an **exact divisor**, meaning $\gcd(s,N/s)=1$. At such a denominator there is only one cusp. The Lean proof gives a direct construction. Put $d=\gcd(N,c)$ for the original denominator $c$. Solve $u(N/d)a+v(c/d)=1$ by Bézout. We can adjust $v$ by multiples of $(N/d)a$ until it is coprime to $N$. Then $(Nu,v)$ completes to a matrix in $\Gamma_0(N)$ and sends the denominator to $d$. At an exact divisor two representatives differ by a level symmetry and a translation, found by one more Bézout calculation.
+
+For the order bound, Lean needs only that the displayed width is a period. If the leading rate is positive, translating by that period leaves its nonzero leading coefficient fixed. Thus the product of rate and period is a positive integer. Inequality (2) forces it to equal one.
 
 ## 3. What a zero would imply about the symmetries
 
@@ -184,4 +186,4 @@ Summing $b$ over $E$ keeps only the characters trivial on $E$. Subtracting the s
 
 ## Checks still required
 
-The argument uses standard modular curve facts, including compactification, cusp coordinates and the divisor of a modular function. The modular ingredients can be compared with the [LeanVOA Moonshine files](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/VOA/Moonshine) and the [mathlib modular forms library](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html). The combination here is a proposed argument. In particular the control of pole widths under replication, and the group and divisor arguments must be accounted for in Lean before dropping the hypothesis of the formal theorem.
+The argument uses standard modular curve facts, including compactification, cusp coordinates and the divisor of a modular function. The modular ingredients can be compared with the [LeanVOA Moonshine files](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/VOA/Moonshine) and the [mathlib modular forms library](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html). The combination here is a proposed argument. The remaining symmetry and divisor arguments must be accounted for in Lean before dropping the hypothesis of the formal theorem.

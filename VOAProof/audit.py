@@ -216,7 +216,10 @@ if mode in {"endpoint", "mirror", "cfsg"}:
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
     # Cusp and replication reports
-    for name in ("reduce_level", "zero_level", "rate_bound", "dominant", "sign_gap"):
+    for name in ("reduce_level", "zero_level", "rate_bound", "dominant", "sign_gap", "cusp_rate",
+                 "bounded_cusps", "column_rate", "shift_rate", "scale_rate", "global_rate", "rate_at_S",
+                 "every_pole", "pole_width", "exact_pole", "reduce_denominator", "exact_match",
+                 "simple_poles"):
         if "MonsterRoute.Modular." + name not in names:
             raise SystemExit(f"Missing modular function report for {name}")
     for name in ("one_twist", "one_turn",

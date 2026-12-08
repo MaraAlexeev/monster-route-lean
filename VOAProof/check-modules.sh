@@ -94,7 +94,8 @@ if [[ $mode != core ]]; then
     Period11 Period12 Period13 Period14 Period15 Period16 Period17 Period18 Period19 Period20 \
     AllPeriods NoQuarter FifthAngles FullPeriod SearchCoverage LatticeEigenvalue EveryReturn ReturnCriterion \
     ReadCharacter PoleWeight CuspGeometry MoonCusp \
-    CommonGrid LevelMoon PoleRates SignGap; do check "$m"; done
+    CommonGrid LevelMoon PoleRates SignGap \
+    CuspRates ReplicationBound SimplePoles; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
