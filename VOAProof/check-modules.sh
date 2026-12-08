@@ -268,7 +268,10 @@ if [[ $mode != core ]]; then
     SelectColumn \
     ColumnSpectrum \
     BackProjection \
-    ReverseColumns; do check "$m"; done
+    ReverseColumns \
+    TerminalModes \
+    TerminalJacobi \
+    MixedTerminal; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

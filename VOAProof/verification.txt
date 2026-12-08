@@ -2756,3 +2756,19 @@ Checking ReverseColumns
  Classical.choice,
  Quot.sound]
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.reverse_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TerminalModes
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.terminal_after_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking TerminalJacobi
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.fixed_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.fixed_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking MixedTerminal
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.mixed_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.mixed_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
