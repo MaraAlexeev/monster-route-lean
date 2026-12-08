@@ -553,3 +553,9 @@ There is also a unique way to pass creation operators on the second input throug
 $$J_k(x,U_{c,r}y)=U_{c,r}J_k(x,y)-a_c J_{k-r}(x,y).$$
 
 [RightOscillators](VOAProof/RightOscillators.lean) proves that these instructions commute. Removing the last oscillator in any order therefore gives the same result. The resulting bilinear modes preserve truncation and the weight rule. For a single monomial the last nonzero coefficient survives whenever the creation operators are injective. If the charge is nonzero, the second term moves that coefficient to a later mode where the first term vanishes.
+
+`ChargedPairs` constructs the truncated bilinear product for opposite placed
+charges and checks nonvanishing and the energy rule. `NormalOscillators`
+extends modes on the first input to oscillator words by normal ordering,
+including independence of ordering and uniqueness under that rule. These
+calculations leave compatibility of the resulting fields to be proved.

@@ -1084,6 +1084,12 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["OppositeTensor.Ordinary.Dictionary.all_arrows","OppositeTensor.Ordinary.Dictionary.all_simples","OppositeTensor.Ordinary.Dictionary.axis_of_extension","PowerSectors.Desc.ReturnGrid.reverse_every","PowerSectors.Desc.ReturnGrid.aligned_generator","PowerSectors.Desc.ReturnGrid.joint_from_tensor","PowerSectors.Desc.ReturnGrid.reverse_from_tensor"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.dressModes","Oscillators.dressed_cut","Oscillators.bare_fixed","Oscillators.paired_cut","Oscillators.paired_eq","Oscillators.paired_live","Oscillators.series_grade","Oscillators.paired_grade"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Oscillators.Sides.normal","Oscillators.Sides.normal_comm","Oscillators.Sides.extend","Oscillators.Sides.extend_create","Oscillators.Sides.extend_unique"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

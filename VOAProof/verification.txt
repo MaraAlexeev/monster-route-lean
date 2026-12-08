@@ -3523,3 +3523,18 @@ Checking ColumnCorrespondence
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.reverse_from_tensor' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+Checking ChargedPairs
+'MonsterRoute.Oscillators.dressModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.dressed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.bare_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.paired_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.paired_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.paired_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.series_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.paired_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NormalOscillators
+'MonsterRoute.Oscillators.Sides.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.Sides.normal_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.Sides.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.Sides.extend_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Oscillators.Sides.extend_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
