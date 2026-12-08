@@ -3574,3 +3574,17 @@ Checking PrimeResidueIdentity
 'MonsterRoute.Torsion.moving_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.prime_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.quiet_polar_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeCharacterDepth
+'MonsterRoute.Torsion.Characters.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.Characters.all_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.Characters.trace_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.Characters.opposite_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorsionLattice
+'MonsterRoute.Torsion.lattice_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.shift_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lattice_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lattice_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DiskTail
+'MonsterRoute.Torsion.nome_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.wave_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.wave_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

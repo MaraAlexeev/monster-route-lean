@@ -533,7 +533,10 @@ if [[ $mode != core ]]; then
     WeightTwoPeriod \
     TorsionPairing \
     HorizontalMeans \
-    PrimeResidueIdentity; do check "$m"; done
+    PrimeResidueIdentity \
+    PrimeCharacterDepth \
+    TorsionLattice \
+    DiskTail; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
