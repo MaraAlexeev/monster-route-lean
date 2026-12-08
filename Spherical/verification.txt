@@ -1,0 +1,12 @@
+Sphere-Packing-Lean 1e98fb493088948ca7bbf47d7faed49cc5b39fc4
+Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+SpherePacking.Dim24.Uniqueness.BS81.unit_kissing_unique (X : Set Space24) (count : X.ncard = 196560)
+  (unit : ∀ x ∈ X, ‖x‖ = 1) (sep : ∀ x ∈ X, ∀ y ∈ X, x ≠ y → ⟪x, y⟫ ≤ 1 / 2) : ∃ e, ⇑e '' X = leechUnitCode
+SpherePacking.Dim24.Uniqueness.BS81.orthogonal_match (X Y : Set Space24) (nx : X.ncard = 196560) (ny : Y.ncard = 196560)
+  (ux : ∀ x ∈ X, ‖x‖ = 1) (uy : ∀ y ∈ Y, ‖y‖ = 1) (sx : ∀ x ∈ X, ∀ y ∈ X, x ≠ y → ⟪x, y⟫ ≤ 1 / 2)
+  (sy : ∀ x ∈ Y, ∀ y ∈ Y, x ≠ y → ⟪x, y⟫ ≤ 1 / 2) : ∃ e, ⇑e '' X = Y
+'SpherePacking.Dim24.Uniqueness.BS81.unit_kissing_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpherePacking.Dim24.Uniqueness.BS81.orthogonal_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpherePacking.Dim24.Uniqueness.BS81.kissing_configuration_unique_24_bs81' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

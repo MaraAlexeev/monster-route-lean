@@ -109,7 +109,7 @@ How much choice is left in this code?
 
 The [coordinate criterion](VOAProof/CodeBridge.lean) now places the Leech vectors in our lattice. [ShellIsometry](VOAProof/ShellIsometry.lean) extends the matching to an isometry of lattices. This proves [the geometric theorem](VOAProof/LeechUnique.lean) within the same Lean build as the route. No external uniqueness theorem is a premise.
 
-This argument starts with an integral lattice. The broader question about arbitrary real directions has a separate history, discussed by [Cohn and Kumar](https://arxiv.org/abs/math/0607446).
+**Even without a lattice**, any two sets of 196,560 unit vectors in 24 dimensions separated by at least 60 degrees agree up to one orthogonal transformation. The [separate spherical proof](Spherical/) assembles Math, Inc.’s Lean formalization of the Bannai–Sloane argument. The integral proof above identifies the concrete lattice used by LeanVOA and works independently.
 
 ## Why the lattice determines the products
 
