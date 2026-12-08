@@ -3421,3 +3421,26 @@ Checking RoomConditions
 Checking OscillatorDegree
 'MonsterRoute.Oscillators.finite_words' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Oscillators.degree_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AlgebraPieces
+'MonsterRoute.OppositeTensor.Pieces.axis' depends on axioms: [propext, Quot.sound]
+'MonsterRoute.OppositeTensor.Pieces.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryObjects
+'MonsterRoute.OppositeTensor.Ordinary.Image.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryEigen
+'MonsterRoute.OppositeTensor.Ordinary.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryProduct
+'MonsterRoute.OppositeTensor.Ordinary.Lift.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryAxis
+'MonsterRoute.OppositeTensor.Ordinary.Lift.presents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UngradedInput
+'MonsterRoute.Canonical.Quartic.from_ungraded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryChange
+'MonsterRoute.OppositeTensor.Ordinary.pull_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AmbientSeries
+'MonsterRoute.AmbientSeries.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+Optional adapter, checked against MovingMiddle artifacts on the main checkout.
+Checking UngradedRecognition
+'MonsterRoute.Canonical.Quartic.odd_from_ungraded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_from_ungraded' depends on axioms: [propext, Classical.choice, Quot.sound]

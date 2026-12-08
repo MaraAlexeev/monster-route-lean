@@ -181,3 +181,9 @@ This argument still needs the ordinary tensor comparison and the axes with their
 [OrdinaryRoute](VOAProof/OrdinaryRoute.lean) combines these steps for every odd order. The inputs are separation of the power twists, an ordinary comparison for Leech plus, and one for the fixed algebra of the commuting product, as specified in [LeechInput](VOAProof/LeechInput.lean). [JoinReads](VOAProof/JoinReads.lean) calibrates the two labels using existing destinations. [JoinedPlacement](VOAProof/JoinedPlacement.lean) constructs the mixed placements and accounts for their weights. This route leaves the construction of the ordinary tensor comparisons open.
 
 [OrdinaryRecognition](VOAProof/OrdinaryRecognition.lean) discharges separation using the branch theorem. Thus only the two ordinary comparisons are needed on this approach, including at order three.
+
+## Recovering the labels from multiplication
+
+An ordinary comparison can start with each whole extension. [UngradedInput](VOAProof/UngradedInput.lean) asks for a tensor description of ordinary modules over the fixed algebra, including a multiplication with the given unit whose coefficients recover the ordinary extension product. The symmetry splits the extension into its eigenspaces. [OrdinaryAxis](VOAProof/OrdinaryAxis.lean) recovers the labelled products by restricting that multiplication. Simplicity and the exact order guarantee that every phase occurs.
+
+[UngradedRecognition](VOAProof/UngradedRecognition.lean) applies this argument twice, over Leech plus and over the indicated fixed algebra of the commuting product. It gives odd recognition conditional on the two ordinary comparisons, including their extension law. Constructing those comparisons remains open.

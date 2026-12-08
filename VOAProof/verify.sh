@@ -83,6 +83,8 @@ if [[ $mode != core ]]; then
     VOA.Modules.ContragredientClose
     VOA.Modules.OrdSubmodule
     VOA.Moonshine.VnatAxiomsVir
+    VOA.Huang.HKLRationalAssocSeries
+    VOA.Modules.ZhuVermaAnArchVhatSkew
     VOA.Core.WeakAssoc VOA.Modules.Character VOA.Moonshine.TFormLattice VOA.Moonshine.SigmaExistGeneric)
 fi
 lake build "${targets[@]}"
