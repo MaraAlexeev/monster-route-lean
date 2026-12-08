@@ -63,3 +63,31 @@ The resulting route, `full_of_path_products`, asks for the projective fields, th
 The theorem `fricke_return` proves this without any extra assumption about multiplication. Now let $d,m,t$ be the weights of $u,w,v$. The charged indices are $d-m$ and $t+m+1$. Indeed $k=n(d-m)-1$, and the two charge inner products are $-1/n$ and $-2$. The positive-degree oscillator terms would use strictly higher bare mode indices. Every such term vanishes.
 
 The theorem `dressed_journey` checks the two resulting coefficients, allowing arbitrary creation operators in the exponential recursion. Finally `charged_return` proves the path condition of the invariant-form argument whenever the ambient fields restrict to these charged actions up to nonzero scalars. It needs no separate assumption on oscillator stability. Constructing compatible fields on the entire space remains open.
+
+## Reading a product in a third direction
+
+Suppose we can multiply $u$ by $x$ and pair the result with $y$. If the pairing is nondegenerate, this same number can tell us what to put opposite $u$. We can do this one weight at a time, even when the whole algebra is infinite dimensional.
+
+Write $V$ and $W$ for the source and destination. Fix a nonidentity row $i$. The projection of the move restricts to an isomorphism $P$ from the corresponding phase of $W$ onto column zero of that row. Let $x$ be in column $j$ and let $y$ be in the opposite row phase of $W$. Use the normalized invariant forms of both endpoints.
+
+For an ordinary state $u$ of weight $d$ and column $-j$, the coefficient $u_{k/n}x$ lies in column zero. Define $C_{k,d}(y,x)$ in ordinary column $j$, weight $d$, by the equation
+
+$$
+\langle C_{k,d}(y,x),u\rangle_V =
+\langle y,P^{-1}(u_{k/n}x)\rangle_W .
+$$
+
+[ThreePoint](VOAProof/ThreePoint.lean) proves the following facts about **each actual row**, including those indexed by nonprimitive powers.
+
+* The tensors exist and are bilinear. Once the forms, lift and projection are fixed, the displayed equation determines them uniquely. The proof represents a functional on the finite weight space, then averages onto the required phase. The arbitrary extension of the inverse away from column zero drops out.
+* For every pair of nonzero inputs, some coefficient is nonzero. Indeed $y$ detects some vector of the opposite phase by nondegeneracy. The modes on $x$ span the entire column containing its image under $P$.
+* If $x,y$ have weights $h,m$, a nonzero output requires $h+d-k/n-1=m$.
+* Translation at $u$ gives an exact recurrence. Move $L_1$ across the form and differentiate the twisted field using $L_{-1}u$. This gives
+
+$$
+L_1 C_{k,d}=-\frac{k}{n} C_{k-n,d-1}.
+$$
+
+For $h=1-1/n$, the only possible numerator is $k=(d-m)n-1$. It never vanishes. Read the recurrence upwards. Once a coefficient is nonzero, every subsequent degree has a nonzero coefficient. Positivity bounds the degrees below, so the first nonzero coefficient is killed by $L_1$. This is the content of `fricke_series`.
+
+The tensors here are matrix elements with a specified ordering of the insertions. To use them as fields with the inputs at other positions one must account for the change of local coordinates. We still need compatibility when composing operations with several moving insertions.

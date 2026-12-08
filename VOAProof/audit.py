@@ -310,6 +310,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.fricke_return","PowerSectors.charged_return","PowerSectors.dressed_journey","Canonical.Quartic.prime_frame_witness"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.sector_three_points","PowerSectors.three_ward","PowerSectors.fricke_series"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

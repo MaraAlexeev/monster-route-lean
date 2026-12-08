@@ -2257,3 +2257,13 @@ Checking HalfSeed
 Checking HalfColumn
 'MonsterRoute.Canonical.Quartic.column_recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.HasColumn.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreePoint
+'MonsterRoute.PowerSectors.three_ward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.fricke_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.fricke_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.detect_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.three_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.sector_three_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.dual_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.rotate_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.three_live' depends on axioms: [propext, Classical.choice, Quot.sound]
