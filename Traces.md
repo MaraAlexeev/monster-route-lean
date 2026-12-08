@@ -218,4 +218,6 @@ Consequently the indices answering yes must collectively detect the full period.
 
 When $N=p^r$ is a prime power, at least one yes must therefore come from a generator. Otherwise every such index would be divisible by $p$ and we could take $k=N/p$. Thus for **every allowed prime-power move out of Moonshine**, [PrimeReturns](VOAProof/PrimeReturns.lean) gives an exact test for a return to Leech using only the original symmetry and its generators.
 
+There is a much stronger answer. [The full-period theorem](Energy/Return.md) shows that on the Leech currents every primitive eigenvalue occurs. Thus for **every order** the index $i=1$ answers yes whenever the destination is Leech. One test on the given generator decides the question. [ReturnCriterion](VOAProof/ReturnCriterion.lean) proves the equivalence and removes the need to supply a comparison map in any of the return cases.
+
 The proof gives no practical size bound for the linear systems. If they rule out a return, we know the destination has no currents. Identifying its multiplication with Moonshine's is still a separate problem.

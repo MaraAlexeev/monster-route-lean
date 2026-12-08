@@ -209,7 +209,13 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Twining.visible_on_bottom", "Twining.next_level", "Twining.exact_spacing"):
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
-    for name in ("one_twist", "one_turn", "full_of_one", "unit_destination", "sign_test", "full_of_energy",
+    for name in ("one_twist", "one_turn",
+                 "Quartic.radial5", "Quartic.signed_sum", "Quartic.line_cancel",
+                 "Quartic.PeriodSearch.tree_sound", "Quartic.PeriodSearch.exhausted",
+                 "Quartic.signed_cancel_square", "Quartic.odd_eq", "Quartic.force_block",
+                 "Quartic.covers_periods", "Quartic.lattice_eigenvalue_of_check", "return_by_check",
+                 "primitive_lattice_eigenvalue", "returns_iff", "quiet_iff_no_reading",
+                 "reference_iff_reflection", "full_of_reflections", "full_of_one", "unit_destination", "sign_test", "full_of_energy",
                  "current_survives", "power_necessary", "generator_sufficient", "prime_readings",
                  "return_period", "prime_power_return", "full_of_currents"):
         if "MonsterRoute.Canonical." + name not in names:

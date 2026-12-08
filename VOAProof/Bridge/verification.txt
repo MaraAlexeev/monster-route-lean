@@ -1840,6 +1840,60 @@ Checking ExactSpacing
 'MonsterRoute.Heat.Twining.visible_on_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Heat.Twining.next_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Heat.Twining.exact_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RadialFive
+'MonsterRoute.Canonical.Quartic.radial5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SignedLines
+'MonsterRoute.Canonical.Quartic.signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.line_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PeriodSearch
+'MonsterRoute.Canonical.Quartic.PeriodSearch.tree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Period01
+Checking Period02
+Checking Period03
+Checking Period04
+Checking Period05
+Checking Period06
+Checking Period07
+Checking Period08
+Checking Period09
+Checking Period10
+Checking Period11
+Checking Period12
+Checking Period13
+Checking Period14
+Checking Period15
+Checking Period16
+Checking Period17
+Checking Period18
+Checking Period19
+Checking Period20
+Checking AllPeriods
+'MonsterRoute.Canonical.Quartic.PeriodSearch.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoQuarter
+'MonsterRoute.Canonical.Quartic.signed_cancel_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FifthAngles
+'MonsterRoute.Canonical.Quartic.odd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullPeriod
+'MonsterRoute.Canonical.Quartic.force_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SearchCoverage
+'MonsterRoute.Canonical.Quartic.covers_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LatticeEigenvalue
+'MonsterRoute.Canonical.Quartic.lattice_eigenvalue_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EveryReturn
+'MonsterRoute.Canonical.return_by_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReturnCriterion
+'MonsterRoute.Canonical.primitive_lattice_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.primitive_lattice_eigenvalue (u : leech.carrier ≃ₗ[ℤ] leech.carrier) (iso : Lifts.Isometry u)
+  (free : ∀ (x : leech.carrier), u x = x → x = 0) (b : Basis Axis ℤ leech.carrier) {a : ℂ}
+  (pr : IsPrimitiveRoot a (orderOf u)) : ∃ x, x ≠ 0 ∧ (complexMatrix b u).mulVec x = a • x
+'MonsterRoute.Canonical.returns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.returns_iff {Y : Obj} {N : ℕ} {a : Aut VnatVOA} {e : ExtendsFixed a Y.V} (hy : Good Y)
+  (cy : Cyclic N e) : point Y = leechPoint ↔ reads_current a N
+'MonsterRoute.Canonical.quiet_iff_no_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.reference_iff_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_reflections' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_reflections {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : FrameIdentifications) (m : ReflectionCases) : Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

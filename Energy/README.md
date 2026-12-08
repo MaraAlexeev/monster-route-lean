@@ -136,3 +136,7 @@ The first equality counts fixed directions. The last equality includes the integ
 $$f(u_{j-1}x)$$
 
 must agree under that identification. The vector is at weight two. The test still ranges over fixed states of every weight. Constructing these matches and treating the separate moves starting at Moonshine remain open steps in this formalization.
+
+## A second use of the same angles
+
+[A rotation that tells the whole time](Return.md) uses the fifth moment to detect the full order of a Leech symmetry on a single eigenvector. This gives an exact test for a return from Moonshine to Leech.

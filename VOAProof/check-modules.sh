@@ -88,7 +88,11 @@ if [[ $mode != core ]]; then
     ColdLimit ColdRatio ColdReading Propagate UniversalWard CommonDenominator ScalarSolution NumericalExistence \
     LevelRecurrence CharacterLevels CharacterTest CurrentReading PowerReadings ReturnPeriod PrimeReturns \
     InsertedWard TwiningRows TwiningTrace SimpleWard HotTrace TurnTemperature \
-    ScaleRows PeriodIdentity LambertRotation PeriodSum AxisExchange ReadSlope ExactSpacing; do check "$m"; done
+    ScaleRows PeriodIdentity LambertRotation PeriodSum AxisExchange ReadSlope ExactSpacing \
+    RadialFive SignedLines PeriodSearch \
+    Period01 Period02 Period03 Period04 Period05 Period06 Period07 Period08 Period09 Period10 \
+    Period11 Period12 Period13 Period14 Period15 Period16 Period17 Period18 Period19 Period20 \
+    AllPeriods NoQuarter FifthAngles FullPeriod SearchCoverage LatticeEigenvalue EveryReturn ReturnCriterion; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
