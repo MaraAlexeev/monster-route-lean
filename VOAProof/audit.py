@@ -291,6 +291,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "PowerSectors.opposite_grounds", "PowerSectors.integral_charge", "PowerSectors.column",
                  "PowerSectors.across", "PowerSectors.down_span", "PowerSectors.detects_column",
                  "PowerSectors.detects_ordinary", "Canonical.crossing_identifies",
+                 "Canonical.Quartic.mixed_half", "Canonical.mirror_crossing",
                  "Products.Strip.identify", "Products.Transfer.strip", "Fractional.shrink_simple"):
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")

@@ -49,3 +49,15 @@ The [verification record](VOAProof/leech-comparison-verification.txt) includes t
 [StripTransport](VOAProof/StripTransport.lean) shows how comparisons of phases multiply and preserve their orders. [StripSeed](VOAProof/StripSeed.lean) and [StripProduct](VOAProof/StripProduct.lean) turn a nonzero intertwiner with prescribed output phase into an invertible comparison. [TwistDenominator](VOAProof/TwistDenominator.lean) reduces the denominator of a twist when its order drops, preserving twisted Jacobi and simplicity. Constructing the initial intertwiner is still necessary.
 
 [Crossing](VOAProof/CoprimeCrossing.lean) gives a second way to finish the comparison. On the original Leech algebra, find two maps into the integral parts of the generator twists. They must intertwine the common algebra through mutually inverse identifications, and each must be nonzero on a specified ordinary phase. No output phase needs to be guessed. The theorem transfers the maps to the successors and identifies all their products. The two input maps remain to be constructed.
+
+## What a mixed move would force
+
+There is a useful conclusion even before constructing the missing maps. Suppose a good cyclic move exists for the product $t=gh$ of the odd turn and the commuting inversion. Write $Z$ for its destination and $z$ for the dual symmetry. Then [MixedHalf](VOAProof/MixedHalf.lean) proves all three assertions below.
+
+1. $Z$ is isomorphic to the Leech theory.
+2. The involution $z^n$ negates every current of $Z$.
+3. Its full fixed algebra occurs as the full fixed algebra of an involution on the original quiet successor $Y$.
+
+The proof first detects currents by [comparing the two energies](VOAProof/MixedCurrents.lean). A [partial extension](VOAProof/PartialExtension.lean) then carries an entire subgroup of phases across the comparison. This identifies the invariant algebra for the half-period. At order three the mixed turn has order six, and its half-period means the third power of the dual symmetry.
+
+The theorem assumes a good mixed move. Its existence remains to be proved. Identifying the common invariant algebra also leaves the complementary module to compare. A [separate argument](VOAProof/MixedExchange.lean) constructs both crossing maps if the required charged comparison is available.

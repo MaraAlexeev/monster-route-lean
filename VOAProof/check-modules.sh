@@ -104,7 +104,8 @@ if [[ $mode != core ]]; then
     BranchDetection Nonextension \
     GeneratorSectors PowerSectors \
     StripTransport StripSeed StripProduct TwistDenominator \
-    StripComparison SourceTower PowerSector CoprimeCrossing ChargedSectors; do check "$m"; done
+    StripComparison SourceTower PowerSector CoprimeCrossing ChargedSectors \
+    PartialExtension MixedCurrents MixedSelf MixedExchange MixedHalf; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
