@@ -96,7 +96,8 @@ if [[ $mode != core ]]; then
     ReadCharacter PoleWeight CuspGeometry MoonCusp \
     CommonGrid LevelMoon PoleRates SignGap \
     CuspRates ReplicationBound SimplePoles \
-    HalfPhase EvenPoles; do check "$m"; done
+    HalfPhase EvenPoles \
+    OddFunction NoHalf; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

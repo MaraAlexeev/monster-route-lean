@@ -220,7 +220,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "bounded_cusps", "column_rate", "shift_rate", "scale_rate", "global_rate", "rate_at_S",
                  "every_pole", "pole_width", "exact_pole", "reduce_denominator", "exact_match",
                  "simple_poles", "real_cusp", "half_phase", "standard_phase", "inverse_rate",
-                 "four_dvd", "twice_odd_denominator", "even_poles"):
+                 "four_dvd", "twice_odd_denominator", "even_poles", "constant_at_level", "half_normal",
+                 "half_at_pole", "pair_pole", "odd_function", "orbit_standard", "transport",
+                 "separated", "no_even_support", "unshifted"):
         if "MonsterRoute.Modular." + name not in names:
             raise SystemExit(f"Missing modular function report for {name}")
     for name in ("one_twist", "one_turn",

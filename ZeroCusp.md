@@ -2,7 +2,7 @@
 
 **Research note for checking.** The argument below proposes a way to remove the cusp hypothesis in [the weight theorem](VOAProof/MoonCusp.lean). Parts of it still need independent checking and formalization. The [Lean audit](VOAProof/verification.txt) remains the record of what the kernel has checked. Even a proof of this entire note would leave the comparisons of products between sectors.
 
-**What Lean checks here.** [CommonGrid](VOAProof/CommonGrid.lean) proves the comparison after changing denominators, the period in the bounded case, and the bound for a pole expansion. [LevelMoon](VOAProof/LevelMoon.lean) proves the level reduction under the hypothesized zero. [CuspRates](VOAProof/CuspRates.lean) measures growth after changing coordinates. [ReplicationBound](VOAProof/ReplicationBound.lean) and [SimplePoles](VOAProof/SimplePoles.lean) prove (2) for every power and classify the possible poles if the zero exists. This covers the conclusions of sections 1 and 2. In section 3, [HalfPhase](VOAProof/HalfPhase.lean) proves the half-integrality of the shift and the restriction $4\mid s$. [EvenPoles](VOAProof/EvenPoles.lean) then forces every pole to have even denominator if such a shift occurs. [SignGap](VOAProof/SignGap.lean) proves the final strict inequality for sign characters in general. Connecting these facts is part of the problem.
+**What Lean checks here.** [CommonGrid](VOAProof/CommonGrid.lean) proves the comparison after changing denominators, the period in the bounded case, and the bound for a pole expansion. [LevelMoon](VOAProof/LevelMoon.lean) proves the level reduction under the hypothesized zero. [CuspRates](VOAProof/CuspRates.lean) measures growth after changing coordinates. [ReplicationBound](VOAProof/ReplicationBound.lean) and [SimplePoles](VOAProof/SimplePoles.lean) prove (2) for every power and classify the possible poles if the zero exists. This covers the conclusions of sections 1 and 2. In section 3, [HalfPhase](VOAProof/HalfPhase.lean) proves the half-integrality of the shift and the restriction $4\mid s$. [EvenPoles](VOAProof/EvenPoles.lean) then forces every pole to have even denominator if such a shift occurs. [OddFunction](VOAProof/OddFunction.lean) and [NoHalf](VOAProof/NoHalf.lean) now exclude it. The remaining work in this note is the modular unit comparison in section 4. [SignGap](VOAProof/SignGap.lean) proves the final strict inequality for sign characters in general. Connecting these facts is part of the problem.
 
 ## The idea in ordinary language
 
@@ -135,6 +135,14 @@ So $L_{1/2}$ normalizes $G$. It acts on the Hauptmodul coordinate by a Möbius m
 
 But no representative can carry zero to the cusp of $1/2$. To see this, decompose the group as $HW_e L_t$. The odd part of the cusp denominator of $W_e L_t(0)$ is $e$, whether $t$ is zero or a half. At an odd prime the starting denominator is a unit and the matrix inserts exactly the prime powers in $e$. Thus reaching $1/2$ requires $e=1$. That coset is $H$ itself, which separates zero and $1/2$ since $4\mid N$. This contradiction excludes every half translation.
 
+**How Lean proves the sign change.** The proof avoids constructing the compactified quotient. Consider
+$$
+P(\tau)=T(\tau)+T(\tau+1/2).
+$$
+It is holomorphic and invariant under $H$. At a pole with width $w$, the half translation is equivalent modulo $H$ to shifting the cusp coordinate by $w/2$. Thus the two leading terms cancel and the sum tends to zero. If only the shifted argument appears to have a pole, interchange the two terms and use the same calculation. At every other cusp both terms have finite limits. The weight-zero theorem in mathlib makes $P$ constant. Its limit at infinity is zero. Hence the sign change.
+
+The proof of separation uses only the two columns of a symmetry. Reduce its first column to the standard pole with bottom row $(s,e)$. The second column gives the image of zero. The half-integral displacement forces the odd number $e$ to divide the denominator of this image, even after restoring the level matrix. Reaching $1/2$ would force $e=1$. At that width the standard matrix already belongs to $H$, and the displacement is integral.
+
 ## 4. The missing coefficient
 
 It follows that $G/H$ consists of an Atkin–Lehner subgroup $E$. On $X_0(N)$ the poles have denominators $N/e$ and the zeros have denominators $e$, for $e\in E$. These lists are disjoint, so $N\notin E$. All the zeros have the same multiplicity by symmetry. Since a function on a compact curve has equally many zeros and poles counted with multiplicity, the zeros too are simple.
@@ -188,4 +196,4 @@ Summing $b$ over $E$ keeps only the characters trivial on $E$. Subtracting the s
 
 ## Checks still required
 
-The argument uses standard modular curve facts, including compactification, cusp coordinates and the divisor of a modular function. The modular ingredients can be compared with the [LeanVOA Moonshine files](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/VOA/Moonshine) and the [mathlib modular forms library](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html). The combination here is a proposed argument. The remaining symmetry and divisor arguments must be accounted for in Lean before dropping the hypothesis of the formal theorem.
+The argument uses standard modular curve facts, including compactification, cusp coordinates and the divisor of a modular function. The modular ingredients can be compared with the [LeanVOA Moonshine files](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/VOA/Moonshine) and the [mathlib modular forms library](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html). The combination here is a proposed argument. The remaining group and modular unit arguments of section 4 must be accounted for in Lean before dropping the hypothesis of the formal theorem.

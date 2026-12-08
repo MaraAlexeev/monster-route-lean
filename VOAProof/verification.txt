@@ -1972,3 +1972,15 @@ Checking HalfPhase
 Checking EvenPoles
 'MonsterRoute.Modular.twice_odd_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Modular.even_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddFunction
+'MonsterRoute.Modular.constant_at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.half_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.half_at_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.pair_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.odd_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoHalf
+'MonsterRoute.Modular.orbit_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.no_even_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.unshifted' depends on axioms: [propext, Classical.choice, Quot.sound]
