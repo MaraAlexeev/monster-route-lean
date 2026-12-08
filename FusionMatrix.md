@@ -10,7 +10,7 @@ Here are the exact external inputs identified in [LeanVOA v1.1](https://github.c
 
 * Choose the analytic Zhu representation on the displayed family by the same pinned theorem as [HolomorphicInversion](VOAProof/HolomorphicInversion.lean), now with all simples. Strong rationality supplies rationality, finite cofiniteness and the Zhu semisimplicity input. Positive weights away from the vacuum give precisely pseudo-unitarity in the library's definition of **Nice**. Irreducible ordinary modules admit lowest weights here. Thus completeness for lowest-weight modules suffices. The vacuum label can also be recognized by its grade zero, using completeness, simplicity of the adjoint and preservation of energy.
 * Write $(N_a)_{xy}=\dim I(W_{a+x};W_a,W_x)$ at $y=a+x$, zero elsewhere. This is the library's [famFusion](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Huang/VerlindeFusion.lean), with dimension interpreted as natural finrank. The support implication above is enough for the vanishing entries. [fusionEigenInput_holds](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Huang/GenusOneG1fSeparation.lean) gives $N_a S=S D_a$ with $D_a$ diagonal, for that very representation on a complete irredundant family of a nice VOA with identified vacuum.
-* The [unit row](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Huang/VerlindeEigen.lean) is $e_0^t N_a=e_a^t$. By [vacuumFusionInput](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Huang/VerlindeVacuumFusion.lean) exactly one partner fuses to the vacuum, with coefficient one. Support forces the partner to be $-a$. Hence [rhoNegOneInput_pbw](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Huang/VerlindeRhoComplete.lean) gives $S^2=C$, where $C$ negates the labels. These use the same hypotheses.
+* The [unit row](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Huang/VerlindeEigen.lean) is $e_0^t N_a=e_a^t$. By [vacuumFusionInput](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Huang/VerlindeVacuumFusion.lean) exactly one partner fuses to the vacuum, with coefficient one. Support forces the partner to be $-a$.
 * For either axis $H$, let $r_H$ be its indicator row. We have $r_H S=r_H$. Indeed, the sum is the one-point trace on its holomorphic extension for every square-homogeneous insertion. Its slash transform is unchanged by holomorphic inversion. The columns span by [PointTests](VOAProof/PointTests.lean) and [DistinctTests](VOAProof/DistinctTests.lean). Testing only on the vacuum would not justify the row identity.
 
 ## Calculation
@@ -23,20 +23,14 @@ $$
 
 For $a\in H$, sum this over $x\in H$ at $y=0$. Both sides have the same axis sum before the multiplier, and the sum is one. Thus $d_a(0)=1$. The two axes generate, so the zeroth column is constant, necessarily $1/p$.
 
-From $S^{-1}N_a=D_a S^{-1}$ at $(y,0)$ and $S^{-1}=SC$ we get $S_{ya}=d_a(y)S_{y0}$. Taking $y=0$ gives the constant zeroth row. Comparing with the translation formula gives symmetry and
+The following last step is due to the manuscript reviewer. Put $K=TST$. The group identity $TSTST=S$ gives $KS=ST^{-1}$. Thus $K$ too is diagonalized by $S$ and commutes with each translation $N_a$. Consequently $K_{xy}=K_{x-y,0}$. Reading the known zeroth column now gives
 
 $$
-S_{xz} S_{zy}=p^{-1} S_{x+y,z}=S_{x+y,z}S_{z0}.
-$$
-
-Consequently $(STS)_{xy}=(STS)_{x+y,0}$. But $STS=T^{-1}ST^{-1}$ in the modular group. Thus
-
-$$
-S_{xy}=p^{-1}T_xT_y/T_{x+y}
+S_{xy}=p^{-1}T_{x-y}/(T_xT_y)
       =p^{-1}\zeta^{-(x_1y_2+x_2y_1)} .
 $$
 
-This fixes the sign, including at two. No Galois action, general congruence theorem, assumed symmetry of $S$, or further holomorphic extension is required. In fact the calculation works for split labels of any cyclic order.
+This fixes the sign, including at two. No Galois action, general congruence theorem, symmetry or charge conjugation formula for $S$, or further holomorphic extension is required. The calculation works for split labels of any cyclic order. The vacuum fusion lemma is already imported in the dependency tree of the fusion eigenvector theorem.
 
 ## Remaining work
 
