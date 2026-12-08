@@ -538,7 +538,10 @@ if [[ $mode != core ]]; then
     TorsionLattice \
     DiskTail \
     TorsionSections \
-    LambertLines; do check "$m"; done
+    LambertLines \
+    HorizontalLattice \
+    LambertCut \
+    StripLift; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

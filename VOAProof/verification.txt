@@ -3598,3 +3598,13 @@ Checking LambertLines
 'MonsterRoute.Torsion.stripped_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.lambert_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.lambert_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HorizontalLattice
+'MonsterRoute.Torsion.strip_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.paired_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LambertCut
+'MonsterRoute.Torsion.lambert_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lambert_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StripLift
+'MonsterRoute.Torsion.strip_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.strip_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
