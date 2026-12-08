@@ -2166,3 +2166,21 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 Checking MixedHalf
 'MonsterRoute.Canonical.half_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Quartic.mixed_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisLocality
+'MonsterRoute.Gluing.axis_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.axis_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.full_of_axis_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Modular.full_of_axis_products {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : Quartic.FrameIdentifications)
+  (fields : ∀ (g : Aut VnatVOA), 2 ≤ orderOf g → ¬IsConj g moonSign → has_move g → fricke g → ∃ s, axis_products s) :
+  Goal G
+'MonsterRoute.Gluing.raw_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.AxisPlacements.toSummands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.full_of_path_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Modular.full_of_path_products {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : Quartic.FrameIdentifications)
+  (fields : ∀ (g : Aut VnatVOA), 2 ≤ orderOf g → ¬IsConj g moonSign → has_move g → fricke g → ∃ s, path_products s) :
+  Goal G
+'MonsterRoute.Gluing.strip_oscillators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.return_by_axes' depends on axioms: [propext, Classical.choice, Quot.sound]

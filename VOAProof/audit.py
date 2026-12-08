@@ -295,6 +295,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Products.Strip.identify", "Products.Transfer.strip", "Fractional.shrink_simple"):
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Gluing.axis_trace","Gluing.raw_partner","Gluing.return_by_axes","Modular.full_of_path_products"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

@@ -30,3 +30,25 @@ Suppose a realized Moonshine turn is Fricke. Changing the generator of its cycli
 | $-1$ | $1$ | $(-2,0)$ | $1$ |
 
 The theorem `opposite_grounds` supplies both nonzero ground vectors. The missing operation is visible even in this small table. To obtain reflection by a pair of currents, the coefficient of the second-order pole in their product must be nonzero for a suitable choice of vectors. The two given multiplications do not evaluate that product. We still need compatible mixed fields and the embeddings into the common charged algebra.
+
+## How a path back to the vacuum proves a pairing
+
+There is a way to avoid computing that particular product directly. [AxisLocality](VOAProof/AxisLocality.lean) proves the following conditional argument. It starts with projective charged fields, meaning that exchanging fields can introduce scalar factors. Constructing those fields is still open in this project.
+
+### Three checks determine all diagonal exchange factors
+
+Use the two generating labels $(1,0)$ and $(0,1)$ of the sector square, with their corresponding circle charges. Check ordinary exchange on the vacuum for one productive pair on each axis. Check that one product between the axes is nonzero.
+
+Why does this suffice? Exchange twice on the vacuum. Multiplying by a power of the difference of the two formal variables clears the locality relation. It cannot erase a nonzero product in this calculation. At the constant term of the inner vacuum series, only the creation term survives. The two exchange factors must therefore multiply to one.
+
+On each axis this argument compares projective exchange with ordinary exchange and gives diagonal factor one. Between the axes it gives reciprocal factors. The pentagon and hexagon equations now give diagonal factor one on the sum of the generators as well. The [rank-two normalization theorem](Gluing.md) propagates these three checks to every label and corrects the fields to give ordinary locality.
+
+### A detour through the two known products
+
+Let $e$ be the proposed reflecting current. Suppose repeated homogeneous modes, with linear combinations allowed, can take $e$ back to the vacuum. Suppose also that $L_1$ kills the weight-one space and that this space is spanned by simultaneous charge and sector vectors.
+
+The corrected algebra then has a normalized invariant form. Its radical is stable under all modes. Correcting a homogeneous product only multiplies it by a nonzero scalar, so the path to the vacuum survives. If $e$ belonged to the radical, the vacuum would too, contradicting normalization. Orthogonality of different weights gives a partner of weight one. Conservation of both charges forces a partner with the opposite charges. The evaluation formula for the invariant form on currents gives the nonzero second pole.
+
+One can try to take the path entirely along the known products. Move across the first twisted row into column zero. Then use the destination algebra to reach the vacuum. The extra oscillators complicate this argument. The theorem `return_by_axes` handles them whenever each charged coefficient is a nonzero multiple of the required bare coefficient plus contributions from strictly higher mode indices, acted on by operators preserving the relevant subspaces. At sufficiently high indices the bare coefficients vanish. Descending induction therefore recovers them all.
+
+The resulting route, `full_of_path_products`, asks for the projective fields, the three tests, the placements of the required pieces and the path and grading conditions above. It also retains the Leech identifications and the group comparison. The path argument removes the need to supply the opposite current and its pairing separately.
