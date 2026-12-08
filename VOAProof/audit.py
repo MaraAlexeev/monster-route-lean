@@ -298,6 +298,11 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Gluing.axis_trace","Gluing.raw_partner","Gluing.return_by_axes","Modular.full_of_path_products"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("Canonical.Quartic.mixed_admissible", "Canonical.Quartic.odd_recognized_at",
+                 "Canonical.Quartic.neighbors_of_even_frames", "Canonical.Quartic.forward_odd",
+                 "Canonical.plus_finite", "Canonical.reverse_identifies"):
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     for name in ["Canonical.Quartic.OddOrders.classify","Canonical.Quartic.OddOrders.odd_energy","Canonical.Quartic.OddOrders.odd_ready","Canonical.Quartic.OddOrders.odd_at_two"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")

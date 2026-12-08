@@ -107,7 +107,8 @@ if [[ $mode != core ]]; then
     StripComparison SourceTower PowerSector CoprimeCrossing ChargedSectors \
     PartialExtension MixedCurrents MixedSelf MixedExchange MixedHalf \
     AxisLocality \
-    OddOrders; do check "$m"; done
+    OddOrders \
+    ReverseHalf ReverseRoute MixedAdmissible PlusRelations PlusModules PlusTest OddOrbifold PlusRoute; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

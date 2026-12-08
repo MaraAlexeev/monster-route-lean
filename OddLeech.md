@@ -92,4 +92,11 @@ There is a useful conclusion even before constructing the missing maps. Suppose 
 
 The proof first detects currents by [comparing the two energies](VOAProof/MixedCurrents.lean). A [partial extension](VOAProof/PartialExtension.lean) then carries an entire subgroup of phases across the comparison. This identifies the invariant algebra for the half-period. At order three the mixed turn has order six, and its half-period means the third power of the dual symmetry.
 
-The theorem assumes a good mixed move. Its existence remains to be proved. Identifying the common invariant algebra also leaves the complementary module to compare. A [separate argument](VOAProof/MixedExchange.lean) constructs both crossing maps if the required charged comparison is available.
+### Two ways to identify the complementary module
+
+[MixedAdmissible](VOAProof/MixedAdmissible.lean) checks the hypotheses on the turn itself, including positivity for nonidentity powers and the type-zero condition. Two routes now remain available.
+
+* **Use one sector of the reverse construction.** Suppose the mixed move exists. For the reverse move it suffices to identify the middle sector, with the same identification on the common fixed algebra. [ReverseHalf](VOAProof/ReverseHalf.lean) extracts the inversion comparison. [OddOrbifold](VOAProof/OddOrbifold.lean) proves that this restricted cyclic construction at order $2n$ suffices for every realized odd turn of order $n$. At order three only the construction at six is needed.
+* **Work inside the fixed algebra of Leech inversion.** A forward mixed move supplies this algebra as the full fixed space of an involution on the quiet destination. Its complement starts in weight two. [PlusTest](VOAProof/PlusTest.lean) gives a finite test on the lowest spaces, and [PlusRoute](VOAProof/PlusRoute.lean) proves recognition given the test and the forward construction.
+
+Neither the required general cyclic construction nor the static test has been proved here. A [separate argument](VOAProof/MixedExchange.lean) constructs both crossing maps if the charged comparison is available.

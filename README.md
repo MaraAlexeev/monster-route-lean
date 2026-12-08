@@ -632,7 +632,7 @@ There is a stronger result for every source in this graph. The finite list of tr
 
 ## A shared algebra for odd Leech turns
 
-For every odd-order Leech move with a current-free destination, Lean now finds the **same fixed algebra** inside that destination and Moonshine. If the turn has order $n$, the two symmetries fixing this algebra have order $2n$. The [signed count of returning lines](OddLeech.md#why-the-excess-is-one) leaves just nine candidate orders, $3,5,7,9,13,15,21,25,33$. At every one the mixed twist, if it exists, has exactly the energy needed for a reflection. For order three this is $5/6$. If a good cyclic move for the mixed turn exists, [its destination must be Leech](OddLeech.md#what-a-mixed-move-would-force). The [common algebra argument](OddLeech.md) explains the construction and the remaining problem of matching the moving pieces.
+For every odd-order Leech move with a current-free destination, Lean now finds the **same fixed algebra** inside that destination and Moonshine. If the turn has order $n$, the two symmetries fixing this algebra have order $2n$. The [signed count of returning lines](OddLeech.md#why-the-excess-is-one) leaves just nine candidate orders, $3,5,7,9,13,15,21,25,33$. At every one the mixed twist, if it exists, has exactly the energy needed for a reflection. For order three this is $5/6$. If a good cyclic move for the mixed turn exists, [its destination must be Leech](OddLeech.md#what-a-mixed-move-would-force). Lean verifies the hypotheses on this mixed turn. [One middle sector of the reverse construction](OddLeech.md#two-ways-to-identify-the-complementary-module) would suffice once the forward move exists. The [common algebra argument](OddLeech.md) explains the construction and the remaining problem of matching the moving pieces.
 
 ## What still needs proof
 
@@ -644,7 +644,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [combined verification record](VOAProof/verification.txt) covers 542 local modules with Lean 4.35.0-rc3. It printed 1026 axiom lists. The record includes incremental checks. Five earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [combined verification record](VOAProof/verification.txt) covers 550 local modules with Lean 4.35.0-rc3. It printed 1043 axiom lists. The record includes incremental checks. Five earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

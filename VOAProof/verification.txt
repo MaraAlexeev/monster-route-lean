@@ -2202,3 +2202,28 @@ MonsterRoute.Canonical.Quartic.OddOrders.odd_ready {Y : Obj} {g : Aut leechVOA} 
             orderOf (g * h) = 2 * n ∧
               (∃ z, orderOf z = 2 * n ∧ ∃ I, overBase e I) ∧
                 (∃ w, orderOf w = 2 * n ∧ ∃ J, overBase j J) ∧ ∀ (s : Sample (g * h) (2 * n)), s.w = 1 - 1 / ↑(2 * n)
+Checking ReverseHalf
+'MonsterRoute.Canonical.Returns.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.reverse_identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReverseRoute
+'MonsterRoute.Canonical.Quartic.plus_of_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.return_recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.odd_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedAdmissible
+'MonsterRoute.Canonical.Quartic.mixed_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlusRelations
+'MonsterRoute.Products.LowestModel.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlusModules
+'MonsterRoute.Products.FixedCopy.compare_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlusTest
+'MonsterRoute.Canonical.plus_identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.plus_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddOrbifold
+'MonsterRoute.Canonical.Quartic.odd_recognized_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_recognized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.odd_recognized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.odd_orbifold_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.neighbors_of_even_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlusRoute
+'MonsterRoute.Canonical.Quartic.plus_of_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.forward_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
