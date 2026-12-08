@@ -606,7 +606,8 @@ if [[ $mode != core ]]; then
     LogPoints \
     GaloisProjection \
     GaloisPieces \
-    GaloisAction; do check "$m"; done
+    GaloisAction \
+    RowCommutant; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
