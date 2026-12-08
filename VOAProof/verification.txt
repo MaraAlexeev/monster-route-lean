@@ -3762,3 +3762,12 @@ Checking NaturalGrade
 Checking GradeTensor
 'MonsterRoute.OppositeTensor.Grade.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Grade.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionDetect
+'MonsterRoute.Fusion.modular_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.diagonal_of_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.vacuum_of_preserves_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeProject
+'MonsterRoute.OppositeTensor.Grade.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.square' depends on axioms: [propext, Classical.choice, Quot.sound]

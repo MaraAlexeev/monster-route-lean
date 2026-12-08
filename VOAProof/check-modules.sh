@@ -587,7 +587,9 @@ if [[ $mode != core ]]; then
     FusionLines \
     AxisModular \
     NaturalGrade \
-    GradeTensor; do check "$m"; done
+    GradeTensor \
+    FusionDetect \
+    GradeProject; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
