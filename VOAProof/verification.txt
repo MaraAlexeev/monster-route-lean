@@ -2853,3 +2853,11 @@ Checking MovingMiddle
 'MonsterRoute.Canonical.Quartic.moving_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking QuasiWard
 'MonsterRoute.PowerSectors.Desc.lower_out_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuasiRead
+'MonsterRoute.PowerSectors.Desc.read_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuasiLast
+'MonsterRoute.PowerSectors.Desc.lowered_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuarterSum
+'MonsterRoute.PowerSectors.Desc.quarter_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExchangeFour
+'MonsterRoute.PowerSectors.Desc.exchange_four' depends on axioms: [propext, Classical.choice, Quot.sound]

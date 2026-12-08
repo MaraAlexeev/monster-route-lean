@@ -300,7 +300,11 @@ if [[ $mode != core ]]; then
     PropagateResidue \
     MovingColumn \
     MovingMiddle \
-    QuasiWard; do check "$m"; done
+    QuasiWard \
+    QuasiRead \
+    QuasiLast \
+    QuarterSum \
+    ExchangeFour; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
