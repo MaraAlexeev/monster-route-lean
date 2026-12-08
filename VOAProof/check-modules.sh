@@ -591,7 +591,8 @@ if [[ $mode != core ]]; then
     FusionDetect \
     GradeProject \
     GradeAction \
-    GradeSection; do check "$m"; done
+    GradeSection \
+    FusionApplication; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

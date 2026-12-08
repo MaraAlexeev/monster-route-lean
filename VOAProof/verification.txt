@@ -3779,3 +3779,6 @@ Checking GradeSection
 'MonsterRoute.OppositeTensor.Grade.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Grade.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Grade.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionApplication
+'MonsterRoute.Fusion.Pinned.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
