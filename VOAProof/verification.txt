@@ -3827,3 +3827,10 @@ Checking RowCommutant
 Checking RowRatio
 'MonsterRoute.Fusion.RowData.Translation.change_column' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fusion.RowData.Translation.grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularUnit
+'MonsterRoute.CyclicFinite.identity_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.rational_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.onto_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowAxis
+'MonsterRoute.Fusion.RowData.Axis.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]

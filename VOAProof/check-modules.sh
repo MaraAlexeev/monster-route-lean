@@ -608,7 +608,9 @@ if [[ $mode != core ]]; then
     GaloisPieces \
     GaloisAction \
     RowCommutant \
-    RowRatio; do check "$m"; done
+    RowRatio \
+    RegularUnit \
+    RowAxis; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
