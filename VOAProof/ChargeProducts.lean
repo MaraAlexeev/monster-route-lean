@@ -22,7 +22,7 @@ theorem charge_mem {χ} (h : χ ∈ charges V) : χ ∈ spectrum V := by
 
 variable {V} {χ ψ : Dual ℂ (V.grading 1)} {x y : A}
 
-private theorem Highest.commute (h : Highest V χ x) (u : V.grading 1) (m k : ℤ) (y : A) :
+theorem Highest.commute (h : Highest V χ x) (u : V.grading 1) (m k : ℤ) (y : A) :
     V.smul u m (V.smul x k y) - V.smul x k (V.smul u m y) =
       χ u • V.smul x (m+k) y := by
   have t := VHat.mode_commutator_vec V u x y m k

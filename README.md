@@ -12,7 +12,9 @@ three copies of E₈  ── order 30 ──▶  Leech  ── order 2 ──▶
 
 **Lean proves two lower bounds.** One or two copies can never reach a finite automorphism group, however many moves are allowed. With three copies, one move cannot suffice. These statements quantify over every path in the graph defined here.
 
-**Lean also proves what every successful route must pass through.** Follow any such route from three copies and stop at the last theory with weight-one states (currents). Its dimensions in every grade agree with the Leech lattice theory. Every subsequent theory has the graded dimensions of Moonshine. This holds even for routes with detours.
+**All successful routes from three copies pass through the same theory.** Follow a route until the last point with weight-one states, called currents. Lean proves that this point is unique across all such routes, even those with detours. The identification preserves every vertex product. Every subsequent point has the graded dimensions of Moonshine.
+
+To call that common point the concrete Leech theory, it suffices to prove that LeanVOA’s Leech example belongs to the graph. That membership is also needed to exhibit the proposed route.
 
 **The Leech lattice is forced.** Lean constructs a lattice from the charges of that last theory and proves it is isometric to the Leech lattice. In particular its **196,560 shortest vectors** are arranged in exactly the Leech kissing configuration. The proof recovers a coordinate system, then a binary code, then the whole lattice.
 
@@ -29,6 +31,9 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | Lean result | What it says | Additional inputs |
 |---|---|---|
 | `lower_bounds` | At least three copies, and at least two steps at three copies | None |
+| `common_passage` | Given one successful walk from three copies, every such walk has the same last theory with currents | None |
+| `abelian_unique` | Any two qualifying theories at central charge 24 with 24 commuting currents are conformally isomorphic | None |
+| `forced_leech` | Identifies the common point with the concrete Leech theory | Membership of that example |
 | `forced_passage` | Locates the last theory with currents on every recorded route, with the graded dimensions described above | None |
 | `middle_structure`, `two_step_profiles` | In two moves that theory must be the middle one | None |
 | `Frame.lattice_geometry` in [ChargeLattice](VOAProof/ChargeLattice.lean) | Constructs the rank-24 lattice and counts its shortest vectors | None in the 24-dimensional abelian case at charge 24 |
@@ -42,8 +47,8 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `exact_character_minimum` in [Characters](VOAProof/Characters.lean) | Among lattice characters with the Leech fixed-algebra embedding, 30 is the minimum | None |
 | `exact_minima` | The copy and length bounds are attained | Membership of the three theories and the order-30 twisted sectors |
 | `least_character_orders` | Among two-move solutions beginning with a lattice character, (30, 2) is componentwise least | Same two construction inputs |
-| `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Leech recognition and two local Moonshine identifications |
-| `optimal_orders` | Every two-step solution passes through Leech and has orders at least 30 and 2 | Leech recognition and Lie conjugacy |
+| `endpoint_unique` | Every finite endpoint at three copies is Moonshine | The charge-24 alternatives (now obtained from Leech membership) and two local Moonshine identifications |
+| `optimal_orders` | Every two-step solution passes through Leech and has orders at least 30 and 2 | The same alternatives and Lie conjugacy |
 | `route` | All conclusions with an independently specified group | The preceding outstanding inputs and a group isomorphism |
 
 “None” means no additional classification or construction hypotheses. Statements about successful paths still require a path. [Path.record](VOAProof/CanonicalRoute.lean) records intermediate vertices, so the passage theorem can distinguish two walks with the same orders.
@@ -63,7 +68,7 @@ This is our formal interpretation of the cyclic operation in [van Ekeren, Mölle
 
 ## Why the Leech and Moonshine numbers appear
 
-At central charge 24, write *d* for the dimension at weight one. [Character24](VOAProof/Character24.lean) proves the character is *j* − 744 + *d*, both analytically and coefficient by coefficient. Thus even without knowing *d*, we know the dimension at weight two. [Rigidity24](VOAProof/Rigidity24.lean) shows that a conformal inclusion of the concrete Leech or Moonshine theory into a qualifying theory is automatically onto. Constructing such an inclusion remains the hard direction.
+At central charge 24, write *d* for the dimension at weight one. [Character24](VOAProof/Character24.lean) proves the character is *j* − 744 + *d*, both analytically and coefficient by coefficient. Thus even without knowing *d*, we know the dimension at weight two. [Rigidity24](VOAProof/Rigidity24.lean) shows that a conformal inclusion of the concrete Leech or Moonshine theory into a qualifying theory is automatically onto. For Moonshine, constructing the inclusion remains a separate question.
 
 The next step follows the ideas of Dong and Mason on [small central charges](https://arxiv.org/abs/math/0203005) and [effective central charge](https://arxiv.org/abs/math/0201318).
 
@@ -71,7 +76,7 @@ The next step follows the ideas of Dong and Mason on [small central charges](htt
 2. At *d* = 24 the Killing form vanishes. A [second trace](VOAProof/SecondTrace.lean) on weight two instead gives **32,760** times the pairing. A [solvable Lie algebra argument](VOAProof/SolvableTrace.lean) then forces every commutator to vanish. [CurrentTrichotomy](VOAProof/CurrentTrichotomy.lean) proves the three alternatives of zero, nonzero semisimple, or 24-dimensional abelian currents.
 3. Nonzero semisimple currents cannot all disappear in a single cyclic move. Consequently the last theory with currents has 24 commuting ones. [Heisenberg24](VOAProof/Heisenberg24.lean) builds dual bases and proves the oscillator relations. [GroundStates](VOAProof/GroundStates.lean) splits off 24 single and 300 symmetric double oscillators at weight two. [Charges24](VOAProof/Charges24.lean) proves the spanning result for actual simultaneous eigenvectors without assuming diagonalizability.
 4. [Sugawara24](VOAProof/Sugawara24.lean) recovers the conformal vector as half the quadratic sum over dual currents. Pairing with an arbitrary weight-two test state turns this identity into a trace calculation. [ChargeNorm](VOAProof/ChargeNorm.lean) then gives every highest-weight charge at grade *n* squared length 2*n*.
-5. [ChargeProducts](VOAProof/ChargeProducts.lean) uses the leading nonzero product to add charges. [OppositeCharges](VOAProof/OppositeCharges.lean) finds negatives via the invariant form. Polarization gives integral pairings. A nonzero charge cannot first occur in grade zero or one. The theorem `highest_line` proves multiplicity one for homogeneous highest states at **every** charge. For two such states the inner product determines the first nonzero mode. Swapping them changes that coefficient by the parity sign of their pairing. A coherent scalar normalization across all products still needs work.
+5. [ChargeProducts](VOAProof/ChargeProducts.lean) uses the leading nonzero product to add charges. [OppositeCharges](VOAProof/OppositeCharges.lean) finds negatives via the invariant form. Polarization gives integral pairings. A nonzero charge cannot first occur in grade zero or one. The theorem `highest_line` proves multiplicity one for homogeneous highest states at **every** charge. For two such states the inner product determines the first nonzero mode. Swapping them changes that coefficient by the parity sign of their pairing.
 6. [Shell24](VOAProof/Shell24.lean) pairs a weight-two ground state with a state of opposite charge. The leading product is a nonzero multiple of the vacuum. These pairings distinguish the charges. Their common kernel is invariant, so if it were nonzero, Lie's theorem would give a simultaneous eigenvector in it. Pairing that vector with its opposite gives a contradiction. This proves the basis statement. Distinct nonopposite shortest vectors have inner products in {−2, −1, 0, 1, 2}.
 7. [ChargeLattice](VOAProof/ChargeLattice.lean) chooses a complex basis of 24 shortest charges. Pairing against it embeds the entire charge group in 24 integer coordinates. The basis gives the opposite rank bound. The result is a LeanVOA `IntegralLattice` built from the theory.
 
@@ -106,6 +111,20 @@ The [coordinate criterion](VOAProof/CodeBridge.lean) now places the Leech vector
 
 This argument starts with an integral lattice. The broader question about arbitrary real directions has a separate history, discussed by [Cohn and Kumar](https://arxiv.org/abs/math/0607446).
 
+## Why the lattice determines the products
+
+The geometric theorem gives a common set of names for charges in any two qualifying theories in the abelian case. Each charge has a one-dimensional space of highest states. Choosing a vector on each line introduces an arbitrary scale. We need to show that the choices can be made consistently across infinitely many products.
+
+**First fix the scales.** In the Jacobi identity for three highest states, use the last nonzero mode for each adjacent pair and go one mode higher for the outer pair. Both infinite sums collapse to a single term. This gives [associativity of the leading products](VOAProof/LeadingAlgebra.lean). Their exchange signs are already known. Dividing the leading coefficients by LeanVOA’s lattice coefficients gives a symmetric cocycle.
+
+There is a simple reason this last ambiguity disappears. The cocycle defines an abelian extension of the charge lattice by nonzero complex scalars. Lift any integral basis. Since there are no relations among the basis vectors and the lifts commute, this gives a [section of the extension](VOAProof/CocycleSplit.lean). Its scalar coordinates [normalize every highest line](VOAProof/NormalizeLines.lean) at once.
+
+**Then match all the states.** The [oscillator spanning argument](VOAProof/OscillatorSpan.lean) rules out a missing subspace by descending to the first grade where an orthogonal vector could occur. A common eigenvector there would be a highest state. Its product with an opposite state contradicts orthogonality. We can now [pair descendants](VOAProof/ParallelStates.lean) by applying corresponding current operators in the same order. Moving these operators across the [invariant pairing](VOAProof/PairingMatch.lean) proves that every linear relation on one side holds on the other.
+
+**Finally match every mode.** The [translation identity](VOAProof/ChargeRecursion.lean) gives a recursion in the direction of each individual charge. This allows the rank-one argument in LeanVOA to work in 24 dimensions. The leading coefficient determines all the others on highest states. Commuting past currents and applying Jacobi extends the equality to all states. The two quadratic expressions for the conformal vector also match. [Reconstruction](VOAProof/Reconstruction.lean) concludes with a bijective conformal homomorphism.
+
+The theorem is a uniqueness statement. Existence in the specified module category still requires checking the concrete example.
+
 ## What happened to the original seven assumptions?
 
 The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitrary permissions. [Boundary](VOAProof/Boundary.lean) gives counterexamples to that version. Here is how each issue is handled in the fixed graph.
@@ -113,9 +132,9 @@ The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitra
 | Old field | Current result |
 |---|---|
 | `low` | The needed obstruction is proved directly at charges 8 and 16. This bypasses full low-charge lattice classification. |
-| `split` | The Lie algebra alternatives and the lattice geometry are proved. Leech VOA recognition remains. |
+| `split` | The abelian theory is unique up to conformal isomorphism. Membership of the concrete Leech example suffices to name it. |
 | `fromLeech` | A current-free successor has the full Moonshine character. Identifying its products remains. |
-| `fromMoon` | The trichotomy and reverse fixed-algebra obstruction reduce this to Leech recognition and the current-free Moonshine identification. |
+| `fromMoon` | The trichotomy and reverse fixed-algebra obstruction reduce this to Leech membership and the current-free Moonshine identification. |
 | `shiftAdmissible` | The fixed algebras, orders and shifted-weight calculations are checked. The twisted modules, their maps and endpoint membership remain. |
 | `inversionAdmissible` | The cyclic construction is proved. Its endpoints must still be shown to belong to the family. |
 | `normalForm` | The order bound is proved for lattice characters. The reduction of arbitrary relevant actions to root coordinates remains. |
@@ -124,7 +143,6 @@ The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitra
 
 - **Membership.** [Membership](VOAProof/Membership.lean) proves simplicity, self-duality and C₂-cofiniteness for the two lattice objects, and simplicity and self-duality are available for Moonshine. Admissible rationality and holomorphicity remain for all three, as does C₂-cofiniteness for Moonshine.
 - **Order 30.** [ShiftWeights](VOAProof/ShiftWeights.lean) proves positivity in all 29 shifted cosets, occurrence of every dual eigenvalue and the integral selection rule for generators. It gives an explicit counterexample to taking every integral state for composite order. [ShiftModels](VOAProof/ShiftModels.lean) explains how the actual twisted modules and intertwiners would finish this step. Their construction remains open here.
-- **Leech recognition.** Construct a conformal inclusion of the Leech theory in the abelian case of the proved trichotomy.
 - **Moonshine recognition.** Construct a conformal inclusion of Moonshine in each current-free successor of Leech or Moonshine. [Carnahan's work on orbifolds](https://arxiv.org/abs/1705.01281) is relevant background. A match in every graded dimension still leaves the products to be identified.
 - **Order optimality.** The arithmetic and the argument from simple root lines are checked. Putting an arbitrary relevant automorphism into the required Lie coordinates remains open.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The optional local adapter has not been checked in this build.
@@ -133,7 +151,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 93 local modules with Lean 4.35.0-rc3. It printed 218 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 102 local modules with Lean 4.35.0-rc3. It printed 235 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
@@ -147,4 +165,4 @@ The build uses the upstream toolchain and can take substantial time and disk spa
 
 ## Acknowledgments
 
-This project builds on [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1), Mathlib and the work of many mathematicians. LeanVOA supplies the Moonshine construction, Zhu modularity and the finite automorphism theorem used here. The argument for opposite charges also builds on [LeanVOA’s rank-one lattice reconstruction](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Classification/COne/LatticeReconstruction.lean). The adapted root-space proof carries its original notice and [license](VOAProof/LeanVOA-LICENSE.txt).
+This project builds on [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1), Mathlib and the work of many mathematicians. LeanVOA supplies the Moonshine construction, Zhu modularity and the finite automorphism theorem used here. The argument for opposite charges also builds on [LeanVOA’s rank-one lattice reconstruction](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Classification/COne/LatticeReconstruction.lean). The adapted root-space, weight-enumerator and charge-recursion arguments carry their original notices and [license](VOAProof/LeanVOA-LICENSE.txt).

@@ -4,7 +4,7 @@ import SimpleRoots
 import Endpoint
 import FiniteQuiet
 import Rigidity24
-import LeechUnique
+import Reconstruction
 
 /-! The route problem on the full, fixed quotient graph. There is no
 parameter for a family, a step predicate, an endpoint, or a charge map.
@@ -35,25 +35,33 @@ def Charge24 : Prop :=
   ∀ X : Obj, Good X → X.V.centralCharge = 24 →
     X.ss ∨ Iso X (pack leechVOA) ∨ X.quiet
 
-/-- The Lie alternatives are proved. The missing part is reconstruction
-of the VOA in the abelian case. -/
 def LeechRecognition : Prop :=
   ∀ X : Obj, Good X → X.V.centralCharge = 24 → X.comm →
     Module.finrank ℂ (X.V.grading 1) = 24 → Nonempty (Inclusion leechVOA X.V)
 
-/-- The charge lattice has already been identified. It remains to
-realize its vertex products inside the theory. -/
-def VertexReconstruction : Prop :=
-  ∀ (X : Obj) (h : Good X) (c : X.V.centralCharge = 24) (F : Frame X.V)
-    (e : leech.carrier ≃ₗ[ℤ] (F.lattice h.2.1 h.2.2 c).carrier),
-    (∀ x y, (F.lattice h.2.1 h.2.2 c).form (e x) (e y) = leech.form x y) →
-    Nonempty (Inclusion leechVOA X.V)
+/-- Uniqueness in the abelian branch, including the vertex products.
+Neither theory has to be presented as a lattice theory. -/
+theorem abelian_unique (X Y : Obj) (hx : Good X) (hy : Good Y)
+    (cx : X.V.centralCharge = 24) (cy : Y.V.centralCharge = 24)
+    (ax : X.comm) (ay : Y.comm)
+    (dx : Module.finrank ℂ (X.V.grading 1) = 24)
+    (dy : Module.finrank ℂ (Y.V.grading 1) = 24) : Iso X Y := by
+  obtain ⟨F⟩ := frame_exists X.V hx.2.1 ax dx
+  obtain ⟨G⟩ := frame_exists Y.V hy.2.1 ay dy
+  obtain ⟨M⟩ := model_exists F hx.2.1 hx.2.2 cx
+  obtain ⟨N⟩ := model_exists G hy.2.1 hy.2.2 cy
+  obtain ⟨j,h⟩ := M.unique N
+  exact ⟨j,h⟩
 
-theorem leech_of_shell (reconstruct : VertexReconstruction) : LeechRecognition := by
+/-- To name the unique theory, it suffices that the concrete Leech VOA
+belongs to the graph. This is already needed for the proposed path. -/
+theorem leech_of_membership (mem : Good (pack leechVOA)) : LeechRecognition := by
   intro X h c ab d
-  obtain ⟨F⟩ := frame_exists X.V h.2.1 ab d
-  obtain ⟨e,t⟩ := F.leech_isometry h.2.1 h.2.2 c
-  exact reconstruct X h c F e t
+  have dim : Thermal.dims leechVOA 1 = 24 :=
+    (matches_leech X h c d 1).symm.trans d
+  obtain ⟨j,_⟩ := abelian_unique (pack leechVOA) X mem h leechVOA_centralCharge c
+    leech_comm ab dim d
+  exact ⟨j⟩
 
 theorem charge24_of_leech (l : LeechRecognition) : Charge24 := by
   intro X h c
@@ -282,6 +290,33 @@ theorem forced_passage {w y} (p : Walk (startAt 3) w y) (fin : FinSym y) :
   obtain ⟨m,t⟩ := last_active p initial24 (quiet_of_finite mem fin)
   exact ⟨m,t.resolve_left (fun h => not_quiet_start h.1)⟩
 
+/-- Even before membership of the concrete examples is settled, two
+successful walks cannot have different last theories with currents. -/
+theorem LeechProfile.unique {x y} (a : LeechProfile x) (b : LeechProfile y) : x = y := by
+  obtain ⟨X,h,rfl,ax,dx,_,_,_,⟨_,cx,_⟩,_⟩ := a
+  obtain ⟨Y,k,rfl,ay,dy,_,_,_,⟨_,cy,_⟩,_⟩ := b
+  exact same.mpr (abelian_unique X Y h k cx cy ax ay dx dy)
+
+theorem common_passage {w y} (p : Walk (startAt 3) w y) (fin : FinSym y) :
+    ∃! x, LeechProfile x ∧
+      ∀ {w' y'}, Walk (startAt 3) w' y' → FinSym y' →
+        ∃ pre n post, w' = pre ++ (x,n) :: post ∧ ∀ z ∈ post, MoonProfile z.1 := by
+  obtain ⟨_,_,a,_,_,ha,_⟩ := forced_passage p fin
+  refine ⟨a.1,⟨ha,?_⟩,fun _ h => h.1.unique ha⟩
+  intro w' y' q f
+  obtain ⟨_,pre,⟨x,n⟩,post,eq,h,t⟩ := forced_passage q f
+  have e : x = a.1 := h.unique ha
+  exact ⟨pre,n,post,e ▸ eq,t⟩
+
+theorem forced_leech (mem : Good (pack leechVOA)) {w y}
+    (p : Walk (startAt 3) w y) (fin : FinSym y) :
+    ∃ pre n post, w = pre ++ (leechPoint,n) :: post ∧ ∀ z ∈ post, MoonProfile z.1 := by
+  obtain ⟨_,pre,⟨x,n⟩,post,eq,h,t⟩ := forced_passage p fin
+  obtain ⟨X,hX,e,ab,d,_,_,_,⟨_,c,_⟩,_⟩ := h
+  have id : x = leechPoint := e.symm.trans (same.mpr ((leech_recognition hX).mpr
+    (leech_of_membership mem X hX c ab d)))
+  exact ⟨pre,n,post,id ▸ eq,t⟩
+
 /-- Both graded dimension sequences on every two-step solution are
 forced. This is independent of existence of even one such solution. -/
 theorem two_step_profiles {a b x y} (s : Edge (startAt 3) a x) (t : Edge x b y)
@@ -385,8 +420,8 @@ def Goal (G : Type) [Group G] : Prop :=
 
 theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
     (members : ModuleInputs) (shift : ShiftSectors)
-    (reconstruct : VertexReconstruction) (id : QuietIdentifications) (coords : Coordinates) : Goal G := by
-  have split := charge24_of_leech (leech_of_shell reconstruct)
+    (id : QuietIdentifications) (coords : Coordinates) : Goal G := by
+  have split := charge24_of_leech (leech_of_membership members.lattice)
   refine ⟨⟨constructed members shift,moon_finite⟩,fun _ _ _ => copies_bound,?_,
     fun _ _ _ _ => optimal_orders split coords⟩
   intro ns y p fin
@@ -396,11 +431,18 @@ theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
 
 #print axioms two_step_profiles
 #check two_step_profiles
-#print axioms leech_of_shell
-#check leech_of_shell
+#print axioms abelian_unique
+#check abelian_unique
+#print axioms leech_of_membership
+#check leech_of_membership
 #print axioms charge24_of_leech
 #print axioms endpoint_character
 #print axioms Path.record
+#print axioms LeechProfile.unique
+#print axioms common_passage
+#check common_passage
+#print axioms forced_leech
+#check forced_leech
 #print axioms forced_passage
 #check forced_passage
 #print Frame.Geometry
@@ -433,7 +475,6 @@ theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
 #check route
 #print ModuleInputs
 #print ShiftSectors
-#print VertexReconstruction
 #print LeechRecognition
 #print QuietIdentifications
 #print Coordinates

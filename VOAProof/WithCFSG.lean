@@ -26,9 +26,9 @@ theorem route_with_monster {T : Type} (d : Family T (pack VnatVOA))
 
 theorem canonical_route_with_monster
     (members : Canonical.ModuleInputs) (shift : Canonical.ShiftSectors)
-    (reconstruct : Canonical.VertexReconstruction) (id : Canonical.QuietIdentifications)
+    (id : Canonical.QuietIdentifications)
     (coords : Canonical.Coordinates) : Canonical.Goal MonsterGriess.AutO :=
-  Canonical.route monster_group members shift reconstruct id coords
+  Canonical.route monster_group members shift id coords
 
 #print axioms canonical_route_with_monster
 #check canonical_route_with_monster

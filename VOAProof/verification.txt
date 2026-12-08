@@ -428,17 +428,77 @@ MonsterRoute.Canonical.kissing_unique (L : VOA.IntegralLattice) (h : Frame.Geome
 MonsterRoute.Canonical.Frame.leech_isometry {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
   (F : Frame V) (sr : StronglyRational V) (hol : Holomorphic V) (c : V.centralCharge = 24) :
   ∃ e, ∀ (x y : leech.carrier), ((F.lattice sr hol c).form (e x)) (e y) = (leech.form x) y
+Checking LeadingAlgebra
+'MonsterRoute.Canonical.top_associativity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.Lines.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.Lines.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CocycleSplit
+'MonsterRoute.Canonical.SymFactor.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NormalizeLines
+'MonsterRoute.Canonical.normalize_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.leech_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure MonsterRoute.Canonical.Frame.LeechLines {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
+  (F : Frame V) (sr : StronglyRational V) (e : leech.carrier ≃ₗ[ℤ] ↥(F.chargeGroup sr)) : Type
+number of parameters: 7
+fields:
+  MonsterRoute.Canonical.Frame.LeechLines.v : leech.carrier → A
+  MonsterRoute.Canonical.Frame.LeechLines.nz : ∀ (x : leech.carrier), self.v x ≠ 0
+  MonsterRoute.Canonical.Frame.LeechLines.homogeneous : ∀ (x : leech.carrier), ∃ n, self.v x ∈ V.grading n
+  MonsterRoute.Canonical.Frame.LeechLines.high : ∀ (x : leech.carrier), Highest V (↑(e x)) (self.v x)
+  MonsterRoute.Canonical.Frame.LeechLines.product : ∀ (x y : leech.carrier),
+      V.smul (self.v x) (-(leech.form x) y - 1) (self.v y) = leech.latticeCocycle x y • self.v (x + y)
+  MonsterRoute.Canonical.Frame.LeechLines.above : ∀ (x y : leech.carrier) (i : ℤ),
+      -(leech.form x) y - 1 < i → V.smul (self.v x) i (self.v y) = 0
+constructor:
+  MonsterRoute.Canonical.Frame.LeechLines.mk {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
+    {F : Frame V} {sr : StronglyRational V} {e : leech.carrier ≃ₗ[ℤ] ↥(F.chargeGroup sr)} (v : leech.carrier → A)
+    (nz : ∀ (x : leech.carrier), v x ≠ 0) (homogeneous : ∀ (x : leech.carrier), ∃ n, v x ∈ V.grading n)
+    (high : ∀ (x : leech.carrier), Highest V (↑(e x)) (v x))
+    (product :
+      ∀ (x y : leech.carrier), V.smul (v x) (-(leech.form x) y - 1) (v y) = leech.latticeCocycle x y • v (x + y))
+    (above : ∀ (x y : leech.carrier) (i : ℤ), -(leech.form x) y - 1 < i → V.smul (v x) i (v y) = 0) : F.LeechLines sr e
+MonsterRoute.Canonical.Frame.leech_products {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
+  (F : Frame V) (sr : StronglyRational V) (hol : Holomorphic V) (c : V.centralCharge = 24) :
+  ∃ e, (∀ (x y : leech.carrier), ((F.gram sr hol c) (e x)) (e y) = (leech.form x) y) ∧ Nonempty (F.LeechLines sr e)
+Checking ChargeRecursion
+'MonsterRoute.Canonical.Frame.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Frame.LeechLines.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OscillatorSpan
+'MonsterRoute.Canonical.Frame.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MatchedCurrents
+'MonsterRoute.Canonical.Model.align_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ParallelStates
+'MonsterRoute.Canonical.Model.total_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairingMatch
+'MonsterRoute.Canonical.Model.compare_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reconstruction
+'MonsterRoute.Canonical.Model.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CanonicalRoute
 'MonsterRoute.Canonical.two_step_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.two_step_profiles {a b : ℕ} {x y : Point} (s : Edge (startAt 3) a x) (t : Edge x b y)
   (fin : FinSym y) :
   (∃ X, Good X ∧ point X = x ∧ X.comm ∧ ∀ (n : ℕ), Thermal.dims X.V n = Thermal.dims leechVOA n) ∧
     ∃ Y, Good Y ∧ point Y = y ∧ ∀ (n : ℕ), Thermal.dims Y.V n = Thermal.dims VnatVOA n
-'MonsterRoute.Canonical.leech_of_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
-MonsterRoute.Canonical.leech_of_shell (reconstruct : VertexReconstruction) : LeechRecognition
+'MonsterRoute.Canonical.abelian_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.abelian_unique (X Y : Obj) (hx : Good X) (hy : Good Y) (cx : X.V.centralCharge = 24)
+  (cy : Y.V.centralCharge = 24) (ax : X.comm) (ay : Y.comm) (dx : Module.finrank ℂ ↥(X.V.grading 1) = 24)
+  (dy : Module.finrank ℂ ↥(Y.V.grading 1) = 24) : Iso X Y
+'MonsterRoute.Canonical.leech_of_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.leech_of_membership (mem : Good (pack leechVOA)) : LeechRecognition
 'MonsterRoute.Canonical.charge24_of_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.endpoint_character' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Path.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.LeechProfile.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.common_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.common_passage {w : List (Point × ℕ)} {y : Point} (p : Walk (startAt 3) w y) (fin : FinSym y) :
+  ∃! x,
+    LeechProfile x ∧
+      ∀ {w' : List (Point × ℕ)} {y' : Point},
+        Walk (startAt 3) w' y' → FinSym y' → ∃ pre n post, w' = pre ++ (x, n) :: post ∧ ∀ z ∈ post, MoonProfile z.1
+'MonsterRoute.Canonical.forced_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.forced_leech (mem : Good (pack leechVOA)) {w : List (Point × ℕ)} {y : Point}
+  (p : Walk (startAt 3) w y) (fin : FinSym y) :
+  ∃ pre n post, w = pre ++ (leechPoint, n) :: post ∧ ∀ z ∈ post, MoonProfile z.1
 'MonsterRoute.Canonical.forced_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.forced_passage {w : List (Point × ℕ)} {y : Point} (p : Walk (startAt 3) w y) (fin : FinSym y) :
   MoonProfile y ∧ ∃ pre a post, w = pre ++ a :: post ∧ LeechProfile a.1 ∧ ∀ z ∈ post, MoonProfile z.1
@@ -511,8 +571,7 @@ MonsterRoute.Canonical.optimal_orders (split : Charge24) (coords : Coordinates) 
 MonsterRoute.Canonical.minimum_length_bound {ns : List ℕ} {y : Point} (p : Path (startAt 3) ns y) (fin : FinSym y) :
   2 ≤ ns.length
 MonsterRoute.Canonical.route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (members : ModuleInputs)
-  (shift : ShiftSectors) (reconstruct : VertexReconstruction) (id : QuietIdentifications) (coords : Coordinates) :
-  Goal G
+  (shift : ShiftSectors) (id : QuietIdentifications) (coords : Coordinates) : Goal G
 structure MonsterRoute.Canonical.ModuleInputs : Prop
 number of parameters: 0
 fields:
@@ -529,10 +588,6 @@ constructor:
     (moonRat : AdmissiblyRational VnatVOA) (moonHol : Holomorphic VnatVOA) : ModuleInputs
 def MonsterRoute.Canonical.ShiftSectors : Prop :=
 ∃ ζ, IsPrimitiveRoot ζ 30 ∧ ∀ (i : ℕ), 0 < i → i < 30 → Sector 30 i shiftEmbedding leechDual (ζ ^ i)
-def MonsterRoute.Canonical.VertexReconstruction : Prop :=
-∀ (X : Obj) (h : Good X) (c : X.V.centralCharge = 24) (F : Frame X.V)
-  (e : leech.carrier ≃ₗ[ℤ] (F.lattice ⋯ ⋯ c).carrier),
-  (∀ (x y : leech.carrier), ((F.lattice ⋯ ⋯ c).form (e x)) (e y) = (leech.form x) y) → Nonempty (Inclusion leechVOA X.V)
 def MonsterRoute.Canonical.LeechRecognition : Prop :=
 ∀ (X : Obj),
   Good X → X.V.centralCharge = 24 → X.comm → Module.finrank ℂ ↥(X.V.grading 1) = 24 → Nonempty (Inclusion leechVOA X.V)

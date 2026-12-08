@@ -143,7 +143,7 @@ private theorem Highest.difference (hx : Highest V χ x) (hy : Highest V χ y) (
 include F in
 /-- For any fixed opposite state, the leading product with a nonzero
 highest state is a nonzero scalar vacuum. The mode is forced by grading. -/
-private theorem opposite_product (sr : StronglyRational V) (hol : Holomorphic V)
+theorem opposite_product (sr : StronglyRational V) (hol : Holomorphic V)
     (c : V.centralCharge = 24) (mx : x ∈ V.grading n) (my : y ∈ V.grading r)
     (hx : Highest V (-χ) x) (hy : Highest V χ y) (xn : x ≠ 0) (yn : y ≠ 0) :
     ∃ a : ℂ, a ≠ 0 ∧ V.smul x (n+r-1) y = a • V.vacuum := by
