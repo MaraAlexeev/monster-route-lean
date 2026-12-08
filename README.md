@@ -652,3 +652,24 @@ The build uses the upstream toolchain and can take substantial time and disk spa
 ## Acknowledgments
 
 This project builds on [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1), Mathlib and the work of many mathematicians. LeanVOA supplies the Moonshine construction, Zhu modularity and the finite automorphism theorem used here. The argument for opposite charges also builds on [LeanVOA’s rank-one lattice reconstruction](https://github.com/Fedor-Popov/Lean_VOA/blob/v1.1/VOA/Classification/COne/LatticeReconstruction.lean). The adapted root-space, weight-enumerator, charge-recursion and integral-spectrum arguments carry their original notices and [license](VOAProof/LeanVOA-LICENSE.txt).
+
+## Agent acknowledgment
+
+Mara Alexeev asked why the Monster should exist and whether an explanation could be proved in Lean. OpenAI’s Codex helped turn that question into the precise problem about cyclic moves studied here. The agent examined the literature and existing formalizations, developed proof arguments, wrote and revised the Lean code, ran the checks, and prepared the exposition. Its contributions include the optimal route argument, the analysis of the Moonshine function at cusp zero, and the proof that a reflection matching the twisted sector cannot extend to the original algebra.
+
+The project record identifies **OpenAI GPT-6.2 Astra** (`gpt-6.2-astra`) throughout the work to date. It records Codex Desktop with CLI version `0.174.0-alpha.17`. No finer model snapshot identifier is recorded. This attribution covers the work in this repository. The underlying libraries and mathematical results have their own authors.
+
+Lean checked the formal proofs under their stated hypotheses. The [outstanding steps](#what-still-needs-proof) remain part of the problem.
+
+### Project timeline
+
+All times are Eastern Standard Time (UTC−5). Elapsed time includes pauses and computation.
+
+| Project record | Timing |
+|---|---|
+| First research question | December 7, 2026 at 21:24:21 |
+| Lean formalization requested | December 7, 2026 at 21:35:10 |
+| Latest proof commit covered by this acknowledgment, [`69b38e2`](https://github.com/MaraAlexeev/monster-route-lean/commit/69b38e22d60c3488af39d9484aadaf80b4b3fff4) | December 8, 2026 at 10:26:41 |
+| Completion date | The project is ongoing |
+| Elapsed from the first question through that commit | **13 hours, 2 minutes, 20 seconds** |
+| Total elapsed time at completion | Pending |
