@@ -546,7 +546,8 @@ if [[ $mode != core ]]; then
     LatticeModel \
     ScalarCharacters \
     ModuleGrades \
-    QuietPrime; do check "$m"; done
+    QuietPrime \
+    HolomorphicInversion; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
