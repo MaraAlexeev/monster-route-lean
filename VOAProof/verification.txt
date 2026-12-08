@@ -2642,6 +2642,7 @@ Checking OriginalRow
 'MonsterRoute.PowerSectors.Desc.original_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.original_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking AllRows
+'MonsterRoute.PowerSectors.Desc.matched_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking StaticWindow
 'MonsterRoute.Canonical.Static.Data.Realized.window' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3069,3 +3070,16 @@ Checking RecoverDiagonal
 Checking PairStress
 'MonsterRoute.PowerSectors.Desc.io_D' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.io_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrderedGrid
+'MonsterRoute.PowerSectors.Desc.ordered_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrderedStress
+'MonsterRoute.PowerSectors.Desc.ordered_test_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusedStress
+'MonsterRoute.PowerSectors.Desc.fused_test_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TotalTranslation
+'MonsterRoute.PowerSectors.Desc.ordered_total_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.fused_total_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TestTranslation
+'MonsterRoute.PowerSectors.Desc.TestsAll.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourcePair
+'MonsterRoute.PowerSectors.Desc.source_fits' depends on axioms: [propext, Classical.choice, Quot.sound]

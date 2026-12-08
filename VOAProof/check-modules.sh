@@ -380,7 +380,13 @@ if [[ $mode != core ]]; then
     ColumnTensor \
     PairVector \
     RecoverDiagonal \
-    PairStress; do check "$m"; done
+    PairStress \
+    OrderedGrid \
+    OrderedStress \
+    FusedStress \
+    TotalTranslation \
+    TestTranslation \
+    SourcePair; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

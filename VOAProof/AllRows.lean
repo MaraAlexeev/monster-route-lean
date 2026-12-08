@@ -49,12 +49,21 @@ structure ReturnGrid (e : ExtendsFixed g W) (n : ℕ) where
 def PositiveRows (T : ReturnGrid e n) : Prop :=
   ∀ i : Fin n, i.val ≠ 0 → 0 < (T.rows i).X.w.re
 
-theorem labelled_rows (sv : StronglyRational V) (sw : StronglyRational W)
+/-- The invariant forms used to construct the grid can be retained
+with the common vacuum normalization. -/
+structure ReturnGrid.MatchedForms (T : ReturnGrid e n) : Prop where
+  iv : T.F.IsFullyInvariant
+  rd : T.F.leftRadical = ⊥
+  iq : T.Q.IsFullyInvariant
+  rq : T.Q.leftRadical = ⊥
+  norm : T.F.form V.vacuum V.vacuum = T.Q.form W.vacuum W.vacuum
+
+theorem matched_rows (sv : StronglyRational V) (sw : StronglyRational W)
     (hn : 1 < n) (ord : orderOf g = n) {c : ℂ}
     (pr : IsPrimitiveRoot c n) (oz : orderOf z = n)
     (fx : ∀ u, z u = u ↔ u ∈ LinearMap.range e.f)
     (edges : ∀ i : ℕ, 0 < i → i < n → Sector n i e z (c^i)) :
-    ∃ T : ReturnGrid e n, PositiveRows T ∧ T.z = z ∧ T.a = c := by
+    ∃ T : ReturnGrid e n, PositiveRows T ∧ T.z = z ∧ T.a = c ∧ T.MatchedForms := by
   have pos : 0 < n := by omega
   have per : g^n = 1 := by rw [← ord,pow_orderOf_eq_one]
   have pz : z^n = 1 := by rw [← oz,pow_orderOf_eq_one]
@@ -62,7 +71,7 @@ theorem labelled_rows (sv : StronglyRational V) (sw : StronglyRational W)
   obtain ⟨Q,iq,rq,nw⟩ := DoubleCover.normalized sw
   suffices rows : ∀ i, ∃ R : Prepared e z c F Q pos per i, i.val ≠ 0 → 0 < R.X.w.re by
     choose rs h using rows
-    exact ⟨⟨pos,per,z,c,pr,oz,fx,sw.simple,F,Q,rs⟩,h,rfl,rfl⟩
+    exact ⟨⟨pos,per,z,c,pr,oz,fx,sw.simple,F,Q,rs⟩,h,rfl,rfl,⟨iv,rd,iq,rq,nv.trans nw.symm⟩⟩
   rintro ⟨i,lt⟩
   have nb := pow_ne_zero i (pr.ne_zero pos.ne')
   have rb : (c^i)^n = 1 := by rw [pow_right_comm,pr.pow_eq_one,one_pow]
@@ -80,6 +89,15 @@ theorem labelled_rows (sv : StronglyRational V) (sw : StronglyRational W)
     pos per pz nb rb fx row im act ph inj
   exact ⟨⟨X,R,L,data,Z,law,positive.le,fun eq => (hi eq).elim⟩,fun _ => positive⟩
 
+theorem labelled_rows (sv : StronglyRational V) (sw : StronglyRational W)
+    (hn : 1 < n) (ord : orderOf g = n) {c : ℂ}
+    (pr : IsPrimitiveRoot c n) (oz : orderOf z = n)
+    (fx : ∀ u, z u = u ↔ u ∈ LinearMap.range e.f)
+    (edges : ∀ i : ℕ, 0 < i → i < n → Sector n i e z (c^i)) :
+    ∃ T : ReturnGrid e n, PositiveRows T ∧ T.z = z ∧ T.a = c := by
+  obtain ⟨T,h,hz,ha,_⟩ := matched_rows sv sw hn ord pr oz fx edges
+  exact ⟨T,h,hz,ha⟩
+
 theorem positive_rows (sv : StronglyRational V) (sw : StronglyRational W)
     (cy : Cyclic n e) : ∃ T : ReturnGrid e n, PositiveRows T := by
   obtain ⟨hn,ord,z,c,pr,oz,fx,edges⟩ := cy
@@ -90,6 +108,7 @@ theorem all_rows (sv : StronglyRational V) (sw : StronglyRational W)
     (cy : Cyclic n e) : Nonempty (ReturnGrid e n) :=
   ⟨(positive_rows sv sw cy).choose⟩
 
+#print axioms matched_rows
 #print axioms all_rows
 end MonsterRoute.PowerSectors.Desc
 end
