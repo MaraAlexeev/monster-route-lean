@@ -2572,3 +2572,18 @@ Checking OutgoingProducts
 'MonsterRoute.PowerSectors.Desc.outgoing_span' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ReadPair
 'MonsterRoute.Fractional.Recovery.read_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StaticExact
+'MonsterRoute.Canonical.Static.Data.Realized.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Static.Data.Realized.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StaticCompare
+'MonsterRoute.Canonical.Quartic.Placement.static_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.Placement.compare_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StaticPlus
+'MonsterRoute.Canonical.Quartic.Placement.compare_either' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OldEmbedding
+'MonsterRoute.Seeds.Old.Base.all_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedStatic
+'MonsterRoute.Canonical.Quartic.Reading.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.Reading.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SixRoute
+'MonsterRoute.Canonical.Quartic.three_from_two_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]

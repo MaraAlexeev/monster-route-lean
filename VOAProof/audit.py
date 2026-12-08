@@ -527,6 +527,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Fractional.Recovery.read_pair"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ['Canonical.Static.Data.Realized.image', 'Canonical.Static.Data.Realized.complete', 'Canonical.Quartic.Placement.static_iff', 'Canonical.Quartic.Placement.compare_static', 'Canonical.Quartic.Placement.compare_either', 'Seeds.Old.Base.all_old', 'Canonical.Quartic.Reading.exact_test', 'Canonical.Quartic.Reading.compare', 'Canonical.Quartic.three_from_two_arrows']:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

@@ -199,7 +199,13 @@ if [[ $mode != core ]]; then
     AxisProduct \
     Outgoing \
     OutgoingProducts \
-    ReadPair; do check "$m"; done
+    ReadPair \
+    StaticExact \
+    StaticCompare \
+    StaticPlus \
+    OldEmbedding \
+    SeedStatic \
+    SixRoute; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
