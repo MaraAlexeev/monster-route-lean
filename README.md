@@ -136,6 +136,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `weight_from_cusp` in [MoonCusp](VOAProof/MoonCusp.lean) | The first twist of a realized quiet Moonshine move has weight $1-1/N$ | The ordinary McKay–Thompson function does not tend to zero at cusp zero. A zero anywhere inside the upper half-plane also suffices |
 | `zero_level` in [LevelMoon](VOAProof/LevelMoon.lean) | Vanishing at cusp zero forces invariance under $\Gamma_0(N)$, where $N$ is the actual order of the symmetry | A realized Moonshine move and the hypothesized zero |
 | `every_pole` and `simple_poles` in [SimplePoles](VOAProof/SimplePoles.lean) | The order of each power times its exponential growth rate is bounded by the reduced denominator at every finite rational cusp. Under the hypothesized zero all poles of the original function are simple and occur only at exact divisors | A realized Moonshine move. Only the second conclusion needs the zero hypothesis |
+| `standard_phase` and `four_dvd` in [HalfPhase](VOAProof/HalfPhase.lean), `even_poles` in [EvenPoles](VOAProof/EvenPoles.lean) | In standard coordinates the shift is a half integer. A nonintegral shift forces four to divide that denominator and two to divide every pole denominator | A realized Moonshine move and the hypothesized zero |
 | `full_of_nonvanishing` in [MoonCusp](VOAProof/MoonCusp.lean) | The full route follows from separate group, lattice, modular function and multiplication statements | All four inputs remain explicit |
 | `primitive_lattice_eigenvalue` in [ReturnCriterion](VOAProof/ReturnCriterion.lean) | Every primitive root of the full order occurs on the complexified Leech lattice for an isometry fixing no nonzero vector | None |
 | `returns_iff` in [ReturnCriterion](VOAProof/ReturnCriterion.lean) | At **any order**, a Moonshine move returns to Leech exactly when the first twist has a current. This can be read from the source alone | No assumption beyond the move and membership rules |
@@ -617,7 +618,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 502 local modules with Lean 4.35.0-rc3. It printed 893 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 504 local modules with Lean 4.35.0-rc3. It printed 900 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
