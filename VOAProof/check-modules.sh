@@ -547,7 +547,9 @@ if [[ $mode != core ]]; then
     ScalarCharacters \
     ModuleGrades \
     QuietPrime \
-    HolomorphicInversion; do check "$m"; done
+    HolomorphicInversion \
+    ReflectingWeight \
+    ModuleCharacters; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

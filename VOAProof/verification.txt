@@ -3629,3 +3629,12 @@ Checking QuietPrime
 'MonsterRoute.Torsion.quiet_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking HolomorphicInversion
 'MonsterRoute.Canonical.insertion_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReflectingWeight
+'MonsterRoute.Torsion.reflecting_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.reflecting_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.Grades.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.scalar_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ModuleCharacters
+'MonsterRoute.Torsion.module_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.module_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.Spectrum.series' depends on axioms: [propext, Classical.choice, Quot.sound]
