@@ -293,7 +293,10 @@ if [[ $mode != core ]]; then
     ResidueWords \
     FirstResidue \
     UnwrapResidue \
-    ResidueBalance; do check "$m"; done
+    ResidueBalance \
+    SecondResidue \
+    InnerResidue \
+    DeepResidue; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

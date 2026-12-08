@@ -2835,3 +2835,9 @@ Checking UnwrapResidue
 'MonsterRoute.Fractional.Residue.unwrap' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ResidueBalance
 'MonsterRoute.Fractional.Residue.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SecondResidue
+'MonsterRoute.Fractional.Residue.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InnerResidue
+'MonsterRoute.Fractional.Residue.inner_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DeepResidue
+'MonsterRoute.Fractional.Residue.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
