@@ -2101,3 +2101,24 @@ Checking GeneratorSectors
 'MonsterRoute.Branches.generator_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Branches.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Branches.inequivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSectors
+'MonsterRoute.PowerSectors.fixed_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.disjoint_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.rotation_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.rotation_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.selected_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.phase_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.sector_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StripTransport
+'MonsterRoute.Products.Strip.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.Strip.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.Strip.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StripSeed
+'MonsterRoute.Products.Transfer.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StripProduct
+'MonsterRoute.Products.Transfer.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwistDenominator
+'MonsterRoute.Fractional.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.shrink_simple' depends on axioms: [propext, Classical.choice, Quot.sound]

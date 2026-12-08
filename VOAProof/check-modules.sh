@@ -102,7 +102,8 @@ if [[ $mode != core ]]; then
     FirstTerm PrimeMarks DeltaOrder UnitOrder PoleGroup NoZero \
     FrickeLaw \
     BranchDetection Nonextension \
-    GeneratorSectors; do check "$m"; done
+    GeneratorSectors PowerSectors \
+    StripTransport StripSeed StripProduct TwistDenominator; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

@@ -286,6 +286,11 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Li.jacobi", "Li.shift_sectors"):
         if "MonsterRoute.Neighbour." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("PowerSectors.sector_row", "PowerSectors.disjoint_phases",
+                 "PowerSectors.phase_weight", "PowerSectors.selected_lift",
+                 "Products.Strip.identify", "Products.Transfer.strip", "Fractional.shrink_simple"):
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

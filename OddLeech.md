@@ -43,3 +43,7 @@ The intended comparison uses the two-circle reflection on $D$. In standard type-
 The same file proves `joint_live`. For commuting symmetries of coprime exact orders, any prescribed pair of primitive eigenvalues occurs simultaneously. In particular, on the odd-order successor the primitive dual phase with negative inversion sign exists. On Moonshine there is a vector negative for the dual involution and primitive for the lifted odd turn. These conclusions do not assert a particular weight. The theorem `coprime_lift_unique` also shows that for a specified grading and a specified action on its fixed algebra the lift commuting with that grading and satisfying the coprime period is unique.
 
 The [verification record](VOAProof/leech-comparison-verification.txt) includes the joint import check and the hypotheses of the comparison theorem.
+
+## Comparing individual phases
+
+[StripTransport](VOAProof/StripTransport.lean) shows how comparisons of phases multiply and preserve their orders. [StripSeed](VOAProof/StripSeed.lean) and [StripProduct](VOAProof/StripProduct.lean) turn a nonzero intertwiner with prescribed output phase into an invertible comparison. [TwistDenominator](VOAProof/TwistDenominator.lean) reduces the denominator of a twist when its order drops, preserving twisted Jacobi and simplicity. Constructing the initial intertwiner is still necessary.

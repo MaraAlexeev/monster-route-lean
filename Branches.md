@@ -97,4 +97,32 @@ Take any nonzero vector in $M_j$. By irreducibility and [single-mode spanning](V
 
 In the [Fricke case](Temperature.md#when-does-a-move-return-to-leech) this has a visible consequence in the ordinary counting function. In **each** residue class modulo $N$ there is some weight with nonzero trace. The proof gives no uniform bound on how long one must wait.
 
-These are the pieces of the **generator** twist. Powers of smaller order require further care. Knowing the separate actions of the fixed algebra still leaves the problem of multiplying states belonging to different twists.
+## When two positions on the clock coincide
+
+There is a complication at composite order. For example, suppose the symmetry has order six. In the twist by its square, the six pieces have fractional energies
+
+$$0,\quad 1/3,\quad 2/3,\quad 0,\quad 1/3,\quad 2/3.$$
+
+A clock that only shows the fractional energy loses half the information. What tells the two copies of each reading apart?
+
+A second measurement works. The original symmetry acts on the twisted space by a linear operator $R$. In the twist by $g^i$ it satisfies
+
+$$R^n=1,\qquad RY(u,z)=Y(gu,z)R,\qquad R^i=e^{-2\pi\mathrm i L_0}.$$
+
+For a power that generates a proper subgroup, the definition of a move supplies this operator. For a generator, [PowerSectors](VOAProof/PowerSectors.lean) constructs it. Rotation by a full negative turn implements $g^i$ by the support rule for twisted modes. Raise that rotation to an inverse of $i$ modulo $n$. Its fixed space is exactly the integral part selected by the move.
+
+Write $M_{i,j}$ for the space where $R$ acts by $\exp(-2\pi\mathrm i j/n)$. The last equation gives
+
+$$\operatorname{wt}(M_{i,j})\equiv ij/n\pmod{\mathbb Z}.$$
+
+The theorem `sector_row` starts with the original sector of an actual move. It keeps the projection from the destination and identifies its image with $M_{i,0}$. It proves that the row is a direct sum of $n$ nonzero pieces, each simple for the fixed algebra, and that distinct columns admit no nonzero intertwiner. This assertion concerns the pieces in the move. A classification of all modules for the fixed algebra would be a further theorem.
+
+### How the second measurement works
+
+Start with any nonzero vector in one column. Single modes of the original algebra span the entire row from it. To reach a specified column, average each output against its desired phase. The covariance equation moves that average onto the input state, where it picks out exactly the difference of the two phases. Every phase of the source occurs, and a nonzero state cannot kill our vector at every mode. This proves that every column occurs. Staying in the same column uses only fixed states.
+
+Now suppose a map between two columns respects fixed-state modes and carries $x$ to a nonzero $y$. Act on $(x,y)$ by the same modes in the two copies of the twist and take their span. Project each coordinate back to its original column. Averaging shows that the map still relates the two projections.
+
+If the span contained $(0,v)$ with $v\ne0$, irreducibility would give $(0,y)$, contradicting that relation. The span is therefore the graph of an endomorphism of the whole twist. Restrict it to the finite-dimensional bottom space and take an eigenvector. Its eigenspace in the whole twist is stable under every mode, so it fills the twist. The endomorphism is scalar. In particular $x$ and $y$ have the same phase.
+
+This proves an action of the entire original algebra across each row. The destination also gives products along column zero. A product between two arbitrary rows and columns still needs a construction.
