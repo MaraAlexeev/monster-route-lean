@@ -2402,3 +2402,15 @@ Checking SectorReturns
 'MonsterRoute.PowerSectors.Desc.native_live' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.half_live' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedPowerModule
+'MonsterRoute.PowerSectors.Desc.fixed_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.fixedRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.fixedSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColumnHom
+'MonsterRoute.PowerSectors.Desc.column_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HorizontalOperator
+'MonsterRoute.PowerSectors.Desc.horizontalIO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.horizontal_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RestrictedForm
+'MonsterRoute.PowerSectors.Desc.alongForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.sourceForm' depends on axioms: [propext, Classical.choice, Quot.sound]

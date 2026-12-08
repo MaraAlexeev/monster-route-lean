@@ -138,7 +138,11 @@ if [[ $mode != core ]]; then
     VerticalSeries \
     ReadDegree \
     VerticalModes \
-    SectorReturns; do check "$m"; done
+    SectorReturns \
+    FixedPowerModule \
+    ColumnHom \
+    HorizontalOperator \
+    RestrictedForm; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
