@@ -2,6 +2,27 @@
 
 *In memory of John Horton Conway.*
 
+## Why should the Monster turn up?
+
+Turn a circle through any angle and it still looks the same. Turn a square and you have just four choices of angle. Both shapes have symmetry. Only the circle lets you move continuously through symmetries.
+
+Imagine playing a similar game with a much richer object. It has pieces arranged in layers, and rules for multiplying the pieces. A symmetry has to respect **every** multiplication. At each turn you rebuild the object using one of its symmetries. Can you make the continuous motions disappear? And if you succeed, how much symmetry can remain?
+
+One astonishing candidate is the Monster, a finite group whose size takes 54 digits to write. [Robert Griess constructed it in 1982](https://doi.org/10.1007/BF01389186). [Frenkel, Lepowsky and Meurman](https://portal.research.lu.se/en/publications/vertex-operator-algebras-and-the-monster/) gave it a home in a layered algebra called Moonshine. Our question is whether simple starting pieces and a precise rule for rebuilding them can **force** that destination.
+
+Here is one surprise the computer has already checked. Start with three copies of the eight-dimensional pattern called E₈. If you ever reach finite symmetry by the rules below, look back to the last stage whose first layer above the vacuum is occupied. The pieces in that layer are called currents. They generate continuous motions. Hidden in its multiplication is the answer to a problem about touching balls in 24 dimensions. You can recover all 196,560 directions of contact, including their angles. You can even recover the entire Leech lattice that gives rise to them.
+
+This explains why Conway’s geometry enters the story even if you never ask for a lattice along the way. The harder question is whether the multiplication at the **destination** is forced as well. That part of the Lean proof is open.
+
+<details>
+<summary>Why is counting the pieces at the destination insufficient?</summary>
+
+Put four marks on a sheet of paper. They might be the corners of a square, or they might lie on a straight line. The count is the same, yet the possible rotations are different. In this problem we know the count in every layer of a possible destination. The multiplication plays the role of the arrangement. To identify the symmetry group we need to understand which multiplications are possible.
+
+</details>
+
+## The mathematical question
+
 Start with copies of the E₈ lattice theory. At each move, choose a cyclic symmetry, keep the states it fixes and extend the theory using twisted states. How soon can all the continuous symmetries disappear, leaving a finite group?
 
 The proposed first encounter is
