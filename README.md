@@ -86,6 +86,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `shell_equations` in [CompareShell](VOAProof/CompareShell.lean) | All three Leech identities | None |
 | `sixth_membership`, `trace_zero` in [MoonAttainment](VOAProof/MoonAttainment.lean) | The weight-six relation holds and the energy trace vanishes | None |
 | `second_edge` in [MoonAttainment](VOAProof/MoonAttainment.lean) | Inversion gives an edge from Leech to Moonshine | None |
+| `finite_reduction`, `finite_orders` in [FiniteSources](VOAProof/FiniteSources.lean) | Finitely many source symmetries suffice for local recognition. Their possible orders form a finite set | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
 | `optimal_pair`, `sharp_route` in [OptimalRoute](VOAProof/OptimalRoute.lean) | Every two-step solution passes through Leech. The pair (30, 2) is least among **all** successful two-step order pairs | None |
 | `inversion_unique` in [InversionUnique](VOAProof/InversionUnique.lean) | Every eligible irreducible inversion twist is isomorphic to the explicit one, including all fractional fields | None |
@@ -362,6 +363,17 @@ The lowest energy space in the explicit construction has dimension 4,096. Imagin
 
 This proves [uniqueness of the twist and the optimal destination](VOAProof/InversionUnique.lean). In particular the proof never assumes that the candidate ground space has dimension 4,096.
 
+## How many symmetries remain to consider?
+
+Although Leech has infinitely many continuous symmetries, only **finitely many choices up to conjugacy** can lead to a theory without currents. The proof keeps track of the scalar on each charged line.
+
+1. A current measures charge. The [joint readings](VOAProof/LeechAction.lean) distinguish lattice points. A symmetry permutes the readings additively and preserves the first energy at which each occurs. That energy is half the squared length. We obtain a lattice isometry $s$ and a scalar on each lowest line. A fixed nonzero lattice vector would give a surviving current.
+2. Follow a lattice vector around one period of $s$. Its orbit sum is fixed, hence zero. Multiply the successive lifts in order in the twisted group algebra. The result has charge zero and is a nonzero scalar. Applying the symmetry rotates the factors, except for a possible scalar on the returning first vector. A cyclic rotation preserves the product because the product is central and every factor is invertible. Thus the returning scalar is one. [The order upstairs is exactly the order on the lattice](VOAProof/LeechPeriod.lean).
+3. For two lifts of $s$, the ratios of their scalars form a character. Regard it as a character on the image of $s-1$, which is injective. Nonzero complex numbers have roots of every positive order, so the character extends to the whole lattice. [Rescaling by this character](VOAProof/LeechLifts.lean) conjugates one lift to the other.
+4. A lattice basis has just finitely many possible images of the prescribed lengths. Moonshine already has finite symmetry. [Changing coordinates](VOAProof/MoveCoordinates.lean) transports the full cyclic rule, even for powers that fail to generate the cyclic group.
+
+[The finite reduction](VOAProof/FiniteSources.lean) is an equivalence. The remaining local questions can be asked for one representative of each relevant lattice action and for the finite group of Moonshine symmetries. The proof chooses representatives abstractly. It leaves open the classification of the resulting extensions.
+
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** Identify each current-free successor of Leech of order at least three and each current-free successor of Moonshine. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
@@ -371,7 +383,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 229 local modules with Lean 4.35.0-rc3. It printed 454 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 234 local modules with Lean 4.35.0-rc3. It printed 468 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

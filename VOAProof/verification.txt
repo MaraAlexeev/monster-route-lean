@@ -1024,3 +1024,26 @@ MonsterRoute.Canonical.full_of_neighbors {G : Type} [Group G] (iso : Nonempty (G
 MonsterRoute.Canonical.optimal_destination {a : ℕ} {x y : Point} (s : Edge (startAt 3) a x) (t : Edge x 2 y)
   (fin : FinSym y) : 30 ≤ a ∧ x = leechPoint ∧ y = moonPoint
 'MonsterRoute.Canonical.optimal_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LeechAction
+'MonsterRoute.Canonical.Lifts.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.on_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LeechPeriod
+'MonsterRoute.Canonical.Lifts.free_of_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LeechLifts
+'MonsterRoute.Canonical.Lifts.same_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.finite_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Lifts.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoveCoordinates
+'MonsterRoute.Canonical.pull_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.concrete_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteSources
+'MonsterRoute.Canonical.concrete_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.finite_reduction : FurtherNeighbors ↔ ∀ (i : SourceCases), test i
+'MonsterRoute.Canonical.finite_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.finite_orders : {n | ∃ y, Quiet y ∧ (Edge leechPoint n y ∨ Edge moonPoint n y)}.Finite
+'MonsterRoute.Canonical.full_of_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_cases {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (h : ∀ (i : SourceCases), test i) : Goal G
