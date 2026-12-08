@@ -32,6 +32,12 @@ if [[ $mode != core ]]; then
     VOA.Modules.ZhuVermaAnArchZeroModeLaw VOA.Modules.ZhuVermaAnArchVModQuot
     VOA.Modules.FiniteGenerationProof VOA.Modularity.C2GradedVanishing VOA.Modules.PoissonDescent
     VOA.Core.DeformationGraded VOA.Moonshine.SigmaExistZhu VOA.Huang.BuhlSpanningMain
+    Mathlib.Algebra.DirectSum.Module
+    Mathlib.Analysis.Complex.Basic
+    Mathlib.Data.Finsupp.Order
+    Mathlib.LinearAlgebra.Finsupp.LSum
+    Mathlib.Tactic.Abel
+    Mathlib.Tactic.LinearCombination
     Mathlib.RingTheory.TensorProduct.Finite Mathlib.LinearAlgebra.Eigenspace.Minpoly
     Mathlib.RingTheory.MvPolynomial.Homogeneous Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
     Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient

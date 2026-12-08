@@ -490,7 +490,12 @@ if [[ $mode != core ]]; then
     JoinReads \
     JoinedPlacement \
     PlusOrdinary \
-    OrdinaryRoute; do check "$m"; done
+    OrdinaryRoute \
+    TwoOscillators \
+    OscillatorSpace \
+    OscillatorModes \
+    CurrentPeaks \
+    ExactMomenta; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

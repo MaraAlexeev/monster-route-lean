@@ -497,3 +497,15 @@ $$\delta=\frac{pu}{2n}+\frac{qv}{2nm}.$$
 [ChargedSupport](VOAProof/ChargedSupport.lean) shows that on inverse rows with allowed labels, every nonzero coefficient has index $\delta+k$ for an integer $k$. The reason is weight conservation. Both inputs have integral total energy. The sum label lies in row zero, where the charge contribution alone is integral. The ordinary output has integral weight. Subtracting the three energy equations leaves exactly the displayed shift. Decomposition into weights extends the argument to every vector in the indicated phases.
 
 Thus after shifting, no nonzero coefficient is discarded by restricting to integer modes. For two nonzero inputs there is a last nonzero mode by truncation. Its value survives dressing by the whole creation series, since every correction uses a higher mode. [ChargedLead](VOAProof/ChargedLead.lean) proves this for arbitrary injective placement of the output. Here the oscillators of the inputs start in their ground states. The two row vectors themselves can be arbitrary descendants.
+
+## A space in which to put the products
+
+Set $m=4n-1$. The allowed exact charges have a particularly simple description. Take any pair of integers $(a,b)$ and put
+
+$$p=a-b,\qquad q=m(a+b).$$
+
+The row is $a$ modulo $n$ and the column is $b$ modulo $n$. [ExactMomenta](VOAProof/ExactMomenta.lean) checks both directions, including shifts by periods. Every allowed pair of exact charges occurs once.
+
+For each lattice point take its coefficient space and allow polynomial oscillators of two colors, one variable of each color at each positive frequency. States are finite sums. A creation operator multiplies by its variable. The corresponding annihilation operator differentiates and multiplies by the frequency and the level. The levels are $2n$ and $2nm$. The two zero modes multiply by $p$ and $q$.
+
+[OscillatorModes](VOAProof/OscillatorModes.lean) proves the Heisenberg commutation relations directly. [CurrentPeaks](VOAProof/CurrentPeaks.lean) proves truncation and identifies the entire space of highest vectors at any given pair of charges. Indeed, the two zero modes select the lattice point, and vanishing of all positive modes makes the oscillator polynomial constant. This gives room for the inserted vectors and rules out extra highest vectors at the same charges.
