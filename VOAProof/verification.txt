@@ -2627,3 +2627,14 @@ Checking ChargedInterior
 Checking ProbePhase
 'MonsterRoute.PowerSectors.Desc.Reader.test_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.Reader.probe_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossIterate
+'MonsterRoute.PowerSectors.Desc.flipped_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReverseFixed
+'MonsterRoute.PowerSectors.Desc.reverse_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.neutral_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NeutralExpand
+'MonsterRoute.PowerSectors.Desc.neutral_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedTest
+'MonsterRoute.PowerSectors.Desc.Reader.fixed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InteriorFixed
+'MonsterRoute.PowerSectors.Desc.Reader.fixed_action' depends on axioms: [propext, Classical.choice, Quot.sound]

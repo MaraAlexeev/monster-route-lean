@@ -234,4 +234,8 @@ On specified input weights the [cutoffs](VOAProof/BoundedPair.lean) can be chose
 
 **An independent check on the first column.** Here the destination itself gives the vertical action. Place its ordinary modes at multiples of $n$ and put zero everywhere else. [ZeroTwist](VOAProof/ZeroTwist.lean) proves the twisted module laws for this action. [FirstColumn](VOAProof/FirstColumn.lean) proves that the finite calculation recovers every projected product on this column between nonzero rows, for every integer mode, with no scalar ambiguity.
 
+There is a second test on **every** column. Take the acting state from the common algebra $U$. On each row the answer at an integer mode must be the original action of $U$. [InteriorFixed](VOAProof/InteriorFixed.lean) proves this directly, independently of the choice of finite readings.
+
+Here the known return intertwiner has Jacobi with the fixed state on the left. The recursion needs the probe on the left. To [reverse the order](VOAProof/ReverseFixed.lean), use skew symmetry in $W$ on the iterate. Translation turns each derivative into a falling factorial, and the resulting [binomial convolution](VOAProof/CrossBinomial.lean) gives the reversed iterate with its sign. The known fixed action now satisfies the [same finite recursion](VOAProof/NeutralExpand.lean). Each reading agrees, so the decoder returns precisely that action.
+
 **What is left to show?** The necessity proof tells us which answers a compatible vertical action must give. A linear decoder can accept an inconsistent collection of readings. We still need the identities ensuring the products fit together on the other columns. The reflection argument also needs the charged extensions and their specified embeddings.

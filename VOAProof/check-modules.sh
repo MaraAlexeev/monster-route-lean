@@ -221,7 +221,12 @@ if [[ $mode != core ]]; then
     CrossBinomial \
     InteriorResidue \
     ChargedInterior \
-    ProbePhase; do check "$m"; done
+    ProbePhase \
+    CrossIterate \
+    ReverseFixed \
+    NeutralExpand \
+    FixedTest \
+    InteriorFixed; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
