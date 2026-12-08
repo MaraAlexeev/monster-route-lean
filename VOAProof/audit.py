@@ -22,6 +22,22 @@ checked = re.findall(r"^Checking (\w+)$", report, re.M)
 if not entries or not checked or len(checked) != len(set(checked)):
     raise SystemExit("Missing checks or duplicate module names")
 if mode in {"endpoint", "mirror", "cfsg"}:
+    # Check every requested report against its own module, in source order.
+    # Lean prints fully qualified names even inside a namespace.
+    for module, block in re.findall(r"(?ms)^Checking (\w+)\n(.*?)(?=^Checking |\Z)", report):
+        source = next(folder / (module + ".lean")
+                      for folder in (here, here.parent, here / "Bridge")
+                      if (folder / (module + ".lean")).is_file())
+        requested = re.findall(r"(?m)^\s*#print axioms\s+(\S+)", source.read_text())
+        printed = re.findall(
+            r"(?m)^'([^']+)' (?:depends on axioms:\s*\[[^\]]*\]|does not depend on any axioms)",
+            block,
+        )
+        if len(requested) != len(printed):
+            raise SystemExit(f"{module} requested {len(requested)} reports and printed {len(printed)}")
+        for short, full in zip(requested, printed):
+            if full != short and not full.endswith("." + short):
+                raise SystemExit(f"{module} requested {short} but printed {full}")
     expected = {p.stem for d in (here, here.parent) for p in d.glob("*.lean")}
     if mode in {"mirror", "cfsg"}:
         expected.add("WithGeneration")
@@ -305,77 +321,129 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Canonical.plus_finite", "Canonical.reverse_identifies"):
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["Canonical.Quartic.OddOrders.classify","Canonical.Quartic.OddOrders.odd_energy","Canonical.Quartic.OddOrders.odd_ready","Canonical.Quartic.OddOrders.odd_at_two"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.fricke_return","PowerSectors.charged_return","PowerSectors.dressed_journey","Canonical.Quartic.prime_frame_witness"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.sector_three_points","PowerSectors.three_ward","PowerSectors.fricke_series"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.column_inverse","PowerSectors.cut_exists","PowerSectors.paired_jacobi","PowerSectors.moving_jacobi"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.reverse_series","PowerSectors.half_indices","PowerSectors.translated_ward"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ("Canonical.transfer_halves", "Canonical.Quartic.three_from_fields",
-                 "Fractional.Column.Table.unique", "Canonical.ZhuTest.raw_iff"):
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.change_live","PowerSectors.Desc.change_stable","PowerSectors.Desc.change_injective","PowerSectors.Desc.change_ward"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.actual_change","PowerSectors.Desc.packet_cut","PowerSectors.Desc.packet_law"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.raw_minus","PowerSectors.Desc.raw_plus","PowerSectors.Desc.minus_comm","PowerSectors.Desc.plus_comm","PowerSectors.Desc.passage"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.collapse","PowerSectors.Desc.collapse_other"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.twist_ladder","PowerSectors.Desc.input_x","PowerSectors.Desc.input_y"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.extreme","PowerSectors.Desc.all_pairs"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.derivative_y","PowerSectors.Desc.derivative_x"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.mode_eq","PowerSectors.Desc.mode_cut"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ['Fractional.Column.Boundary.sides', 'Fractional.Column.Boundary.reverse_sum', 'Fractional.Column.Boundary.derivative', 'Fractional.Column.Boundary.full', 'Fractional.Column.Table.evaluated_observed', 'Fractional.Column.Test.laws', 'Fractional.Column.Table.criterion', 'DoubleCover.Match.rigid', 'Parity.Test.jacobi_at', 'Parity.Test.jacobi', 'Parity.uniform', 'Parity.odd_bound', 'Parity.finite_rows', 'Parity.row_bound', 'Parity.fixed_cofinite_of_control', 'Parity.fixed_cofinite', 'Canonical.leech_fixed_cofinite', 'Parity.fixed_simple', 'Parity.descend', 'Products.FixedCopy.ascend', 'Canonical.Quartic.sparse_cofinite', 'Canonical.Quartic.LineAndColumn.raw_finite', 'Canonical.Quartic.LineAndColumn.compare_zhu', 'Canonical.Quartic.LineAndColumn.finite_window', 'Canonical.Quartic.odd_from_zhu', 'Canonical.Quartic.three_from_zhu']:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.vertical_live","PowerSectors.Desc.vertical_grade","PowerSectors.Desc.vertical_lower","PowerSectors.Desc.vertical_dy","PowerSectors.Desc.vertical_dx"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.read_mode","PowerSectors.Desc.read_lower"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.mode_dy","PowerSectors.Desc.mode_dx","PowerSectors.Desc.mode_lower"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.sector_returns","PowerSectors.Desc.native_live","PowerSectors.Desc.half_live","PowerSectors.Desc.covariant"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.fixed_jacobi","PowerSectors.Desc.fixedRow","PowerSectors.Desc.fixedSource"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.column_hom"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.horizontalIO","PowerSectors.Desc.horizontal_jacobi"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ["PowerSectors.Desc.alongForm","PowerSectors.Desc.sourceForm"]:
-        if "MonsterRoute." + name not in names:
-            raise SystemExit(f"Missing axiom report for {name}")
-    for name in ['finite_quiet_strong', 'Canonical.ZhuTest.bottom_translation', 'Canonical.ZhuTest.lift', 'Canonical.ZhuTest.both', 'Canonical.ZhuTest.silent_derivative', 'Canonical.ZhuTest.faithful_current', 'Canonical.ZhuTest.silent_vanish', 'Canonical.ZhuTest.Neutral.decreases', 'Canonical.ZhuTest.Neutral.regular', 'Canonical.ZhuTest.Neutral.all_classes', 'Canonical.ZhuTest.projected', 'Canonical.ZhuTest.test_neutral', 'Canonical.Quartic.LineAndColumn.regular_from_returns', 'Canonical.Quartic.LineAndColumn.compare_returns', 'Canonical.Quartic.odd_from_returns', 'Canonical.Quartic.three_from_returns', 'Fractional.Column.OldReturns.criterion', 'Fractional.Column.OldReturns.unique', 'Fractional.Column.OldReturns.detect_grades', 'Fractional.Column.OldReturns.separate_weight', 'Fractional.Column.OldReturns.of_weight', 'Canonical.ZhuTest.neutral_cut', 'Canonical.Quartic.LineAndColumn.return_window']:
+    for name in (
+        "Canonical.Quartic.OddOrders.classify",
+        "Canonical.Quartic.OddOrders.odd_energy",
+        "Canonical.Quartic.OddOrders.odd_ready",
+        "Canonical.Quartic.OddOrders.odd_at_two",
+        "PowerSectors.fricke_return",
+        "PowerSectors.charged_return",
+        "PowerSectors.dressed_journey",
+        "Canonical.Quartic.prime_frame_witness",
+        "PowerSectors.sector_three_points",
+        "PowerSectors.three_ward",
+        "PowerSectors.fricke_series",
+        "PowerSectors.column_inverse",
+        "PowerSectors.cut_exists",
+        "PowerSectors.paired_jacobi",
+        "PowerSectors.moving_jacobi",
+        "PowerSectors.reverse_series",
+        "PowerSectors.half_indices",
+        "PowerSectors.translated_ward",
+        "Canonical.transfer_halves",
+        "Canonical.Quartic.three_from_fields",
+        "Fractional.Column.Table.unique",
+        "Canonical.ZhuTest.raw_iff",
+        "PowerSectors.Desc.change_live",
+        "PowerSectors.Desc.change_stable",
+        "PowerSectors.Desc.change_injective",
+        "PowerSectors.Desc.change_ward",
+        "PowerSectors.Desc.actual_change",
+        "PowerSectors.Desc.packet_cut",
+        "PowerSectors.Desc.packet_law",
+        "PowerSectors.Desc.raw_minus",
+        "PowerSectors.Desc.raw_plus",
+        "PowerSectors.Desc.minus_comm",
+        "PowerSectors.Desc.plus_comm",
+        "PowerSectors.Desc.passage",
+        "PowerSectors.Desc.collapse",
+        "PowerSectors.Desc.collapse_other",
+        "PowerSectors.Desc.twist_ladder",
+        "PowerSectors.Desc.input_x",
+        "PowerSectors.Desc.input_y",
+        "PowerSectors.Desc.extreme",
+        "PowerSectors.Desc.all_pairs",
+        "PowerSectors.Desc.derivative_y",
+        "PowerSectors.Desc.derivative_x",
+        "PowerSectors.Desc.mode_eq",
+        "PowerSectors.Desc.mode_cut",
+        "Fractional.Column.Boundary.sides",
+        "Fractional.Column.Boundary.reverse_sum",
+        "Fractional.Column.Boundary.derivative",
+        "Fractional.Column.Boundary.full",
+        "Fractional.Column.Table.evaluated_observed",
+        "Fractional.Column.Test.laws",
+        "Fractional.Column.Table.criterion",
+        "DoubleCover.Match.rigid",
+        "Parity.Test.jacobi_at",
+        "Parity.Test.jacobi",
+        "Parity.uniform",
+        "Parity.odd_bound",
+        "Parity.finite_rows",
+        "Parity.row_bound",
+        "Parity.fixed_cofinite_of_control",
+        "Parity.fixed_cofinite",
+        "Canonical.leech_fixed_cofinite",
+        "Parity.fixed_simple",
+        "Parity.descend",
+        "Products.FixedCopy.ascend",
+        "Canonical.Quartic.sparse_cofinite",
+        "Canonical.Quartic.LineAndColumn.raw_finite",
+        "Canonical.Quartic.LineAndColumn.compare_zhu",
+        "Canonical.Quartic.LineAndColumn.finite_window",
+        "Canonical.Quartic.odd_from_zhu",
+        "Canonical.Quartic.three_from_zhu",
+        "PowerSectors.Desc.vertical_live",
+        "PowerSectors.Desc.vertical_grade",
+        "PowerSectors.Desc.vertical_lower",
+        "PowerSectors.Desc.vertical_dy",
+        "PowerSectors.Desc.vertical_dx",
+        "PowerSectors.Desc.read_mode",
+        "PowerSectors.Desc.read_lower",
+        "PowerSectors.Desc.mode_dy",
+        "PowerSectors.Desc.mode_dx",
+        "PowerSectors.Desc.mode_lower",
+        "PowerSectors.Desc.sector_returns",
+        "PowerSectors.Desc.native_live",
+        "PowerSectors.Desc.half_live",
+        "PowerSectors.Desc.covariant",
+        "PowerSectors.Desc.fixed_jacobi",
+        "PowerSectors.Desc.fixedRow",
+        "PowerSectors.Desc.fixedSource",
+        "PowerSectors.Desc.column_hom",
+        "PowerSectors.Desc.horizontalIO",
+        "PowerSectors.Desc.horizontal_jacobi",
+        "PowerSectors.Desc.alongForm",
+        "PowerSectors.Desc.sourceForm",
+        "finite_quiet_strong",
+        "Canonical.ZhuTest.bottom_translation",
+        "Canonical.ZhuTest.lift",
+        "Canonical.ZhuTest.both",
+        "Canonical.ZhuTest.silent_derivative",
+        "Canonical.ZhuTest.faithful_current",
+        "Canonical.ZhuTest.silent_vanish",
+        "Canonical.ZhuTest.Neutral.decreases",
+        "Canonical.ZhuTest.Neutral.regular",
+        "Canonical.ZhuTest.Neutral.all_classes",
+        "Canonical.ZhuTest.projected",
+        "Canonical.ZhuTest.test_neutral",
+        "Canonical.Quartic.LineAndColumn.regular_from_returns",
+        "Canonical.Quartic.LineAndColumn.compare_returns",
+        "Canonical.Quartic.odd_from_returns",
+        "Canonical.Quartic.three_from_returns",
+        "Fractional.Column.OldReturns.criterion",
+        "Fractional.Column.OldReturns.unique",
+        "Fractional.Column.OldReturns.detect_grades",
+        "Fractional.Column.OldReturns.separate_weight",
+        "Fractional.Column.OldReturns.of_weight",
+        "Canonical.ZhuTest.neutral_cut",
+        "Canonical.Quartic.LineAndColumn.return_window",
+        "PowerSectors.Desc.silent_right",
+        "PowerSectors.Desc.silent_left",
+        "PowerSectors.Desc.whole_rectangle",
+        "PowerSectors.Desc.skew_live",
+        "PowerSectors.Desc.skew_test",
+    ):
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:

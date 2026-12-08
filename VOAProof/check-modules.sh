@@ -153,7 +153,9 @@ if [[ $mode != core ]]; then
     GradedReturns \
     WeightReturns \
     NeutralWindow \
-    MixedWindow; do check "$m"; done
+    MixedWindow \
+    SilentPairs \
+    SkewPair; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

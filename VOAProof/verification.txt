@@ -2448,3 +2448,10 @@ Checking NeutralWindow
 'MonsterRoute.Canonical.ZhuTest.neutral_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking MixedWindow
 'MonsterRoute.Canonical.Quartic.LineAndColumn.return_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SilentPairs
+'MonsterRoute.PowerSectors.Desc.silent_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.silent_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.whole_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SkewPair
+'MonsterRoute.PowerSectors.Desc.skew_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.skew_test' depends on axioms: [propext, Classical.choice, Quot.sound]
