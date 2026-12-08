@@ -2,6 +2,8 @@
 
 **Research note for checking.** The argument below proposes a way to remove the cusp hypothesis in [the weight theorem](VOAProof/MoonCusp.lean). Parts of it still need independent checking and formalization. The [Lean audit](VOAProof/verification.txt) remains the record of what the kernel has checked. Even a proof of this entire note would leave the comparisons of products between sectors.
 
+**What Lean checks here.** [CommonGrid](VOAProof/CommonGrid.lean) proves the comparison after changing denominators, the period in the bounded case, and the bound for a pole expansion. [LevelMoon](VOAProof/LevelMoon.lean) proves the level reduction under the hypothesized zero. [PoleRates](VOAProof/PoleRates.lean) proves the abstract growth argument and the estimate for a monic polynomial. [SignGap](VOAProof/SignGap.lean) proves the final strict inequality for sign characters in general. Connecting these facts is part of the problem.
+
 ## The idea in ordinary language
 
 A symmetry gives a way of counting the states in Moonshine. States can cancel in this count. The resulting function is extraordinarily rigid. Once we know where it becomes infinite and where it becomes zero, we can sometimes reconstruct it up to a constant.
@@ -68,17 +70,22 @@ $$
 \tag{2}
 $$
 
-Induct on $n$. For this order take the maximum $R$ of $\lambda/s$ over the powers and rational cusps. A positive maximum exists by boundedness, periodicity and finiteness of the family. Choose its smallest denominator $s$. For $s=1$ the preceding bound settles the claim. Otherwise choose a prime $p\mid s$ and use replication
+Here is a way of avoiding a choice of maximal cusp. Suppose $n\lambda>s$. Write $r=\lambda(U,a/s)$. The case $s=1$ is excluded by the preceding bound. Choose a prime $p\mid s$ and use replication
 
 $$
 P_p(U(\tau))=T_{u^p}(p\tau)+\sum_{j=0}^{p-1}U((\tau+j)/p),\qquad U=T_u,
 $$
 
-where $P_p$ is monic of degree $p$. The left side has rate $psR$ if $R>0$.
+where $P_p$ is monic of degree $p$. The left side has rate $pr$. At least one term on the right must grow that fast. Cancellation can only strengthen this requirement.
 
-In these estimates a pole of strictly larger rate cannot be the sum of finitely many terms of smaller rates, by the triangle inequality along a vertical ray. After either substitution the scale factor is the square of the common divisor of the new first column divided by the determinant $p$. To see this, complete the primitive column to a unimodular matrix and factor it out on the left. What remains is upper triangular.
+After either substitution the scale factor is the square of the common divisor of the new first column divided by the determinant $p$. To see this, complete the primitive column to a unimodular matrix and factor it out on the left. What remains is upper triangular.
 
-Each summand in the sum has primitive column $(a+js,ps)$, hence rate at most $psR/p=sR$. The first term has column $(pa,s)$ with common divisor $p$, hence rate $p$ times the rate at denominator $s/p$. If $p\nmid n$ this is strictly less than $psR$ by the minimal choice of $s$. If $p\mid n$, induction bounds it by $p(s/p)/(n/p)=ps/n$. Either way $R>1/n$ is impossible. The argument includes $n=1$, for which only the first alternative arises.
+There are only two possibilities.
+
+* A summand indexed by $j$ reaches rate $pr$. Its column $(a+js,ps)$ is primitive, so the unscaled rate at that cusp is at least $p^2r$. The order is unchanged.
+* The first term reaches rate $pr$. Its column $(pa,s)$ has common divisor $p$, so the rate at denominator $s/p$ for the new power is at least $r$. Its order is at least $n/p$.
+
+In either case we have another violation, with the ratio of rate to denominator multiplied by at least $p$. Iterating doubles that ratio at every step. This contradicts boundedness of the rates over the finitely many powers, proving (2).
 
 On $X_0(N)$ a cusp can be represented with denominator $s\mid N$. Its width is $N/\gcd(s^2,N)$, obtained by conjugating a translation. Its pole order is therefore at most
 
@@ -177,4 +184,4 @@ Summing $b$ over $E$ keeps only the characters trivial on $E$. Subtracting the s
 
 ## Checks still required
 
-The argument uses standard modular curve facts, including compactification, cusp coordinates and the divisor of a modular function. The modular ingredients can be compared with the [LeanVOA Moonshine files](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/VOA/Moonshine) and the [mathlib modular forms library](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html). The combination here is a proposed argument. In particular the common-grid comparison in (1), the control of pole widths under replication, and the group and divisor arguments must be accounted for in Lean before dropping the hypothesis of the formal theorem.
+The argument uses standard modular curve facts, including compactification, cusp coordinates and the divisor of a modular function. The modular ingredients can be compared with the [LeanVOA Moonshine files](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/VOA/Moonshine) and the [mathlib modular forms library](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html). The combination here is a proposed argument. In particular the control of pole widths under replication, and the group and divisor arguments must be accounted for in Lean before dropping the hypothesis of the formal theorem.

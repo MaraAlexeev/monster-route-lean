@@ -123,9 +123,9 @@ theorem coarse_modes (pos : 0 < N) (per : g^N = 1) {b : ℕ} (bn : b ∣ N)
     rwa [z,Submodule.mem_bot] at t
   exact all (show u ∈ ⊤ from trivial)
 
-theorem exact_spacing (pos : 0 < N) (ord : orderOf g = N) (sr : StronglyRational V)
-    (nz : s.w ≠ 0) {b : ℕ} (coarse : ∀ n : ℕ, piece s n ≠ ⊥ → b ∣ n) : b = 1 := by
-  have per : g^N = 1 := ord ▸ pow_orderOf_eq_one g
+theorem spacing_period (pos : 0 < N) (per : g^N = 1) (sr : StronglyRational V)
+    (nz : s.w ≠ 0) {b : ℕ} (coarse : ∀ n : ℕ, piece s n ≠ ⊥ → b ∣ n) :
+    ∃ d, N = b*d ∧ g^d = 1 := by
   have bn := coarse N (next_level s pos per nz)
   obtain ⟨d,eq⟩ := bn
   have full : part (g^d) 1 = ⊤ := by
@@ -150,6 +150,12 @@ theorem exact_spacing (pos : 0 < N) (ord : orderOf g = N) (sr : StronglyRational
       rfl
     rw [z,map_zero]
   have e : g^d = 1 := Aut.ext (LinearEquiv.ext fun u => fixed.mp (by rw [full]; trivial))
+  exact ⟨d,eq,e⟩
+
+theorem exact_spacing (pos : 0 < N) (ord : orderOf g = N) (sr : StronglyRational V)
+    (nz : s.w ≠ 0) {b : ℕ} (coarse : ∀ n : ℕ, piece s n ≠ ⊥ → b ∣ n) : b = 1 := by
+  have per : g^N = 1 := ord ▸ pow_orderOf_eq_one g
+  obtain ⟨d,eq,e⟩ := spacing_period s pos per sr nz coarse
   have hd := orderOf_dvd_of_pow_eq_one e
   rw [ord] at hd
   have dp : 0 < d := Nat.pos_of_ne_zero (fun h => by rw [h,mul_zero] at eq; omega)
@@ -159,6 +165,7 @@ theorem exact_spacing (pos : 0 < N) (ord : orderOf g = N) (sr : StronglyRational
   have bp : b ≠ 0 := by intro z; rw [z,zero_mul] at eq; omega
   omega
 
+#print axioms spacing_period
 #print axioms exact_spacing
 end MonsterRoute.Heat.Twining
 end

@@ -21,12 +21,14 @@ def represents (a : disk 1) (v z : disk N) : Prop :=
     evaluate N (dual_pos hx) z =
       (1 + scale x^2 * (logSlope a x - 1)) * evaluate N (dual_pos hx) v
 
-theorem transfer (s : Sample g N) (pos : 0 < N) (per : g^N = 1)
+theorem transfer_on (s : Sample g N) (pos : 0 < N) (per : g^N = 1)
     (sr : StronglyRational V) (hol : Holomorphic V) (charge : V.centralCharge = 24)
-    {v z : disk N}
+    {K : ℕ} (pk : 0 < K) (lift : disk N → disk K)
+    (same : ∀ {x : ℝ} (hx : 0 < x) (f : disk N), evaluate K hx (lift f) = evaluate N hx f)
+    {v z : disk K}
     (rep : represents (characterDisk sr g (isOfFinOrder_iff_pow_eq_one.mpr ⟨N,pos,per⟩)) v z) :
     ∃ d c : disk N, d.val ≠ 0 ∧ d.val * Z s V.conformalVector = c.val * Z s V.vacuum ∧
-      d.val * z.val = c.val * v.val := by
+      (lift d).val * z.val = (lift c).val * v.val := by
   have fin : IsOfFinOrder g := isOfFinOrder_iff_pow_eq_one.mpr ⟨N,pos,per⟩
   obtain ⟨D,P,big,inv,R,sub,_,x,hx,lim,h⟩ := hot_trace sr g fin hol pos per
   obtain ⟨H,nz,w,control⟩ := scalar_solution pos per sr hol s
@@ -37,12 +39,12 @@ theorem transfer (s : Sample g N) (pos : 0 < N) (per : g^N = 1)
     exact simple_ward s per hp hu hb ph r hr _ (cut_at V hu hb (by unfold width; omega))
       live _ (fun i hi => cut_at V hu hb (K := K) (by omega) _ (by omega))
   refine ⟨_,_,fun e => nz (Subtype.ext e),control V.conformalVector _ _ _ (formal_ward s per),?_⟩
-  suffices H V.vacuum * z - H V.conformalVector * v = 0 from
+  suffices lift (H V.vacuum) * z - lift (H V.conformalVector) * v = 0 from
     congrArg Subtype.val (sub_eq_zero.mp this)
   by_contra bad
   have cold := dual_cold hx lim
   have near : Tendsto x atTop (𝓝[>] 0) := tendsto_nhdsWithin_iff.mpr ⟨lim,Eventually.of_forall hx⟩
-  obtain ⟨i,ne,nonzero,read⟩ := ((eventually_nonzero (fun i => dual_pos (hx i)) cold pos _ bad).and
+  obtain ⟨i,ne,nonzero,read⟩ := ((eventually_nonzero (fun i => dual_pos (hx i)) cold pk _ bad).and
     ((eventually_nonzero (fun i => dual_pos (hx i)) cold pos _ nz).and (near.eventually rep))).exists
   let F := (evaluate N (dual_pos (hx i))).toLinearMap.comp H
   have vac : V.vacuum ∈ gradeLE V D := mem_gradeLE_of_mem_grading V (by omega) V.vacuum_mem
@@ -57,10 +59,19 @@ theorem transfer (s : Sample g N) (pos : 0 < N) (per : g^N = 1)
   have k := read (hx i) (h i).1
   rw [← f,add_sub_cancel] at k
   apply ne
-  rw [map_sub,map_mul,map_mul,k]
+  rw [map_sub,map_mul,map_mul,k,same,same]
   change F V.vacuum * (F V.conformalVector / F V.vacuum * _) - F V.conformalVector * _ = 0
   rw [← mul_assoc,mul_div_cancel₀ _ (show F V.vacuum ≠ 0 from nonzero),sub_self]
 
+theorem transfer (s : Sample g N) (pos : 0 < N) (per : g^N = 1)
+    (sr : StronglyRational V) (hol : Holomorphic V) (charge : V.centralCharge = 24)
+    {v z : disk N}
+    (rep : represents (characterDisk sr g (isOfFinOrder_iff_pow_eq_one.mpr ⟨N,pos,per⟩)) v z) :
+    ∃ d c : disk N, d.val ≠ 0 ∧ d.val * Z s V.conformalVector = c.val * Z s V.vacuum ∧
+      d.val * z.val = c.val * v.val :=
+  transfer_on s pos per sr hol charge pos id (fun _ _ => rfl) rep
+
+#print axioms transfer_on
 #print axioms transfer
 end MonsterRoute.Heat.Twining
 end

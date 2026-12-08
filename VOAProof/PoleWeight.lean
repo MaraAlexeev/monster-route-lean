@@ -164,31 +164,31 @@ theorem thin_sum {b : ℕ} (hb : 0 < b) (_pn : 0 < N) {c : ℕ → ℂ} {x : ℝ
   have nd : ¬ b ∣ n := fun d => hn (by obtain ⟨k,rfl⟩ := d; exact ⟨k,rfl⟩)
   rw [thin,coeff_mk,ite_eq_right nd,zero_mul]
 
-theorem stretched (pn : 0 < N) {b : ℕ} (hb : 0 < b) {a f : disk 1}
-    (law : expansion a f ((b:ℝ)/N) ((b:ℝ)/N)) :
-    ∃ v z : disk N, constantCoeff v.val ≠ 0 ∧
-      (∀ n, coeff n z.val = (1-(b:ℂ)/N+(n:ℂ)/N)*coeff n v.val) ∧
+theorem stretched_at (pn : 0 < N) {b : ℕ} (hb : 0 < b) {a f : disk 1}
+    {u : ℝ} (law : expansion a f u ((b:ℝ)/N)) :
+    ∃ v z : disk N, v.val = thin b (fun i => coeff i f.val) ∧ constantCoeff v.val ≠ 0 ∧
+      (∀ n, coeff n z.val = (1-(u:ℂ)+(n:ℂ)/N)*coeff n v.val) ∧
       (∀ n, coeff n v.val ≠ 0 → b ∣ n) ∧ represents a v z := by
   let t := (b:ℝ)/N
   let c := fun n => coeff n f.val
-  let d := fun n => (1-(t:ℂ))*c n + (t:ℂ)*((n:ℂ)*c n)
+  let d := fun n => (1-(u:ℂ))*c n + (t:ℂ)*((n:ℂ)*c n)
   have v (x : ℝ) (hx : 0 < x) : reads (nome N x) (thin b c) (analyticValue f (nome 1 (t*x))) := by
     apply thin_sum hb pn
     rw [value_eq f (mul_pos law.1 hx)]
     exact at_reads (mul_pos law.1 hx) f
   have z (x : ℝ) (hx : 0 < x) : reads (nome N x) (thin b d)
-      ((1-(t:ℂ))*analyticValue f (nome 1 (t*x)) +
+      ((1-(u:ℂ))*analyticValue f (nome 1 (t*x)) +
         (t:ℂ)*(nome 1 (t*x)*deriv (analyticValue f) (nome 1 (t*x)))) := by
     apply thin_sum hb pn
     have p := mul_pos law.1 hx
     rw [value_eq f p]
-    refine (((at_reads p f).mul_left (1-(t:ℂ))).add ((derivative_reads f p).mul_left (t:ℂ))).congr_fun ?_
+    refine (((at_reads p f).mul_left (1-(u:ℂ))).add ((derivative_reads f p).mul_left (t:ℂ))).congr_fun ?_
     intro n
     unfold d c t
     ring
   let V' : disk N := ⟨thin b c,fun x hx => ⟨_,v x hx⟩⟩
   let Z' : disk N := ⟨thin b d,fun x hx => ⟨_,z x hx⟩⟩
-  refine ⟨V',Z',?_,?_,?_,Eventually.of_forall (fun x hx ne => ?_)⟩
+  refine ⟨V',Z',rfl,?_,?_,?_,Eventually.of_forall (fun x hx ne => ?_)⟩
   · change constantCoeff (thin b c) ≠ 0
     rw [← coeff_zero_eq_constantCoeff_apply,thin,coeff_mk,ite_eq_left (dvd_zero b),Nat.zero_div]
     exact (show coeff 0 f.val ≠ 0 by rw [coeff_zero_eq_constantCoeff_apply]; exact law.2.1)
@@ -210,11 +210,21 @@ theorem stretched (pn : 0 < N) {b : ℕ} (hb : 0 < b) {a f : disk 1}
     have nf : analyticValue f (nome 1 (t*dual x)) ≠ 0 :=
       (mul_ne_zero_iff.mp ((law.2.2 x hx) ▸ ne)).2
     rw [vz,zz,slope_transform law hx ne]
-    change _ = (1+(-(t:ℂ)+t*logSlope f (t*dual x))) * _
+    change _ = (1+(-(u:ℂ)+t*logSlope f (t*dual x))) * _
     rw [logSlope]
     field_simp
     ring
 
+theorem stretched (pn : 0 < N) {b : ℕ} (hb : 0 < b) {a f : disk 1}
+    (law : expansion a f ((b:ℝ)/N) ((b:ℝ)/N)) :
+    ∃ v z : disk N, constantCoeff v.val ≠ 0 ∧
+      (∀ n, coeff n z.val = (1-(b:ℂ)/N+(n:ℂ)/N)*coeff n v.val) ∧
+      (∀ n, coeff n v.val ≠ 0 → b ∣ n) ∧ represents a v z := by
+  obtain ⟨v,z,_,nz,t,h,k⟩ := stretched_at pn hb law
+  push_cast at t
+  exact ⟨v,z,nz,t,h,k⟩
+
+#print axioms stretched_at
 #print axioms stretched
 end MonsterRoute.Heat.Twining
 end

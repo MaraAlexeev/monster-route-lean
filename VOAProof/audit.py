@@ -206,12 +206,19 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Periods.axis", "Periods.normal_factor", "Periods.fourier_axis",
                  "Periods.axis_exchange", "Twining.constant_shift", "Twining.cold_read",
                  "Twining.hot_read", "Twining.lambert_rotation", "Twining.lowest_from_insertion",
-                 "Twining.visible_on_bottom", "Twining.next_level", "Twining.exact_spacing",
-                 "Twining.transfer", "Twining.character_comparison", "Twining.pole_spacing",
-                 "Twining.expansion_weight", "Twining.stretched", "Twining.pole_weight",
-                 "Twining.pole_expansion", "Twining.regular_expansion", "Twining.alternatives"):
+                 "Twining.visible_on_bottom", "Twining.next_level", "Twining.spacing_period",
+                 "Twining.exact_spacing", "Twining.transfer_on", "Twining.transfer",
+                 "Twining.character_comparison", "Twining.pole_spacing", "Twining.expansion_weight",
+                 "Twining.stretched_at", "Twining.stretched", "Twining.pole_weight",
+                 "Twining.pole_expansion", "Twining.regular_expansion", "Twining.alternatives",
+                 "Twining.common_grid", "Twining.cusp_grid", "Twining.pole_bound",
+                 "Twining.remove_zeros", "Twining.finite_period"):
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
+    # Cusp and replication reports
+    for name in ("reduce_level", "zero_level", "rate_bound", "dominant", "sign_gap"):
+        if "MonsterRoute.Modular." + name not in names:
+            raise SystemExit(f"Missing modular function report for {name}")
     for name in ("one_twist", "one_turn",
                  "Quartic.radial5", "Quartic.signed_sum", "Quartic.line_cancel",
                  "Quartic.PeriodSearch.tree_sound", "Quartic.PeriodSearch.exhausted",
