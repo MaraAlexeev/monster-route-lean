@@ -2,6 +2,37 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
+## The full conditional implication
+
+[CanonicalGoal](CanonicalGoal.lean) proves `local_goal`, whose conclusion is the original four-part [Goal](../VOAProof/CanonicalRoute.lean). This includes every detour at the minimum number of copies. Lean still requires three inputs.
+
+1. Identify the group in question with the conformal automorphisms of the concrete Moonshine algebra.
+2. Supply `CanonicalTables LocalData` for the actual finite turns in the subdivision theorem. The preliminary branch needs a complete simple family, an embedded source generator with its phase, support for that generator and the type residues. For an admissible action one also needs a generator twisted sample, support after type zero, and the divisor presentations. On that same split family `LocalData` asks for rationality and, only on a quiet base with the specified weight occupied, the rank-one extension with one ordinary coset module. The [single row argument](../SingleRow.md) addresses the ordinary table on paper.
+3. Supply `HuangAt`, the three specific upstream fusion statements, for the indicated finite index types. The proposed direct specialization is in [UseVerlinde](Pending/UseVerlinde.lean).
+
+The general theorem `canonical_goal` allows other ways of organizing those local hypotheses. Its proof discharges the three applications of the table. [ReportCurrent](ReportCurrent.lean) obtains inversion from the two actual copies through [CopyTrace](CopyTrace.lean) and uses the residue theorem to produce the reflecting weight. The fusion dimensions give both the nonzero operators for reflection and uniqueness **over the common algebra** on every subgroup. In the separate composite reflection case the supplied weight determines its second coordinate modulo the order. The single coset theorem then supplies reflection. All these deductions refer to one and the same family whenever they are applied to a report.
+
+### Reproducing this check
+
+The [eight reports](canonical-verification.txt) use the combined imports. Use Lean 4.35.0-rc3 and the same LeanVOA and local dependencies as the main build. Use subdivision sources at `a4a229e` and reflection sources at `3134051`. Build subdivision's `PrimeCheck` with `python3 integration/prime-check.py OUT --direct` in its checkout. Put OUT and the compiled dependencies on `LEAN_PATH`, including the external modules imported by the reflection files. Keep other combined reflection objects off the import chain. Run from this checkout with absolute paths.
+
+```sh
+PRIME_COMBINED=1 MIRROR_SRC=/path/to/monster-order-three/VOAProof bash QuietChecks/check-canonical.sh
+```
+
+The script assembles 13 reflection files above the 42 subdivision files, with one definition of the shared grid. It then checks the three local files against those imports and audits the downstream reports. The observed combined files matched the indicated source revisions. Object hashes identify the particular local builds and may vary across environments.
+
+| Input | SHA-256 |
+|---|---|
+| PrimeCheck source | `cd1100652a583990c14ff2c9b4d0cebb61236d6485e9a8996ead35f2a31c3002` |
+| PrimeCheck object | `21d2223697f7581d9339de20548cbd010db7c56376f7a99195bf12b6032a0b37` |
+| MirrorCore source | `3cb3de05a8fc3a9a80839ed8c7569eaa9e761b986b866f2791678375f8d935ad` |
+| MirrorCore object | `559f57a8545bc1dfcfd3fc2615ea4ac1f0b87b783cb99ac078e431ac51654691` |
+
+With all dependencies built separately, omit the two environment variables for the original individual imports. That mode remains untested.
+
+## Earlier prime comparisons
+
 [QuietMirror](QuietMirror.lean) checks that the copies used by the mirror proof give the required source and target decompositions. If the endpoints are quiet, the same embeddings kill the weight-one spaces on both axes and on the base. With normalized inversion, the residue proof supplies exactly the vector consumed by the rank-one reflection. Cyclic comparison then gives equality of the two points. It uses no separate multiplicity-one assumption. The second version obtains inversion from the two holomorphic trace realizations in [OneCube](../OneCube.md).
 
 [QuietEdge](QuietEdge.lean) obtains both trace realizations using the actual source copy and the graded tensor cube. This gives the same conclusion without assuming a modular matrix. The cube construction itself is an input.
@@ -10,7 +41,7 @@ This is an optional integration check. It is separate from the main verification
 
 The hypotheses still include a strongly rational base of charge 24, a positive split spectrum, the full simple fusion grid, actual conformal copies at the two good quiet endpoints, and the auxiliary lattice extension with its ordinary module. A conditional implication between these structures does not construct them on an arbitrary edge.
 
-## Reproduction
+### Reproducing the earlier checks
 
 Use the project toolchain, Lean 4.35.0-rc3. Put the compiled main proof, subdivision and reflection modules and their dependencies on `LEAN_PATH`. Run `bash QuietChecks/check.sh`. The default uses separate imports.
 

@@ -7,14 +7,15 @@ export LEAN_PATH="$out:${LEAN_PATH:?Set LEAN_PATH to the compiled dependencies}"
 lean --version | tee "$out/log"
 check() {
   local m=$1
-  if [[ $m == QuietMirror && ${MIRROR_COMBINED:-0} == 1 ]]; then
-    sed -e 's/^import MirrorExtension$/import Mirror/' -e '/^import PrimeCopies$/d' \
+  if [[ ( $m == QuietMirror || $m == CopyTrace ) && ${MIRROR_COMBINED:-0} == 1 ]]; then
+    sed -e 's/^import MirrorExtension$/import Mirror/' -e 's/^import PrimeCopies$/import Mirror/' \
       "$here/$m.lean" > "$out/$m.lean"
   else
     cp "$here/$m.lean" "$out/$m.lean"
   fi
   (cd "$out" && lean -j1 -o "$m.olean" "$m.lean") 2>&1 | tee -a "$out/log"
 }
+check CopyTrace
 check QuietMirror
 check QuietEdge
 check EdgeFromFusion

@@ -1,0 +1,8 @@
+'MonsterRoute.Canonical.Subdivision.Copy.asSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Subdivision.target_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Subdivision.report_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Subdivision.through_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Subdivision.local_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Subdivision.report_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Subdivision.report_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Subdivision.canonical_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
