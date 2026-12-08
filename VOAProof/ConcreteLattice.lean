@@ -13,7 +13,7 @@ open scoped TensorProduct
 variable (L : VOA.IntegralLattice.{0}) (ev : L.Even) (pd : L.PosDef)
 local notation "W" => latticeVOAGen L ev pd
 
-private theorem nonzero_mode (a b : L.carrier) (q : FockN (rank L)) (i : ℤ) (ne : i ≠ 0) :
+theorem lattice_nonzero_mode (a b : L.carrier) (q : FockN (rank L)) (i : ℤ) (ne : i ≠ 0) :
     (W).smul (hSt L a) i (latStateGen L q b) = latStateGen L (chargeOsc L a i q) b := by
   rw [hSt_eq_sum,smul_sum_left,chargeOsc_eq_sum,LinearMap.coe_sum,Finset.sum_apply]
   unfold latStateGen
@@ -26,13 +26,13 @@ private theorem nonzero_mode (a b : L.carrier) (q : FockN (rank L)) (i : ℤ) (n
     alphaLatGen_apply,ite_eq_right (by omega),add_zero,currentN_apply,
     show -(-i-1)-1 = i by ring,LinearMap.rTensor_tmul]
 
-private theorem current_pair (a b : L.carrier) (i : ℤ) (hi : 0 ≤ i) :
+theorem lattice_current_pair (a b : L.carrier) (i : ℤ) (hi : 0 ≤ i) :
     (W).smul (hSt L a) i (hSt L b) =
       if i = 1 then (L.form a b : ℂ) • (W).vacuum else 0 := by
   rcases eq_or_lt_of_le hi with rfl|p
   · rw [show hSt L b = latStateGen L (vSchur L b 1) 0 from rfl,smul_hSt_zero_latStateGen]
     simp
-  rw [show hSt L b = latStateGen L (vSchur L b 1) 0 from rfl,nonzero_mode L ev pd _ _ _ _ p.ne']
+  rw [show hSt L b = latStateGen L (vSchur L b 1) 0 from rfl,lattice_nonzero_mode L ev pd _ _ _ _ p.ne']
   have e := WpC2.chargeOsc_vSchur L pd b a i.toNat 1 (by omega)
   rw [Int.toNat_of_nonneg hi,L.isSymm.eq b a] at e
   rw [e]
@@ -47,7 +47,7 @@ private theorem shift_derivative (a : L.carrier) :
     (W).smul (latChargeGen L a) (-2) (W).vacuum = (W).smul (hSt L a) (-1) (latChargeGen L a) := by
   change mode (YfullGen L ev pd (wordStateLatGen L [] a)) (-2)
     (latStateGen L (vacuumN _) 0) = (W).smul _ _ (latStateGen L (vacuumN _) a)
-  rw [nonzero_mode L ev pd _ _ _ _ (by decide),YfullGen_word,YwordLatGen_nil,
+  rw [lattice_nonzero_mode L ev pd _ _ _ _ (by decide),YfullGen_word,YwordLatGen_nil,
     mode_apply,Yeαvec_tmul,EEVec_vacuum,map_zero,latticeCocycle_zero_right,one_smul,add_zero]
   norm_num
   have h := chargeOsc_neg_eq_mulLeft_vVar L a 0
@@ -79,13 +79,13 @@ def concreteData (perfect : ∀ f : L.carrier →ₗ[ℤ] ℤ, ∃ y, ∀ x, L.f
   perfect := perfect
   h := ⟨⟨hSt L,hSt_zero L⟩,hSt_add L⟩
   grade := VOA.AffineGeneral.LatticeLie.hSt_mem_gradingLatGen L
-  hh := current_pair L ev pd
+  hh := lattice_current_pair L ev pd
   e := latChargeGen L
   high a b := by
     constructor
     · intro i hi
       change (W).smul (hSt L a) i (latStateGen L (vacuumN _) b) = 0
-      rw [nonzero_mode L ev pd _ _ _ _ hi.ne',chargeOsc_vacuum L a i hi.le,
+      rw [lattice_nonzero_mode L ev pd _ _ _ _ hi.ne',chargeOsc_vacuum L a i hi.le,
         latStateGen,TensorProduct.zero_tmul]
     · exact smul_hSt_zero_latStateGen L ev pd a _ b
   tr := shift_derivative L ev pd

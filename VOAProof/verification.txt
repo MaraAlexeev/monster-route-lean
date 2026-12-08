@@ -711,3 +711,34 @@ MonsterRoute.Canonical.ZhuTest.moon_of_two (h : VnatVOA.grading 2 ≤ O VnatVOA)
 'MonsterRoute.Canonical.ZhuTest.route_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.ZhuTest.route_of_two {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (h : VnatVOA.grading 2 ≤ O VnatVOA) (shift : ShiftSectors) (id : QuietIdentifications) (coords : Coordinates) : Goal G
+Checking ShiftGrading
+'MonsterRoute.Neighbour.grade_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.grade_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.grade_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.grade_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftFields
+'MonsterRoute.Neighbour.irreducible_of_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Laws.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.shift_of_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftDelta
+'MonsterRoute.Neighbour.Li.coeff_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftFormula
+'MonsterRoute.Neighbour.Li.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftSupport
+'MonsterRoute.Neighbour.Li.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Li.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Li.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftEnergy
+'MonsterRoute.Neighbour.Li.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Li.conformal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftRealization
+'MonsterRoute.Neighbour.Li.diagonal_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Li.shifted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Li.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Li.sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExplicitRoute
+'MonsterRoute.Canonical.explicit_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.explicit_route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (two : VnatVOA.grading 2 ≤ O VnatVOA)
+  (jac : ∀ (i : ℕ), 0 < i → i < 30 → TwistedJacobi (principalShift ^ i) 30 (Li.fields (30 - i)))
+  (glue : ∀ (i : ℕ), 0 < i → i < 30 → Li.Gluing i) (id : QuietIdentifications) (coords : Coordinates) : Goal G

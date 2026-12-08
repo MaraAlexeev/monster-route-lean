@@ -33,7 +33,8 @@ if [[ $mode != core ]]; then
     FactorialSequences OddFunctional ParityQuotient OddTorsion OddBound PairSequences FiniteRows RowSupport FixedCofinite MoonSummand LeechCofinite \
     RouteMembers QuietInversion ShiftLift ShiftSelection FockCriterion CanonicalRoute \
     BottomModes LiftBottom ZhuCopies FiniteZhu ZhuDimension MoonZhu \
-    ZhuFrames TrialityCover FrameCover WeightTwoTest; do check "$m"; done
+    ZhuFrames TrialityCover FrameCover WeightTwoTest \
+    ShiftGrading ShiftFields ShiftDelta ShiftFormula ShiftSupport ShiftEnergy ShiftRealization ExplicitRoute; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"
