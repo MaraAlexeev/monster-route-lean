@@ -338,16 +338,26 @@ Finally [Alcove](VOAProof/Alcove.lean) puts the character in the fundamental alc
 
 The Jordan decomposition argument builds on Oliver Nash’s work in Mathlib’s *Weights.Killing*. The regular-element argument uses Mathlib’s formalization of Barnes’s lemma in *CartanExists*.
 
+## When the second turn is a half-turn
+
+Every successful two-move walk whose second symmetry has order two reaches the same extension problem. The source is Leech. Its symmetry is inversion up to conjugacy. Split the destination into an even sector, which the dual involution fixes, and an odd sector, which changes sign. The even sector is already known. Suppose we can match the odd states with those in Moonshine in a way that respects the action of every even state. Could the products of two odd states still differ?
+
+[DoubleRigidity](VOAProof/DoubleRigidity.lean) proves that one change of scale on the odd states identifies **every** product. Here is why. Normalize both invariant bilinear forms at the vacuum. On the even sector they agree. On the odd sector compare them first in just one occupied weight. This space is finite dimensional. Comparing the two forms gives a linear operator, so over the complex numbers there is an eigenvector. The forms are proportional on that vector. Invariance propagates the same ratio to all states obtained by acting with even elements. [OddPair](VOAProof/OddPair.lean) proves that these span the entire odd sector.
+
+Pair an odd-odd product with an even test state. Invariance moves one odd factor across the pairing, and skew symmetry lets the even state act first. Thus the single ratio determines the discrepancy in every odd-odd product. Taking a square root removes it.
+
+[InversionRecognition](VOAProof/InversionRecognition.lean) applies this theorem to arbitrary representatives of an edge. Its remaining hypothesis, `InversionUnique`, concerns only the irreducible inversion-twisted modules of the source. It asks for no knowledge of the multiplication at the destination. Even proving this hypothesis would cover only order two out of Leech.
+
 ## What still needs proof
 
-- **Moonshine recognition.** Construct a conformal inclusion of Moonshine in each current-free successor of Leech or Moonshine. [Carnahan's work on orbifolds](https://arxiv.org/abs/1705.01281) is relevant background. For order two out of Leech, any such symmetry must negate every current. The zero modes then force it to exchange opposite charge spaces. LeanVOA’s rigidity of lifts identifies it with inversion up to conjugacy. This fixes the common subalgebra, leaving the extension to identify.
+- **Moonshine recognition.** Construct a conformal inclusion of Moonshine in each current-free successor of Leech or Moonshine. [Carnahan's work on orbifolds](https://arxiv.org/abs/1705.01281) is relevant background. For order two out of Leech, any such symmetry must negate every current. The zero modes then force it to exchange opposite charge spaces. LeanVOA’s rigidity of lifts identifies it with inversion up to conjugacy. The extension argument above reduces this case to the twisted module.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The optional local adapter has not been checked in this build.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 210 local modules with Lean 4.35.0-rc3. It printed 425 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 217 local modules with Lean 4.35.0-rc3. It printed 434 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

@@ -965,3 +965,25 @@ MonsterRoute.Canonical.sharp_route :
 'MonsterRoute.Canonical.route_of_identifications' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.route_of_identifications {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (id : QuietIdentifications) : Goal G
+Checking DoubleCover
+'MonsterRoute.DoubleCover.Match.agree_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddPair
+'MonsterRoute.DoubleCover.Match.odd_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddProduct
+'MonsterRoute.DoubleCover.Match.odd_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DoubleRigidity
+'MonsterRoute.DoubleCover.Match.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.DoubleCover.Match.rigid {A B : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+  {V : VertexOperatorAlgebra A} {W : VertexOperatorAlgebra B} {g : Aut V} {z : Aut W} (F : Match g z)
+  (v : StronglyRational V) (w : StronglyRational W) (hg : g ^ 2 = 1) (ne : g ≠ 1) :
+  ∃ j, Function.Bijective ⇑j.f ∧ ∀ (x : A), g.toLinearEquiv x = x → j.f x = F.f x
+Checking PullTwist
+'MonsterRoute.DoubleCover.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.DoubleCover.restrict_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoonDouble
+'MonsterRoute.DoubleCover.MoonData.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InversionRecognition
+'MonsterRoute.DoubleCover.inversion_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.DoubleCover.shortest_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.DoubleCover.shortest_endpoint (unique : InversionUnique) {a : ℕ} {x y : Point} (s : Edge (startAt 3) a x)
+  (t : Edge x 2 y) (fin : FinSym y) : y = moonPoint

@@ -104,6 +104,10 @@ if mode in {"endpoint", "cfsg"}:
     for name in "homogeneous_jordan centralizer_semisimple fixed_semisimple centralizer_comm stable_cartan orbit_neighborhood cartan_as_engel regular_cartan regular_connected local_conjugate cartan_conjugacy current_cartan current_coordinates lattice_cartan permutes_lines root_isometry regular_weight chamber_rigid block_perm return_pow current_roots unrestricted_order".split():
         if "MonsterRoute.Periodic." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",
+                 "pull", "restrict_surj", "MoonData.identifies", "inversion_neighbor", "shortest_endpoint"):
+        if "MonsterRoute.DoubleCover." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     for name in ("Regular.alternating", "Test.jacobi", "uniform", "odd_bound",
                  "finite_rows", "row_bound", "fixed_cofinite"):
         if "MonsterRoute.Parity." + name not in names:
