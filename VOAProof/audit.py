@@ -188,7 +188,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "full_window", "reached_all", "span_product", "limit_product", "trace_rank",
                  "proportional", "unique_twist", "holomorphic_dimension", "eliminate",
                  "universal_ratio", "evaluate_coefficient", "read_truncated", "window_ratio",
-                 "certifies_sound", "certifies_complete", "energy_iff"):
+                 "certifies_sound", "certifies_complete", "energy_iff", "leading_limit", "ratio_limit",
+                 "cold_reading", "cold_energy", "propagate", "controlled_stable", "common",
+                 "scalar_solution", "cold_solutions"):
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
     for name in ("one_twist", "one_turn", "full_of_one", "unit_destination", "sign_test", "full_of_energy"):

@@ -124,6 +124,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `unique_twist` in [UniqueTwist](VOAProof/UniqueTwist.lean) | For one symmetry and period, any two irreducible lowest twists agree | Nonzero vacuum, $C_2$-cofiniteness and one-dimensional Zhu algebra |
 | `one_turn` in [OneTurn](VOAProof/OneTurn.lean) | Throughout the graph, any two moves using the same source symmetry have the same destination | None beyond the move and membership rules |
 | `energy_iff` in [EnergyReading](VOAProof/EnergyReading.lean) | A finite test using the original algebra and symmetry characterizes the lowest energy | A lowest irreducible twist exists at the specified period |
+| `cold_solutions` and `cold_energy` in [NumericalExistence](VOAProof/NumericalExistence.lean) and [ColdReading](VOAProof/ColdReading.lean) | At sufficiently low temperature the numerical equations have a unique solution normalized at the vacuum. Its energy reading tends to the lowest weight | A lowest irreducible twist exists at the specified period |
 | `unit_destination` in [EnergyCases](VOAProof/EnergyCases.lean) | Every move from Moonshine passing the energy-one test lands at Leech | The test must be established for the given symmetry |
 | `full_of_one` in [OneTurn](VOAProof/OneTurn.lean) | One reference per realized Moonshine symmetry outside the sign class suffices | Group comparison, Leech frame identifications and the reference constructions |
 | `glue_isotropic`, `glue_selects` in [IsotropicLabels](VOAProof/IsotropicLabels.lean) | The two extra lattice directions give an isotropic subgroup and isolate the desired sectors | None |
@@ -601,7 +602,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 432 local modules with Lean 4.35.0-rc3. It printed 764 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 440 local modules with Lean 4.35.0-rc3. It printed 773 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

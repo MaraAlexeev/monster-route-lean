@@ -160,3 +160,29 @@ In particular, *every* solution through degree $k$ with vacuum constant one give
 This gives a certificate one can check by finite linear algebra. Choose a window, finitely many of its equations and a truncation. Check that the vacuum constant can be one. Then check that the proposed relation between the two constant terms holds on the whole solution space. [FiniteReading](VOAProof/FiniteReading.lean) verifies these checks mathematically. [EnergyReading](VOAProof/EnergyReading.lean) proves both directions. Given a lowest irreducible twist, a number passes some such test exactly when it is its lowest energy.
 
 The existential qualification matters. We have no numerical bound here on the window or the truncation. Nor does passing a finite test prove the existence of a twist. For a symmetry actually used by a move, existence comes with the move. [EnergyCases](VOAProof/EnergyCases.lean) then proves the return to Leech when the answer is one.
+
+## One denominator for infinitely many readings
+
+There is a useful distinction between a formal series, which is a list of coefficients, and a function, which has a value at a number such as $Q=1/2$. The series in the equations converge for $0<Q<1$. We have used no such assumption about the unknown traces. Can we still get numerical answers?
+
+### 7. Pay for division just once
+
+Take a basis of the window, enlarged to contain the ordinary $C_2$ cutoff. Repeat the elimination of §5 for every basis vector. Multiply the finitely many nonzero denominators together. The resulting series $d$ works for the whole window. For each state $u$ there we have a numerator $c(u)$ with
+
+$$
+d Z(u)=c(u)Z(\mathbf 1).
+$$
+
+Above the cutoff, each homogeneous state is a sum of products $u_{-2}v$. Split the first input into eigenvectors. Its Ward equation starts with **exactly** $Z(u_{-2}v)$, with coefficient one. Every other insertion is of strictly lower weight. So addition and multiplication suffice to build the next numerator. Induction [takes the very same denominator through every layer](VOAProof/CommonDenominator.lean).
+
+The calculus also works after substituting numbers for the scalar series. This is because we kept the equations in cross-multiplied form throughout.
+
+### 8. Numerical solutions really exist
+
+Why are the numerators consistent if there are many ways of decomposing a state? Compare them against an actual formal twist. Its vacuum series has nonzero constant term, so we can cancel it in the formal series ring. This forces the two answers to agree. The same argument proves linearity, $c(\mathbf 1)=d$, and every Ward equation for $c$ itself. [ScalarSolution](VOAProof/ScalarSolution.lean) gives the details.
+
+Now substitute any $0<Q<1$ at which $d(Q)\ne0$. The numbers $c(u)(Q)/d(Q)$ solve the equations with vacuum value one. The cross identities force uniqueness. For all sufficiently small positive $Q$ the denominator is nonzero, since dividing by its first nonzero power gives a nonzero limit. [NumericalExistence](VOAProof/NumericalExistence.lean) proves existence and uniqueness **simultaneously for every state** in that range.
+
+As $Q$ tends to zero, the answer for each homogeneous state tends to its normalized trace on the lowest space. For the conformal vector this is the energy $h$. [ColdReading](VOAProof/ColdReading.lean) proves the limit even along a sequence of temperatures at which one independently found nonzero-vacuum solutions.
+
+This suggests a way to read an energy from a familiar function. One would have to show that the function supplies the two relevant values of a solution. In particular, identifying them after exchanging the two periods of a torus is a separate mathematical step.

@@ -1704,3 +1704,28 @@ MonsterRoute.Canonical.unit_destination {Y : Obj} {N : ℕ} {g : Aut VnatVOA} (h
 'MonsterRoute.Canonical.full_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.full_of_energy {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (l : FrameIdentifications) (m : EnergyCases) : Goal G
+Checking ColdLimit
+'MonsterRoute.Heat.leading_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColdRatio
+'MonsterRoute.Heat.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColdReading
+'MonsterRoute.Heat.cold_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.cold_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Heat.cold_energy {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A} {g : Aut V} {N : ℕ}
+  {ι : Type} {l : Filter ι} {x : ι → ℝ} (hx : ∀ (i : ι), 0 < x i) (cold : Tendsto x l atTop) (F : ι → A →ₗ[ℂ] ℂ)
+  (sol : ∀ (i : ι), numerical V g N (x i) (F i)) (nz : ∀ (i : ι), (F i) V.vacuum ≠ 0) (s : Sample g N) (pos : 0 < N)
+  (per : g ^ N = 1) (sr : StronglyRational V) (hol : Holomorphic V) :
+  Tendsto (fun i => (F i) V.conformalVector / (F i) V.vacuum) l (𝓝 s.w)
+Checking Propagate
+'MonsterRoute.Heat.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniversalWard
+'MonsterRoute.Heat.controlled_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CommonDenominator
+'MonsterRoute.Heat.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ScalarSolution
+'MonsterRoute.Heat.scalar_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NumericalExistence
+'MonsterRoute.Heat.cold_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Heat.cold_solutions {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A} {g : Aut V}
+  {N : ℕ} (s : Sample g N) (pos : 0 < N) (per : g ^ N = 1) (sr : StronglyRational V) (hol : Holomorphic V) :
+  ∀ᶠ (x : ℝ) in atTop, ∃! F, numerical V g N x F ∧ F V.vacuum = 1
