@@ -474,7 +474,8 @@ if [[ $mode != core ]]; then
     KnownPower \
     Calibrate \
     AlignColumn \
-    ExtendOpposite; do check "$m"; done
+    ExtendOpposite \
+    RotatePair; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
