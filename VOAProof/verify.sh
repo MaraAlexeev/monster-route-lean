@@ -21,7 +21,7 @@ if [[ $mode != core ]]; then
     VOA.Classification.COne.DongMasonCOne VOA.Examples.AffineSl2QuasiLisse
     VOA.Modules.ZhuVermaAnArchVhatJac3 VOA.Modules.PoissonDescent
     VOA.Modularity.ZhuModularityCanonical VOA.Modularity.TraceNonvanish VOA.Modularity.BuhlSpanningC2 VOA.Modularity.GNProp8Closure
-    VOA.Moonshine.JAnalyticQExpansion VOA.Moonshine.Character VOA.Modularity.QEvalHolomorphic VOA.Core.InvariantFormPStep VOA.Core.QuasiPrimaryDecomp
+    VOA.Moonshine.JAnalyticQExpansion VOA.Moonshine.Character VOA.Modularity.QEvalHolomorphic VOA.Core.InvariantFormPStep VOA.Core.InvariantFormQPMatchGen VOA.Core.QuasiPrimaryDecomp
     VOA.Modularity.BlockGrowth VOA.Modularity.SqGradedBlock VOA.Modularity.ZhuRecursionClose
     Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula Mathlib.Algebra.Lie.LieTheorem
     Mathlib.Algebra.Lie.CartanCriterion Mathlib.Algebra.Lie.Weights.Linear VOA.Classification.COne.LatticeReconstruction VOA.Moonshine.AutLeechSpan

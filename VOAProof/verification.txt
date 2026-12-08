@@ -2861,3 +2861,23 @@ Checking QuarterSum
 'MonsterRoute.PowerSectors.Desc.quarter_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ExchangeFour
 'MonsterRoute.PowerSectors.Desc.exchange_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimaryPair
+'MonsterRoute.PowerSectors.Desc.primary_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ContractPair
+'MonsterRoute.PowerSectors.Desc.contract_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExchangeFixed
+'MonsterRoute.PowerSectors.Desc.exchange_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HorizontalOrder
+'MonsterRoute.PowerSectors.Desc.horizontal_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FoldFour
+'MonsterRoute.PowerSectors.Desc.fold_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseInduction
+'MonsterRoute.Products.phase_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JetDerivative
+'MonsterRoute.Fractional.Jet.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Jet.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JetAffine
+'MonsterRoute.Fractional.Jet.outer_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Jet.inner_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Jet.first_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Jet.second_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]

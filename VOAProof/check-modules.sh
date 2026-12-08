@@ -304,7 +304,15 @@ if [[ $mode != core ]]; then
     QuasiRead \
     QuasiLast \
     QuarterSum \
-    ExchangeFour; do check "$m"; done
+    ExchangeFour \
+    PrimaryPair \
+    ContractPair \
+    ExchangeFixed \
+    HorizontalOrder \
+    FoldFour \
+    PhaseInduction \
+    JetDerivative \
+    JetAffine; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
