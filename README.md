@@ -37,7 +37,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `initial_good`, `leech_good` in [RouteMembers](VOAProof/RouteMembers.lean) | Every E₈ power and the concrete Leech theory belong to the graph | None |
 | `plus_cofinite`, `moon_cofinite` in [RouteMembers](VOAProof/RouteMembers.lean) | The fixed algebra of Leech inversion and Moonshine are both C₂-cofinite | None |
 | `dimension_two_iff`, `moon_of_two` in [WeightTwoTest](VOAProof/WeightTwoTest.lean) | The Zhu algebra is one-dimensional exactly when every weight-two class vanishes. Either condition implies both remaining membership properties | The implication and equivalence are unconditional. The vanishing is open here |
-| `laws`, `sectors` in [ShiftRealization](VOAProof/ShiftRealization.lean) | The explicit fractional fields give the order-30 sectors | Twisted Jacobi and compatible Leech maps |
+| `sectors_of_jacobi` in [SectorGluing](VOAProof/SectorGluing.lean) | The explicit fractional fields and Leech maps give the order-30 sectors | Twisted Jacobi |
 | `classify_currents` | At charge 24 a member has semisimple currents, is Leech, or has no currents | None |
 | `middle_leech` | In any two-step solution from three copies, the middle theory is Leech | None |
 | `two_step_plus` and [QuietInversion](VOAProof/QuietInversion.lean) | If the second move has order two, its symmetry is conjugate to inversion and the endpoint contains the same fixed algebra as Moonshine | None |
@@ -190,20 +190,24 @@ The [old interface](VOAProof/Frontier.lean) allowed arbitrary labels and arbitra
 | `split` | Proved. The abelian case is the concrete Leech theory. |
 | `fromLeech` | A current-free successor has the full Moonshine character. Identifying its products remains. |
 | `fromMoon` | The trichotomy and reverse fixed-algebra obstruction reduce this to the current-free Moonshine identification. |
-| `shiftAdmissible` | The fixed algebras, orders and shifted-weight calculations are checked. Both endpoints qualify. The fractional fields are explicit. Twisted Jacobi and their compatibility with Leech gluing remain. |
+| `shiftAdmissible` | The fixed algebras, orders and shifted-weight calculations are checked. Both endpoints qualify. The fractional fields are explicit. The gluing maps work provided the fields satisfy twisted Jacobi. That identity remains. |
 | `inversionAdmissible` | The cyclic construction is proved. Only Moonshine membership remains for this edge. |
 | `normalForm` | The order bound is proved for lattice characters. The reduction of arbitrary relevant actions to root coordinates remains. |
 
 ## What still needs proof
 
 - **Moonshine membership.** Simplicity, self-duality and C₂-cofiniteness are checked. The two fields of [`ModuleInputs`](VOAProof/RouteMembers.lean) are admissible rationality and holomorphicity of Moonshine.
-- **Order 30.** [ShiftWeights](VOAProof/ShiftWeights.lean) proves positivity in all 29 shifted cosets, occurrence of every dual eigenvalue and the integral selection rule for generators. It gives an explicit counterexample to taking every integral state for composite order. [ShiftLift](VOAProof/ShiftLift.lean) constructs the lift on the full lattice state space. In sector *i*, put *j* = 30 − *i*. On momentum *x* the exponent of its phase is ⟨ρ, *x*⟩ + 31*j* modulo 30. Its fixed space is exactly the gluing condition. [ShiftSelection](VOAProof/ShiftSelection.lean) derives equivariance from twisted Jacobi and the shifted current zero mode. [ShiftRealization](VOAProof/ShiftRealization.lean) leaves twisted Jacobi and the Leech maps to prove.
+- **Order 30.** [ShiftWeights](VOAProof/ShiftWeights.lean) proves positivity in all 29 shifted cosets, occurrence of every dual eigenvalue and the integral selection rule for generators. It gives an explicit counterexample to taking every integral state for composite order. [ShiftLift](VOAProof/ShiftLift.lean) constructs the lift on the full lattice state space. In sector *i*, put *j* = 30 − *i*. On momentum *x* the exponent of its phase is ⟨ρ, *x*⟩ + 31*j* modulo 30. Its fixed space is exactly the gluing condition. [ShiftSelection](VOAProof/ShiftSelection.lean) derives equivariance from twisted Jacobi and the shifted current zero mode. [SectorGluing](VOAProof/SectorGluing.lean) reduces the entire step to twisted Jacobi for the explicit fields.
 
   The idea behind the fields is to move each momentum *x* to *x* + *jρ*/30. Squaring the new momentum predicts the energy change
 
   $$\frac{j}{30}\langle\rho,x\rangle + \frac{31j^2}{30},$$
 
   since the squared length of the three Weyl vectors together is 1,860. [ShiftDelta](VOAProof/ShiftDelta.lean) defines the coefficients of Li’s shift operator recursively. Each correction lowers oscillator degree, so the [field formula](VOAProof/ShiftFormula.lean) is a finite sum on every homogeneous state. This also proves irreducibility. A subspace stable under the new modes is stable under the original modes by induction on oscillator degree. [ShiftEnergy](VOAProof/ShiftEnergy.lean) recovers exactly the predicted energy from the first two corrections to the conformal vector. [ShiftSupport](VOAProof/ShiftSupport.lean) checks the vacuum, truncation and the sign of the fractional indices.
+
+  Why should the two sides fit together? Each selected sector is a translate of the same common lattice, with all its oscillators. [SectorCharts](VOAProof/SectorCharts.lean) gives coordinates on both sides. [SectorMap](VOAProof/SectorMap.lean) projects onto the requested Leech eigenvalue and carries the coordinates across. Lean proves the image and injectivity on that eigenspace directly.
+
+  The delicate point is multiplication. A lattice state carries a sign, and a change of momentum changes the mode number. Right multiplication in the twisted group algebra takes care of the sign by the cocycle identity. The difference of the two lattice pairings gives exactly the mode shift. This proves agreement on [every pure exponential](VOAProof/SectorExponentials.lean). The product of opposite exponentials recovers a current one coefficient after the vacuum. Those currents generate all oscillator descendants. Thus the [iterate formula](VOAProof/SectorClosure.lean) from twisted Jacobi would propagate the agreement to every state.
 
 - **Moonshine recognition.** Construct a conformal inclusion of Moonshine in each current-free successor of Leech or Moonshine. [Carnahan's work on orbifolds](https://arxiv.org/abs/1705.01281) is relevant background. For order two out of Leech, any such symmetry must negate every current. The zero modes then force it to exchange opposite charge spaces. LeanVOA’s rigidity of lifts identifies it with inversion up to conjugacy. This fixes the common subalgebra, leaving the extension to identify.
 - **Order optimality.** The arithmetic and the argument from simple root lines are checked. Putting an arbitrary relevant automorphism into the required Lie coordinates remains open.
@@ -213,7 +217,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 144 local modules with Lean 4.35.0-rc3. It printed 300 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 152 local modules with Lean 4.35.0-rc3. It printed 316 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
@@ -223,7 +227,7 @@ git clone --depth 1 --branch v1.1 https://github.com/Fedor-Popov/Lean_VOA.git
 ./VOAProof/verify.sh ./Lean_VOA endpoint
 ```
 
-The build uses the upstream toolchain and can take substantial time and disk space. The separate `cfsg` mode is much larger. Use a case-sensitive filesystem for the pinned CFSG checkout. In commit `5437cdc3`, the Baby Monster certificates distinguish `Fu/data/W.bin` from `w.bin` and `Max2/data/R4.bin` from `r4.bin`. On a case-insensitive volume the local build attempt kept the lowercase blobs in place, extracted the uppercase blobs with `git show HEAD:<path>` under distinct names, and changed the corresponding file references in `Fu/Data0.lean` and `Max2/Data2.lean`. No certificate contents were changed. This workaround is confined to the external checkout.
+The build uses the upstream toolchain and can take substantial time and disk space. The separate `cfsg` mode is much larger. Use a case-sensitive filesystem for the pinned CFSG checkout. In commit `5437cdc3`, the Baby Monster certificates distinguish `Fu/data/W.bin` from `w.bin` and `Max2/data/R4.bin` from `r4.bin`. On a case-insensitive volume the local build attempt kept the lowercase blobs in place, extracted the uppercase blobs with `git show HEAD:<path>` under distinct names, and changed the corresponding file references in `Fu/Data0.lean` and `Max2/Data2.lean`. No certificate contents were changed. This workaround is confined to the external checkout. Some upstream certificate readers resolve data paths from the working directory. If running the bridge from `MoonshineCFSG`, make the dependency’s `CFSG` and `Certificates` directories visible there under those names. Relative symlinks to `../.lake/packages/cfsg/CFSG` and `../.lake/packages/cfsg/Certificates` work in the v1.1 layout.
 
 ## Acknowledgments
 

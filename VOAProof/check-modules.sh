@@ -34,7 +34,9 @@ if [[ $mode != core ]]; then
     RouteMembers QuietInversion ShiftLift ShiftSelection FockCriterion CanonicalRoute \
     BottomModes LiftBottom ZhuCopies FiniteZhu ZhuDimension MoonZhu \
     ZhuFrames TrialityCover FrameCover WeightTwoTest \
-    ShiftGrading ShiftFields ShiftDelta ShiftFormula ShiftSupport ShiftEnergy ShiftRealization ExplicitRoute; do check "$m"; done
+    ShiftGrading ShiftFields ShiftDelta ShiftFormula ShiftSupport ShiftEnergy ShiftRealization \
+    MomentumTranslation SectorCharts SectorProjection SectorMap SectorExponentials \
+    ExponentialGeneration SectorClosure SectorGluing ExplicitRoute; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"

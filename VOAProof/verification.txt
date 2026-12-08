@@ -736,9 +736,35 @@ Checking ShiftRealization
 'MonsterRoute.Neighbour.Li.shifted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Neighbour.Li.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Neighbour.Li.sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MomentumTranslation
+'MonsterRoute.Neighbour.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.translate_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SectorCharts
+'MonsterRoute.Neighbour.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.left_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.right_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SectorProjection
+'MonsterRoute.Neighbour.project_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.project_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SectorMap
+'MonsterRoute.Neighbour.transfer_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.transfer_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.transfer_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.gluing_of_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SectorExponentials
+'MonsterRoute.Neighbour.exponentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExponentialGeneration
+'MonsterRoute.Neighbour.exponential_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SectorClosure
+'MonsterRoute.Neighbour.all_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SectorGluing
+'MonsterRoute.Neighbour.gluing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.sectors_of_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Neighbour.sectors_of_jacobi
+  (jac : ∀ (i : ℕ), 0 < i → i < 30 → TwistedJacobi (principalShift ^ i) 30 (Li.fields (30 - i))) : ShiftSectors
 Checking ExplicitRoute
 'MonsterRoute.Canonical.explicit_route' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.explicit_route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (two : VnatVOA.grading 2 ≤ O VnatVOA)
   (jac : ∀ (i : ℕ), 0 < i → i < 30 → TwistedJacobi (principalShift ^ i) 30 (Li.fields (30 - i)))
-  (glue : ∀ (i : ℕ), 0 < i → i < 30 → Li.Gluing i) (id : QuietIdentifications) (coords : Coordinates) : Goal G
+  (id : QuietIdentifications) (coords : Coordinates) : Goal G

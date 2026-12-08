@@ -58,7 +58,11 @@ if mode in {"endpoint", "cfsg"}:
                  "grade_internal", "grade_finite", "grade_positive", "grade_support",
                  "irreducible_of_triangular", "Laws.twist", "shift_of_fields", "Li.coeff_grade",
                  "Li.simple", "Li.vacuum", "Li.truncation", "Li.support", "Li.current",
-                 "Li.conformal", "Li.diagonal_action", "Li.shifted_zero", "Li.laws", "Li.sectors"):
+                 "Li.conformal", "Li.diagonal_action", "Li.shifted_zero", "Li.laws", "Li.sectors",
+                 "translate", "translate_exp", "pairing", "left_range", "right_range",
+                 "project_eigen", "project_mode", "transfer_range", "transfer_inj",
+                 "transfer_dual", "gluing_of_matches", "exponentials", "exponential_generation",
+                 "all_matches", "gluing", "sectors_of_jacobi"):
         if "MonsterRoute.Neighbour." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     if mode == "cfsg" and "MonsterRoute.canonical_route_with_monster" not in names:
