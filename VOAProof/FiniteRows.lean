@@ -32,7 +32,7 @@ def bil (g : Aut V) (p q : ℤ) : A →ₗ[ℂ] A →ₗ[ℂ] Seq g where
 def block (g : Aut V) (p q : ℤ) : V.grading p ⊗[ℂ] V.grading q →ₗ[ℂ] Seq g :=
   TensorProduct.lift (bil g p q) ∘ₗ TensorProduct.map (V.grading p).subtype (V.grading q).subtype
 
-private theorem odd_rel_induction (P : Pair g) {n : ℤ} {v : A} (m : v ∈ rel g)
+private theorem odd_rel_induction (P : Control g) {n : ℤ} {v : A} (m : v ∈ rel g)
     (h : v ∈ V.grading n) (o : g v = -v) (S : Submodule ℂ A)
     (each : ∀ (p q i : ℤ) (a b : A), a ∈ V.grading p → b ∈ V.grading q →
       g a = a → g b = -b → i ≤ -2 → p+q-i-1 = n → V.smul a i b ∈ S) : v ∈ S := by
@@ -66,7 +66,7 @@ def rows (g : Aut V) : Submodule ℂ (Seq g) :=
   Submodule.span ℂ {s | ∃ p q x y, x ∈ V.grading p ∧ y ∈ V.grading q ∧
     g x = -x ∧ g y = -y ∧ s = row g p q x y}
 
-private theorem reduce (P : Pair g) (N : ℕ)
+private theorem reduce (P : Control g) (N : ℕ)
     (bound : ∀ n : ℤ, N ≤ n → ∀ v ∈ V.grading n, g v = -v → v ∈ rel g)
     (S : Submodule ℂ (Seq g))
     (base : ∀ p q : ℤ, 0 ≤ p → p < N → 0 ≤ q → q < N →
@@ -101,7 +101,7 @@ private theorem reduce (P : Pair g) (N : ℕ)
       refine odd_rel_induction P (bound q b y hy oy) hy oy (S.comap (bil g p q x)) ?_
       intro r t i a u ha hu fix odd lo eq
       subst q
-      apply reduce_right P fix lo r p t x u S
+      apply reduce_right_of_control P fix lo r p t x u S
       intro j hj
       have nn : 0 ≤ r+t-i-1 := by omega
       by_cases z : u = 0
@@ -117,7 +117,7 @@ private theorem reduce (P : Pair g) (N : ℕ)
     · refine odd_rel_induction P (bound p big x hx ox) hx ox (S.comap ((bil g p q).flip y)) ?_
       intro r t i a u ha hu fix odd lo eq
       subst p
-      apply reduce_left P fix lo r t q u y S
+      apply reduce_left_of_control P fix lo r t q u y S
       intro j hj
       by_cases z : u = 0
       · rw [z]; exact show bil g _ _ 0 _ ∈ S by simp
@@ -127,8 +127,8 @@ private theorem reduce (P : Pair g) (N : ℕ)
       have nr : 0 ≤ r := le_of_not_gt fun e => w (by rwa [V.positivity _ e,Submodule.mem_bot] at ha)
       exact ih (d-1) (by omega) _ _ _ _ (by omega) hu (V.smul_mem_grading ha hy j) odd (even_odd fix oy j)
 
-theorem finite_rows (P : Pair g) (finite : C2Cofinite V) : FiniteDimensional ℂ (rows g) := by
-  obtain ⟨N,h⟩ := odd_bound P finite
+theorem finite_rows_of_control (P : Control g) (finite : C2Cofinite V) : FiniteDimensional ℂ (rows g) := by
+  obtain ⟨N,h⟩ := odd_bound_of_control P finite
   let S := ⨆ i : Fin N, ⨆ j : Fin N, LinearMap.range (block g i.val j.val)
   let _ : ∀ n, FiniteDimensional ℂ (V.grading n) := V.finrank
   have : FiniteDimensional ℂ S := by unfold S; infer_instance
@@ -140,6 +140,9 @@ theorem finite_rows (P : Pair g) (finite : C2Cofinite V) : FiniteDimensional ℂ
     apply (le_iSup₂_of_le a b le_rfl : LinearMap.range (block g a.val b.val) ≤ S)
     exact ⟨(⟨x,hx⟩ : V.grading _) ⊗ₜ[ℂ] (⟨y,hy⟩ : V.grading _),by simp [block]; rfl⟩
   exact FiniteDimensional.of_injective (Submodule.inclusion sub) (Submodule.inclusion_injective sub)
+
+theorem finite_rows (P : Pair g) (finite : C2Cofinite V) : FiniteDimensional ℂ (rows g) :=
+  finite_rows_of_control P.controls finite
 
 #print axioms finite_rows
 end MonsterRoute.Parity

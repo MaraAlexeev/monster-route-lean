@@ -19,6 +19,14 @@ structure Pair (g : Aut V) where
   top : V.smul a 1 b = V.vacuum
   above : ∀ i, 1 < i → V.smul a i b = 0
 
+/-- Only the vanishing of the odd functionals is used downstream. -/
+structure Control (g : Aut V) : Prop where
+  sq : ∀ x, g (g x) = x
+  van : ∀ (f : A →ₗ[ℂ] ℂ), Test g f → ∀ v, g v = -v → f v = 0
+
+theorem Pair.controls (p : Pair g) : Control g :=
+  ⟨p.sq,fun _ h v odd => h.jacobi p.a v p.b p.oddA odd p.oddB p.top p.above⟩
+
 theorem by_grade (V : VertexOperatorAlgebra A) (P : A → Prop)
     (hom : ∀ n, ∀ x ∈ V.grading n, P x)
     (zero : P 0) (add : ∀ x y, P x → P y → P (x+y)) (x : A) : P x := by
@@ -110,7 +118,7 @@ theorem bounded (V : VertexOperatorAlgebra A) (x : A) :
     exact ⟨max m n,fun k e => by rw [map_add,h k (by omega),t k (by omega),add_zero]⟩
   | hom n x hx => exact ⟨n.natAbs,fun k e => piHom_of_mem_ne V (by omega) hx⟩
 
-theorem coboundary (p : Pair g) {v} (odd : g v = -v) :
+theorem coboundary_of_control (p : Control g) {v} (odd : g v = -v) :
     ∃ w, v + w - D w ∈ rel g := by
   let S := rel g ⊔ LinearMap.range (D - LinearMap.id)
   have m : v ∈ S := by
@@ -128,8 +136,12 @@ theorem coboundary (p : Pair g) {v} (odd : g v = -v) :
         rw [← map_sub]
         exact kill _ (Submodule.mem_sup_right ⟨x,rfl⟩)
       · exact fun b hb a i hi => kill _ (Submodule.mem_sup_left (rel_mode p.sq b hb a i hi))
-    exact one_ne_zero (hl.symm.trans (h.jacobi p.a v p.b p.oddA odd p.oddB p.top p.above))
+    exact one_ne_zero (hl.symm.trans (p.van _ h v odd))
   obtain ⟨x,hx,_,⟨w,rfl⟩,rfl⟩ := Submodule.mem_sup.mp m
   exact ⟨w,by rw [LinearMap.sub_apply,LinearMap.id_apply,show x + (D w - w) + w - D w = x by abel]; exact hx⟩
+
+theorem coboundary (p : Pair g) {v} (odd : g v = -v) :
+    ∃ w, v + w - D w ∈ rel g :=
+  coboundary_of_control p.controls odd
 
 end MonsterRoute.Parity

@@ -38,9 +38,9 @@ theorem invariant (g : Aut V) : ∀ f ∈ rows g, countWeight g f ∈ rows g := 
     by rw [aut_D,ox,map_neg],oy,rfl⟩) ((rows g).smul_mem _ (Submodule.subset_span
       ⟨p,q,x,y,hx,hy,ox,oy,rfl⟩))
 
-theorem row_bound (P : Pair g) (finite : C2Cofinite V) :
+theorem row_bound_of_control (P : Control g) (finite : C2Cofinite V) :
     ∃ N : ℤ, ∀ n > N, ∀ f ∈ rows g, f n = 0 := by
-  have := finite_rows P finite
+  have := finite_rows_of_control P finite
   let T := (countWeight g).restrict (invariant g)
   have fin := (End.finite_hasEigenvalue T.dualMap).preimage
     (Set.injOn_of_injective (Int.cast_injective (α := ℂ)))
@@ -60,6 +60,10 @@ theorem row_bound (P : Pair g) (finite : C2Cofinite V) :
     have t := LinearMap.congr_fun z ⟨f,hf⟩
     change l (f n) = 0 at t
     exact one_ne_zero (hl.symm.trans t)
+
+theorem row_bound (P : Pair g) (finite : C2Cofinite V) :
+    ∃ N : ℤ, ∀ n > N, ∀ f ∈ rows g, f n = 0 :=
+  row_bound_of_control P.controls finite
 
 #print axioms row_bound
 end MonsterRoute.Parity

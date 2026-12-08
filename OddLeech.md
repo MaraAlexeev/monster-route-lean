@@ -114,3 +114,82 @@ Suppose the mixed move has been constructed. Its dual involution is the half-per
 [HalfFields](VOAProof/HalfFields.lean) absorbs the factors into the actions. [HalfGrading](VOAProof/HalfGrading.lean) then gives a twisted module. Pass to a [cyclic submodule](VOAProof/HalfCyclic.lean) and a [simple quotient](VOAProof/HalfQuotient.lean) retaining the required vector. [HalfSeed](VOAProof/HalfSeed.lean) identifies the part needed for the comparison. Thus one can prove recognition without constructing the entire reverse move. The forward move and the fields on this column are still needed.
 
 [ColumnFactor](VOAProof/ColumnFactor.lean) relates the scalar corrections for the acting algebra and its column. [LineTurn](VOAProof/LineTurn.lean) constructs the dual symmetry on a normalized cyclic line. A nonzero first block guarantees its exact order. These results handle normalization once the indicated graded fields have been supplied.
+
+### A construction target at order six
+
+[RawOdd](VOAProof/RawOdd.lean) gives an alternative to assuming a forward cyclic move. For an order-three turn, work with the order-six product. Construct the ordinary cyclic line of sectors and one column on which it acts with integral and half-integral modes. Scalar corrections are allowed. [LineAndColumn](VOAProof/MixedConstruction.lean) specifies the fields, the neutral embedding, the twist models, and the maps connecting the required pieces. [MixedLevel](VOAProof/MixedLevel.lean) supplies a current in any such mixed lowest model.
+
+There is now **one remaining span condition** in this construction. The raw Zhu relation space must contain every positive degree. [MixedZhuOnly](VOAProof/MixedZhuOnly.lean) proves the result for every odd order in `odd_from_zhu` and specializes it to order three in `three_from_zhu`.
+
+Why can we drop the separate $C_2$ test? The Zhu condition gives simplicity. For the resulting simple line, the common fixed copy allows finiteness to [descend](VOAProof/InvolutionDescent.lean) through one involution and [ascend](VOAProof/InvolutionAscent.lean) through the other. [SparseCofinite](VOAProof/SparseCofinite.lean) applies the argument to these particular spaces. Given simplicity independently, `finite_window` also bounds the degrees one must check for the Zhu test. The proof still needs the fields and the connecting maps.
+
+The test can be restricted further. [MixedNeutral](VOAProof/MixedNeutral.lean) asks only about positive weights in the original fixed algebra. Express their images as linear combinations of Zhu circle products whose two inputs have opposite charges. [ReturnCircles](VOAProof/ReturnCircles.lean) explains the choice of charges by projecting the relations to charge zero. Once the conformal vector belongs to that span, [MixedWindow](VOAProof/MixedWindow.lean) proves that a finite range of positive weights suffices. The bound is existential. Establishing the span for constructed fields remains a separate problem.
+
+[HalfForecast](VOAProof/HalfForecast.lean) explains how a column action can be determined by its returns. If the terminal readings separate vectors, truncation and the Jacobi recursion force the intermediate coefficients. [ProbeCriterion](VOAProof/ProbeCriterion.lean) characterizes realization of a marked table on the half-integral weight grid in terms of consistent responses to these tests. In particular [HalfWeak](VOAProof/HalfWeak.lean) recovers the full Jacobi identity from the ordered association law under its truncation, support and derivative hypotheses. Establishing those composition relations for the proposed coefficients remains open.
+
+### Finiteness under a cyclic symmetry
+
+[CyclicDescent](VOAProof/CyclicDescent.lean) proves that the algebra fixed by any finite cyclic symmetry of a simple, C₂-cofinite theory is itself C₂-cofinite. At prime order, the proof controls products of opposite phases in high degrees. For composite order, take fixed points first under a subgroup of prime order and then under the induced symmetry. This supplies finiteness even when the cyclic order has repeated factors.
+
+For the order-six comparison, [OpenSquare](VOAProof/OpenSquare.lean) separates the operator identity into four tests. [SquareWindow](VOAProof/SquareWindow.lean) proves that on any given finite-dimensional linear family of candidates, some finite range of grades suffices for the square identity. The bound comes from stabilization of kernels. We still need suitable candidates and a proof of the tests.
+
+## Reading just the middle column
+
+[MiddleColumn](VOAProof/MiddleColumn.lean) gives a direct use of the general return construction here. Suppose the forward move of order $2n$ for the product of the odd turn and inversion has been realized. Its projections determine a rectangular array with $2n$ columns, including explicit candidates for multiplication in each column.
+
+Only column $n$ is needed for this comparison. If its fields satisfy twisted Jacobi, Lean constructs the reverse middle sector with the required identification of the common algebra. The earlier recognition theorem then identifies the quiet successor with Moonshine. The forward mixed move and the multiplication identity in this one column remain to be established.
+
+[OrderedMiddle](VOAProof/OrderedMiddle.lean) reduces this last identity to the ordered comparison described in [One order of multiplication](ChargedSectors.md#one-order-of-multiplication).
+
+There is a further simplification. [MovingMiddle](VOAProof/MovingMiddle.lean) needs only the ordinary outputs of pairs of moving states in this test. The [three-insertion argument](ChargedSectors.md#why-the-ordinary-output-suffices) explains why these outputs suffice.
+
+## A tensor construction of the missing products
+
+In a column, the data we know best are the products that return to the original row. Suppose the rows have been realized in a braided tensor category of ordinary modules, with invertible objects and the specified axis. An isomorphism back to the original row can then be cancelled against its inverse. This constructs the missing products. The scalars on the original returns matter, since they determine the normalization of all the other arrows.
+
+* [FullReturns](VOAProof/FullReturns.lean) shows how fullness and simplicity lift ordinary nonzero returns under its hypotheses.
+* [OrdinaryPaths](VOAProof/OrdinaryPaths.lean) derives the twisted Jacobi identity from ordinary product and iterate comparisons. It uses convergence and analytic continuation over a $C_2$-cofinite base.
+* [PrescribedModule](VOAProof/PrescribedModule.lean) builds the twisted action with the prescribed returns. [ColumnTensor](VOAProof/ColumnTensor.lean) connects this construction to the moving-pair test when the weights, phases and ordinary readings are identified with the actual cells.
+* [TensorRoute](VOAProof/TensorRoute.lean) gives a related sufficient criterion for odd Leech recognition using two placed axes. Its hypotheses include the tensor realization, the placements, a low weight, bounded comparison tests and the neutral Zhu condition.
+
+The actual tensor realization and the identifications with the old rows still require proof. These results provide a second way to approach the same missing multiplication laws.
+
+## Which middle-column products remain
+
+For the approach using a forward mixed move, [distinct_middle](VOAProof/DistinctRoute.lean) needs only ordered comparisons in the middle column that start in a nonzero row, pass through a different nonzero row and end in row zero. [The repeated-row proof](ChargedSectors.md#why-every-order-two-move-has-a-reverse) covers every other itinerary. Here the mixed move has order $2n$, so these tests can remain even though the middle power itself is an involution.
+
+## Using only the two ordinary algebras
+
+[TensorMiddle](VOAProof/TensorMiddle.lean) gives another way to do the middle-column comparison once the forward mixed move exists. It asks for a braided abelian tensor category realizing the ordinary modules and their intertwiners over the common fixed algebra, with the fullness and simplicity conditions in the theorem. One must represent the two original algebras there with their specified phases and base inclusions.
+
+[ColumnAxes](VOAProof/ColumnAxes.lean) then identifies the other cells and deduces the moving comparisons. No separate choice of an interior product appears in the hypotheses. Constructing this tensor correspondence and the two presentations remains open.
+
+There is also progress on the route through the plus algebra. [OrdinaryRegular](VOAProof/OrdinaryRegular.lean) gives a test on simple lowest spaces for regularity in the strongly finite setting. [PlusInduction](VOAProof/PlusInduction.lean) gives a recognition argument from induction of an invertible ordinary model, conditional on the tensor data there. These are separate ways to approach the remaining identifications.
+
+## Using transversality
+
+There is a way to eliminate the separate regularity test on the mixed construction. In the ordinary comparison, require the original Leech axis and the proposed joined axis to have only the neutral label in common. [Exhaustion](VOAProof/Exhaustion.lean) uses holomorphicity of Leech to control the resulting ordinary orbits. [TransverseRoute](VOAProof/TransverseRoute.lean) deduces recognition for odd turns.
+
+This argument still needs the ordinary tensor comparison and the axes with their unit and intersection properties, the indicated embeddings and even reading, a weight-one vector and one of the two comparison hypotheses on the plus algebra. The exact inputs are in `TransverseModels` and `odd_from_transverse`.
+
+[MarkedAxis](VOAProof/MarkedAxis.lean) connects the ordinary comparison to an actual simple twist. The double braiding selects a power of the symmetry. Inducing around the orbit and taking a simple quotient might appear to lose the summand we wanted to follow. [OrbitGeneration](VOAProof/OrbitGeneration.lean) proves that any nonzero vector of any one summand generates the whole orbit. Consequently every summand embeds in that quotient. When the pairing is primitive and the inducing model has integral lowest weight, [AxisWeights](VOAProof/AxisWeights.lean) places all integral weights of the twist in that model. The construction uses the stated ordinary comparison and labelled axis data.
+
+[OrdinaryPlacement](VOAProof/OrdinaryPlacement.lean) and [OrdinaryReading](VOAProof/OrdinaryReading.lean) now construct the placements from integral ordinary modules with the stated positivity and vacuum properties and an even sample map. [KnownPower](VOAProof/KnownPower.lean) compares the double braiding to a power already read in a twist, given separation. This still requires a realization of the ordinary models.
+
+## Two ordinary comparisons
+
+[OrdinaryRoute](VOAProof/OrdinaryRoute.lean) combines these steps for every odd order. The inputs are separation of the power twists, an ordinary comparison for Leech plus, and one for the fixed algebra of the commuting product, as specified in [LeechInput](VOAProof/LeechInput.lean). [JoinReads](VOAProof/JoinReads.lean) calibrates the two labels using existing destinations. [JoinedPlacement](VOAProof/JoinedPlacement.lean) constructs the mixed placements and accounts for their weights. This route leaves the construction of the ordinary tensor comparisons open.
+
+[OrdinaryRecognition](VOAProof/OrdinaryRecognition.lean) discharges separation using the branch theorem. Thus only the two ordinary comparisons are needed on this approach, including at order three.
+
+## Recovering the labels from multiplication
+
+An ordinary comparison can start with each whole extension. [UngradedInput](VOAProof/UngradedInput.lean) asks for a tensor description of ordinary modules over the fixed algebra, including a multiplication with the given unit whose coefficients recover the ordinary extension product. The symmetry splits the extension into its eigenspaces. [OrdinaryAxis](VOAProof/OrdinaryAxis.lean) recovers the labelled products by restricting that multiplication. Simplicity and the exact order guarantee that every phase occurs.
+
+[UngradedRecognition](VOAProof/UngradedRecognition.lean) applies this argument twice, over Leech plus and over the indicated fixed algebra of the commuting product. It gives odd recognition conditional on the two ordinary comparisons, including their extension law. Constructing those comparisons remains open.
+
+## One tensor theorem would cover every odd order
+
+[OrdinaryTensor](VOAProof/OrdinaryTensor.lean) now derives the extension law from a correspondence between ordinary intertwining operators and morphisms in a braided tensor category. In particular, the correspondence has to identify the analytic comparison of two orders of multiplication with categorical associativity. [AmbientAssociation](VOAProof/AmbientAssociation.lean) proves the needed series relation for the multiplication of an existing extension.
+
+[TensorRecognition](VOAProof/TensorRecognition.lean) checks the implication for all odd orders. A theorem giving this correspondence for every strongly finite vertex operator algebra would suffice. The more precise version needs it only over Leech plus and the indicated fixed algebras of commuting products. Lean proves the strong finiteness needed here. The correspondence itself is still a hypothesis. Recognition identifies a destination when the move exists.

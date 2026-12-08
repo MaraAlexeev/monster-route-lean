@@ -38,11 +38,10 @@ theorem align (i : Inclusion V leechVOA) (bij : Function.Bijective i.f)
   refine ⟨j,(i.inverse_bijective bij).comp u.toLinearEquiv.bijective,fun x => i.inj ?_⟩
   rw [← i.push_apply bij,eq,hu,eq]
 
-theorem identify_extension (unique : InversionUnique)
+theorem extension_data (unique : InversionUnique)
     (i : Inclusion V leechVOA) (bij : Function.Bijective i.f)
-    (e : ExtendsFixed g W) (cy : Cyclic 2 e) (q : W.grading 1 = ⊥)
-    (sr : StronglyRational W) :
-    ∃ a : Inclusion W VnatVOA, Function.Bijective a.f := by
+    (e : ExtendsFixed g W) (cy : Cyclic 2 e) (q : W.grading 1 = ⊥) :
+    ∃ z : Aut W, (∀ x, z x = x ↔ x ∈ LinearMap.range e.f) ∧ Nonempty (MoonData z) := by
   obtain ⟨_,ord,z,ξ,prim,oz,even,sector⟩ := cy
   obtain ⟨j,bj,hj⟩ := align i bij e ord q
   have s := sector 1 (by decide) (by decide)
@@ -81,6 +80,14 @@ theorem identify_extension (unique : InversionUnique)
     rw [act,restrict_val]
     exact hf _ _ _
   let D : MoonData z := ⟨a,oz,fixed_eq,f.toLinearMap.comp p,range,sign',inj',act'⟩
+  exact ⟨z,even,⟨D⟩⟩
+
+theorem identify_extension (unique : InversionUnique)
+    (i : Inclusion V leechVOA) (bij : Function.Bijective i.f)
+    (e : ExtendsFixed g W) (cy : Cyclic 2 e) (q : W.grading 1 = ⊥)
+    (sr : StronglyRational W) :
+    ∃ a : Inclusion W VnatVOA, Function.Bijective a.f := by
+  obtain ⟨_,_,⟨D⟩⟩ := extension_data unique i bij e cy q
   exact D.identifies sr
 
 theorem inversion_neighbor (unique : InversionUnique) {y} (s : Edge leechPoint 2 y)
@@ -94,6 +101,7 @@ theorem shortest_endpoint (unique : InversionUnique) {a x y}
     (s : Edge (startAt 3) a x) (t : Edge x 2 y) (fin : FinSym y) : y = moonPoint :=
   inversion_neighbor unique ((middle_leech s t fin) ▸ t) (quiet_of_finite t.members.2 fin)
 
+#print axioms extension_data
 #print axioms inversion_neighbor
 #print axioms shortest_endpoint
 #check shortest_endpoint

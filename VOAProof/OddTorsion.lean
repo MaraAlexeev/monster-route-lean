@@ -1,7 +1,7 @@
 import ParityQuotient
 
 /-! A homogeneous odd vector eventually vanishes under translation in
-the relative quotient. Project a coboundary one degree at a time. -/
+the relative quotient. Project a coboundary_of_control one degree at a time. -/
 noncomputable section
 namespace MonsterRoute.Parity
 open VOA VOA.VertexOperatorAlgebra Module
@@ -14,9 +14,9 @@ theorem D_pow_rel {v} (hv : v ∈ rel g) (k : ℕ) : (D ^ k) v ∈ rel g := by
   | zero => simpa using hv
   | succ k ih => rw [pow_succ',End.mul_apply]; exact D_rel ih
 
-theorem torsion (p : Pair g) {v n} (grade : v ∈ V.grading n) (odd : g v = -v) :
+theorem torsion_of_control (p : Control g) {v n} (grade : v ∈ V.grading n) (odd : g v = -v) :
     ∃ k : ℕ, (D ^ k) v ∈ rel g := by
-  obtain ⟨w,h⟩ := coboundary p odd
+  obtain ⟨w,h⟩ := coboundary_of_control p odd
   obtain ⟨N,cut⟩ := bounded V w
   have step (j) : piHom V j v + piHom V j w - D (piHom V (j-1) w) ∈ rel g := by
     have t := project_rel h j
@@ -51,13 +51,13 @@ theorem torsion (p : Pair g) {v n} (grade : v ∈ V.grading n) (odd : g v = -v) 
   let k := (N-n+1).toNat
   exact ⟨k,by simpa only [cut (n+k) (by dsimp [k]; omega),add_zero] using above k⟩
 
-theorem uniform (p : Pair g) (n : ℤ) :
+theorem uniform_of_control (p : Control g) (n : ℤ) :
     ∃ k : ℕ, ∀ v ∈ V.grading n, (D ^ k) (v - g v) ∈ rel g := by
   classical
   obtain ⟨s,hs⟩ := (Submodule.fg_iff_finiteDimensional (V.grading n)).mpr (V.finrank n)
   have bound (v : s) : ∃ k : ℕ, (D ^ k) (v.val - g v.val) ∈ rel g := by
     have m : v.val ∈ V.grading n := hs ▸ Submodule.subset_span v.property
-    exact torsion p ((V.grading n).sub_mem m (g.map_grading m)) (by rw [map_sub,p.sq,neg_sub])
+    exact torsion_of_control p ((V.grading n).sub_mem m (g.map_grading m)) (by rw [map_sub,p.sq,neg_sub])
   choose k hk using bound
   let K := Finset.univ.sup k
   refine ⟨K,?_⟩
@@ -74,6 +74,14 @@ theorem uniform (p : Pair g) (n : ℤ) :
     rw [map_add,add_sub_add_comm,map_add]
     exact (rel g).add_mem a b
   | smul c _ _ a => rw [map_smul,← smul_sub,map_smul]; exact (rel g).smul_mem c a
+
+theorem torsion (p : Pair g) {v n} (grade : v ∈ V.grading n) (odd : g v = -v) :
+    ∃ k : ℕ, (D ^ k) v ∈ rel g :=
+  torsion_of_control p.controls grade odd
+
+theorem uniform (p : Pair g) (n : ℤ) :
+    ∃ k : ℕ, ∀ v ∈ V.grading n, (D ^ k) (v - g v) ∈ rel g :=
+  uniform_of_control p.controls n
 
 #print axioms uniform
 end MonsterRoute.Parity

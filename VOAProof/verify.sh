@@ -12,13 +12,16 @@ targets=(VOA.Core.SimpleImage VOA.Core.DeformationLiftedModes VOA.Core.Screening
   VOA.Foundations.LatticeCocycle VOA.Examples.LatticeGenInstance VOA.Moonshine.LatticeMorphRigid
   VOA.AffineGeneral.LatticeV1Simple VOA.Moonshine.PlusWeightOne VOA.Moonshine.TrialityTheta VOA.Moonshine.SigmaExistGeneric)
 if [[ $mode != core ]]; then
-  targets+=(VOA.LatticesAndCodes.Codes.GolayEnumerator VOA.Classification.COne.LatticeSimple VOA.Moonshine.AutFaithfulVnat VOA.Moonshine.MoonshineLRFiniteAut
+  targets+=(VOA.Modularity.ZhuAssembly VOA.Moonshine.SkewIntertwiner VOA.Huang.ATransformMain VOA.Core.InvariantFormFHL VOA.Huang.FusionTop VOA.Modules.LogTensorSkewEquiv VOA.Modules.LogTensorSkewNatural VOA.Modules.LogTensorOrdinary
+    VOA.Modules.LogTensorPrecompose VOA.Modules.LogTensorPostcompose VOA.Modules.LogTensorIntertwining VOA.Modules.SelfDualContragredient
+    VOA.Core.LocalSystemBare VOA.Core.SuperNthProduct VOA.Core.ReconstructionExistence VOA.Core.QuotientVOA
+    VOA.Core.FieldCombinatorics VOA.LatticesAndCodes.Codes.GolayEnumerator VOA.Classification.COne.LatticeSimple VOA.Moonshine.AutFaithfulVnat VOA.Moonshine.MoonshineLRFiniteAut
     VOA.Modules.RationalityLattice VOA.Classification.COne.LatticeRational2
     VOA.Modules.StronglyRational VOA.Modules.Rationality VOA.Classification.COne.LatticeC2
     VOA.Classification.COne.DongMasonCOne VOA.Examples.AffineSl2QuasiLisse
     VOA.Modules.ZhuVermaAnArchVhatJac3 VOA.Modules.PoissonDescent
-    VOA.Modularity.ZhuModularityCanonical VOA.Modularity.TraceNonvanish VOA.Modularity.BuhlSpanningC2
-    VOA.Moonshine.JAnalyticQExpansion VOA.Moonshine.Character VOA.Modularity.QEvalHolomorphic VOA.Core.InvariantFormPStep VOA.Core.QuasiPrimaryDecomp
+    VOA.Modularity.ZhuModularityCanonical VOA.Modularity.TraceNonvanish VOA.Modularity.BuhlSpanningC2 VOA.Modularity.GNProp8Closure
+    VOA.Moonshine.JAnalyticQExpansion VOA.Moonshine.Character VOA.Modularity.QEvalHolomorphic VOA.Core.InvariantFormPStep VOA.Core.InvariantFormQPMatchGen VOA.Core.QuasiPrimaryDecomp
     VOA.Modularity.BlockGrowth VOA.Modularity.SqGradedBlock VOA.Modularity.ZhuRecursionClose
     Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula Mathlib.Algebra.Lie.LieTheorem
     Mathlib.Algebra.Lie.CartanCriterion Mathlib.Algebra.Lie.Weights.Linear VOA.Classification.COne.LatticeReconstruction VOA.Moonshine.AutLeechSpan
@@ -29,6 +32,12 @@ if [[ $mode != core ]]; then
     VOA.Modules.ZhuVermaAnArchZeroModeLaw VOA.Modules.ZhuVermaAnArchVModQuot
     VOA.Modules.FiniteGenerationProof VOA.Modularity.C2GradedVanishing VOA.Modules.PoissonDescent
     VOA.Core.DeformationGraded VOA.Moonshine.SigmaExistZhu VOA.Huang.BuhlSpanningMain
+    Mathlib.Algebra.DirectSum.Module
+    Mathlib.Analysis.Complex.Basic
+    Mathlib.Data.Finsupp.Order
+    Mathlib.LinearAlgebra.Finsupp.LSum
+    Mathlib.Tactic.Abel
+    Mathlib.Tactic.LinearCombination
     Mathlib.RingTheory.TensorProduct.Finite Mathlib.LinearAlgebra.Eigenspace.Minpoly
     Mathlib.RingTheory.MvPolynomial.Homogeneous Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
     Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
@@ -61,6 +70,23 @@ if [[ $mode != core ]]; then
     VOA.Modularity.ExpLogBinomial VOA.Modules.Translation
     VOA.Modularity.SqWeightSpanning VOA.Modularity.SqModeWeight VOA.Modularity.CuspDegeneration
     VOA.Modularity.CuspLimit VOA.Modularity.ZhuModularityCanonical Mathlib.RingTheory.SimpleRing.Matrix
+    VOA.Classification.COne.McRaeO5bLaurent
+    VOA.Huang.Convergence
+    VOA.Huang.FusionC2
+    VOA.Huang.HKLLocRational
+    VOA.Huang.HexagonCloseChart3
+    VOA.Huang.HuangODEContra
+    VOA.Huang.HuangODEIterate
+    VOA.Huang.Intertwining
+    VOA.Moonshine.HeisenbergTwistedModuleFieldComm
+    VOA.Moonshine.LatticeTwistedScalar
+    VOA.Modules.ContragredientClose
+    VOA.Modules.OrdSubmodule
+    VOA.Moonshine.VnatAxiomsVir
+    VOA.Huang.HKLRationalAssocSeries
+    VOA.Modules.ZhuVermaAnArchVhatSkew
+    VOA.Modularity.BuhlSpanningData
+    Mathlib.CategoryTheory.Monoidal.Linear Mathlib.CategoryTheory.Preadditive.Schur Mathlib.Analysis.Complex.Polynomial.Basic
     VOA.Core.WeakAssoc VOA.Modules.Character VOA.Moonshine.TFormLattice VOA.Moonshine.SigmaExistGeneric)
 fi
 lake build "${targets[@]}"

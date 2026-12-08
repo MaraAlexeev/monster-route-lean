@@ -54,10 +54,10 @@ theorem based : Based V W (D.graph 1) T.graph := by
   · intro p hp
     simpa [act,V.smul_vacuum_neg_one,W.smul_vacuum_neg_one] using basic V W hp D.anchor.vac (-1)
 
-theorem strip (v : StronglyRational V) (w : StronglyRational W)
+theorem strip_of_self (vac : V.vacuum ≠ 0) (v : V.SelfDual) (w : StronglyRational W)
     (c : Cycle g z n) (nz : a ≠ 0) (nb : b ≠ 0) (ra : a^n = 1) (rb : b^n = 1) :
     Strip g z (D.graph 1) a b T.graph := by
-  obtain ⟨F,inv,rad,p⟩ := DoubleCover.normalized v
+  obtain ⟨F,inv,rad,p⟩ := DoubleCover.normalized_of_self vac v
   obtain ⟨Q,iq,rq,q⟩ := DoubleCover.normalized w
   obtain ⟨y,hy,t,ht,ny,_,eq⟩ := T.dual c nz nb ra rb inv iq rad rq
   let Y := Submodule.span ℂ ({(y,t)} : Set (A × B))
@@ -88,6 +88,11 @@ theorem strip (v : StronglyRational V) (w : StronglyRational W)
   change u = x at e
   subst u
   rwa [← D.anchor.faithful.unique (inc m) h]
+theorem strip (v : StronglyRational V) (w : StronglyRational W)
+    (c : Cycle g z n) (nz : a ≠ 0) (nb : b ≠ 0) (ra : a^n = 1) (rb : b^n = 1) :
+    Strip g z (D.graph 1) a b T.graph :=
+  T.strip_of_self v.toStronglyFinite.vacuum_ne_zero v.selfDual w c nz nb ra rb
+
 end Transfer
 #print axioms Transfer.strip
 end MonsterRoute.Products
