@@ -2881,3 +2881,5 @@ Checking JetAffine
 'MonsterRoute.Fractional.Jet.inner_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fractional.Jet.first_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fractional.Jet.second_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MovingFour
+'MonsterRoute.PowerSectors.Desc.moving_four' depends on axioms: [propext, Classical.choice, Quot.sound]

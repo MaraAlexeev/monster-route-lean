@@ -800,6 +800,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Fractional.Jet.outer_deriv","Fractional.Jet.inner_deriv","Fractional.Jet.first_iterate","Fractional.Jet.second_iterate"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.moving_four"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

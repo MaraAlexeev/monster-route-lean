@@ -312,7 +312,8 @@ if [[ $mode != core ]]; then
     FoldFour \
     PhaseInduction \
     JetDerivative \
-    JetAffine; do check "$m"; done
+    JetAffine \
+    MovingFour; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

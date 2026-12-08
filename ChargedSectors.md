@@ -330,3 +330,27 @@ What is left is exactly the [Borcherds identity in the acting vertex algebra](VO
 Lean carries this out entirely with finite binomial sums. [Moving a centre](VOAProof/MoveJets.lean), [combining powers](VOAProof/FuseJets.lean) and [restoring the two fractional powers](VOAProof/FinishJets.lean) justify the changes of expansion order. In particular there is no implicit exchange of two infinite sums.
 
 The theorem removes the need to check any moving output independently. **The ordinary-output comparison for two moving states remains open.**
+
+## Exchanging two opposite pairs
+
+There is a case in which we can prove the ordered identity directly. Start in the original theory $V$, go out along one twist row, and return. Take two states $y,w$ in opposite phases of the new theory $W$ and two states $u,v$ in opposite phases of $V$. Write $a,b,c,d$ for their weights. First suppose all four are quasi-primary, meaning $L_1$ kills each of them. The states **between** insertions are unrestricted.
+
+Write $O$ for the outgoing field and $Z$ for the return field, with the branches used in [MovingFour](VOAProof/MovingFour.lean). Use matching vacuum normalizations for the invariant pairings. Let $k$ be an allowed outer mode on the fractional grid with $k\ge a+c$. Put $p=a+b+c-d-2-\ell$. The square brackets below identify a fixed state of $W$ with the corresponding state of $V$. Lean proves
+
+$$
+\sum_{j\ge0}(-1)^j\binom{\ell}{j}
+  (Z_{k+\ell-j}(y)O_{p-k+j}(w)u,v)_V
+=
+\sum_{j\ge0}\binom{k}{j}
+  ([y_{\ell+j}w]_{p-j}u,v)_V .
+$$
+
+Why can the order of multiplication change here? Read the four states from the other side. The [exchange calculation](VOAProof/ExchangeFour.lean) turns the two unfamiliar fields into two actions of $V$ on its known twisted module. The intermediate state can be a descendant, so reversing the picture contributes a whole binomial expansion. [Combining it with the outer sum](VOAProof/FoldFour.lean) changes the collision exponent to $L=\ell+c+d-a-b$ and the outer power to $k'=k+b-a-c+d$. Since $k'\ge b+d$, the opposite order vanishes by the lower bound on weights. [Twisted Jacobi](VOAProof/HorizontalOrder.lean) now contracts $v$ with $u$.
+
+This still leaves the wrong pair contracted. Both contractions belong to the common fixed algebra. Move the outer states across the invariant forms and use skew symmetry. [Each resulting sum](VOAProof/ContractPair.lean) pairs $y_{\ell+j}w$ with $v_{L+j}u$ there. The two exponents agree because
+
+$$2d-L-2-k'=2a-\ell-2-k.$$
+
+The signs agree as well. [ExchangeFixed](VOAProof/ExchangeFixed.lean) finishes the comparison. Every sum truncates on the states involved.
+
+This calculation uses the specified outgoing and return intertwiners. Identifying the decoded interior action with these operators and treating an arbitrary starting row require further arguments.
