@@ -1729,3 +1729,34 @@ Checking NumericalExistence
 MonsterRoute.Heat.cold_solutions {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A} {g : Aut V}
   {N : ℕ} (s : Sample g N) (pos : 0 < N) (per : g ^ N = 1) (sr : StronglyRational V) (hol : Holomorphic V) :
   ∀ᶠ (x : ℝ) in atTop, ∃! F, numerical V g N x F ∧ F V.vacuum = 1
+Checking LevelRecurrence
+'MonsterRoute.Heat.recover_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CharacterLevels
+'MonsterRoute.Heat.conformal_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.occupied_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CharacterTest
+'MonsterRoute.Heat.level_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Heat.level_iff {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A} {g : Aut V} {N : ℕ}
+  (s : Sample g N) (pos : 0 < N) (per : g ^ N = 1) (sr : StronglyRational V) (hol : Holomorphic V) (m : ℕ) (a : ℂ) :
+  level_test g N m a ↔ a = relative_size s m
+Checking CurrentReading
+'MonsterRoute.Canonical.current_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerReadings
+'MonsterRoute.Canonical.power_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.generator_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.prime_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.prime_readings {X Y : Obj} {N : ℕ} (h : Good X) (q : X.quiet) {a : Aut X.V}
+  {e : ExtendsFixed a Y.V} (cy : Cyclic N e) (prime : Nat.Prime N) :
+  ¬Y.quiet ↔ ∃ i, 0 < i ∧ i < N ∧ reads_current (a ^ i) N
+Checking ReturnPeriod
+'MonsterRoute.Canonical.return_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.return_period {Y : Obj} {N : ℕ} {a : Aut VnatVOA} {e : ExtendsFixed a Y.V} (cy : Cyclic N e)
+  (back : point Y = leechPoint) (k : ℕ) (test : ∀ (i : ℕ), 0 < i → i < N → reads_current (a ^ i) N → N ∣ i * k) : N ∣ k
+Checking PrimeReturns
+'MonsterRoute.Canonical.prime_power_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.prime_power_return {Y : Obj} {N : ℕ} {a : Aut VnatVOA} {e : ExtendsFixed a Y.V} (hy : Good Y)
+  (cy : Cyclic N e) {p k : ℕ} (prime : Nat.Prime p) (order : N = p ^ (k + 1)) :
+  point Y = leechPoint ↔ generator_current a N
+'MonsterRoute.Canonical.full_of_currents' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_currents {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : FrameIdentifications) (m : CurrentCases) : Goal G

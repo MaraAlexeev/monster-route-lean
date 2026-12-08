@@ -190,10 +190,13 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "universal_ratio", "evaluate_coefficient", "read_truncated", "window_ratio",
                  "certifies_sound", "certifies_complete", "energy_iff", "leading_limit", "ratio_limit",
                  "cold_reading", "cold_energy", "propagate", "controlled_stable", "common",
-                 "scalar_solution", "cold_solutions"):
+                 "scalar_solution", "cold_solutions", "recover_level", "conformal_level",
+                 "occupied_iff", "level_iff"):
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
-    for name in ("one_twist", "one_turn", "full_of_one", "unit_destination", "sign_test", "full_of_energy"):
+    for name in ("one_twist", "one_turn", "full_of_one", "unit_destination", "sign_test", "full_of_energy",
+                 "current_survives", "power_necessary", "generator_sufficient", "prime_readings",
+                 "return_period", "prime_power_return", "full_of_currents"):
         if "MonsterRoute.Canonical." + name not in names:
             raise SystemExit(f"Missing uniqueness report for {name}")
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",

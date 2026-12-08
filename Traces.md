@@ -186,3 +186,36 @@ Now substitute any $0<Q<1$ at which $d(Q)\ne0$. The numbers $c(u)(Q)/d(Q)$ solve
 As $Q$ tends to zero, the answer for each homogeneous state tends to its normalized trace on the lowest space. For the conformal vector this is the energy $h$. [ColdReading](VOAProof/ColdReading.lean) proves the limit even along a sequence of temperatures at which one independently found nonzero-vacuum solutions.
 
 This suggests a way to read an energy from a familiar function. One would have to show that the function supplies the two relevant values of a solution. In particular, identifying them after exchanging the two periods of a torus is a separate mathematical step.
+
+## Can we hear the whole sequence?
+
+The first energy might lie *below* one. Then the lowest note alone cannot tell us whether there is a note at one. We need the higher coefficients too.
+
+Write $b_j$ for the number of independent states at energy $h+j/N$, where $N$ is the order used for the twist. A missing level has $b_j=0$. The two columns for the vacuum and the conformal vector have a special relationship at every index, verified in [CharacterLevels](VOAProof/CharacterLevels.lean).
+
+$$
+[Q^j] Z(\mathbf 1)=b_j,\qquad
+[Q^j] Z(\omega)=(h+j/N)b_j.
+$$
+
+Here is the pleasant part of the elimination. Keep the identity $dZ(\omega)=cZ(\mathbf 1)$ from §5. If $k$ is the first nonzero index of $d$, we already know that $c_k=d_k h$ and both series vanish below $k$. At degree $k+j$ the coefficient of the new unknown $b_j$ is therefore
+
+$$
+d_k(h+j/N)-c_k=d_k j/N.
+$$
+
+For $j>0$ it never vanishes. Starting with $b_0$ scaled to one, we can read the entire sequence one term at a time. Every particular ratio $b_m/b_0$ is forced by finitely many equations through degree $k+m$. [LevelRecurrence](VOAProof/LevelRecurrence.lean) checks the induction, and [CharacterTest](VOAProof/CharacterTest.lean) expresses the answer as a test on the source alone. This does not determine the absolute scale by the recurrence alone.
+
+### Recognizing a return to Leech
+
+For each power $g^i$ with $0<i<N$, ask whether the corresponding twist has a state at energy one. The [test](VOAProof/CurrentReading.lean) reads its lowest energy first. That leaves at most one possible index $m$. If such an index exists, read the ratio there. A nonzero answer means that the state is present in the twist.
+
+There is a subtlety in passing from the twist to the destination. If $i$ is coprime to $N$, the move keeps every integral state of that twist when we use $g^i$ as generator. For other powers it can select a smaller space. So a yes from a generator proves that currents come back, and a no from every power proves that none do. [PowerReadings](VOAProof/PowerReadings.lean) proves both implications.
+
+For a move out of Moonshine, currents force the destination to be Leech. Moreover the dual symmetry must act on those currents with its full order $N$. Indeed it fixes no current, since the common fixed algebra came from Moonshine. On Leech this implies that its order agrees with that of its action on the lattice. The lattice action can be read on the currents themselves.
+
+Consequently the indices answering yes must collectively detect the full period. If $N$ divides $ik$ for every such index $i$, the $k$th power fixes all the currents, so $N$ divides $k$. This is [ReturnPeriod](VOAProof/ReturnPeriod.lean).
+
+When $N=p^r$ is a prime power, at least one yes must therefore come from a generator. Otherwise every such index would be divisible by $p$ and we could take $k=N/p$. Thus for **every allowed prime-power move out of Moonshine**, [PrimeReturns](VOAProof/PrimeReturns.lean) gives an exact test for a return to Leech using only the original symmetry and its generators.
+
+The proof gives no practical size bound for the linear systems. If they rule out a return, we know the destination has no currents. Identifying its multiplication with Moonshine's is still a separate problem.

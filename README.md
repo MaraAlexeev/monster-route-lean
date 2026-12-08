@@ -45,7 +45,7 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 
 **How can one turn determine so much?** [What survives at high temperature](Traces.md) starts with a way of adding up round trips. Taking a limit makes the equations forget which symmetry we used. That lets us prove uniqueness for each one.
 
-**Can we tell when the continuous motions will come back?** Sometimes we can read the answer before rebuilding anything. [A finite collection of equations](Traces.md#reading-the-lowest-energy-before-building-the-twist) determines the first energy in a new sector. When we start at Moonshine and that number is one, every allowed move with that symmetry returns to Leech. We still need to work out the numbers for individual symmetries.
+**Can we tell when the continuous motions will come back?** [A finite collection of equations](Traces.md#can-we-hear-the-whole-sequence) tells us which energy levels are occupied in a new sector. When we start at Moonshine and find a state at level one in a generator sector, we return to Leech. For turns whose order is a power of a prime, this test detects every return. We still need to work out the answers for individual symmetries.
 
 ## The mathematical question
 
@@ -125,6 +125,8 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `one_turn` in [OneTurn](VOAProof/OneTurn.lean) | Throughout the graph, any two moves using the same source symmetry have the same destination | None beyond the move and membership rules |
 | `energy_iff` in [EnergyReading](VOAProof/EnergyReading.lean) | A finite test using the original algebra and symmetry characterizes the lowest energy | A lowest irreducible twist exists at the specified period |
 | `cold_solutions` and `cold_energy` in [NumericalExistence](VOAProof/NumericalExistence.lean) and [ColdReading](VOAProof/ColdReading.lean) | At sufficiently low temperature the numerical equations have a unique solution normalized at the vacuum. Its energy reading tends to the lowest weight | A lowest irreducible twist exists at the specified period |
+| `level_iff` in [CharacterTest](VOAProof/CharacterTest.lean) | Finite equations determine each level dimension relative to the lowest one | A lowest irreducible twist exists at the specified period |
+| `prime_power_return` in [PrimeReturns](VOAProof/PrimeReturns.lean) | A prime-power move out of Moonshine returns to Leech exactly when a generator twist has a state at energy one | No assumption beyond the move and membership rules |
 | `unit_destination` in [EnergyCases](VOAProof/EnergyCases.lean) | Every move from Moonshine passing the energy-one test lands at Leech | The test must be established for the given symmetry |
 | `full_of_one` in [OneTurn](VOAProof/OneTurn.lean) | One reference per realized Moonshine symmetry outside the sign class suffices | Group comparison, Leech frame identifications and the reference constructions |
 | `glue_isotropic`, `glue_selects` in [IsotropicLabels](VOAProof/IsotropicLabels.lean) | The two extra lattice directions give an isotropic subgroup and isolate the desired sectors | None |
@@ -602,7 +604,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 440 local modules with Lean 4.35.0-rc3. It printed 773 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 447 local modules with Lean 4.35.0-rc3. It printed 784 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
