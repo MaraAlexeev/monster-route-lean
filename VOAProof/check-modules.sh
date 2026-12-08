@@ -582,7 +582,8 @@ if [[ $mode != core ]]; then
     GradedCube \
     FusionEntry \
     TensorCube \
-    CubeSelection; do check "$m"; done
+    CubeSelection \
+    PinnedGrid; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
