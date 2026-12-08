@@ -192,7 +192,9 @@ if [[ $mode != core ]]; then
     StaticCircles \
     CommonForm \
     LastExpansion \
-    FiniteReturnTest; do check "$m"; done
+    FiniteReturnTest \
+    IdentifyReturns \
+    AllReturns; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
