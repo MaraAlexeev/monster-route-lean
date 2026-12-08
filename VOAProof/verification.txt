@@ -3725,3 +3725,6 @@ Checking CubeGrades
 'MonsterRoute.Three.perpendicular3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Three.integral3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Three.finite3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionShift
+'MonsterRoute.Fusion.multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.translated' depends on axioms: [propext, Classical.choice, Quot.sound]

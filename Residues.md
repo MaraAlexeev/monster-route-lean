@@ -32,9 +32,15 @@ For a moving point the two progressions begin at $u$ and $p-u$. The constant can
 
 [PrimeCharacterDepth](VOAProof/PrimeCharacterDepth.lean) proves equality of opposite multiplicities by applying inversion twice. [ScalarCharacters](VOAProof/ScalarCharacters.lean) derives holomorphy and horizontal convergence from scalar convergence and obtains translation directly from the weight residues. [ModuleGrades](VOAProof/ModuleGrades.lean) reads the coefficients as dimensions of ordinary weight spaces. A conformal embedding into a quiet endpoint forces the corresponding axis to be quiet.
 
-[QuietPrime](VOAProof/QuietPrime.lean) assembles the analytic argument. Its theorem `quiet_prime` has no auxiliary torsion hypothesis. It takes the character data and modular laws as explicit inputs. The [three-extension argument](ThreeExtensions.md) is a paper route to the missing normalized inversion law.
+[QuietPrime](VOAProof/QuietPrime.lean) assembles the analytic argument. Its theorem `quiet_prime` has no auxiliary torsion hypothesis. It takes the character data and modular laws as explicit inputs. There are several ways to obtain the normalized inversion law.
 
-## An alternative to assuming the inversion law
+## Recovering inversion
+
+The shortest [paper alternative](FusionMatrix.md) uses the two holomorphic endpoints together with Huang’s fusion eigenvector theorem. [SourceTrace](VOAProof/SourceTrace.lean) checks the passage from a conformal inclusion with a graded splitting to the sum of the actual one-point traces. [FusionShift](VOAProof/FusionShift.lean) proves that the integer fusion coefficients on the split support are one given simultaneous diagonalization, the unit and the vacuum pairing. The upstream genus-one import and the application to a common family need separate verification.
+
+The [mixed cube](OneCube.md) avoids the genus-one fusion theorem at the cost of one more extension of central charge 72. [CubeGrades](VOAProof/CubeGrades.lean) checks the support and integrality. [CubeKernel](VOAProof/CubeKernel.lean), [CubePermutation](VOAProof/CubePermutation.lean) and [CubeLabel](VOAProof/CubeLabel.lean) recover the common additive permutation. [ActualTests](VOAProof/ActualTests.lean) supplies pointwise spanning and translation. [CubeInversion](VOAProof/CubeInversion.lean) proves normalized inversion of the actual characters and the exact dimension one under the stated spectrum and simplicity conditions, quiet axes and realization of the source and cube traces. The latter two conditions allow the holomorphic witness to depend on the test. [LayerDecomposition](VOAProof/LayerDecomposition.lean) reads a trace realization from finite diagonal blocks. It permits mixing between distinct joint grades with the same total weight.
+
+The earlier [three-extension argument](ThreeExtensions.md) remains available through [CurrentFromExtensions](VOAProof/CurrentFromExtensions.lean).
 
 [HolomorphicInversion](VOAProof/HolomorphicInversion.lean) verifies the holomorphic one-point transformation at any central charge and square weight. [ThreeForms](VOAProof/ThreeForms.lean) and [ThreeSpan](VOAProof/ThreeSpan.lean) recover an additive permutation from the three invariant forms and separating tests. [ThreeLabels](VOAProof/ThreeLabels.lean) determines its matrix once two entries are known. [ThreeNormalize](VOAProof/ThreeNormalize.lean) shows how a vacuum limit and horizontal comparison determine those entries. [RecoverSplit](VOAProof/RecoverSplit.lean) converts the label law back to normalized inversion.
 

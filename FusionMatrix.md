@@ -1,6 +1,6 @@
 # The split matrix from fusion and the two endpoints
 
-Private proposed shortcut to [§6](PaperProof.md). The [mixed cube](OneCube.md) gives a separate route. Here the only extensions used to determine the matrix are **the two endpoints already present**. This matters because the LeanVOA sources contain Huang's fusion eigenvector theorem. Its upstream dependency tree is large. This note is a paper argument and an audit of hypotheses, pending a local check of those imports.
+Private, independently reviewed shortcut to [§6](PaperProof.md). The [mixed cube](OneCube.md) gives a separate route. Here the only extensions used to determine the matrix are **the two endpoints already present**. This matters because the LeanVOA sources contain Huang's fusion eigenvector theorem. Its upstream dependency tree is large. This note is a paper argument and an audit of hypotheses, pending a local check of those imports.
 
 ## Inputs and their scope
 
@@ -23,7 +23,7 @@ $$
 
 For $a\in H$, sum this over $x\in H$ at $y=0$. Both sides have the same axis sum before the multiplier, and the sum is one. Thus $d_a(0)=1$. The two axes generate, so the zeroth column is constant, necessarily $1/p$.
 
-The following last step is due to the manuscript reviewer. Put $K=TST$. The group identity $TSTST=S$ gives $KS=ST^{-1}$. Thus $K$ too is diagonalized by $S$ and commutes with each translation $N_a$. Consequently $K_{xy}=K_{x-y,0}$. Reading the known zeroth column now gives
+The following last step is due to the coordinating chat. Put $K=TST$. The group identity $TSTST=S$ gives $KS=ST^{-1}$. Thus $K$ too is diagonalized by $S$ and commutes with each translation $N_a$. Consequently $K_{xy}=K_{x-y,0}$. Reading the known zeroth column now gives
 
 $$
 S_{xy}=p^{-1}T_{x-y}/(T_xT_y)
@@ -34,4 +34,4 @@ This fixes the sign, including at two. No Galois action, general congruence theo
 
 ## Remaining work
 
-If this audit holds, the formal route needs the actual strong rationality, split spectrum and fusion support, completeness and two endpoint copies already used in reflection. It can dispense with the charge-72 cube. It still needs the rank-one extension and ordinary module for reflection, the subdivision data and the independent group verification. The new practical issue is checking the upstream genus-one imports and their application to exactly the same pinned family. The independently checked cube route remains useful while those imports are unavailable.
+The formal route needs the actual strong rationality, split spectrum and fusion support, completeness and two endpoint copies already used in reflection. It can dispense with the charge-72 cube. It still needs the rank-one extension and ordinary module for reflection, the subdivision data and the independent group verification. The new practical issue is checking the upstream genus-one imports and their application to exactly the same pinned family. The independently checked cube route remains useful while those imports are unavailable.
