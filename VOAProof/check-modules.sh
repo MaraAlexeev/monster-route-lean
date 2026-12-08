@@ -54,7 +54,9 @@ if [[ $mode != core ]]; then
     RootLines RootIsometry RegularCartan Chamber RootBlocks RootReturn CurrentRoots UnrestrictedOrder OptimalRoute \
     DoubleCover OddPair OddProduct DoubleRigidity PullTwist MoonDouble InversionRecognition \
     TwistDegree TwistWeights TwistRelation GroundWords GroundCosets GroundRead GroundTransfer TwistIterate JointSpan JointSimple GroundLift InversionUnique \
-    LeechAction LeechPeriod LeechLifts MoveCoordinates FiniteSources; do check "$m"; done
+    LeechAction LeechPeriod LeechLifts MoveCoordinates FiniteSources \
+    JointProducts ProductSpaces PhaseSpan PhasePairs ReturnLine CyclicGraph PairedRigidity \
+    PrimitiveMatch CyclicRigidity OneIntertwiner FirstSector GeneratorTest; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

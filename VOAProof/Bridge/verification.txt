@@ -1047,6 +1047,56 @@ MonsterRoute.Canonical.finite_orders : {n | ∃ y, Quiet y ∧ (Edge leechPoint 
 'MonsterRoute.Canonical.full_of_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.full_of_cases {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (h : ∀ (i : SourceCases), test i) : Goal G
+Checking JointProducts
+'MonsterRoute.Products.rebracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductSpaces
+'MonsterRoute.Products.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.Based.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseSpan
+'MonsterRoute.Products.phase_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhasePairs
+'MonsterRoute.Products.Covers.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReturnLine
+'MonsterRoute.Products.scalar_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicGraph
+'MonsterRoute.Products.close_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedRigidity
+'MonsterRoute.Products.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimitiveMatch
+'MonsterRoute.Products.Match.dual_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicRigidity
+'MonsterRoute.Products.Match.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Products.Match.rigid {A B : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+  {V : VertexOperatorAlgebra A} {W : VertexOperatorAlgebra B} {g : Aut V} {z : Aut W} {n : ℕ} {a : ℂ} (D : Match g z a)
+  (v : StronglyRational V) (w : StronglyRational W) (pos : 0 < n) (per : g ^ n = 1) (per' : z ^ n = 1)
+  (pr : IsPrimitiveRoot a n) (occupied : ∃ x ∈ part g a, x ≠ 0) : ∃ j, Function.Bijective ⇑j.f
+Checking OneIntertwiner
+'MonsterRoute.Products.FixedCopy.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Products.FixedCopy.compare {A B : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+  {V : VertexOperatorAlgebra A} {W : VertexOperatorAlgebra B} {g : Aut V} {z : Aut W} {n : ℕ} {a : ℂ} {C : Type}
+  [AddCommGroup C] [Module ℂ C] {R : VertexOperatorAlgebra C} (I : FixedCopy R g) (J : FixedCopy R z) (p : A →ₗ[ℂ] B)
+  (actp : ∀ (u : C) (i : ℤ) (x : A), p (V.smul (I.j.f u) i x) = W.smul (J.j.f u) i (p x))
+  (phase : ∀ x ∈ part g a, p x ∈ part z a) (live : ∃ x ∈ part g a, p x ≠ 0) (v : StronglyRational V)
+  (w : StronglyRational W) (hn : 1 < n) (per : g ^ n = 1) (per' : z ^ n = 1) (pr : IsPrimitiveRoot a n) :
+  ∃ j, Function.Bijective ⇑j.f
+Checking FirstSector
+'MonsterRoute.Products.Presentation.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Products.Presentation.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GeneratorTest
+'MonsterRoute.Canonical.first_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.unique_for_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.unique_for_first {A M : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup M] [Module ℂ M]
+  {V : VertexOperatorAlgebra A} {g : Aut V} {n : ℕ} (T : TwistedModule g n M) {Y Z : Obj} (hy : Good Y) (hz : Good Z)
+  (p : usesFirst T Y) (q : usesFirst T Z) : point Y = point Z
+'MonsterRoute.Canonical.recognized_iff_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.generator_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.generator_reduction : FurtherNeighbors ↔ ∀ (i : SourceCases), generatorTest i
+'MonsterRoute.Canonical.full_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_generators {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (h : ∀ (i : SourceCases), generatorTest i) : Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

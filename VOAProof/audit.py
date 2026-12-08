@@ -90,6 +90,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Lifts.pairing", "Lifts.on_exp", "Lifts.free_of_quiet", "Lifts.period", "Lifts.exact_order",
                  "Lifts.same_lift", "Lifts.finite_actions", "Lifts.representatives", "pull_cyclic", "concrete_source",
                  "concrete_leech", "finite_reduction", "finite_orders", "full_of_cases",
+                 "first_present", "unique_for_first", "recognized_iff_first", "generator_reduction", "full_of_generators",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
                  "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",
@@ -114,6 +115,11 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "pull", "restrict_surj", "MoonData.identifies", "inversion_neighbor", "shortest_endpoint"):
         if "MonsterRoute.DoubleCover." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("rebracket", "assoc", "Based.inverse", "phase_span", "phases", "Covers.powers",
+                 "scalar_return", "closes", "close_graph", "paired", "seed", "Match.dual_seed",
+                 "Match.rigid", "FixedCopy.compare", "Presentation.equivalent", "Presentation.unique"):
+        if "MonsterRoute.Products." + name not in names:
+            raise SystemExit(f"Missing cyclic rigidity report for {name}")
     for name in ("translated", "energy_comm", "shifts", "above", "relation", "Relation.reduce",
                  "Relation.charge", "Relation.same_coset", "decode_charge", "transfer",
                  "finite_iterate", "stable_span", "inseparable", "lift_ground", "inversion_unique"):

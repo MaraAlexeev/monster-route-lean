@@ -18,6 +18,8 @@ Here is the surprise. Even if you take a long detour and end at some other candi
 
 **At those smallest orders the destination is forced.** Anyone who follows the rules, uses three copies, takes turns of orders 30 and 2, and succeeds in eliminating continuous symmetry must arrive at Moonshine. They might give the pieces different names, but there is a way to match them that preserves every multiplication. The question that remains is whether a more complicated route can ever lead somewhere else.
 
+There is a useful surprise even on the longer routes. A turn of order 30 can split an algebra into 30 parts. One might expect to have to match a multiplication table with hundreds of combinations of parts. Lean proves that it suffices to match the fixed part and see how it acts on **one** well-chosen part. The rest of the multiplication is then forced up to a change of coordinates.
+
 <details>
 <summary>Why is counting the pieces at the destination insufficient?</summary>
 
@@ -87,6 +89,8 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `sixth_membership`, `trace_zero` in [MoonAttainment](VOAProof/MoonAttainment.lean) | The weight-six relation holds and the energy trace vanishes | None |
 | `second_edge` in [MoonAttainment](VOAProof/MoonAttainment.lean) | Inversion gives an edge from Leech to Moonshine | None |
 | `finite_reduction`, `finite_orders` in [FiniteSources](VOAProof/FiniteSources.lean) | Finitely many source symmetries suffice for local recognition. Their possible orders form a finite set | None |
+| `FixedCopy.compare` in [OneIntertwiner](VOAProof/OneIntertwiner.lean) | A fixed algebra and one primitive sector determine a simple self-dual cyclic extension under the stated hypotheses | None beyond the comparison data |
+| `generator_reduction` in [GeneratorTest](VOAProof/GeneratorTest.lean) | Local recognition is equivalent to placing the integral part of each realized generator twist in Moonshine | None |
 | `endpoint_unique` | Every finite endpoint at three copies is Moonshine | Two local Moonshine identifications |
 | `optimal_pair`, `sharp_route` in [OptimalRoute](VOAProof/OptimalRoute.lean) | Every two-step solution passes through Leech. The pair (30, 2) is least among **all** successful two-step order pairs | None |
 | `inversion_unique` in [InversionUnique](VOAProof/InversionUnique.lean) | Every eligible irreducible inversion twist is isomorphic to the explicit one, including all fractional fields | None |
@@ -374,6 +378,25 @@ Although Leech has infinitely many continuous symmetries, only **finitely many c
 
 [The finite reduction](VOAProof/FiniteSources.lean) is an equivalence. The remaining local questions can be asked for one representative of each relevant lattice action and for the finite group of Moonshine symmetries. The proof chooses representatives abstractly. It leaves open the classification of the resulting extensions.
 
+## Why one sector determines a cyclic extension
+
+Suppose two strongly rational theories contain the same fixed algebra $U$ for symmetries of period $n$. Choose a primitive $n$th root of unity $a$. Assume we can match the $a$-eigenspaces as modules over $U$. In fact, a single **nonzero intertwiner** suffices. We need no multiplication table between the other sectors. Here is the argument in [CyclicRigidity](VOAProof/CyclicRigidity.lean) and [OneIntertwiner](VOAProof/OneIntertwiner.lean).
+
+**Multiply subspaces in pairs.** Inside the direct sum of the two theories, let $X*Y$ span the pairs obtained by applying the same mode in both coordinates to elements of $X$ and $Y$. The two ordinary products are independent. The choice of mode ties the two coordinates together. This operation on subspaces is [associative](VOAProof/JointProducts.lean). In Jacobi, take the middle index large enough to kill the reversed term. The two remaining sums are triangular in opposite indices. Descending from truncation in each direction gives both inclusions.
+
+**Choose a partner.** Write $U$ for the graph identifying the fixed algebras and $X$ for the graph on the generating sector. A nonzero vector in one phase generates that phase under the fixed modes. This follows by projecting the single-mode span in the full simple theory. It explains why a nonzero intertwiner is bijective. Choose a functional detecting one homogeneous vector of $X$. The two invariant forms represent it in the opposite phase, by duality in a single finite weight and projection. Invariance moves a mode across the pairing. This shows that multiplying $X$ by the [chosen pair](VOAProof/PrimitiveMatch.lean) lands in $U$. Close the pair under the fixed actions on both sides to get $Y$. Associativity and the same spanning argument give $X*Y=U$.
+
+**Go once around the cycle.** The paired powers satisfy $X^n*Y^n=U$. Both powers project onto both fixed algebras. If a pair in $X^n$ vanishes on one side, multiply by a pair from $Y^n$ with the vacuum on the other side. The result lies in the fixed graph, so both sides vanish. Consequently $X^n$ itself is a graph. Its partner for the vacuum has weight zero and is a nonzero multiple of the vacuum. Acting by $U$ gives the whole graph. This is the [single scalar](VOAProof/ReturnLine.lean) left after a complete turn.
+
+**Remove the scalar.** Rescale the second coordinate of $X$ by an $n$th root of the inverse scalar. Now $X^n=U$. The sum of all powers is a subalgebra projecting onto both theories. A nonzero kernel on either side would contain an isolated vacuum by simplicity. Averaging over the cyclic action would place that isolated vacuum in $U$, which is impossible. Thus the [sum is the graph of a conformal isomorphism](VOAProof/CyclicGraph.lean).
+
+**Apply this to the actual rule.** For a generator, the selected part of a twisted module is precisely its integral weights. [FirstSector](VOAProof/FirstSector.lean) allows either theory to label its phases by any primitive root. [GeneratorTest](VOAProof/GeneratorTest.lean) proves two consequences.
+
+* For a given first twisted module, all qualifying targets are isomorphic, including at composite order.
+* For each of the finitely many source symmetries, it suffices to place every realized current-free first sector in Moonshine. This means identifying a fixed algebra there and giving a nonzero map of its modules into a primitive phase. The criterion is also necessary.
+
+Finiteness here concerns the source symmetries. We have yet to classify the possible first twists and establish those placements.
+
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** Identify each current-free successor of Leech of order at least three and each current-free successor of Moonshine. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
@@ -383,7 +406,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 234 local modules with Lean 4.35.0-rc3. It printed 468 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 246 local modules with Lean 4.35.0-rc3. It printed 489 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
