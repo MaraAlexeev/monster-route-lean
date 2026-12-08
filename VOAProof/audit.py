@@ -476,6 +476,24 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.Desc.same_grade","PowerSectors.Desc.return_read"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.on_rectangle","PowerSectors.Desc.support_from_weights"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.return_span"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ordinary_skew"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.first_axis"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.middle_sum","PowerSectors.Desc.ordered_live"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.realized_intertwiners","PowerSectors.Desc.genuine_live"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

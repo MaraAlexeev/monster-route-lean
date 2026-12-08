@@ -2517,3 +2517,18 @@ Checking CancelTurns
 Checking ReturnWeights
 'MonsterRoute.PowerSectors.Desc.same_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.return_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ByColumn
+'MonsterRoute.PowerSectors.Desc.on_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.support_from_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReturnSpan
+'MonsterRoute.PowerSectors.Desc.return_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinarySkew
+'MonsterRoute.PowerSectors.Desc.ordinary_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstAxis
+'MonsterRoute.PowerSectors.Desc.first_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MiddleReading
+'MonsterRoute.PowerSectors.Desc.middle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ordered_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GenuineReturns
+'MonsterRoute.PowerSectors.Desc.realized_intertwiners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.genuine_live' depends on axioms: [propext, Classical.choice, Quot.sound]

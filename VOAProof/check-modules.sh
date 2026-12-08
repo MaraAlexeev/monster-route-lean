@@ -178,7 +178,13 @@ if [[ $mode != core ]]; then
     FirstExpansion \
     TestedCoefficient \
     CancelTurns \
-    ReturnWeights; do check "$m"; done
+    ReturnWeights \
+    ByColumn \
+    ReturnSpan \
+    OrdinarySkew \
+    FirstAxis \
+    MiddleReading \
+    GenuineReturns; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
