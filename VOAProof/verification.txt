@@ -3104,3 +3104,32 @@ Checking LateLinear
 'MonsterRoute.Fractional.Residue.Late.source' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking OriginalArrow
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.original_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseOrder
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.base_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LateBase
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.base_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InteriorPairs
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.compatible_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking DistinctPairs
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.restrict_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking DistinctCriterion
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.distinct_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.reverse_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SignReturn
+'MonsterRoute.Canonical.two_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.sign_to_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.sign_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DistinctRoute
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.reverse_of_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.Canonical.Quartic.distinct_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SignClass
+'MonsterRoute.Canonical.sign_class_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.sign_class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

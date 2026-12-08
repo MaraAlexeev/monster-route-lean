@@ -395,7 +395,15 @@ if [[ $mode != core ]]; then
     OriginalOrder \
     LateOrder \
     LateLinear \
-    OriginalArrow; do check "$m"; done
+    OriginalArrow \
+    BaseOrder \
+    LateBase \
+    InteriorPairs \
+    DistinctPairs \
+    DistinctCriterion \
+    SignReturn \
+    DistinctRoute \
+    SignClass; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

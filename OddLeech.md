@@ -153,3 +153,7 @@ In a column, the data we know best are the products that return to the original 
 * [TensorRoute](VOAProof/TensorRoute.lean) gives a related sufficient criterion for odd Leech recognition using two placed axes. Its hypotheses include the tensor realization, the placements, a low weight, bounded comparison tests and the neutral Zhu condition.
 
 The actual tensor realization and the identifications with the old rows still require proof. These results provide a second way to approach the same missing multiplication laws.
+
+## Which middle-column products remain
+
+For the approach using a forward mixed move, [distinct_middle](VOAProof/DistinctRoute.lean) needs only ordered comparisons in the middle column that start in a nonzero row, pass through a different nonzero row and end in row zero. [The repeated-row proof](ChargedSectors.md#why-every-order-two-move-has-a-reverse) covers every other itinerary. Here the mixed move has order $2n$, so these tests can remain even though the middle power itself is an involution.

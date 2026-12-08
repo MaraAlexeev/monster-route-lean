@@ -329,7 +329,7 @@ What is left is exactly the [Borcherds identity in the acting vertex algebra](VO
 
 Lean carries this out entirely with finite binomial sums. [Moving a centre](VOAProof/MoveJets.lean), [combining powers](VOAProof/FuseJets.lean) and [restoring the two fractional powers](VOAProof/FinishJets.lean) justify the changes of expansion order. In particular there is no implicit exchange of two infinite sums.
 
-The theorem removes the need to check any moving output independently. **The ordinary-output comparison for two moving states remains open.**
+The theorem removes the need to check any moving output independently. The [repeated-row argument](#why-every-order-two-move-has-a-reverse) below narrows the ordinary-output comparisons further.
 
 ## Exchanging two opposite pairs
 
@@ -353,7 +353,7 @@ $$2d-L-2-k'=2a-\ell-2-k.$$
 
 The signs agree as well. [ExchangeFixed](VOAProof/ExchangeFixed.lean) finishes the comparison. Every sum truncates on the states involved.
 
-This calculation uses the specified outgoing and return intertwiners. Identifying the decoded interior action with these operators and treating an arbitrary starting row require further arguments.
+This calculation uses the specified outgoing and return intertwiners. Below we identify the decoded action on the original row with these operators and isolate the other starting rows.
 
 ## Removing all four quasi-primary restrictions
 
@@ -376,3 +376,27 @@ Next move $D$ off the incoming state. [Translation covariance](VOAProof/TotalTra
 Finally move $D$ off the testing state. Adjointness puts $H$ on the result. Commuting it through either reading gives seven terms. Three have $H$ on one of the other states. Two involve their insertion weights, and two involve their derivatives. In the iterate, the first coordinate is the second coordinate plus the separation, so its square contributes three terms. The [finite Pascal expansions](VOAProof/WardJets.lean) turn them into the same expression as in the ordered product. Each term still meets the cutoff. [TestTranslation](VOAProof/TestTranslation.lean) therefore closes the fourth induction.
 
 The proof uses only finite expansions. [PairVector](VOAProof/PairVector.lean) removes the testing state by nondegeneracy at the right weight and phase.
+
+## Why every order-two move has a reverse
+
+Think of the rows as stations. A product read at the ordinary row has an itinerary
+
+$$k\longrightarrow i\longrightarrow 0.$$
+
+The comparison asks whether two successive actions give the same reading as first multiplying the two insertions. There are three ways to repeat a station.
+
+* If $i=0$, the last insertion belongs to the fixed algebra.
+* If $i=k$, the first insertion belongs to the fixed algebra.
+* If $k=0$, the journey starts in the ordinary row and ends there.
+
+The first two cases follow from the mixed Jacobi identities. The third is the four-point calculation above, with one issue of normalization. That calculation uses the actual outgoing and return operators. The candidate action on a column was reconstructed by solving finite systems of linear equations. We need to know that it gives exactly the same operators, including their scalar factors.
+
+[OriginalArrow](VOAProof/OriginalArrow.lean) checks the outgoing operator. On each diagonal the opposite-pair identity supplies the required readings against the chosen probe. [DecodePair](VOAProof/DecodePair.lean) recovers the coefficient by triangularity. The separating readings force equality. We already have equality on the return journey. [BaseOrder](VOAProof/BaseOrder.lean) projects the insertions to opposite phases and [LateBase](VOAProof/LateBase.lean) extends the identity by linearity. Only finitely many terms occur in each vector, so one can increase the cutoff to work for them all.
+
+[DistinctCriterion](VOAProof/DistinctCriterion.lean) proves the equivalence in both directions. For the full twisted Jacobi identity it suffices to compare ordered readings along the itineraries with **three distinct stations**. Conversely, Jacobi implies all those readings. [DistinctRoute](VOAProof/DistinctRoute.lean) applies the criterion to reverse moves and to the middle column of the odd Leech comparison.
+
+With two stations the list is empty. Every column therefore gives a genuine twisted module. The earlier results on irreducibility, positive weights and the integral summands finish the construction of the reverse move. This proves [two_way](VOAProof/SignReturn.lean) for every realized order-two edge of the route.
+
+Apply this to the construction of Moonshine from Leech. The symmetry of the new theory fixes exactly the common subalgebra. Two involutions with the same fixed space agree here. Indeed, each preserves the nondegenerate invariant form and acts by minus one on the orthogonal complement of that space. Hence the reversing symmetry is the familiar Moonshine sign change. [SignReturn](VOAProof/SignReturn.lean) constructs a move along it back to Leech. [SignClass](VOAProof/SignClass.lean) transports the construction to every conjugate and combines it with the earlier destination theorem.
+
+For larger orders real comparisons remain. Already with three rows the itineraries $1\to2\to0$ and $2\to1\to0$ must be accounted for. Even when the reverse move has been constructed, identifying a general current-free destination with Moonshine requires further work.
