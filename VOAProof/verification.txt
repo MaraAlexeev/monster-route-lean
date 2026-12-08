@@ -3800,3 +3800,6 @@ Checking GradeVacuum
 'MonsterRoute.OppositeTensor.Grade.vacuum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking GradeHorizontal
 'MonsterRoute.OppositeTensor.Grade.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PositiveInduction
+'MonsterRoute.WeightTransfer.nice_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.WeightTransfer.nice_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
