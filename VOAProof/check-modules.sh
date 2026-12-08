@@ -565,7 +565,9 @@ if [[ $mode != core ]]; then
     ForceInversion \
     PointTests \
     DistinctTests \
-    FourierProbes; do check "$m"; done
+    FourierProbes \
+    ReadGrades \
+    TracePieces; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

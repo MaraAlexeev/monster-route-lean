@@ -1210,6 +1210,12 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Three.probes_of_span"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.Terms.Sums.product","Three.pieces_sum","Three.read_grades"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.Block.tr_tensor","Three.BlocksAt.trace"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

@@ -3680,3 +3680,10 @@ Checking DistinctTests
 'MonsterRoute.Three.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking FourierProbes
 'MonsterRoute.Three.probes_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadGrades
+'MonsterRoute.Three.Terms.Sums.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.pieces_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.read_grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TracePieces
+'MonsterRoute.Three.Block.tr_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.BlocksAt.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
