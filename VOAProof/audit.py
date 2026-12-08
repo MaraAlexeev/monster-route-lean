@@ -104,6 +104,8 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Quartic.lap_lin", "Quartic.cross_q", "Quartic.radial4", "Quartic.shell_moments",
                  "Quartic.quartic_bound", "Quartic.matrix_action", "Quartic.transport_traces",
                  "Quartic.passes_of_angles", "Quartic.quiet_angles",
+                 "Quartic.equal_orders", "Quartic.integral_angles", "Quartic.totient_limit",
+                 "Quartic.mem_block", "Quartic.block_size", "Quartic.decompose_blocks", "Quartic.whole_spectrum",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
                  "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",

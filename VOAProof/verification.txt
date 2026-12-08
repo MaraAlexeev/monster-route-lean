@@ -1353,3 +1353,21 @@ Checking AngleObstruction
 'MonsterRoute.Canonical.Quartic.quiet_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.Quartic.quiet_angles {g : G} {N : ℕ} {Y : Obj} {e : ExtendsFixed g Y.V} (cy : Cyclic N e)
   (q : Y.quiet) : ∃ r a, (∀ (i : Axis), 0 < r i ∧ r i < N) ∧ 0 < a ∧ Balance N a r ∧ AvoidsOne N a r ∧ passes N r
+Checking AngleMultiplicity
+'MonsterRoute.Canonical.Quartic.equal_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.integral_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TotientLimit
+'MonsterRoute.Canonical.Quartic.totient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimitiveBlocks
+'MonsterRoute.Canonical.Quartic.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.block_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockDecomposition
+'MonsterRoute.Canonical.Quartic.decompose_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WholeSpectrum
+'MonsterRoute.Canonical.Quartic.whole_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.Quartic.whole_spectrum {N : ℕ} {g : Aut leechVOA} (pn : 0 < N) (ord : orderOf g = N)
+  (free : Lifts.Free g) (F : Frame leechVOA) (r : Axis → ℕ)
+  (ph : ∀ (i : Axis), 0 < r i ∧ r i < N ∧ ↑(F.b i) ∈ g.twistedEigenspace N (r i)) :
+  ∃ ds,
+    angles r = pieces N ds ∧
+      List.Pairwise (fun x1 x2 => x1 ≤ x2) ds ∧ (∀ d ∈ ds, 1 < d ∧ d ∣ N) ∧ size ds = 24 ∧ common ds = N

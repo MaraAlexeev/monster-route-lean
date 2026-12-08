@@ -68,7 +68,8 @@ if [[ $mode != core ]]; then
     SignReading EvenReading OddReading SignEnergy MoonPairing SpinTrace TraceAverage \
     SignOperator TraceShell SignExclusion SignRoute \
     GeneratorPower ChangeGenerator RationalTurns LatticeTurns ClassRoute \
-    QuadraticDiff QuadraticContract QuadraticPowers QuarticTrace QuarticShell QuarticBound ShellCoordinates AngleObstruction; do check "$m"; done
+    QuadraticDiff QuadraticContract QuadraticPowers QuarticTrace QuarticShell QuarticBound ShellCoordinates AngleObstruction \
+    AngleMultiplicity TotientLimit PrimitiveBlocks BlockDecomposition WholeSpectrum; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
