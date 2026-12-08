@@ -2624,3 +2624,6 @@ Checking InteriorResidue
 'MonsterRoute.PowerSectors.Desc.Reader.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ChargedInterior
 'MonsterRoute.PowerSectors.Desc.Reader.charged_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProbePhase
+'MonsterRoute.PowerSectors.Desc.Reader.test_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.Reader.probe_stop' depends on axioms: [propext, Classical.choice, Quot.sound]

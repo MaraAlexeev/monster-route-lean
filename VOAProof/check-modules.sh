@@ -220,7 +220,8 @@ if [[ $mode != core ]]; then
     FirstColumn \
     CrossBinomial \
     InteriorResidue \
-    ChargedInterior; do check "$m"; done
+    ChargedInterior \
+    ProbePhase; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
