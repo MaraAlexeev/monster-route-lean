@@ -261,3 +261,13 @@ Now take a product that ends in row zero. Its probe belongs to the common algebr
 [ExactReturns](VOAProof/ExactReturns.lean) proves the result simultaneously for arbitrary inputs and modes. The calculation has now passed both boundary tests in every column. It preserves the fixed action and gives back every prescribed single return.
 
 **What is left to show?** For a given column, existence of a compatible twisted action is now equivalent to the joint Jacobi equations for these explicit fields. The equations still need proof outside column zero when moving states occur. In particular a linear decoder can accept an inconsistent collection of readings for a product ending in a moving row. The reflection argument also needs the charged extensions and their specified embeddings.
+
+## Why irreducibility follows
+
+Suppose the joint identity holds. Could the resulting twisted module still split? [SimpleColumn](VOAProof/SimpleColumn.lean) proves that it cannot. Here is why the argument works even when the column index and the order have a common factor.
+
+In a nonzero stable subspace choose a vector occupying as few rows as possible. Restrict attention to vectors in the subspace supported on these same rows. Projection to any occupied row is injective there. Otherwise a nonzero vector in the kernel would use fewer rows.
+
+If two rows survive, one coordinate is therefore a linear function of the other. Acting by fixed states preserves the support and the relation between those two coordinates. But the two rows are twists by different powers. [Branch detection](VOAProof/BranchDetection.lean) distinguishes the powers even from the fixed coefficients at a single vector. This contradiction [isolates one row](VOAProof/IsolateRow.lean).
+
+To reach any other row, choose a nonzero state of the charge difference. It has a nonzero mode on our vector. Indeed, [the states whose every mode kills a given vector](VOAProof/FaithfulVector.lean) form an ideal by twisted Jacobi. For a nonzero vector this ideal omits the vacuum, so simplicity makes it zero. The nonzero result occupies only the requested row. The fixed modes generate its whole cell. Thus the stable subspace contains every cell.

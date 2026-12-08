@@ -2740,3 +2740,6 @@ Checking SimpleColumn
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.irreducible' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+Checking ColumnRotation
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.implement' depends on axioms: [propext, Classical.choice, Quot.sound]

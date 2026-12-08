@@ -263,7 +263,8 @@ if [[ $mode != core ]]; then
     ReturnReading \
     ExactReturns \
     IsolateRow \
-    SimpleColumn; do check "$m"; done
+    SimpleColumn \
+    ColumnRotation; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
