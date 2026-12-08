@@ -3735,3 +3735,10 @@ Checking GradedCube
 Checking FusionEntry
 'MonsterRoute.Fusion.vacuum_column' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fusion.split_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorCube
+'MonsterRoute.Three.align3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.TensorCube.grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.reflecting_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeSelection
+'MonsterRoute.Three.integral_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.cyclic_selection' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1255,6 +1255,12 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Fusion.vacuum_column","Fusion.split_entry"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.align3","Three.TensorCube.grades","Three.reflecting_line"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.integral_weights","Three.cyclic_selection"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
