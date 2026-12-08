@@ -3137,3 +3137,91 @@ Checking SignClass
 Checking RecognizeSign
 'MonsterRoute.Canonical.leech_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.nonfricke_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleModels
+'MonsterRoute.OppositeTensor.Realization.model_of_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleBottom
+'MonsterRoute.Fractional.simple_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HalfRetain
+'MonsterRoute.Fractional.Column.retain_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HalfRead
+'MonsterRoute.Canonical.HalfRead.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.identify_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlusRead
+'MonsterRoute.Canonical.identify_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PointedOrbit
+'MonsterRoute.OppositeTensor.Phases.pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicInduction
+CyclicInduction.lean:42:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MonsterRoute.OppositeTensor.Phases.Axis.aligns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Axis.induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftVacuum
+'MonsterRoute.Canonical.ZhuTest.lift_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BottomAtom
+'MonsterRoute.Canonical.ZhuTest.BottomSpace.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TrivialTops
+'MonsterRoute.Canonical.ZhuTest.vacuum_in_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryRegular
+'MonsterRoute.Canonical.ZhuTest.quotient_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.ordinary_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlusInduction
+'MonsterRoute.Canonical.admits_of_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.plus_from_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+Optional adapter, checked against MovingMiddle artifacts on the main checkout.
+Checking ColumnLabels
+ColumnLabels.lean:81:0: warning: automatically included section variable(s) unused in theorem `MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.charge_add`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.phase_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColumnCells
+ColumnCells.lean:32:0: warning: automatically included section variable(s) unused in theorem `MonsterRoute.PowerSectors.Desc.ReturnGrid.Cells.inj`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Cells.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Cells.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColumnComplete
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.moving_of_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking CellModels
+CellModels.lean:59:0: warning: automatically included section variable(s) unused in theorem `MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.lowest`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.actualCells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking SourceAxis
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.SourceAxis.contains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.SourceAxis.respects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking ColumnAxes
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.return_to_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.moving_of_axes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking TensorMiddle
+'MonsterRoute.Canonical.Quartic.tensor_middle' depends on axioms: [propext, Classical.choice, Quot.sound]

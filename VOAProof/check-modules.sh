@@ -404,7 +404,26 @@ if [[ $mode != core ]]; then
     SignReturn \
     DistinctRoute \
     SignClass \
-    RecognizeSign; do check "$m"; done
+    RecognizeSign \
+    SimpleModels \
+    SimpleBottom \
+    HalfRetain \
+    HalfRead \
+    PlusRead \
+    PointedOrbit \
+    CyclicInduction \
+    LiftVacuum \
+    BottomAtom \
+    TrivialTops \
+    OrdinaryRegular \
+    PlusInduction \
+    ColumnLabels \
+    ColumnCells \
+    ColumnComplete \
+    CellModels \
+    SourceAxis \
+    ColumnAxes \
+    TensorMiddle; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

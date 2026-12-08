@@ -157,3 +157,11 @@ The actual tensor realization and the identifications with the old rows still re
 ## Which middle-column products remain
 
 For the approach using a forward mixed move, [distinct_middle](VOAProof/DistinctRoute.lean) needs only ordered comparisons in the middle column that start in a nonzero row, pass through a different nonzero row and end in row zero. [The repeated-row proof](ChargedSectors.md#why-every-order-two-move-has-a-reverse) covers every other itinerary. Here the mixed move has order $2n$, so these tests can remain even though the middle power itself is an involution.
+
+## Using only the two ordinary algebras
+
+[TensorMiddle](VOAProof/TensorMiddle.lean) gives another way to do the middle-column comparison once the forward mixed move exists. It asks for a braided abelian tensor category realizing the ordinary modules and their intertwiners over the common fixed algebra, with the fullness and simplicity conditions in the theorem. One must represent the two original algebras there with their specified phases and base inclusions.
+
+[ColumnAxes](VOAProof/ColumnAxes.lean) then identifies the other cells and deduces the moving comparisons. No separate choice of an interior product appears in the hypotheses. Constructing this tensor correspondence and the two presentations remains open.
+
+There is also progress on the route through the plus algebra. [OrdinaryRegular](VOAProof/OrdinaryRegular.lean) gives a test on simple lowest spaces for regularity in the strongly finite setting. [PlusInduction](VOAProof/PlusInduction.lean) gives a recognition argument from induction of an invertible ordinary model, conditional on the tensor data there. These are separate ways to approach the remaining identifications.
