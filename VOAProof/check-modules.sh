@@ -423,7 +423,16 @@ if [[ $mode != core ]]; then
     CellModels \
     SourceAxis \
     ColumnAxes \
-    TensorMiddle; do check "$m"; done
+    TensorMiddle \
+    InvertedCollision \
+    InvertedSimplex \
+    InvertedIterate \
+    OppositeIterate \
+    OppositeProducts \
+    OppositeJacobi \
+    DualShift \
+    OppositeField \
+    DualSeparation; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

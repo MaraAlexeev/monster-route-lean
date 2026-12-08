@@ -3225,3 +3225,21 @@ Checking ColumnAxes
  Quot.sound]
 Checking TensorMiddle
 'MonsterRoute.Canonical.Quartic.tensor_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InvertedCollision
+'MonsterRoute.Opposite.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InvertedSimplex
+'MonsterRoute.Opposite.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InvertedIterate
+'MonsterRoute.Opposite.change_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositeIterate
+'MonsterRoute.Opposite.right_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositeProducts
+'MonsterRoute.Opposite.left_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositeJacobi
+'MonsterRoute.Opposite.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DualShift
+'MonsterRoute.Opposite.transpose_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositeField
+'MonsterRoute.Opposite.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DualSeparation
+'MonsterRoute.Opposite.whole' depends on axioms: [propext, Classical.choice, Quot.sound]

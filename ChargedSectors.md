@@ -400,3 +400,34 @@ With two stations the list is empty. Every column therefore gives a genuine twis
 Apply this to the construction of Moonshine from Leech. The symmetry of the new theory fixes exactly the common subalgebra. Two involutions with the same fixed space agree here. Indeed, each preserves the nondegenerate invariant form and acts by minus one on the orthogonal complement of that space. Hence the reversing symmetry is the familiar Moonshine sign change. [SignReturn](VOAProof/SignReturn.lean) constructs a move along it back to Leech. [SignClass](VOAProof/SignClass.lean) transports the construction to every conjugate and combines it with the earlier destination theorem.
 
 For larger orders real comparisons remain. Already with three rows the itineraries $1\to2\to0$ and $2\to1\to0$ must be accounted for. Even when the reverse move has been constructed, identifying a general current-free destination with Moonshine requires further work.
+
+## Turning a twisted row around
+
+The reflection construction needs a product of vectors from inverse twists. The invariant form on the original theory already tells us how to move an ordinary insertion across a pairing. We can ask the same question for a twisted row and its graded dual, the sum of the duals of its finite weight spaces.
+
+Write $H_a=L_1^a/a!$. For $u$ of weight $p$ and numerator $k$, inversion prescribes
+
+$$
+\langle Y^*(u,k)f,x\rangle
+ =(-1)^p\sum_{a\ge0}
+ \langle f,Y(H_a u,(2p-2-a)n-k)x\rangle .
+$$
+
+Only $a\le p$ can contribute. Every term on the right shifts the weight of $x$ by the same amount. [DualShift](VOAProof/DualShift.lean) therefore transposes each mode on the graded dual, and [OppositeField](VOAProof/OppositeField.lean) assembles a linear field.
+
+Why should the collision of two insertions still work? Inverting a product reverses the order. Inverting the collision also differentiates the product state. For a collision mode $s$, the [divided-power calculation](VOAProof/InvertedCollision.lean) in Lean gives
+
+$$
+ H_t(u_s v)=
+ \sum_{a+b+r=t}{2p-s-2-a\choose r}
+ (H_a u)_{s+r}H_b v .
+$$
+
+This uses LeanVOA’s comultiplication formula for $L_1$. Group the terms by the two descendant orders. In the twisted Jacobi sum the parameter $x=k/n$ need not be integral. Set $y=2p-s-2-a$. The coefficient at total extra collision order $d$ becomes
+
+$$
+ \sum_{i=0}^d(-1)^i{x\choose i}{y-i\choose d-i}
+ ={y-x\choose d}.
+$$
+
+One can see the equality by expanding $(1+z)^y(1-z/(1+z))^x$. Lean uses the finite [reflected binomial identity](VOAProof/CrossBinomial.lean). The result has precisely the parameter required for Jacobi on the original row at the transformed numerator. Both product orders pick up the same overall sign as the collision. [OppositeJacobi](VOAProof/OppositeJacobi.lean) proves the full identity for the inverse twist, even when the automorphism has order strictly dividing the denominator.

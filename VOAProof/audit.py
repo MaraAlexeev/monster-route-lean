@@ -916,6 +916,33 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ['OppositeTensor.Realization.model_of_arrow', 'Fractional.simple_bottom', 'Fractional.Column.retain_free', 'Canonical.HalfRead.extract', 'Canonical.identify_partial', 'Canonical.identify_half', 'OppositeTensor.Phases.pointed', 'OppositeTensor.Phases.Axis.aligns', 'OppositeTensor.Phases.Axis.induce', 'Canonical.ZhuTest.lift_vacuum', 'Canonical.ZhuTest.BottomSpace.atom', 'Canonical.ZhuTest.vacuum_in_bottom', 'Canonical.ZhuTest.quotient_empty', 'Canonical.ZhuTest.ordinary_regular', 'Canonical.admits_of_model', 'Canonical.plus_from_models', 'PowerSectors.Desc.ReturnGrid.Column.aligned', 'PowerSectors.Desc.ReturnGrid.Column.phase_num', 'PowerSectors.Desc.ReturnGrid.Cells.restrict', 'PowerSectors.Desc.ReturnGrid.Cells.sample', 'PowerSectors.Desc.ReturnGrid.Column.moving_of_cells', 'PowerSectors.Desc.ReturnGrid.Column.simple', 'PowerSectors.Desc.ReturnGrid.Column.actualCells', 'PowerSectors.Desc.ReturnGrid.SourceAxis.contains', 'PowerSectors.Desc.ReturnGrid.SourceAxis.respects', 'PowerSectors.Desc.ReturnGrid.Column.return_to_source', 'PowerSectors.Desc.ReturnGrid.Column.moving_of_axes', 'Canonical.Quartic.tensor_middle']:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.collision"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.spread"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.change_iterate"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.right_change"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.left_change"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.transfer"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.transpose_pair"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.adjoint"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.whole"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

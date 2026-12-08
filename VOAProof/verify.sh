@@ -74,6 +74,7 @@ if [[ $mode != core ]]; then
     VOA.Huang.Intertwining
     VOA.Moonshine.HeisenbergTwistedModuleFieldComm
     VOA.Moonshine.LatticeTwistedScalar
+    VOA.Modules.ContragredientClose
     VOA.Modules.OrdSubmodule
     VOA.Core.WeakAssoc VOA.Modules.Character VOA.Moonshine.TFormLattice VOA.Moonshine.SigmaExistGeneric)
 fi
