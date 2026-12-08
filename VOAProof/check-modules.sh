@@ -320,7 +320,64 @@ if [[ $mode != core ]]; then
     PairFits \
     PrimaryFits \
     WardJets \
-    InsertedPair; do check "$m"; done
+    InsertedPair \
+    LeechWindow \
+    FusionRows \
+    FusionLive \
+    FusionSquare \
+    FusionRoute \
+    OppositeTensor \
+    TensorScalar \
+    CoprimeBraiding \
+    PhaseProduct \
+    PhaseJoin \
+    PhaseAxes \
+    SlitDiscs \
+    FractionalLaurent \
+    ChannelResidue \
+    ChannelShift \
+    ChannelTerms \
+    ChannelJacobi \
+    RadialCover \
+    FuchsianSlit \
+    OrdinaryEquation \
+    ChannelSkew \
+    BinomialTurn \
+    ChannelOrdinary \
+    SkewValue \
+    ForwardChannels \
+    OrdinaryPaths \
+    IntertwinerSkew \
+    BraidedSupport \
+    ProductPaths \
+    PhaseResidue \
+    PhaseJacobi \
+    TensorChannels \
+    WeightCoset \
+    CurrentSquare \
+    RowAction \
+    RowGround \
+    MixedFields \
+    TensorInduce \
+    TurnEigen \
+    TensorRows \
+    TensorRoute \
+    InducedFields \
+    RowSum \
+    OrbitModes \
+    ChannelPieces \
+    OrbitJacobi \
+    OrbitPhase \
+    OrbitTransport \
+    TensorReturns \
+    SimpleReturns \
+    ReturnSupport \
+    AxisUnit \
+    OrbitModule \
+    PrescribedModule \
+    RestrictArrow \
+    FullReturns \
+    ColumnTensor; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

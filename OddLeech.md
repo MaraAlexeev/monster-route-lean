@@ -142,3 +142,14 @@ Only column $n$ is needed for this comparison. If its fields satisfy twisted Jac
 [OrderedMiddle](VOAProof/OrderedMiddle.lean) reduces this last identity to the ordered comparison described in [One order of multiplication](ChargedSectors.md#one-order-of-multiplication).
 
 There is a further simplification. [MovingMiddle](VOAProof/MovingMiddle.lean) needs only the ordinary outputs of pairs of moving states in this test. The [three-insertion argument](ChargedSectors.md#why-the-ordinary-output-suffices) explains why these outputs suffice.
+
+## A tensor construction of the missing products
+
+In a column, the data we know best are the products that return to the original row. Suppose the rows have been realized in a braided tensor category of ordinary modules, with invertible objects and the specified axis. An isomorphism back to the original row can then be cancelled against its inverse. This constructs the missing products. The scalars on the original returns matter, since they determine the normalization of all the other arrows.
+
+* [FullReturns](VOAProof/FullReturns.lean) shows how fullness and simplicity lift ordinary nonzero returns under its hypotheses.
+* [OrdinaryPaths](VOAProof/OrdinaryPaths.lean) derives the twisted Jacobi identity from ordinary product and iterate comparisons. It uses convergence and analytic continuation over a $C_2$-cofinite base.
+* [PrescribedModule](VOAProof/PrescribedModule.lean) builds the twisted action with the prescribed returns. [ColumnTensor](VOAProof/ColumnTensor.lean) connects this construction to the moving-pair test when the weights, phases and ordinary readings are identified with the actual cells.
+* [TensorRoute](VOAProof/TensorRoute.lean) gives a related sufficient criterion for odd Leech recognition using two placed axes. Its hypotheses include the tensor realization, the placements, a low weight, bounded comparison tests and the neutral Zhu condition.
+
+The actual tensor realization and the identifications with the old rows still require proof. These results provide a second way to approach the same missing multiplication laws.

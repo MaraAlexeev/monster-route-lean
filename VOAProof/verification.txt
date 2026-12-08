@@ -2904,3 +2904,161 @@ Checking WardJets
 'MonsterRoute.Fractional.Jet.successor_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking InsertedPair
 'MonsterRoute.PowerSectors.Desc.inserted_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LeechWindow
+'MonsterRoute.Canonical.Quartic.old_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.leech_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionRows
+'MonsterRoute.Seeds.Model.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Model.local_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Model.local_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionLive
+'MonsterRoute.Seeds.Model.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionSquare
+'MonsterRoute.Seeds.Model.arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Model.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionRoute
+'MonsterRoute.Canonical.Quartic.Diagram.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_from_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositeTensor
+'MonsterRoute.OppositeTensor.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorScalar
+'MonsterRoute.OppositeTensor.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoprimeBraiding
+'MonsterRoute.OppositeTensor.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseProduct
+'MonsterRoute.OppositeTensor.Phases.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseJoin
+'MonsterRoute.OppositeTensor.Phases.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.central_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.join_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseAxes
+'MonsterRoute.OppositeTensor.Phases.first_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.second_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlitDiscs
+'MonsterRoute.Channels.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FractionalLaurent
+'MonsterRoute.Channels.shift_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChannelResidue
+'MonsterRoute.Channels.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChannelShift
+'MonsterRoute.Channels.Matches.translate_by' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChannelTerms
+'MonsterRoute.Channels.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.identity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChannelJacobi
+'MonsterRoute.Channels.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RadialCover
+'MonsterRoute.Channels.Chart.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FuchsianSlit
+'MonsterRoute.Channels.continue_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryEquation
+'MonsterRoute.Channels.product_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.iterate_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChannelSkew
+'MonsterRoute.Channels.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinomialTurn
+'MonsterRoute.Channels.binomial_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChannelOrdinary
+'MonsterRoute.Channels.matches_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SkewValue
+'MonsterRoute.Channels.Reversed.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ForwardChannels
+'MonsterRoute.Channels.match_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryPaths
+'MonsterRoute.Channels.jacobi_of_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.Path.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.of_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntertwinerSkew
+'MonsterRoute.Channels.Skew.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BraidedSupport
+'MonsterRoute.Channels.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductPaths
+'MonsterRoute.Channels.Arrow.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseResidue
+'MonsterRoute.Channels.Arrow.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseJacobi
+'MonsterRoute.Channels.Arrow.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorChannels
+'MonsterRoute.OppositeTensor.Phases.field_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.on_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.associated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeightCoset
+'MonsterRoute.Channels.weight_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.common_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurrentSquare
+'MonsterRoute.Channels.Arrow.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowAction
+'MonsterRoute.Seeds.Model.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowGround
+'MonsterRoute.Seeds.Model.ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Seeds.Model.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedFields
+'MonsterRoute.OppositeTensor.Phases.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorInduce
+'MonsterRoute.OppositeTensor.Phases.induced_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.loop_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.monodromy_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TurnEigen
+'MonsterRoute.Channels.eigen_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.weight_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorRows
+'MonsterRoute.OppositeTensor.Phases.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorRoute
+'MonsterRoute.Canonical.Quartic.odd_from_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_from_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InducedFields
+'MonsterRoute.OppositeTensor.Phases.Orbit.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.action_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.character_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.action_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowSum
+'MonsterRoute.RowSum.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.RowSum.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.RowSum.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitModes
+'MonsterRoute.Channels.Split.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.Split.truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChannelPieces
+'MonsterRoute.Channels.Identity.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.Identity.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.Identity.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitJacobi
+'MonsterRoute.Channels.Split.on_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Channels.Split.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitPhase
+'MonsterRoute.Channels.phase_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitTransport
+'MonsterRoute.Channels.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorReturns
+'MonsterRoute.OppositeTensor.Phases.Returns.exact_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Returns.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleReturns
+'MonsterRoute.OppositeTensor.Phases.RawReturns.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.onto_of_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReturnSupport
+'MonsterRoute.OppositeTensor.Phases.Returns.interior_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Returns.exact_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisUnit
+'MonsterRoute.OppositeTensor.Phases.Axis.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Axis.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitModule
+'MonsterRoute.OppositeTensor.Phases.Axis.twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrescribedModule
+'MonsterRoute.OppositeTensor.Phases.Returns.twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Returns.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RestrictArrow
+'MonsterRoute.Channels.restrict_arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullReturns
+'MonsterRoute.OppositeTensor.Phases.OrdinaryReturns.prescribed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+Optional adapter, checked against MovingMiddle artifacts on the main checkout.
+Checking ColumnTensor
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.moving_of_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

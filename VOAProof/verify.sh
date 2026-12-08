@@ -64,6 +64,16 @@ if [[ $mode != core ]]; then
     VOA.Modularity.ExpLogBinomial VOA.Modules.Translation
     VOA.Modularity.SqWeightSpanning VOA.Modularity.SqModeWeight VOA.Modularity.CuspDegeneration
     VOA.Modularity.CuspLimit VOA.Modularity.ZhuModularityCanonical Mathlib.RingTheory.SimpleRing.Matrix
+    VOA.Classification.COne.McRaeO5bLaurent
+    VOA.Huang.Convergence
+    VOA.Huang.FusionC2
+    VOA.Huang.HKLLocRational
+    VOA.Huang.HexagonCloseChart3
+    VOA.Huang.HuangODEContra
+    VOA.Huang.HuangODEIterate
+    VOA.Huang.Intertwining
+    VOA.Moonshine.HeisenbergTwistedModuleFieldComm
+    VOA.Moonshine.LatticeTwistedScalar
     VOA.Core.WeakAssoc VOA.Modules.Character VOA.Moonshine.TFormLattice VOA.Moonshine.SigmaExistGeneric)
 fi
 lake build "${targets[@]}"
