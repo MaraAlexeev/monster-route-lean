@@ -113,6 +113,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Quartic.has_shape", "Quartic.shape_data", "Quartic.frame_condition",
                  "Quartic.neighbors_of_frames", "Quartic.full_of_frames", "Quartic.unit_grid",
                  "Quartic.consecutive", "Quartic.integral_levels", "Quartic.at_two_iff",
+                 "fits_of_auxiliary", "moon_of_references", "full_of_references",
                  "moon_tests_iff", "moon_cutoff", "Quartic.grid_iff", "Quartic.full_of_grid",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
@@ -161,6 +162,11 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "target_tests", "common_cutoff", "trace_transport", "finite_classification"):
         if "MonsterRoute.Fractional." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("Roots.flip_h", "Roots.flip_k", "Roots.peak_flip", "Neutral.symmetry",
+                 "place_by_reflection", "isotropic", "shifted_value", "selects", "current_weight",
+                 "Plane.bracket", "Plane.roots", "glue_isotropic", "glue_selects"):
+        if "MonsterRoute.Reflection." + name not in names:
+            raise SystemExit(f"Missing reflection report for {name}")
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",
                  "pull", "restrict_surj", "MoonData.identifies", "inversion_neighbor", "shortest_endpoint"):
         if "MonsterRoute.DoubleCover." + name not in names:

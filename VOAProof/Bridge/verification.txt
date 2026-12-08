@@ -1498,6 +1498,37 @@ MonsterRoute.Canonical.moon_cutoff :
         2 ≤ orderOf g →
           (Set.range (readings g)).Finite ∧ ∀ (s t : Sample g (orderOf g)), readings g s = readings g t ↔ Same s t) ∧
       (MoonTests K ↔ ∀ (g : Aut VnatVOA), 2 ≤ orderOf g → ¬IsConj g moonSign → Recognized g)
+Checking CurrentReflection
+'MonsterRoute.Reflection.Roots.flip_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Roots.flip_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargeReflection
+'MonsterRoute.Reflection.Roots.peak_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Neutral.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReflectedSector
+'MonsterRoute.Reflection.place_by_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Reflection.place_by_reflection {A : Type} [AddCommGroup A] [Module ℂ A] {W : VertexOperatorAlgebra A}
+  {B C M : Type} [AddCommGroup B] [Module ℂ B] [AddCommGroup C] [Module ℂ C] [AddCommGroup M] [Module ℂ M]
+  {V : VertexOperatorAlgebra B} {R : VertexOperatorAlgebra C} {r : Roots W} {g : Aut V} {a : ℂ} {op : C → ℤ → M → M}
+  {S : Submodule ℂ M} {D : Neutral r R} {J : FixedCopy R g} (T : Sectors D J a op S) {n : ℕ} (per : g ^ n = 1)
+  (pr : IsPrimitiveRoot a n) : Placement R op S n V
+Checking TwoCircles
+'MonsterRoute.Reflection.isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.shifted_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.current_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReflectionRoute
+'MonsterRoute.Canonical.fits_of_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.moon_of_references' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_references' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_references {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : FrameIdentifications) (m : ∀ (K : ℕ), (∀ (d : ℤ), ↑K ≤ d → VnatVOA.grading d ≤ O₂ VnatVOA) → ReferenceCases K) :
+  Goal G
+Checking OppositeCurrents
+'MonsterRoute.Reflection.Plane.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Plane.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IsotropicLabels
+'MonsterRoute.Reflection.glue_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.glue_selects' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧
