@@ -2841,3 +2841,15 @@ Checking InnerResidue
 'MonsterRoute.Fractional.Residue.inner_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking DeepResidue
 'MonsterRoute.Fractional.Residue.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PropagateResidue
+'MonsterRoute.Fractional.Residue.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MovingColumn
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.moving_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.compatible_moving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.reverse_of_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MovingMiddle
+'MonsterRoute.Canonical.Quartic.moving_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuasiWard
+'MonsterRoute.PowerSectors.Desc.lower_out_pow' depends on axioms: [propext, Classical.choice, Quot.sound]

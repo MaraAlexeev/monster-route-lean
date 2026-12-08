@@ -140,3 +140,5 @@ For the order-six comparison, [OpenSquare](VOAProof/OpenSquare.lean) separates t
 Only column $n$ is needed for this comparison. If its fields satisfy twisted Jacobi, Lean constructs the reverse middle sector with the required identification of the common algebra. The earlier recognition theorem then identifies the quiet successor with Moonshine. The forward mixed move and the multiplication identity in this one column remain to be established.
 
 [OrderedMiddle](VOAProof/OrderedMiddle.lean) reduces this last identity to the ordered comparison described in [One order of multiplication](ChargedSectors.md#one-order-of-multiplication).
+
+There is a further simplification. [MovingMiddle](VOAProof/MovingMiddle.lean) needs only the ordinary outputs of pairs of moving states in this test. The [three-insertion argument](ChargedSectors.md#why-the-ordinary-output-suffices) explains why these outputs suffice.

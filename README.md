@@ -640,7 +640,7 @@ The [three-point construction](ChargedSectors.md#reading-a-product-in-a-third-di
 
 For every odd-order Leech move with a current-free destination, Lean now finds the **same fixed algebra** inside that destination and Moonshine. If the turn has order $n$, the two symmetries fixing this algebra have order $2n$. The [signed count of returning lines](OddLeech.md#why-the-excess-is-one) leaves just nine candidate orders, $3,5,7,9,13,15,21,25,33$. At every one the mixed twist, if it exists, has exactly the energy needed for a reflection. For order three this is $5/6$. If a good cyclic move for the mixed turn exists, [its destination must be Leech](OddLeech.md#what-a-mixed-move-would-force). Lean verifies the hypotheses on this mixed turn. [One middle sector of the reverse construction](OddLeech.md#two-ways-to-identify-the-complementary-module) would suffice once the forward move exists. The [common algebra argument](OddLeech.md) explains the construction and the remaining problem of matching the moving pieces.
 
-For the odd comparison, [one order of multiplication on the middle column](VOAProof/OrderedMiddle.lean) now suffices once the mixed forward move is constructed. More generally, [the same test on the nontrivial columns](VOAProof/OrderedColumn.lean) gives a reverse cyclic move. The [proof of this reduction](ChargedSectors.md#one-order-of-multiplication) works for every positive denominator. The ordered comparisons themselves still need proof.
+[Why the ordinary output suffices](ChargedSectors.md#why-the-ordinary-output-suffices) proves that the remaining multiplication test on each column needs only two moving insertions, one order of multiplication and the component returning to the original theory. For the [odd Leech comparison](VOAProof/MovingMiddle.lean) this test on just the middle column suffices once the forward mixed move is constructed. The test itself remains open.
 
 ## What still needs proof
 
@@ -652,7 +652,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [combined verification record](VOAProof/verification.txt) covers 759 local modules with Lean 4.35.0-rc3. It printed 1408 axiom lists. The record includes incremental checks. Several earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [combined verification record](VOAProof/verification.txt) covers 763 local modules with Lean 4.35.0-rc3. It printed 1414 axiom lists. The record includes incremental checks. Several earlier modules gained stronger lemmas with the original interfaces preserved. The unchanged downstream files retain their previous reports pending a fresh build. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

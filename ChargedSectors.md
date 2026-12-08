@@ -297,3 +297,36 @@ Given two states $u,v$ and a vector $x$, choose one allowed numerator $K$ for th
 Pascal's rule propagates the equality upwards through the allowed numerators. Taking the vacuum for the second state gives the derivative formula. Skew symmetry in the acting algebra and that derivative formula identify the two iterates, including their signs. Finally the difference between the two sides of Jacobi satisfies a difference equation. It vanishes on the two high sides by the ordered comparisons and truncation. The difference equation carries this vanishing back to every pair of numerators.
 
 [OrderedColumn](VOAProof/OrderedColumn.lean) applies this argument to the candidate actions. [OrderedTerminal](VOAProof/OrderedTerminal.lean) applies it after projection, where the fixed cases are already known. At the ordinary output it suffices to check one order on pairs in which both states move. Extending that conclusion to the other outputs requires a further argument.
+
+## Why the ordinary output suffices
+
+Here is a way to tell whether the proposed multiplication works everywhere by looking only at products that return to the original theory.
+
+**Theorem.** On any column of a realized cyclic move between strongly rational theories, a compatible twisted action exists if and only if the following test succeeds. Take two moving states and any input vector. The first state is in an eigenspace for the column twist. Check the ordered comparison at one allowed outer numerator, for all collision indices and all second numerators, **after projecting the answer onto the ordinary row**. The outer numerator may depend on the states and the vector.
+
+[MovingColumn](VOAProof/MovingColumn.lean) proves the equivalence. The action, if it exists, is the explicit one constructed above. In particular the test uses only the old products, forms and finite linear algebra on weight spaces.
+
+Why can errors in other rows never escape this test? The one-order argument and the two mixed identities give Jacobi at the ordinary output. Fix one weight of this output and call the observation $f$. For every state $w$, the map $fY(w,h)$ vanishes for sufficiently negative numerators $h$, uniformly on the whole input space. The [three-insertion argument](VOAProof/PropagateResidue.lean) proves Jacobi at **each** observation $fY(w,h)$ too. Those observations distinguish all vectors, which proves the theorem.
+
+### Moving the observation
+
+Write $D_f(k,m)$ for the difference between the two sides of Jacobi, with fixed states $u,v$, input vector and collision index $\ell$. For an extra insertion $w$, abbreviate $D_{fY(w,h)}(k,m)$ to $D(h,k,m)$. Choose two auxiliary integers $a,b$. We first show that
+
+$$
+\sum_{i,j\ge0}(-1)^{i+j}{a\choose i}{b\choose j}
+D\big(h-(i+j)n,k+in,m+jn\big)=0
+$$
+
+for sufficiently negative $a,b$. This is a finite sum by the bound on the observer. Its first coefficient is one. Every other term has a strictly smaller observer numerator. [Induction upwards](VOAProof/UnwrapResidue.lean) therefore shows that $D$ itself vanishes. The auxiliary integers need no uniform choice in this induction.
+
+To see where the sum comes from, place $u,v,w$ at $x,y,z$. Insert the two factors $(x-z)^a(y-z)^b$. Expanding them outside, with $z$ the outer variable, gives precisely the sum above after stripping the leading powers and signs. The advantage is that we can now take the residues in a different order.
+
+* In the first product, [move $u$ past the observer](VOAProof/FirstResidue.lean). Projected Jacobi applies. The term with $u$ outermost vanishes because $a$ is sufficiently negative. What remains is the collision of $u$ with $w$.
+* [Move $v$ past that collision](VOAProof/SecondResidue.lean) in the same way. The two inner actions now occur in reverse order. Interchanging $u$ and $v$ treats the second product.
+* In the iterate, $u$ and $v$ collide first. [Move this composite past $w$](VOAProof/InnerResidue.lean). Only finitely many nonzero states $u_{\ell+i}v$ occur, so [both integers can be chosen low enough](VOAProof/DeepResidue.lean) even for this step.
+
+What is left is exactly the [Borcherds identity in the acting vertex algebra](VOAProof/ResidueBalance.lean), tested by the same linear map in each total degree. This is the point where the proof uses the multiplication we already know. No identity on the unknown interior products has been used without projection.
+
+Lean carries this out entirely with finite binomial sums. [Moving a centre](VOAProof/MoveJets.lean), [combining powers](VOAProof/FuseJets.lean) and [restoring the two fractional powers](VOAProof/FinishJets.lean) justify the changes of expansion order. In particular there is no implicit exchange of two infinite sums.
+
+The theorem removes the need to check any moving output independently. **The ordinary-output comparison for two moving states remains open.**

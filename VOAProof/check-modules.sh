@@ -296,7 +296,11 @@ if [[ $mode != core ]]; then
     ResidueBalance \
     SecondResidue \
     InnerResidue \
-    DeepResidue; do check "$m"; done
+    DeepResidue \
+    PropagateResidue \
+    MovingColumn \
+    MovingMiddle \
+    QuasiWard; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
