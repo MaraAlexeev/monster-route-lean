@@ -568,7 +568,8 @@ if [[ $mode != core ]]; then
     FourierProbes \
     ReadGrades \
     TracePieces \
-    ActualTests; do check "$m"; done
+    ActualTests \
+    ThreeExtensions; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
