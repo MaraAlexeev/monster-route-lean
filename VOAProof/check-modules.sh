@@ -551,7 +551,8 @@ if [[ $mode != core ]]; then
     ReflectingWeight \
     ModuleCharacters \
     ThreeForms \
-    ThreeLabels; do check "$m"; done
+    ThreeLabels \
+    ThreeSpan; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
