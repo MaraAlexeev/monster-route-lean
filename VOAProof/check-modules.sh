@@ -289,7 +289,11 @@ if [[ $mode != core ]]; then
     OrderedMiddle \
     FlipJets \
     SlideResidue \
-    ResidueBounds; do check "$m"; done
+    ResidueBounds \
+    ResidueWords \
+    FirstResidue \
+    UnwrapResidue \
+    ResidueBalance; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

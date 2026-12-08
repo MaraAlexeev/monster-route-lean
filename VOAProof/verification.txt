@@ -2826,3 +2826,12 @@ Checking SlideResidue
 Checking ResidueBounds
 'MonsterRoute.Fractional.Residue.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fractional.Residue.reverse_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ResidueWords
+'MonsterRoute.Fractional.Residue.word_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.Residue.tree_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstResidue
+'MonsterRoute.Fractional.Residue.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UnwrapResidue
+'MonsterRoute.Fractional.Residue.unwrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ResidueBalance
+'MonsterRoute.Fractional.Residue.balance' depends on axioms: [propext, Classical.choice, Quot.sound]

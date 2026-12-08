@@ -45,48 +45,41 @@ theorem next_ok {i k a : ℤ} (p : (i-k)%n = 0) (h : (k+a)%n = 0) : (i+a)%n = 0 
   convert dvd_add (Int.dvd_of_emod_eq_zero p) (Int.dvd_of_emod_eq_zero h) using 1
   ring
 
-theorem on_phase (per : g^n = 1) {a b u v}
-    (hu : u ∈ g.twistedEigenspace n a) (hv : v ∈ g.twistedEigenspace n b)
-    (x : M) (l k m : ℤ) (hk : (k+a)%n = 0) : identity n V Y Z u v x l k m := by
-  by_cases hm : (m+b)%n = 0
-  · obtain ⟨K,hK⟩ := large H hu v x
-    obtain ⟨B,hB⟩ := large H hv u x
-    obtain ⟨U,hU⟩ := H.cut u x
-    obtain ⟨W,hW⟩ := H.cut v x
-    refine sides (n := n) V Y Z H.cut u v x (max K U) (max B W) k m ?_ ?_ l
-    · intro i _ p j _ _ r hi
-      rw [defect,hK i (by omega) (next_ok p hk),vanish_ordered (n := n) v u _ _ _ i (fun t ht => hU _ (by omega)),
-        smul_zero,sub_zero,sub_self]
-    · intro i _ _ j _ p r hj
-      rw [defect,hB j (by omega) (next_ok p hm),vanish_ordered (n := n) u v _ _ _ j (fun t ht => hW _ (by omega)),
-        reverse_iterate (derivative H per) u v,neg_smul,zero_sub,sub_self]
-  unfold identity
-  rw [finsum_eq_zero_of_forall_eq_zero,finsum_eq_zero_of_forall_eq_zero]
-  · intro i
-    have e : V.smul u (l+i) v ∈ g.twistedEigenspace n (a+b) := by
-      rw [← phase_eq,pow_add]
-      rw [← phase_eq] at hu hv
-      exact multiply hu hv _
-    rw [right,H.outer _ _ e _ (by
-      intro h
-      apply hm
-      apply Int.emod_eq_zero_of_dvd
-      have t := dvd_add (dvd_sub (Int.dvd_of_emod_eq_zero h) (Int.dvd_of_emod_eq_zero hk))
-        (dvd_mul_left (n:ℤ) (i:ℤ))
-      convert t using 1
-      push_cast
-      ring)]
-    simp
-  · intro i
-    have off (d : ℤ) : (m+d*n+b)%n ≠ 0 := by
-      rw [add_right_comm,Int.add_mul_emod_self_right]
-      exact hm
-    rw [left,H.support _ _ hv (m+i*n) (off i),H.outer _ _ hv (l*n+m-i*n)
-      (by rw [show l*(n:ℤ)+m-i*n = m+(l-i)*n by ring]; exact off _)]
-    simp
-
-theorem full (per : g^n = 1) {a u} (hu : u ∈ g.twistedEigenspace n a)
+omit H in
+theorem from_residues (per : g^n = 1) (cut : Column.Trunc Y)
+    (support : ∀ a u, u ∈ g.twistedEigenspace n a → ∀ k : ℤ, (k+a)%n ≠ 0 → Y u k = 0)
+    (outer : ∀ a u, u ∈ g.twistedEigenspace n a → ∀ k : ℤ, (k+a)%n ≠ 0 → Z u k = 0)
+    (test : ∀ a b u v, u ∈ g.twistedEigenspace n a → v ∈ g.twistedEigenspace n b →
+      ∀ x (l k m : ℤ), (k+a)%n = 0 → (m+b)%n = 0 → identity n V Y Z u v x l k m)
+    {a u} (hu : u ∈ g.twistedEigenspace n a)
     (v : A) (x : M) (l k m : ℤ) (hk : (k+a)%n = 0) : identity n V Y Z u v x l k m := by
+  have phase {b v} (hv : v ∈ g.twistedEigenspace n b) : identity n V Y Z u v x l k m := by
+    by_cases hm : (m+b)%n = 0
+    · exact test a b u v hu hv x l k m hk hm
+    unfold identity
+    rw [finsum_eq_zero_of_forall_eq_zero,finsum_eq_zero_of_forall_eq_zero]
+    · intro i
+      have e : V.smul u (l+i) v ∈ g.twistedEigenspace n (a+b) := by
+        rw [← phase_eq,pow_add]
+        rw [← phase_eq] at hu hv
+        exact multiply hu hv _
+      rw [right,outer _ _ e _ (by
+        intro h
+        apply hm
+        apply Int.emod_eq_zero_of_dvd
+        have t := dvd_add (dvd_sub (Int.dvd_of_emod_eq_zero h) (Int.dvd_of_emod_eq_zero hk))
+          (dvd_mul_left (n:ℤ) (i:ℤ))
+        convert t using 1
+        push_cast
+        ring)]
+      simp
+    · intro i
+      have off (d : ℤ) : (m+d*n+b)%n ≠ 0 := by
+        rw [add_right_comm,Int.add_mul_emod_self_right]
+        exact hm
+      rw [left,support _ _ hv (m+i*n) (off i),outer _ _ hv (l*n+m-i*n)
+        (by rw [show l*(n:ℤ)+m-i*n = m+(l-i)*n by ring]; exact off _)]
+      simp
   let v' (b : ℕ) := avg g n (root n ^ b) v
   have ph (b : ℕ) : v' b ∈ g.twistedEigenspace n b := by
     rw [← phase_eq]
@@ -102,7 +95,23 @@ theorem full (per : g^n = 1) {a u} (hu : u ∈ g.twistedEigenspace n a)
   | empty => simp [identity,left,right,PreVertexAlgebra.smul_zero_right]
   | @insert b s nb ih =>
     rw [Finset.sum_insert nb]
-    exact add_second H.cut (on_phase H per hu (ph b) x l k m hk) ih
+    exact add_second cut (phase (ph b)) ih
+
+theorem full (per : g^n = 1) {a u} (hu : u ∈ g.twistedEigenspace n a)
+    (v : A) (x : M) (l k m : ℤ) (hk : (k+a)%n = 0) : identity n V Y Z u v x l k m := by
+  refine from_residues per H.cut H.support H.outer ?_ hu v x l k m hk
+  intro a b u v hu hv x l k m hk hm
+  obtain ⟨K,hK⟩ := large H hu v x
+  obtain ⟨B,hB⟩ := large H hv u x
+  obtain ⟨U,hU⟩ := H.cut u x
+  obtain ⟨W,hW⟩ := H.cut v x
+  refine sides (n := n) V Y Z H.cut u v x (max K U) (max B W) k m ?_ ?_ l
+  · intro i _ p j _ _ r hi
+    rw [defect,hK i (by omega) (next_ok p hk),vanish_ordered (n := n) v u _ _ _ i (fun t ht => hU _ (by omega)),
+      smul_zero,sub_zero,sub_self]
+  · intro i _ _ j _ p r hj
+    rw [defect,hB j (by omega) (next_ok p hm),vanish_ordered (n := n) u v _ _ _ j (fun t ht => hW _ (by omega)),
+      reverse_iterate (derivative H per) u v,neg_smul,zero_sub,sub_self]
 
 #print axioms full
 end MonsterRoute.Fractional.Native
