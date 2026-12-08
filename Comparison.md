@@ -76,7 +76,7 @@ The opposite summand pairs nondegenerately with this one. Here are the details n
 - Hence $[e,f]$ lies in that plane. Invariance of the weight-one form gives $([e,f],K)=0$ and $([e,f],H)=2(e,f)\ne0$. The two lattice currents are orthogonal and have nonzero norms. Rescale $f$ to obtain $[e,f]=H$. Also $[H,e]=2e$ and $[H,f]=-2f$.
 - Each current zero mode preserves every finite-dimensional weight space. The operators $e_0$ and $f_0$ move the first charge by $2$ and $-2$ respectively. Only finitely many charges occur at any fixed weight, so both operators are locally nilpotent.
 
-[OppositeCurrents](VOAProof/OppositeCurrents.lean) proves a version of this normalization directly with the second poles of the current products. Given the charged pair with nonzero pairing, the two-dimensional neutral plane and the lattice orthogonality and nonzero norm conditions, Lean constructs the normalized root data. It proves local nilpotence on each grade by studying successive powers of the raising operator as eigenvectors for commutation with $H_0$.
+Lean derives these steps from the individual spaces. [ChargedEnergy](VOAProof/ChargedEnergy.lean) computes the ambient energy by normal ordering. On a highest vector of charges $p,q$, the two quadratic terms contribute $p^2/(4n)+q^2/(4nm)$. [OppositePartner](VOAProof/OppositePartner.lean) decomposes a witness to nondegeneracy into charge vectors and proves that a nonzero pairing selects the opposite charge. [NeutralPlane](VOAProof/NeutralPlane.lean) subtracts the two components measured by second poles. Any remainder would be a neutral highest current, hence a weight-one state of $U$. There are none. [OppositeCurrents](VOAProof/OppositeCurrents.lean) normalizes the pair and proves local nilpotence.
 
 The current zero modes are derivations and kill the conformal vector. Consequently the following product of finite exponentials is an automorphism of $E$.
 
@@ -88,7 +88,9 @@ The restriction $q$ of $w$ from the last row to the middle row satisfies
 
 $$q(u_j v)=\alpha(u)_j q(v).$$
 
-This is exactly the desired comparison if we embed the fixed algebra in Moonshine by first applying $\alpha$. [ChargeReflection](VOAProof/ChargeReflection.lean) proves the change of fixed coordinates and [ReflectedSector](VOAProof/ReflectedSector.lean) constructs the intertwiner from the three spaces. These proofs take the ambient algebra, currents and space identifications as inputs.
+This is exactly the desired comparison if we embed the fixed algebra in Moonshine by first applying $\alpha$. [ChargeReflection](VOAProof/ChargeReflection.lean) proves the change of fixed coordinates and [ReflectedSector](VOAProof/ReflectedSector.lean) constructs the intertwiner from the three spaces. In fact [ChargeSymmetry](VOAProof/ChargeSymmetry.lean) exchanges all pairs of indices $i,j$ at once by reversing their difference and fixing their sum.
+
+[FrickeExtension](VOAProof/FrickeExtension.lean) puts the steps together. Its conclusion is a bijection preserving the conformal vector and every product between the proposed destination and the original theory. Its input includes the Fricke weight, an ambient strongly rational algebra with two commuting orthogonal currents and a charge decomposition, the fixed algebra as the neutral highest space, and the individual charged copies with their specified actions. The proof constructs the reflecting currents and the comparison. The existence of that ambient algebra with those copies remains an input.
 
 ## Returning to the route
 

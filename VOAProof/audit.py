@@ -164,7 +164,10 @@ if mode in {"endpoint", "mirror", "cfsg"}:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("Roots.flip_h", "Roots.flip_k", "Roots.peak_flip", "Neutral.symmetry",
                  "place_by_reflection", "isotropic", "shifted_value", "selects", "current_weight",
-                 "Plane.bracket", "Plane.roots", "glue_isotropic", "glue_selects"):
+                 "Plane.bracket", "Plane.roots", "glue_isotropic", "glue_selects",
+                 "opposite_partner", "Core.no_current", "Core.plane", "Core.reflection",
+                 "Core.exchange", "fixed_quiet", "Copies.auxiliary", "Core.energy",
+                 "Core.fricke_current", "ExtensionData.auxiliary", "ExtensionData.destination"):
         if "MonsterRoute.Reflection." + name not in names:
             raise SystemExit(f"Missing reflection report for {name}")
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",

@@ -78,7 +78,8 @@ if [[ $mode != core ]]; then
     Spectra20 AllSpectra StrictEnergy PositiveTurns FrameShape \
     FrameEnergySum FrameCondition UnitGrid GridRoute \
     SeparateBlocks GroundAction GroundTrace TraceSeparation TraceTests GroundTransport MoonTraceTests FiniteTraces \
-    CurrentReflection ChargeReflection ReflectedSector TwoCircles ReflectionRoute OppositeCurrents IsotropicLabels; do check "$m"; done
+    CurrentReflection ChargeReflection ReflectedSector TwoCircles ReflectionRoute OppositeCurrents IsotropicLabels \
+    OppositePartner NeutralPlane ChargeSymmetry ChargedCopies ChargedEnergy FrickeExtension; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

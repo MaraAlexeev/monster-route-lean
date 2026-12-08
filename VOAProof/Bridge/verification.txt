@@ -1529,6 +1529,28 @@ Checking OppositeCurrents
 Checking IsotropicLabels
 'MonsterRoute.Reflection.glue_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Reflection.glue_selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositePartner
+'MonsterRoute.Reflection.opposite_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NeutralPlane
+'MonsterRoute.Reflection.Core.no_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Core.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargeSymmetry
+'MonsterRoute.Reflection.Core.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Core.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargedCopies
+'MonsterRoute.Reflection.fixed_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Copies.auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChargedEnergy
+'MonsterRoute.Reflection.Core.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Core.fricke_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrickeExtension
+'MonsterRoute.Reflection.ExtensionData.auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.ExtensionData.destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Reflection.ExtensionData.destination {A : Type} [AddCommGroup A] [Module ℂ A] {W : VertexOperatorAlgebra A}
+  {B : Type} [AddCommGroup B] [Module ℂ B] {V : VertexOperatorAlgebra B} {g : Aut V} {h k : ↥(W.grading 1)}
+  {s : Sample g (orderOf g)} (T : ExtensionData h k s) (q : V.grading 1 = ⊥) (pos : 0 < orderOf g)
+  (fricke : s.w = 1 - 1 / ↑(orderOf g)) {Y : Obj} (use : usesFirst s.twist Y) (hy : StronglyRational Y.V)
+  (hv : StronglyRational V) : ∃ j, Function.Bijective ⇑j.f
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

@@ -117,6 +117,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `finite_classification`, `moon_cutoff` in [FiniteTraces](VOAProof/FiniteTraces.lean) | A finite vector of normalized traces distinguishes the irreducible twists of any one symmetry. Only finitely many such vectors occur for a fixed turn | None |
 | `glue_isotropic`, `glue_selects` in [IsotropicLabels](VOAProof/IsotropicLabels.lean) | The two extra lattice directions give an isotropic subgroup and isolate the desired sectors | None |
 | `place_by_reflection` in [ReflectedSector](VOAProof/ReflectedSector.lean) | Reflection matches the twisted sector with an ordinary one, including the change of fixed coordinates | The ambient VOA, currents and charged spaces |
+| `ExtensionData.destination` in [FrickeExtension](VOAProof/FrickeExtension.lean) | A Fricke turn returns to the original theory up to conformal isomorphism | Strong rationality, no source currents, the Fricke ground weight and the specified summands in an auxiliary extension |
 | `full_of_references` in [ReflectionRoute](VOAProof/ReflectionRoute.lean) | The full route, using the auxiliary construction | The group comparison, Leech identifications and Moonshine reference models |
 | `class_destination` in [LatticeTurns](VOAProof/LatticeTurns.lean) | One move that removes the currents determines the destination for its entire algebraic conjugacy class on the Leech lattice | None |
 | `sign_cubic`, `sign_destination` in [SignExclusion](VOAProof/SignExclusion.lean) and [SignRoute](VOAProof/SignRoute.lean) | Every admissible move using the defining Moonshine sign involution or a conjugate returns to Leech | None |
@@ -584,7 +585,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 372 local modules with Lean 4.35.0-rc3. It printed 674 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 378 local modules with Lean 4.35.0-rc3. It printed 685 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
