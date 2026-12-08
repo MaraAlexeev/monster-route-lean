@@ -4,6 +4,8 @@ This is an optional integration check. It is separate from the main verification
 
 [QuietMirror](QuietMirror.lean) checks that the copies used by the mirror proof give the required source and target decompositions. If the endpoints are quiet, the same embeddings kill the weight-one spaces on both axes and on the base. With normalized inversion, the residue proof supplies exactly the vector consumed by the rank-one reflection. Cyclic comparison then gives equality of the two points. It uses no separate multiplicity-one assumption. The second version obtains inversion from the two holomorphic trace realizations in [OneCube](../OneCube.md).
 
+[QuietEdge](QuietEdge.lean) obtains both trace realizations using the actual source copy and the graded tensor cube. This gives the same conclusion without assuming a modular matrix. The cube construction itself is an input.
+
 The hypotheses still include a strongly rational base of charge 24, a positive split spectrum, the full simple fusion grid, actual conformal copies at the two good quiet endpoints, and the auxiliary lattice extension with its ordinary module. A conditional implication between these structures does not construct them on an arbitrary edge.
 
 ## Reproduction

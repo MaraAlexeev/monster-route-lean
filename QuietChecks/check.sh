@@ -16,6 +16,8 @@ check() {
   (cd "$out" && lean -j1 -o "$m.olean" "$m.lean") 2>&1 | tee -a "$out/log"
 }
 check QuietMirror
+check QuietEdge
 if grep -Eq 'sorryAx|error:|warning:' "$out/log"; then exit 1; fi
 grep -q 'Subdivision.quiet_edge_of_traces.*depends on axioms' "$out/log"
+grep -q 'Subdivision.quiet_edge.*depends on axioms' "$out/log"
 echo "Verification output in $out"
