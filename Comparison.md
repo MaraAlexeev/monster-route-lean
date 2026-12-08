@@ -90,6 +90,8 @@ $$q(u_j v)=\alpha(u)_j q(v).$$
 
 This is exactly the desired comparison if we embed the fixed algebra in Moonshine by first applying $\alpha$. [ChargeReflection](VOAProof/ChargeReflection.lean) proves the change of fixed coordinates and [ReflectedSector](VOAProof/ReflectedSector.lean) constructs the intertwiner from the three spaces. In fact [ChargeSymmetry](VOAProof/ChargeSymmetry.lean) exchanges all pairs of indices $i,j$ at once by reversing their difference and fixing their sum.
 
+There is now a [proof that this change of coordinates is essential](Branches.md). The symmetry on the fixed algebra cannot be the restriction of an automorphism of the original theory. This holds for every successful instance of the reflection construction.
+
 [FrickeExtension](VOAProof/FrickeExtension.lean) puts the steps together. Its conclusion is a bijection preserving the conformal vector and every product between the proposed destination and the original theory. Its input includes the Fricke weight, an ambient strongly rational algebra with two commuting orthogonal currents and a charge decomposition, the fixed algebra as the neutral highest space, and the individual charged copies with their specified actions. The proof constructs the reflecting currents and the comparison. The existence of that ambient algebra with those copies remains an input.
 
 ### Constructing the ambient algebra

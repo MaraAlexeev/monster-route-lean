@@ -2028,3 +2028,14 @@ MonsterRoute.Modular.full_of_fricke_products {G : Type} [Group G] (iso : Nonempt
   (fields :
     ∀ (g : Aut VnatVOA), 2 ≤ orderOf g → ¬IsConj g moonSign → has_move g → fricke g → ∃ s, products_available s) :
   Goal G
+Checking BranchDetection
+'MonsterRoute.Branches.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Nonextension
+'MonsterRoute.Branches.integral_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.placement_does_not_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.move_does_not_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.reflection_does_not_extend' depends on axioms: [propext, Classical.choice, Quot.sound]

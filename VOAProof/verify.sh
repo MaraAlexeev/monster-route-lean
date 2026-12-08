@@ -44,7 +44,7 @@ if [[ $mode != core ]]; then
     VOA.Moonshine.MoonshineCNTraceBounds VOA.Modularity.SqModeLinear
     Mathlib.Data.Nat.Factorization.Basic Mathlib.Algebra.GroupWithZero.Units.Fintype
     Mathlib.NumberTheory.ModularForms.NormTrace
-    Mathlib.RingTheory.PowerSeries.Expand Mathlib.RingTheory.Int.Basic Mathlib.Algebra.BigOperators.Ring.Finset
+    Mathlib.RingTheory.PowerSeries.Derivative Mathlib.RingTheory.PowerSeries.Expand Mathlib.RingTheory.Int.Basic Mathlib.Algebra.BigOperators.Ring.Finset
     VOA.Moonshine.MoonshineCNGammaZeroCosets VOA.Moonshine.MoonshineLRConwayNortonFinal
     VOA.Moonshine.MoonshineCNRationalTraces Mathlib.NumberTheory.ModularForms.QExpansion
     Mathlib.NumberTheory.BernoulliPolynomials Mathlib.NumberTheory.ZetaValues

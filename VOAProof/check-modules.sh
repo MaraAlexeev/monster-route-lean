@@ -99,7 +99,8 @@ if [[ $mode != core ]]; then
     HalfPhase EvenPoles \
     OddFunction NoHalf \
     FirstTerm PrimeMarks DeltaOrder UnitOrder PoleGroup NoZero \
-    FrickeLaw; do check "$m"; done
+    FrickeLaw \
+    BranchDetection Nonextension; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

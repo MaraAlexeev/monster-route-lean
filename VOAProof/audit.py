@@ -215,6 +215,11 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Twining.remove_zeros", "Twining.finite_period"):
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
+    # Branch and sector reports
+    for name in ("distinct", "clears", "compare", "detects", "disjoint", "integral_branch",
+                 "placement_does_not_extend", "move_does_not_extend", "reflection_does_not_extend"):
+        if "MonsterRoute.Branches." + name not in names:
+            raise SystemExit(f"Missing branch or sector report for {name}")
     # Cusp and replication reports
     for name in ("reduce_level", "zero_level", "rate_bound", "dominant", "sign_gap", "cusp_rate",
                  "bounded_cusps", "column_rate", "shift_rate", "scale_rate", "global_rate", "rate_at_S",

@@ -41,6 +41,8 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 
 **How the published mathematics fits together.** [Why one sector is enough](Comparison.md) follows the argument beyond the shortest route. It starts with a mirror that exchanges two pieces of Moonshine. The article distinguishes the steps checked here from the classical orbifold results still needed in Lean.
 
+**Why the mirror matters.** Suppose we can build Moonshine again starting from Moonshine itself. The old and new constructions have a part in common. Surely we can start the comparison by matching each shared piece to itself? [Lean proves this is impossible](Branches.md). Even if the two theories are identical up to renaming, every identification has to move some of those pieces.
+
 **How to make the multiplications agree.** Imagine walking east or north on squared paper. If both ways around each little square agree, can you choose the multiplication constants consistently, even when the labels repeat? [The gluing argument](Gluing.md) explains how Lean turns this observation into an algebra in which the mirror works. The individual operations used to build it still have to be found in the required cases.
 
 **How can one turn determine so much?** [What survives at high temperature](Traces.md) starts with a way of adding up round trips. Taking a limit makes the equations forget which symmetry we used. That lets us prove uniqueness for each one.
@@ -143,6 +145,8 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `no_zero` and `fricke_weight` in [NoZero](VOAProof/NoZero.lean) | The cusp obstruction is impossible. The first twist has weight $1-1/N$ whenever it contains no current | A realized Moonshine move. The weight statement also assumes the absence of a current |
 | `leech_iff_nonfricke` in [FrickeLaw](VOAProof/FrickeLaw.lean) | Return to Leech is equivalent to failure of the Fricke functional equation at the actual order | A move from Moonshine |
 | `fricke_dimensions` in [FrickeLaw](VOAProof/FrickeLaw.lean) | Every twisted dimension divided by the bottom dimension equals the corresponding ordinary trace | The Fricke equation and a lowest irreducible twist |
+| `detects` in [BranchDetection](VOAProof/BranchDetection.lean) | One nonzero normalized matrix coefficient on the fixed algebra determines the twisting power as an automorphism | Simple source, twists by powers of a common finite-order symmetry |
+| `move_does_not_extend` and `reflection_does_not_extend` in [Nonextension](VOAProof/Nonextension.lean) | The shared embedding cannot extend across the original theory. The symmetry produced by reflection cannot come from a symmetry of the original theory | A move from a simple source, or the indicated reflection data for a nonidentity twist |
 | `full_of_products` in [NoZero](VOAProof/NoZero.lean) | The full route follows from the group identification, the Leech sector identifications and compatible Moonshine products | All three inputs remain explicit |
 | `primitive_lattice_eigenvalue` in [ReturnCriterion](VOAProof/ReturnCriterion.lean) | Every primitive root of the full order occurs on the complexified Leech lattice for an isometry fixing no nonzero vector | None |
 | `returns_iff` in [ReturnCriterion](VOAProof/ReturnCriterion.lean) | At **any order**, a Moonshine move returns to Leech exactly when the first twist has a current. This can be read from the source alone | No assumption beyond the move and membership rules |
@@ -624,7 +628,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 513 local modules with Lean 4.35.0-rc3. It printed 936 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 515 local modules with Lean 4.35.0-rc3. It printed 945 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
