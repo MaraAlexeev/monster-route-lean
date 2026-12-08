@@ -828,3 +828,37 @@ Checking FrameEnergy
 'MonsterRoute.Canonical.ZhuTest.axis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.ZhuTest.rational_of_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.ZhuTest.trace_of_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VirasoroSix
+'MonsterRoute.Canonical.ZhuTest.descend_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.descend_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedSix
+'MonsterRoute.Canonical.ZhuTest.fixed_descendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.average_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoonPrimary
+'MonsterRoute.Canonical.ZhuTest.moon_primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimaryDescent
+'MonsterRoute.Canonical.ZhuTest.pair_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.pair_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitSix
+'MonsterRoute.Canonical.ZhuTest.averaged_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.orbit_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.ZhuTest.orbit_six (none : NoFixedPrimary VnatVOA) : sixthVector VnatVOA ∈ poleSpace VnatVOA
+Checking NeutralSix
+'MonsterRoute.Canonical.ZhuTest.neutral_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LineTrace
+'MonsterRoute.Canonical.ZhuTest.line_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceRoute
+'MonsterRoute.Canonical.ZhuTest.lines_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.moon_energy_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.trace_iff_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.ZhuTest.trace_iff_dimension : energyTrace = 0 ↔ Module.finrank ℂ (A VnatVOA) = 1
+'MonsterRoute.Canonical.ZhuTest.trace_from_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.ZhuTest.trace_from_invariants (h : NoFixedPrimary VnatVOA) : energyTrace = 0
+'MonsterRoute.Canonical.ZhuTest.moon_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.ZhuTest.attain_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.ZhuTest.attain_of_trace (h : energyTrace = 0) :
+  Path (startAt 3) [30, 2] moonPoint ∧
+    FinSym moonPoint ∧ IsLeast counts 3 ∧ IsLeast lengths 2 ∧ IsLeast characterOrders (30, 2)
+'MonsterRoute.Canonical.ZhuTest.route_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.ZhuTest.route_of_trace {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (h : energyTrace = 0) (id : QuietIdentifications) (coords : Coordinates) : Goal G
