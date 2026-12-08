@@ -225,7 +225,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "separated", "no_even_support", "unshifted", "first_obstruction", "Realized.sum",
                  "zero_leading", "delta_jet", "local_size", "same_denominator", "marked_order",
                  "split_column", "scaled_delta", "build_product", "marked_gap", "unit_exists",
-                 "signed_value", "toggle", "marks_mul", "marked_zero", "outside", "no_zero"):
+                 "signed_value", "toggle", "marks_mul", "marked_zero", "outside", "no_zero",
+                 "fricke_rate", "fricke_symmetry", "fricke_dimensions", "fricke_iff",
+                 "leech_iff_nonfricke", "full_of_fricke_products"):
         if "MonsterRoute.Modular." + name not in names:
             raise SystemExit(f"Missing modular function report for {name}")
     for name in ("one_twist", "one_turn",

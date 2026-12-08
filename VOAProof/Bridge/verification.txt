@@ -2016,6 +2016,18 @@ MonsterRoute.Canonical.full_of_products {G : Type} [Group G] (iso : Nonempty (G 
     ∀ (g : Aut VnatVOA),
       2 ≤ orderOf g → ¬IsConj g moonSign → has_move g → ¬reads_current g (orderOf g) → ∃ s, products_available s) :
   Goal G
+Checking FrickeLaw
+'MonsterRoute.Modular.fricke_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.fricke_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.fricke_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.fricke_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.leech_iff_nonfricke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Modular.full_of_fricke_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Modular.full_of_fricke_products {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : FrameIdentifications)
+  (fields :
+    ∀ (g : Aut VnatVOA), 2 ≤ orderOf g → ¬IsConj g moonSign → has_move g → fricke g → ∃ s, products_available s) :
+  Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

@@ -120,4 +120,48 @@ This proves the [Fricke weight](VOAProof/PoleWeight.lean) $h=1-1/N$. A finite no
 
 LeanVOA proves that each ordinary Moonshine function is a normalized Hauptmodul. This means it gives a one-to-one coordinate on a compactified quotient of the upper half-plane. The [cusp argument](VOAProof/MoonCusp.lean) reduces the problem to excluding a zero limit at cusp zero. [The proof excluding this possibility](ZeroCusp.md) uses replication to locate the poles and the modular discriminant to recover a coefficient that cannot be zero. In Moonshine it counts the trace on the empty space of currents, so it must vanish. This contradiction gives the [weight theorem](VOAProof/NoZero.lean).
 
+## When does a move return to Leech?
+
+Picture a rectangle with opposite sides glued together. The proportions of the rectangle determine how much weight to give the higher rooms in our count. Turn the rectangle sideways. Sometimes the resulting count is exactly the original count with the scale changed by the order of the symmetry. This is the *Fricke* symmetry of the count.
+
+**Theorem.** Let $g$ have order $N$ and admit a move from Moonshine under the [cyclic rule](VOAProof/Orbifolds.lean). Its destination is Leech if and only if the following equation **fails** as an identity of functions on the upper half-plane.
+
+$$
+T_g(-1/\tau)=T_g(\tau/N).
+$$
+
+If the identity holds, continuous symmetry stays absent. There is a second conclusion. Count each level of the first twisted space in units of the size of its bottom level. The numbers you get are precisely the original counts with the symmetry switched on, in the same order. In particular those traces must all be real and nonnegative.
+
+More precisely, let $d_j$ be the dimension at weight $1-1/N+j/N$. Then
+
+$$
+\boxed{d_j=d_0\,\operatorname{Tr}(g\mid V_j)}\qquad(j\ge 0).
+$$
+
+This formula leaves $d_0$ undetermined. The theorem concerns a move that exists. It gives no existence test for moves.
+
+### Proof
+
+First suppose the destination has no currents. By the [return criterion](VOAProof/ReturnCriterion.lean), the first twist has no current either. We have excluded a zero limit at cusp zero, and a finite nonzero limit would give weight one. So the cusp is a pole. The weight formula fixes its rate at $1/N$. Since $T_g$ is a Hauptmodul, moving this pole to infinity gives
+
+$$
+T_g(-1/\tau)=T_g(\tau/N+b)
+$$
+
+for a real number $b$. We must determine $b$ before comparing coefficients.
+
+The coefficients of $T_g$ are real. Reflecting across the imaginary axis therefore replaces $b$ by $-b$ without changing the answer. Thus $2b$ is a period. The leading term $q^{-1}$ forces that period to be an integer.
+
+Suppose $b$ were an odd half-integer. We can take $b=1/2$ by periodicity. The displayed identity gives the symmetry $z\mapsto 1/2-1/(Nz)$. It takes infinity to $1/2$. At this new pole the rate would be $4/N$. Indeed, putting $\delta(t)=t/(2t+1)$, we have
+
+$$
+\frac12-\frac{1}{Nz}=\delta\left(\frac{Nz}{4}-\frac12\right).
+$$
+
+So $T_g(\delta(t))$ grows at rate $4/N$ as the imaginary part of $t$ tends to infinity. But the [replication bound](VOAProof/SimplePoles.lean) says that at denominator two the rate is at most $2/N$. This contradiction removes the half-period and proves the identity.
+
+Conversely, suppose the identity holds. The comparison of logarithmic derivatives now gives the weight $1-1/N$. The [character comparison](VOAProof/ReadCharacter.lean) recovers every coefficient up to one common factor. This follows by comparing two power series with the same logarithmic derivative after clearing denominators. Their constant terms fix the factor, giving the boxed formula. In particular $d_1=0$, because Moonshine has no states of ordinary weight one. The first twist therefore has no current, which excludes a return to Leech.
+
+[FrickeLaw](VOAProof/FrickeLaw.lean) contains the proof. The remaining question in this case is whether we can match **products** with Moonshine. Equal counts alone give no such matching.
+
 The theorem about all destinations still needs the products between sectors and the other comparisons listed in the [proof status](README.md#what-still-needs-proof).
