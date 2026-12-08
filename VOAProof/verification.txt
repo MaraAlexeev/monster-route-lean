@@ -3808,3 +3808,5 @@ Checking LogImages
 'MonsterRoute.LogRestriction.quotient_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking LogRestriction
 'MonsterRoute.LogRestriction.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogPoints
+'MonsterRoute.LogRestriction.point_generated' depends on axioms: [propext, Classical.choice, Quot.sound]

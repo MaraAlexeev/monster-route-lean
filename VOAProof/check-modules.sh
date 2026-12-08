@@ -602,7 +602,8 @@ if [[ $mode != core ]]; then
     GradeHorizontal \
     PositiveInduction \
     LogImages \
-    LogRestriction; do check "$m"; done
+    LogRestriction \
+    LogPoints; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
