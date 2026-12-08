@@ -54,6 +54,12 @@ For a Leech exit to quiet, the lattice projection $\sigma$ fixes no nonzero curr
 
 For order two this forces inversion. Its twisted vacuum has weight $24/16=3/2$ with half-integral increments, so positivity and type zero hold. The extension of $V_\Lambda^+$ by the integral twisted part is exactly the Frenkel–Lepowsky–Meurman construction $V^\natural$ by §1. It is quiet. The full group theorem for this complex VOA gives the Monster, in particular finite. See [Höhn–Seysen, Theorems 2.16 and 5.7](https://arxiv.org/pdf/2508.01037). Restriction to weight two respects both the product and its form, read from the vacuum coefficient. Thus the theorem identifies the entire conformal group required here. This proves attainment, simultaneous minimality and uniqueness of the optimal destination.
 
+### The short literature proof for detours
+
+Stop here if using the cyclic conclusion of [Möller–Rayhaun, Remark 5.18, p. 45](https://arxiv.org/pdf/2410.18166#page=45). By §2 a success at three copies is quiet and its path passes through Leech. By §1 the intervening moves are genuine cyclic orbifolds between strongly rational holomorphic theories of charge 24. The split axes are interchangeable as source and orbifold by cyclic duality (EMS, Theorem 5.16 and the ensuing discussion), with positivity on both sides. Thus the endpoint is connected to Leech by iterated cyclic orbifolds. The remark excludes precisely such a connection for a quiet theory different from $V^\natural$. Only the cyclic assertion of the remark is used. Its proposed extension to more general equivalences is conjectural.
+
+Here is a second proof of that step, to isolate what needs formalizing without using a classification of Moonshine orbifolds.
+
 ### 3. Subdivide only for the detour question
 
 We may replace any move by a chain of prime moves. Here is the precise argument in the split grid of §1. Compare [Möller–Rayhaun, Lemma 8.15](https://arxiv.org/pdf/2410.18166#page=69) on prime neighbors of isotropic subgroups.

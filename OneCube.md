@@ -37,6 +37,8 @@ Nondegeneracy and surjectivity imply additivity by pairing with every $\sigma y$
 
 The basis formula makes $M$ holomorphic on the disk, hence constant among finitely many permutations. Continue each equality analytically. With $g=\sigma^{-1}$ we have $G_x=F_{xg}$. The [last calculation](ThreeExtensions.md#which-permutation) now gives $g=S$ by the slash relations and the vacuum limit, using quietness of the source. This proves the claimed normalized matrix.
 
+The [exact finite check](Energy/cube.py) expands the tensor in the opposite direction for primes through 11. It checks both the sign and the factor of $p^2$.
+
 ## What this saves
 
 This needs just the original source and one holomorphic tensor cube, including their grade decompositions. The cube has central charge 72. This is a conditional argument for deriving the analytic law without a formal Verlinde theorem. On paper EMS already proves the law. Invoking EMS to justify the availability of the cube makes no claim of an independent proof of the EMS construction. In Lean the first missing construction on this route is still the actual split module theory and extension with the indicated summands. The checked work for the three-support route supplies the analysis after the common permutation has been recovered.
