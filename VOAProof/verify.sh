@@ -81,7 +81,10 @@ if [[ $mode != core ]]; then
     VOA.Moonshine.HeisenbergTwistedModuleFieldComm
     VOA.Moonshine.LatticeTwistedScalar
     VOA.Modules.ContragredientClose
-    VOA.Modules.OrdSubmodule
+    VOA.Modules.OrdSubmodule VOA.Modules.AdmissibleSemisimpleDecomp
+    Mathlib.CategoryTheory.Idempotents.Basic Mathlib.CategoryTheory.Monoidal.Braided.Basic
+    Mathlib.CategoryTheory.Monoidal.CoherenceLemmas Mathlib.Analysis.Analytic.Binomial
+    Mathlib.Analysis.Complex.HasPrimitives Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
     VOA.Moonshine.VnatAxiomsVir
     VOA.Huang.HKLRationalAssocSeries
     VOA.Modules.ZhuVermaAnArchVhatSkew
