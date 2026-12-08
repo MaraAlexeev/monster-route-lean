@@ -26,6 +26,8 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Five primes.** Imagine setting 24 clocks, one for each direction in the Leech theory. Each hand turns through its own fraction of a circle. Those fractions tell you exactly which energy levels will be occupied in the new twisted piece. If the hands all return together for the first time after a prime number of turns, only **2, 3, 5, 7 or 13** can lead to a theory without currents. The reason is that the nontrivial fractions have to occur equally often, and there are only 24 clocks to share between them.
 
+**Why the touching balls matter again.** Could the new energy levels start below one and simply jump over it? A [short argument with a reproducible calculation](Energy/README.md) rules this out for Leech moves that remove the currents. The key is a polynomial that can never be negative on the allowed angles between two touching directions. This argument is separate from the Lean verification below.
+
 **A way back.** Moonshine remembers which pieces were added in the last step of its construction. It has a symmetry that changes the signs of just those pieces. If you can make a move using that symmetry, the continuous motions have to come back, and you land at Leech. A small cubic equation forces this conclusion.
 
 **How much do we have to check?** Each theory has infinitely many layers. Yet there is a single finite stopping point that works for every candidate. Match the pieces in the first few layers and check certain entries of their multiplication tables. If they agree far enough, the laws of multiplication force the match to extend forever. We have proved the stopping point exists. We still have to find the matches.
