@@ -2560,3 +2560,15 @@ Checking IdentifyReturns
 Checking AllReturns
 'MonsterRoute.PowerSectors.Desc.all_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.all_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisPair
+'MonsterRoute.PowerSectors.Desc.axis_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisProduct
+'MonsterRoute.PowerSectors.Desc.axis_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Outgoing
+'MonsterRoute.PowerSectors.Desc.outgoing_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.outgoing_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OutgoingProducts
+'MonsterRoute.PowerSectors.Desc.outgoing_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.outgoing_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadPair
+'MonsterRoute.Fractional.Recovery.read_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

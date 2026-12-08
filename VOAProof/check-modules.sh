@@ -194,7 +194,12 @@ if [[ $mode != core ]]; then
     LastExpansion \
     FiniteReturnTest \
     IdentifyReturns \
-    AllReturns; do check "$m"; done
+    AllReturns \
+    AxisPair \
+    AxisProduct \
+    Outgoing \
+    OutgoingProducts \
+    ReadPair; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
