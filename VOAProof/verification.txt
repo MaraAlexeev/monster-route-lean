@@ -762,9 +762,46 @@ Checking SectorGluing
 'MonsterRoute.Neighbour.sectors_of_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Neighbour.sectors_of_jacobi
   (jac : ∀ (i : ℕ), 0 < i → i < 30 → TwistedJacobi (principalShift ^ i) 30 (Li.fields (30 - i))) : ShiftSectors
+Checking ShiftCreation
+'MonsterRoute.Neighbour.Li.creation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftIterate
+'MonsterRoute.Neighbour.Li.cut_creation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntegralShift
+'MonsterRoute.Neighbour.Li.pull_creation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftInterpolationNodes
+'MonsterRoute.Neighbour.Li.integral_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftPolynomial
+'MonsterRoute.Neighbour.Li.Poly.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Li.coeff_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftBounds
+'MonsterRoute.Neighbour.Li.cut_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Li.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftIdentity
+'MonsterRoute.Neighbour.Li.node_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Neighbour.Li.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftEigenspaces
+'MonsterRoute.Neighbour.Li.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FractionalJacobi
+'MonsterRoute.Neighbour.Li.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftJacobi
+'MonsterRoute.Neighbour.Li.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Neighbour.Li.jacobi {i : ℕ} (le : i ≤ 30) : TwistedJacobi (principalShift ^ i) 30 (fields (30 - i))
+'MonsterRoute.Neighbour.Li.shift_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Neighbour.Li.shift_sectors : ShiftSectors
+Checking ConstructedMoves
+'MonsterRoute.Canonical.both_constructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.both_constructions : Cyclic 30 shiftEmbedding ∧ Cyclic 2 inversionEmbedding ∧ FinSym moonPoint
+'MonsterRoute.Canonical.first_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.first_edge : Edge (startAt 3) 30 leechPoint
+'MonsterRoute.Canonical.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.attainment (m : ModuleInputs) :
+  Path (startAt 3) [30, 2] moonPoint ∧
+    FinSym moonPoint ∧ IsLeast counts 3 ∧ IsLeast lengths 2 ∧ IsLeast characterOrders (30, 2)
 Checking ExplicitRoute
+'MonsterRoute.Canonical.attain_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.attain_of_two (two : VnatVOA.grading 2 ≤ O VnatVOA) :
+  Path (startAt 3) [30, 2] moonPoint ∧
+    FinSym moonPoint ∧ IsLeast counts 3 ∧ IsLeast lengths 2 ∧ IsLeast characterOrders (30, 2)
 'MonsterRoute.Canonical.explicit_route' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.explicit_route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
-  (two : VnatVOA.grading 2 ≤ O VnatVOA)
-  (jac : ∀ (i : ℕ), 0 < i → i < 30 → TwistedJacobi (principalShift ^ i) 30 (Li.fields (30 - i)))
-  (id : QuietIdentifications) (coords : Coordinates) : Goal G
+  (two : VnatVOA.grading 2 ≤ O VnatVOA) (id : QuietIdentifications) (coords : Coordinates) : Goal G

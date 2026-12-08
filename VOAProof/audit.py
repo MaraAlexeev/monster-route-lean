@@ -28,7 +28,7 @@ if mode in {"endpoint", "cfsg"}:
     if expected != set(checked):
         raise SystemExit(f"Module coverage mismatch {expected ^ set(checked)}")
     names = {name for name, _ in entries}
-    for name in ("explicit_route", "lower_bounds", "exact_minima", "route", "current_trichotomy",
+    for name in ("both_constructions", "first_edge", "attainment", "attain_of_two", "explicit_route", "lower_bounds", "exact_minima", "route", "current_trichotomy",
                  "endpoint_character", "middle_structure", "two_step_profiles",
                  "character_first_order", "least_character_orders", "forced_passage",
                  "Frame.sugawara", "Frame.shell_basis", "shortest_count", "Frame.lattice_geometry",
@@ -62,7 +62,11 @@ if mode in {"endpoint", "cfsg"}:
                  "translate", "translate_exp", "pairing", "left_range", "right_range",
                  "project_eigen", "project_mode", "transfer_range", "transfer_inj",
                  "transfer_dual", "gluing_of_matches", "exponentials", "exponential_generation",
-                 "all_matches", "gluing", "sectors_of_jacobi"):
+                 "all_matches", "gluing", "sectors_of_jacobi",
+                 "Li.creation", "Li.cut_creation", "Li.pull_creation", "Li.integral_nodes",
+                 "Li.Poly.interpolate", "Li.coeff_poly", "Li.cut_poly", "Li.cut_bound",
+                 "Li.node_identity", "Li.identity", "Li.eligible", "Li.homogeneous",
+                 "Li.jacobi", "Li.shift_sectors"):
         if "MonsterRoute.Neighbour." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     if mode == "cfsg" and "MonsterRoute.canonical_route_with_monster" not in names:

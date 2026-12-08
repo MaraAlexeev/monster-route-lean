@@ -36,7 +36,9 @@ if [[ $mode != core ]]; then
     ZhuFrames TrialityCover FrameCover WeightTwoTest \
     ShiftGrading ShiftFields ShiftDelta ShiftFormula ShiftSupport ShiftEnergy ShiftRealization \
     MomentumTranslation SectorCharts SectorProjection SectorMap SectorExponentials \
-    ExponentialGeneration SectorClosure SectorGluing ExplicitRoute; do check "$m"; done
+    ExponentialGeneration SectorClosure SectorGluing \
+    ShiftCreation ShiftIterate IntegralShift ShiftInterpolationNodes ShiftPolynomial ShiftBounds \
+    ShiftIdentity ShiftEigenspaces FractionalJacobi ShiftJacobi ConstructedMoves ExplicitRoute; do check "$m"; done
 fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
 python3 "$here/audit.py" "$out/report.txt" "$mode"

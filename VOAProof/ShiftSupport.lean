@@ -58,7 +58,7 @@ theorem truncation (j : ℕ) (u x : FockSpace) :
     exact ⟨max r s,fun k hk => by
       rw [map_add,Pi.add_apply,LinearMap.add_apply,hr k (by omega),hs k (by omega),add_zero]⟩
 
-private theorem phase_power (i : ℕ) {p : Index} {a} (ha : a ∈ bigradα triple p) :
+theorem phase_power (i : ℕ) {p : Index} {a} (ha : a ∈ bigradα triple p) :
     (principalShift ^ i) a = (zeta : ℂ) ^ ((i:ℤ)*F diagonal p.2) • a := by
   obtain ⟨q,_,rfl⟩ := ha
   rw [mkEα_apply,principalShift,← map_pow]
@@ -68,7 +68,7 @@ private theorem phase_power (i : ℕ) {p : Index} {a} (ha : a ∈ bigradα tripl
   rw [← zpow_natCast,← zpow_mul,Units.val_zpow_eq_zpow_val]
   rfl
 
-private theorem period (k : ℤ) : (zeta : ℂ)^k = 1 ↔ (30:ℤ) ∣ k := by
+theorem period (k : ℤ) : (zeta : ℂ)^k = 1 ↔ (30:ℤ) ∣ k := by
   have e : orderOf zeta = 30 := (orderOf_injective torus torus_injective zeta).symm.trans shift_period
   rw [← Units.val_zpow_eq_zpow_val,← Units.val_one (α := ℂ),Units.val_inj,
     ← orderOf_dvd_iff_zpow_eq_one,e]
