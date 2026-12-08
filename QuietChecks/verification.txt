@@ -3,3 +3,4 @@
 'MonsterRoute.Canonical.Subdivision.target_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Subdivision.quiet_edge_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Subdivision.quiet_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Subdivision.edge_from_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]

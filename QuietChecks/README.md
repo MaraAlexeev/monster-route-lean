@@ -6,6 +6,8 @@ This is an optional integration check. It is separate from the main verification
 
 [QuietEdge](QuietEdge.lean) obtains both trace realizations using the actual source copy and the graded tensor cube. This gives the same conclusion without assuming a modular matrix. The cube construction itself is an input.
 
+[EdgeFromFusion](EdgeFromFusion.lean) uses only the two endpoints to normalize inversion, assuming the three upstream fusion statements collected in `HuangAt`. It then gives the same comparison. This is the preferred calculation. [UseVerlinde](Pending/UseVerlinde.lean) is the proposed specialization of LeanVOA to remove that premise. It is awaiting the large genus-one import, is excluded from the script and has no verification report.
+
 The hypotheses still include a strongly rational base of charge 24, a positive split spectrum, the full simple fusion grid, actual conformal copies at the two good quiet endpoints, and the auxiliary lattice extension with its ordinary module. A conditional implication between these structures does not construct them on an arbitrary edge.
 
 ## Reproduction

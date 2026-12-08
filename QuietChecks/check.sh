@@ -17,7 +17,9 @@ check() {
 }
 check QuietMirror
 check QuietEdge
+check EdgeFromFusion
 if grep -Eq 'sorryAx|error:|warning:' "$out/log"; then exit 1; fi
 grep -q 'Subdivision.quiet_edge_of_traces.*depends on axioms' "$out/log"
 grep -q 'Subdivision.quiet_edge.*depends on axioms' "$out/log"
+grep -q 'Subdivision.edge_from_fusion.*depends on axioms' "$out/log"
 echo "Verification output in $out"

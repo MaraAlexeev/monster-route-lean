@@ -32,6 +32,10 @@ $$
 
 This fixes the sign, including at two. No Galois action, general congruence theorem, symmetry or charge conjugation formula for $S$, or further holomorphic extension is required. The calculation works for split labels of any cyclic order. The vacuum fusion lemma is already imported in the dependency tree of the fusion eigenvector theorem.
 
+## Checked steps
+
+[Multiplicity one](VOAProof/FusionLines.lean) and [normalized inversion](VOAProof/FusionApplication.lean) are now checked with the explicit premise `HuangAt`. The [joint application](QuietChecks/EdgeFromFusion.lean) uses the same family and the two given copies to prove the quiet prime comparison. This invocation still takes `HuangAt`. The [pending application](QuietChecks/Pending/UseVerlinde.lean) of the named upstream results has yet to compile.
+
 ## Remaining work
 
 The formal route needs the actual strong rationality, split spectrum and fusion support, completeness and two endpoint copies already used in reflection. It can dispense with the charge-72 cube. It still needs the rank-one extension and ordinary module for reflection, the subdivision data and the independent group verification. The new practical issue is checking the upstream genus-one imports and their application to exactly the same pinned family. The independently checked cube route remains useful while those imports are unavailable.
