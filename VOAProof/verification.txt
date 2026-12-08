@@ -3275,12 +3275,6 @@ Checking Exhaustion
  Classical.choice,
  Quot.sound]
 Checking TransverseRoute
-TransverseRoute.lean:35:5: warning: Variable name `B` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _B
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
 'MonsterRoute.Canonical.Quartic.odd_from_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Canonical.Quartic.three_from_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CyclicQuotient
@@ -3309,3 +3303,20 @@ Checking ShortOpposite
 'MonsterRoute.Opposite.reads_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking OppositeLive
 'MonsterRoute.Opposite.every_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitGeneration
+'MonsterRoute.OppositeTensor.Phases.Axis.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitSpectrum
+'MonsterRoute.OppositeTensor.Phases.Axis.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisWeights
+'MonsterRoute.OppositeTensor.Phases.Axis.weight_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Axis.integral_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarkedAxis
+MarkedAxis.lean:29:0: warning: automatically included section variable(s) unused in theorem `MonsterRoute.OppositeTensor.Phases.Axis.align_at`:
+  [Abelian C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Abelian C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'MonsterRoute.OppositeTensor.Phases.Axis.read_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EnlargeTwist
+'MonsterRoute.Fractional.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]

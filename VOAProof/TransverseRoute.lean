@@ -32,7 +32,7 @@ def TransverseModels (g h : Aut leechVOA) (odd : Odd n) : Prop :=
     (A : Type) (_a : AddCommGroup A) (_v : @Module ℂ A _ _a.toAddCommMonoid)
     (T : Module.End ℂ A) (vac : A) (U : Set (FormalDist (End ℂ A)))
     (C : Stress U vac T) (D : Rows C (2*n)) (E : Old C (fixedTheory (g*h)))
-    (B : Reading g h D E),
+    (_B : Reading g h D E),
     let P := axes odd F H a b
     let o := onto_axes odd F H a b
     Nonempty (∀ i, Seeds.Embedding D E i (P.row o R (labels n i))) ∧
