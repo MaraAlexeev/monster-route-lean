@@ -206,7 +206,10 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Periods.axis", "Periods.normal_factor", "Periods.fourier_axis",
                  "Periods.axis_exchange", "Twining.constant_shift", "Twining.cold_read",
                  "Twining.hot_read", "Twining.lambert_rotation", "Twining.lowest_from_insertion",
-                 "Twining.visible_on_bottom", "Twining.next_level", "Twining.exact_spacing"):
+                 "Twining.visible_on_bottom", "Twining.next_level", "Twining.exact_spacing",
+                 "Twining.transfer", "Twining.character_comparison", "Twining.pole_spacing",
+                 "Twining.expansion_weight", "Twining.stretched", "Twining.pole_weight",
+                 "Twining.pole_expansion", "Twining.regular_expansion", "Twining.alternatives"):
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
     for name in ("one_twist", "one_turn",
@@ -215,7 +218,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Quartic.signed_cancel_square", "Quartic.odd_eq", "Quartic.force_block",
                  "Quartic.covers_periods", "Quartic.lattice_eigenvalue_of_check", "return_by_check",
                  "primitive_lattice_eigenvalue", "returns_iff", "quiet_iff_no_reading",
-                 "reference_iff_reflection", "full_of_reflections", "full_of_one", "unit_destination", "sign_test", "full_of_energy",
+                 "reference_iff_reflection", "full_of_reflections",
+                 "quiet_weight", "full_of_cusps", "inserted_function", "weight_from_cusp",
+                 "weight_from_interior_zero", "full_of_nonvanishing", "full_of_one", "unit_destination", "sign_test", "full_of_energy",
                  "current_survives", "power_necessary", "generator_sufficient", "prime_readings",
                  "return_period", "prime_power_return", "full_of_currents"):
         if "MonsterRoute.Canonical." + name not in names:

@@ -1894,6 +1894,42 @@ MonsterRoute.Canonical.returns_iff {Y : Obj} {N : ℕ} {a : Aut VnatVOA} {e : Ex
 'MonsterRoute.Canonical.full_of_reflections' depends on axioms: [propext, Classical.choice, Quot.sound]
 MonsterRoute.Canonical.full_of_reflections {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
   (l : FrameIdentifications) (m : ReflectionCases) : Goal G
+Checking ReadCharacter
+'MonsterRoute.Heat.Twining.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.character_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.pole_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PoleWeight
+'MonsterRoute.Heat.Twining.expansion_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.stretched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.pole_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CuspGeometry
+'MonsterRoute.Heat.Twining.pole_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.regular_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoonCusp
+'MonsterRoute.Canonical.quiet_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_cusps' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_cusps {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (l : FrameIdentifications)
+  (cusps :
+    ∀ (g : Aut VnatVOA) (p : 2 ≤ orderOf g),
+      ¬IsConj g moonSign → has_move g → ¬reads_current g (orderOf g) → cusp_alternatives (insertMoon g ⋯))
+  (fields :
+    ∀ (g : Aut VnatVOA),
+      2 ≤ orderOf g → ¬IsConj g moonSign → has_move g → ¬reads_current g (orderOf g) → ∃ s, products_available s) :
+  Goal G
+'MonsterRoute.Canonical.inserted_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.weight_from_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.weight_from_interior_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_nonvanishing {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+  (l : FrameIdentifications)
+  (cusps :
+    ∀ (g : Aut VnatVOA),
+      2 ≤ orderOf g → ¬IsConj g moonSign → has_move g → ¬reads_current g (orderOf g) → nonvanishing_cusp g)
+  (fields :
+    ∀ (g : Aut VnatVOA),
+      2 ≤ orderOf g → ¬IsConj g moonSign → has_move g → ¬reads_current g (orderOf g) → ∃ s, products_available s) :
+  Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

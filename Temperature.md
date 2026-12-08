@@ -97,3 +97,27 @@ $$
 The rotated energy ratio must equal the hot one, while the [cold energy theorem](Traces.md) reads the bottom weight of the twist. Any independent evaluation of the limit along the whole positive axis therefore determines $h$. The sequence qualification matters because the elimination divided by analytic functions that can have zeros.
 
 This result tells us where to look for the energy of each particular symmetry. Identifying the destination with Moonshine also requires control of multiplication. The [reflection argument](Comparison.md) explains which products between sectors matter.
+
+## Why a pole fixes the answer exactly
+
+There is more information in the same argument. Imagine hearing a tune very slowly. From the first sound you can tell when it begins. From all the gaps between sounds you may be able to recover the tick of the clock that recorded it. Here both pieces of information matter.
+
+The [comparison theorem](VOAProof/ReadCharacter.lean) reads every coefficient up to a common factor. Suppose the transformed energy ratio can be written as the quotient of two convergent series on the new grid. Clear denominators against the scalar solution. The difference vanishes at a sequence tending to the cold origin, so it vanishes identically. The trace of energy in level $j$ is its dimension times $h+j/N$. This gives a recurrence determining every dimension relative to the first.
+
+For Moonshine, write $T_g(q)=A_g(q)/q$. Suppose that, with $y=4\pi^2/x$, we have
+
+$$
+T_g(e^{-x})=e^{ry}F(e^{-ry}),\qquad r>0,\quad F(0)\ne0.
+$$
+
+This is what happens when a symmetry of the modular function carries the cusp zero to infinity. A horizontal displacement merely changes the coefficients of $F$ by phases. Differentiation gives $h=1-r$. Since an allowed move puts $h$ on the grid, write $r=b/N$. Comparison of coefficients now says that **every occupied level above the bottom has index divisible by $b$**.
+
+[Why must $b=1$?](VOAProof/ExactSpacing.lean) The Virasoro relations force a state one whole unit above the bottom when $h\ne0$. Hence $b$ divides $N$. Also every nonzero state of the old algebra acts by at least one nonzero mode on a chosen bottom vector. Otherwise the states annihilating that vector by all modes would form a nonzero proper ideal, by twisted associativity. The allowed indices of those modes record the phase of the state. The putative coarser spacing would therefore give $g^{N/b}=1$. The order is exactly $N$.
+
+This proves the [Fricke weight](VOAProof/PoleWeight.lean) $h=1-1/N$. A finite nonzero cusp value instead gives $h=1$ by the same differentiation, so the first twist contains a current and the move returns to Leech.
+
+### What could still go wrong?
+
+LeanVOA proves that each ordinary Moonshine function is a normalized Hauptmodul. This means it gives a one-to-one coordinate on a compactified quotient of the upper half-plane. Our [cusp argument](VOAProof/MoonCusp.lean) uses this result. For a move that removes all currents, the only remaining obstruction to the weight calculation is that $T_g$ might tend to **zero** at the cusp zero. Even a single zero of $T_g$ in the open upper half-plane would exclude that possibility, since two different points of the quotient cannot have the same coordinate.
+
+The theorem about all destinations still needs the products between sectors and the other comparisons listed in the [proof status](README.md#what-still-needs-proof).
