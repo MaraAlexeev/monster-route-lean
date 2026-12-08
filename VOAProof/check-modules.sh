@@ -172,7 +172,13 @@ if [[ $mode != core ]]; then
     SeedCompare \
     OperatorRoute \
     SeedDual \
-    MirrorField; do check "$m"; done
+    MirrorField \
+    ReadAll \
+    SwapExpansion \
+    FirstExpansion \
+    TestedCoefficient \
+    CancelTurns \
+    ReturnWeights; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

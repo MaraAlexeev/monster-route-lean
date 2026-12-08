@@ -2503,3 +2503,17 @@ Checking SeedDual
 Checking MirrorField
 'MonsterRoute.Seeds.Pairing.Part.primary_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Seeds.Pairing.Part.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadAll
+'MonsterRoute.PowerSectors.Desc.read_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SwapExpansion
+'MonsterRoute.PowerSectors.Desc.skew_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstExpansion
+'MonsterRoute.PowerSectors.Desc.first_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TestedCoefficient
+'MonsterRoute.PowerSectors.Desc.tested_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CancelTurns
+'MonsterRoute.PowerSectors.Desc.cancel_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReturnWeights
+'MonsterRoute.PowerSectors.Desc.same_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.return_read' depends on axioms: [propext, Classical.choice, Quot.sound]
