@@ -252,4 +252,12 @@ There is a useful uniqueness conclusion. Suppose someone constructs a twisted ac
 
 On column zero we can now verify **all** the joint identities. [ResolveColumn](VOAProof/ResolveColumn.lean) identifies the entire column with $W$ by resolving a state into its cyclic eigenvectors. Under that identification [FirstJacobi](VOAProof/FirstJacobi.lean) proves that every matrix mode is precisely the padded ordinary mode of $W$. This transports Jacobi for arbitrary insertions and proves the full twisted module laws on this column.
 
-**What is left to show?** The necessity proof tells us which answers a compatible vertical action must give. A linear decoder can accept an inconsistent collection of readings. We still need the identities ensuring the products fit together on the other columns. The reflection argument also needs the charged extensions and their specified embeddings.
+## Do the new fields give back the original readings?
+
+Yes, on every column. The key is to identify the ordinary output in coordinates determined by the multiplication itself. Insert the vacuum into the return of row zero. Translation kills the vacuum, so only mode $-1$ survives. Call that coefficient $E$. It commutes with the fixed action. [VacuumPhase](VOAProof/VacuumPhase.lean) proves that on each column $E$ is a bijection onto the corresponding phase in the old theory. Injectivity follows from nonvanishing. The image contains a nonzero vector and all its fixed descendants, so it is the whole phase. The conformal operator shows that the bijection preserves weights in both directions.
+
+Now take a product that ends in row zero. Its probe belongs to the common algebra. We can therefore apply the Jacobi identity of the known return intertwiner, this time in its original order. [ForwardExpand](VOAProof/ForwardExpand.lean) and [ReturnReading](VOAProof/ReturnReading.lean) show that every reading is exactly what we get by lifting the known answer through $E$. The finite decoder recovers this lift.
+
+[ExactReturns](VOAProof/ExactReturns.lean) proves the result simultaneously for arbitrary inputs and modes. The calculation has now passed both boundary tests in every column. It preserves the fixed action and gives back every prescribed single return.
+
+**What is left to show?** For a given column, existence of a compatible twisted action is now equivalent to the joint Jacobi equations for these explicit fields. The equations still need proof outside column zero when moving states occur. In particular a linear decoder can accept an inconsistent collection of readings for a product ending in a moving row. The reflection argument also needs the charged extensions and their specified embeddings.

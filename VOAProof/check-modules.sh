@@ -259,7 +259,9 @@ if [[ $mode != core ]]; then
     VacuumReturn \
     VacuumPhase \
     ForwardExpand \
-    LiftReturn; do check "$m"; done
+    LiftReturn \
+    ReturnReading \
+    ExactReturns; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

@@ -2723,3 +2723,14 @@ Checking ForwardExpand
 'MonsterRoute.PowerSectors.Desc.forward_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking LiftReturn
 'MonsterRoute.PowerSectors.Desc.ReturnGrid.lift_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReturnReading
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.return_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking ExactReturns
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.exact_returns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.compatible_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
