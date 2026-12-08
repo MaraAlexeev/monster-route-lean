@@ -1273,3 +1273,37 @@ Checking TableRoute
 MonsterRoute.Canonical.finite_window : candidates.Finite ∧ ∃ d, Cut VnatVOA d ∧ (FurtherNeighbors ↔ TableCases d)
 MonsterRoute.Canonical.full_of_tables {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) {d : ℤ}
   (cut : Cut VnatVOA d) (h : TableCases d) : Goal G
+Checking SignReading
+'MonsterRoute.Involutions.odd_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenReading
+'MonsterRoute.Involutions.even_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddReading
+'MonsterRoute.Involutions.odd_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SignEnergy
+'MonsterRoute.Involutions.energy_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoonPairing
+'MonsterRoute.Involutions.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Involutions.unit_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpinTrace
+'MonsterRoute.Involutions.odd_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Involutions.odd_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceAverage
+'MonsterRoute.Involutions.scalar_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SignOperator
+'MonsterRoute.Involutions.operator_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceShell
+'MonsterRoute.Involutions.trace_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SignExclusion
+'MonsterRoute.Involutions.sign_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Involutions.sign_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Involutions.sign_restores' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Involutions.sign_restores {Y : Obj} {e : ExtendsFixed moonSign Y.V} (cy : Cyclic 2 e) : ¬Y.quiet
+Checking SignRoute
+'MonsterRoute.Canonical.sign_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.sign_destination' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.sign_destination {g : Aut VnatVOA} (conj : IsConj g moonSign) {Y : Obj} (hy : Good Y)
+  {e : ExtendsFixed g Y.V} {n : ℕ} (cy : Cyclic n e) : point Y = leechPoint
+'MonsterRoute.Canonical.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.full_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_remaining {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (h : RemainingCases) :
+  Goal G

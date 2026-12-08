@@ -26,6 +26,8 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Five primes.** Imagine setting 24 clocks, one for each direction in the Leech theory. Each hand turns through its own fraction of a circle. Those fractions tell you exactly which energy levels will be occupied in the new twisted piece. If the hands all return together for the first time after a prime number of turns, only **2, 3, 5, 7 or 13** can lead to a theory without currents. The reason is that the nontrivial fractions have to occur equally often, and there are only 24 clocks to share between them.
 
+**A way back.** Moonshine remembers which pieces were added in the last step of its construction. It has a symmetry that changes the signs of just those pieces. If you can make a move using that symmetry, the continuous motions have to come back, and you land at Leech. A small cubic equation forces this conclusion.
+
 **How much do we have to check?** Each theory has infinitely many layers. Yet there is a single finite stopping point that works for every candidate. Match the pieces in the first few layers and check certain entries of their multiplication tables. If they agree far enough, the laws of multiplication force the match to extend forever. We have proved the stopping point exists. We still have to find the matches.
 
 <details>
@@ -104,6 +106,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `leech_spectrum` in [LeechEnergy](VOAProof/LeechEnergy.lean) | Every current-free Leech move passes the rotation test. The energy bound is sharp exactly at order two | None |
 | `prime_reduction`, `prime_levels` in [PrimeEnergy](VOAProof/PrimeEnergy.lean) and [PrimeLevels](VOAProof/PrimeLevels.lean) | Five possible prime orders. The eligible generator twist has every level strictly above one on the fractional grid and no others | None |
 | `reading_reduction` in [CoefficientRoute](VOAProof/CoefficientRoute.lean) | Recognition is equivalent to matching a single matrix coefficient as a function of the fixed state. In the prime Leech cases one can work at weight two | None |
+| `sign_cubic`, `sign_destination` in [SignExclusion](VOAProof/SignExclusion.lean) and [SignRoute](VOAProof/SignRoute.lean) | Every admissible move using the defining Moonshine sign involution or a conjugate returns to Leech | None |
 | `table_iff`, `finite_window` in [TableCriterion](VOAProof/TableCriterion.lean) and [TableRoute](VOAProof/TableRoute.lean) | One finite range of products suffices to identify any candidate. The cutoff depends only on Moonshine | None |
 | `one_destination` in [TwistOrbit](VOAProof/TwistOrbit.lean) | Once a Leech symmetry gives a current-free target, all its targets are isomorphic | None |
 | `choose_twist`, `orbit_reduction` in [ChooseTwist](VOAProof/ChooseTwist.lean) and [OrbitRoute](VOAProof/OrbitRoute.lean) | For each such symmetry one can choose any irreducible lowest-weight twist for the comparison with Moonshine | None |
@@ -485,7 +488,7 @@ The main point in step 2 is why the ground product controls the leading term. Te
 
 Changing coordinates only relabels the common fixed algebra. [Cyclic rigidity](VOAProof/TwistOrbit.lean) now identifies the targets. The argument allows a change of coordinates on the source when matching twists.
 
-The remaining comparison is [OrbitCases](VOAProof/OrbitRoute.lean). For each relevant Leech symmetry that occurs, choose **one** irreducible lowest-weight twist. It need not have been used to build a target. Find a copy of the fixed algebra in Moonshine and match the normalized reading as a function of all homogeneous fixed states. Alternatively, exhibit one construction of Moonshine using that symmetry. The comparison for turns starting at Moonshine still ranges over realized generator twists.
+One version of the comparison is [OrbitCases](VOAProof/OrbitRoute.lean). For each relevant Leech symmetry that occurs, choose **one** irreducible lowest-weight twist. It need not have been used to build a target. Find a copy of the fixed algebra in Moonshine and match the normalized reading as a function of all homogeneous fixed states. Alternatively, exhibit one construction of Moonshine using that symmetry. The comparison for turns starting at Moonshine still ranges over realized generator twists.
 
 ### How far up the multiplication table must we look?
 
@@ -510,16 +513,39 @@ Only the paired vacuum survives at weight zero. The states paired with zero form
 
 Apply this with Moonshine on the first side. Its proved $C_2$-cofiniteness supplies one common $d$, and the character calculation supplies the dimensions. [Lean proves](VOAProof/TableRoute.lean) that the remaining recognition assertion is equivalent to filling the tables for the finite set of candidates. Neither an explicit numerical cutoff nor an enumeration of that set is supplied by the finiteness proof.
 
+### Why the sign involution leads back to Leech
+
+The construction of Moonshine gives an involution $s$. It fixes the part inherited from Leech and negates the new twisted part. Suppose a move using $s$ exists. Let $h$ be the lowest energy in its generator twist. A second use of the weight-six calculation gives
+
+$$(h-1)(124h^2-310h+192)=0.$$
+
+The rule for a move requires $h=a/2$ for an integer $a$. The second factor becomes $31(a-2)(a-3)+6$, which is positive at every integer. Thus **the lowest energy must be one**. All integral states in this twist survive the move. The destination has currents. The current classification leaves only Leech, since a semisimple current algebra would have contributed a fixed current on the Moonshine side too.
+
+Here is where the cubic comes from. Choose a ground vector and a functional reading $1$ on it. For a homogeneous source state, write $F$ for the resulting matrix coefficient of its energy-preserving mode, extending by linearity. The [Virasoro calculation](VOAProof/SignEnergy.lean) gives the same value $h(124h^2-434h+374)$ on the weight-six combination used earlier. We can evaluate it a second way.
+
+For $x$ of weight two put $P(x)=x_{-3}x+2x_{-2}x+x_{-1}x$. On the fixed part, $F(P(x))=0$. On the odd part, the half-integer shift in [twisted Jacobi](VOAProof/OddReading.lean) gives
+
+$$F(P(x))=\frac{F(x_3x)}{512}-\frac{F(x_1x)}{128}.$$
+
+Mixed terms drop out. Write $\pi_-$ for projection onto the odd part, and represent $F$ on weight two by a vector $z$ using the invariant form. The quadratic reading is represented by the operator
+
+$$D=\left(\frac{1}{512}I-\frac{1}{128}L_z\right)\pi_-,
+\qquad L_z(x)=z_1x.$$
+
+The [rational Griess calculation](VOAProof/SpinTrace.lean) gives traces $98304$ for $\pi_-$ and $16384h$ for $L_z\pi_-$. Since $D$ kills the conformal vector, [averaging over the symmetry group](VOAProof/TraceAverage.lean) acts by a scalar on its orthogonal complement. With the same normalization as the shell calculation, the scalar is $\operatorname{tr}D$. The [shell identities](VOAProof/TraceShell.lean) therefore give $192-128h$ for the same reading. Equating the two evaluations gives the cubic.
+
+[Lean proves this for the entire conjugacy class](VOAProof/SignRoute.lean). It proves where such a move must land if it exists. Constructing the reverse move is a separate question and is unnecessary for excluding this class from the search for a new current-free theory.
+
 ## What still needs proof
 
-- **Moonshine recognition beyond the optimum.** Identify each current-free successor of Leech of order at least three and each current-free successor of Moonshine. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
+- **Moonshine recognition beyond the optimum.** The [remaining cases](VOAProof/SignRoute.lean) concern current-free successors of Leech of order at least three and current-free successors of Moonshine outside the sign conjugacy class. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) give relevant mathematical background for the Leech case. Applying an orbifold theorem here requires checking its hypotheses and matching the precise sector rule in this repository.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The [checked group comparison](VOAProof/Bridge/WithGeneration.lean) proves the sharp route with this group under one precise hypothesis. The visible subgroup together with triality must generate the rational Griess group. The upstream bridge supplies that theorem. The final [local import](VOAProof/WithCFSG.lean) of its proof remains unverified here.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 294 local modules with Lean 4.35.0-rc3. It printed 573 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 305 local modules with Lean 4.35.0-rc3. It printed 591 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

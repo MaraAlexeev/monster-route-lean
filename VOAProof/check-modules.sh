@@ -64,7 +64,9 @@ if [[ $mode != core ]]; then
     ReverseIterate RelativeEnergy RelativeLevel CurrentShift GroundPropagation ChargePair \
     InvariantCharges CurrentDescent InvariantWords SeparateFamilies ChargeCharacters \
     RotationFamily TwistOrbit ChooseTwist OrbitRoute \
-    TableJacobi TableWords TableClosure TableGraph FiniteTable TableCriterion TableRoute; do check "$m"; done
+    TableJacobi TableWords TableClosure TableGraph FiniteTable TableCriterion TableRoute \
+    SignReading EvenReading OddReading SignEnergy MoonPairing SpinTrace TraceAverage \
+    SignOperator TraceShell SignExclusion SignRoute; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

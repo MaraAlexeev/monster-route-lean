@@ -32,6 +32,7 @@ if [[ $mode != core ]]; then
     Mathlib.RingTheory.TensorProduct.Finite Mathlib.LinearAlgebra.Eigenspace.Minpoly
     Mathlib.RingTheory.MvPolynomial.Homogeneous Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
     Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+    VOA.Core.SkewSymmetry
     Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
     Mathlib.RingTheory.MvPolynomial.EulerIdentity
     VOA.Classification.COne.PlusUnitaryReduce VOA.Moonshine.MoonshineCNGriessUntwistedBasis

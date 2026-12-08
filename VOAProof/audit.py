@@ -97,6 +97,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "reading_iff", "leech_coefficient", "reading_reduction", "full_of_readings",
                  "one_reading_iff", "one_construction_iff", "orbit_reduction", "full_of_orbits",
                  "candidate_dims", "candidate_table_iff", "table_reduction", "finite_window", "full_of_tables",
+                 "sign_conjugate", "sign_destination", "remaining_iff", "full_of_remaining",
                  "first_order_bound", "optimal_pair", "least_orders", "sharp_route", "route_of_identifications",
                  "ZhuTest.frame_scalar", "ZhuTest.triality_cover", "ZhuTest.lattice_cover",
                  "ZhuTest.dimension_two_iff", "ZhuTest.moon_of_two", "ZhuTest.route_of_two",
@@ -119,6 +120,11 @@ if mode in {"endpoint", "mirror", "cfsg"}:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("vertical", "compare_readings", "same_coefficient_iff"):
         if "MonsterRoute.Products.FixedCopy." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ("odd_series", "even_pole", "odd_pole", "energy_cubic", "represents",
+                 "unit_norm", "odd_product", "odd_trace", "scalar_trace", "operator_exists",
+                 "trace_six", "sign_cubic", "sign_bottom", "sign_restores"):
+        if "MonsterRoute.Involutions." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ("expand", "commute", "Seeds.negative", "Seeds.closed", "Seeds.identify",
                  "cut_exists", "Table.identify", "table_iff"):
