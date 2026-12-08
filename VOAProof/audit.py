@@ -955,6 +955,15 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Opposite.dual_simple"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.inverse_equiv","Opposite.identify","Opposite.Identification.hom"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.Identification.partner","Opposite.skew_vacuum","Opposite.pole"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Opposite.singular","Opposite.normalized_pole","Opposite.fricke_poles"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

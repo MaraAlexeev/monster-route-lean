@@ -29,7 +29,7 @@ Suppose a realized Moonshine turn is Fricke. Changing the generator of its cycli
 | $1$ | $-1$ | $(2,0)$ | $1$ |
 | $-1$ | $1$ | $(-2,0)$ | $1$ |
 
-The theorem `opposite_grounds` supplies both nonzero ground vectors. The missing operation is visible even in this small table. To obtain reflection by a pair of currents, the coefficient of the second-order pole in their product must be nonzero for a suitable choice of vectors. The two given multiplications do not evaluate that product. We still need compatible mixed fields and the embeddings into the common charged algebra.
+The theorem `opposite_grounds` supplies both nonzero ground vectors. To obtain reflection by a pair of currents, the second-order pole of their product must be nonzero for a suitable choice of vectors. We can now [construct the inverse-row product and normalize that pole](#the-actual-product-of-inverse-rows). Its compatibility with a common charged multiplication and the required embeddings remains open.
 
 ## How a path back to the vacuum proves a pairing
 
@@ -431,3 +431,21 @@ $$
 $$
 
 One can see the equality by expanding $(1+z)^y(1-z/(1+z))^x$. Lean uses the finite [reflected binomial identity](VOAProof/CrossBinomial.lean). The result has precisely the parameter required for Jacobi on the original row at the transformed numerator. Both product orders pick up the same overall sign as the collision. [OppositeJacobi](VOAProof/OppositeJacobi.lean) proves the full identity for the inverse twist, even when the automorphism has order strictly dividing the denominator.
+
+## The actual product of inverse rows
+
+The inverted row is simple. To see the key point, suppose a proper submodule of the graded dual is given. Stability under the energy operator lets us separate the finitely many weights of any one vector by polynomial interpolation. Some finite weight space must therefore be missed in part. Its annihilator supplies a nonzero vector in the original row. The inversion formula above, applied successively in the weight of the insertion, shows that the full annihilator is stable under every original mode. Simplicity forces it to be the whole row. Hence the submodule was zero. See [DualSimple](VOAProof/DualSimple.lean).
+
+Uniqueness of the simple twist now [identifies the inverse row](VOAProof/InverseRows.lean) with this dual. Restrict both rows to the common fixed algebra. Take the original twisted action, exchange its two inputs, then move its output to the input side by the adjoint transformation. The invariant form turns the new output into an ordinary state of the original theory. This gives an actual intertwining operator $J$ over the fixed algebra.
+
+Take any chosen nonzero lowest vector $x$ of weight $w$. A functional on that finite weight space can take value one on $x$. Let $y$ be the corresponding inverse vector. Testing against the vacuum reduces the exchanged action to the creation formula. The lowest weight kills the positive lowering powers. What survives is the pairing, times a nonzero phase. Since weight zero is just the vacuum line, rescaling $y$ gives
+
+$$J_{2w-1}(x,y)=\mathbf 1.$$
+
+This is [OppositePole](VOAProof/OppositePole.lean) with the normalization in [FrickePoles](VOAProof/FrickePoles.lean).
+
+For the generator of a realized Fricke move from Moonshine, $w=1-1/n$. Give the vectors opposite charges as above. After the charge shift, coefficient $k$ comes from mode $k-2/n$ and has ordinary weight $1-k$. Negative weights vanish. Weight one also vanishes in Moonshine. The only surviving singular coefficient before adding oscillators is therefore the vacuum at $k=1$. Multiplying by the creation series gives the entire singular part
+
+$$\frac{\mathbf 1}{z^2}+\frac{h_1\mathbf 1}{z},$$
+
+where $h_1$ denotes the first creation coefficient. Lean allows any linear placement of the output and applies the formula to the placed vacuum. The outstanding question is whether one can assemble all the charged products compatibly, with the required embeddings and exchange laws.

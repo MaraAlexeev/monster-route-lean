@@ -3292,3 +3292,15 @@ Checking DualTwist
 'MonsterRoute.Opposite.dualTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking DualSimple
 'MonsterRoute.Opposite.dual_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InverseRows
+'MonsterRoute.Opposite.inverse_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.Identification.hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OppositePole
+'MonsterRoute.Opposite.Identification.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.skew_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrickePoles
+'MonsterRoute.Opposite.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.normalized_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Opposite.fricke_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
