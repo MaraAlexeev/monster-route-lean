@@ -218,7 +218,9 @@ if [[ $mode != core ]]; then
     AxisGrid \
     ProjectedReturns \
     FirstColumn \
-    CrossBinomial; do check "$m"; done
+    CrossBinomial \
+    InteriorResidue \
+    ChargedInterior; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

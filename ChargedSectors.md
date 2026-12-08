@@ -162,3 +162,76 @@ $$
 Together with the weight rule these are the Möbius covariance identities. The output lies in the required ordinary phase. The original denominator always detects every nonzero homogeneous pair. In the negative column of an even-order move the half-integral grid already suffices, with the parity computed above. [SectorReturns](VOAProof/SectorReturns.lean) derives these conclusions from the data of a realized sector.
 
 These operations return to the ordinary row. The choice of a half-turn fixes the signs in the displayed equations. We still need to relate the relative scalars in compositions, to construct the operations with other target rows and to verify their common identities.
+
+## Why the full Jacobi identity holds over the common algebra
+
+There is a second way to compute the same return. It explains both the signs in the formula and the identities it satisfies. Think of three marked positions on a sphere. One holds an ordinary state, one a twisted state, and the third a state against which we read the answer. We can move the positions by interchanging two inputs or by moving one input to the output using the invariant pairing.
+
+Let $U=V^g$, let $X_i$ be the whole twisted row and write $W_i$ for the corresponding eigenspace of the destination. On restriction to $U$, the three spaces $V,X_i,W$ are ordinary modules. The [horizontal action](VOAProof/HorizontalOperator.lean) is an intertwining operator over $U$. This follows by taking a fixed first insertion in twisted Jacobi. Every fractional progression of the other mode is allowed.
+
+Project $X_i$ onto its first column by averaging, then identify that column with $W_i$. The resulting [map to $W$](VOAProof/ColumnHom.lean) commutes with every mode of $U$. Applying it to the horizontal output gives the starting operator in the following calculation. The arrows record the two inputs and the output.
+
+$$
+\begin{aligned}
+ V,X_i &\longrightarrow W\\
+ X_i,V &\longrightarrow W &&\text{interchange}\\
+ X_i,W &\longrightarrow V &&\text{adjoint}\\
+ W,X_i &\longrightarrow V &&\text{interchange}.
+\end{aligned}
+$$
+
+The middle step uses the [ordinary adjoint](VOAProof/MiddleReading.lean) of Frenkel, Huang and Lepowsky as formalized in LeanVOA. The invariant forms on $V$ and $W$ identify those two modules with their restricted duals. We never need a self-duality assumption on $X_i$. Each step preserves the intertwining identity for an arbitrary insertion from $U$.
+
+**Why do the two calculations agree?** Test a coefficient in degree $d$ against a vector of degree $d$. Each interchange contributes an exponential of translation. Moving translations across the form turns them into powers of $L_1$. The last interchange therefore stops by degree $d$, regardless of the two inputs. The adjoint contributes the powers of the lowering operator on the twisted input. The first interchange contributes the powers of $L_1$ on the destination input.
+
+There are now just three finite sums. [Reordering them](VOAProof/TestedCoefficient.lean) gives precisely the earlier descendant formula. If the first interchange uses branch $p$, the last must use $-p-1$ in this calculation. Their [phases cancel](VOAProof/CancelTurns.lean) with the alternating signs, leaving the prescribed half-turn. This works for every integer $p$.
+
+[IdentifyReturns](VOAProof/IdentifyReturns.lean) proves equality of the vectors by nondegeneracy on each grade. [AllReturns](VOAProof/AllReturns.lean) extends it by linearity to arbitrary sums of weights. Thus for each realized row **one ordinary intertwining operator over $U$ gives all the explicit returns**, on every column and every positive denominator. Every nonzero coefficient occurs on the original grid and lands in the prescribed ordinary phase.
+
+There is a useful strengthening of nonvanishing. Suppose every coefficient vanished on a particular pair. [Jacobi propagates that vanishing](VOAProof/SilentPairs.lean) to the result of applying any fixed mode to either input. Each nonzero input generates its phase under these modes. One nonzero example therefore rules out vanishing on every other nonzero pair in the same two phases. [GenuineReturns](VOAProof/GenuineReturns.lean) supplies such an example using vectors annihilated by the two lowering operators.
+
+The Jacobi identity just proved has one insertion in $U$. Composing two moving insertions raises a further question, since the intermediate row need no longer be the ordinary one.
+
+## Fixing the scale
+
+A product could satisfy a homogeneous identity and still be off by any nonzero scalar. The first column gives us a way to measure that scalar. Here both inputs come from $W$, so we already know their product.
+
+Write $P_i$ for the projection from $W$ to the selected piece of $X_i$, and $e$ for the common inclusion $U\to W$. For $y\in W_{-i}$ and $w\in W_i$, [AxisProduct](VOAProof/AxisProduct.lean) proves that for every integer $q$ there is a single $v\in U$ with
+
+$$
+ Z_i(y)_q P_i w=v,\qquad e(v)=y_q w .
+$$
+
+The first rotation on this column is ordinary skew symmetry in $W$. The middle adjoint becomes the invariance formula in $W$, and the final rotation is ordinary skew symmetry again. The two forms agree on $U$ because they give the vacuum the same norm. [CommonForm](VOAProof/CommonForm.lean) proves this directly by writing the first argument as a creation mode applied to the vacuum.
+
+[NormalizedReturns](VOAProof/NormalizedReturns.lean) chooses these operators simultaneously for the rows of any realized cyclic move. Their coefficients [span the entire ordinary phase](VOAProof/ReturnConsequences.lean) on every occupied rectangle. In the negative column, all complex indices that actually occur are half-integral with the required parity, even on sums of different weights.
+
+There are also products going **out** of the ordinary row. Interchange the inputs of the horizontal action and put $P_i w$ into the twisted slot. [BothDirections](VOAProof/BothDirections.lean) gives these operators on the very same rows. They too satisfy Jacobi over $U$, give nonzero series on nonzero pairs, span the target and agree exactly with the old multiplication on the first column.
+
+## Recovering the interior products
+
+Suppose we want the component in row $i$ of a product starting in row $k$, with both rows nonzero. Keep the column fixed. How could we recognize the answer if we saw it?
+
+Choose **one** nonzero homogeneous state $u$ of $W$ in the phase opposite to row $i$. Multiply the proposed answer by $u$ and read every coefficient returning to the ordinary row. These readings distinguish all vectors in the target piece, by the nonvanishing theorem. The [decoder](VOAProof/DecodeReturn.lean) is a linear left inverse to this family of readings.
+
+For an answer of a given weight we need only [finitely many indices](VOAProof/FiniteWindow.lean). Among finite sets of readings choose one whose common kernel has the smallest dimension. Adding one more reading cannot decrease that dimension. So the kernel is invisible to every reading, hence zero. This argument proves existence of a finite choice without giving a practical bound on its size.
+
+We can calculate what each reading would have to be. Suppose the vertical action is a twisted module of $W$ with the prescribed returns. Write $T(u,K)$ for a mode with **numerator** $K$, so its index is $K/n$. Choose $K$ high enough that $T(u,K+an)x=0$ for every nonnegative integer $a$. In its allowed residue, twisted Jacobi gives
+
+$$
+\begin{aligned}
+ T(u,K+\ell n)T(v,q)x
+ &=\sum_{a\ge0}{K/n\choose a}
+    T(u_{\ell+a}v,K+q-an)x\\
+ &\quad-\sum_{a>0}(-1)^a{\ell\choose a}
+    T(u,K+(\ell-a)n)T(v,q+an)x .
+\end{aligned}
+$$
+
+Project onto the ordinary row. The first sum now uses only multiplication in $W$ and known single returns. In the second sum the inner numerator has strictly increased. Repetition terminates by truncation. [ReadPair](VOAProof/ReadPair.lean) proves the recursion for any positive denominator, extending the earlier [half-column calculation](VOAProof/HalfForecast.lean).
+
+On specified input weights the [cutoffs](VOAProof/BoundedPair.lean) can be chosen in advance from a lower weight bound. Applying the finite decoder gives a [bilinear candidate](VOAProof/InteriorBlock.lean). Assembling over weights yields [truncated fields](VOAProof/InteriorModes.lean). After projecting the acting state to the required charge, the [fractional support rule](VOAProof/ChargedInterior.lean) also holds. These definitions require no prior choice of a vertical module. They use classical choices of finite tests and linear extensions, so they are mathematical constructions in Lean.
+
+**An independent check on the first column.** Here the destination itself gives the vertical action. Place its ordinary modes at multiples of $n$ and put zero everywhere else. [ZeroTwist](VOAProof/ZeroTwist.lean) proves the twisted module laws for this action. [FirstColumn](VOAProof/FirstColumn.lean) proves that the finite calculation recovers every projected product on this column between nonzero rows, for every integer mode, with no scalar ambiguity.
+
+**What is left to show?** The necessity proof tells us which answers a compatible vertical action must give. A linear decoder can accept an inconsistent collection of readings. We still need the identities ensuring the products fit together on the other columns. The reflection argument also needs the charged extensions and their specified embeddings.
