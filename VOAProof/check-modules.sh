@@ -561,7 +561,11 @@ if [[ $mode != core ]]; then
     ThreeSupports \
     ThreeProbes \
     CommonLabel \
-    ThreeTests; do check "$m"; done
+    ThreeTests \
+    ForceInversion \
+    PointTests \
+    DistinctTests \
+    FourierProbes; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

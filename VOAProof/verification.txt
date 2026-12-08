@@ -3669,3 +3669,14 @@ Checking CommonLabel
 'MonsterRoute.Three.common_label' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ThreeTests
 'MonsterRoute.Three.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ForceInversion
+'MonsterRoute.Torsion.excess_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.row_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.force_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PointTests
+'MonsterRoute.Three.point_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.point_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DistinctTests
+'MonsterRoute.Three.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FourierProbes
+'MonsterRoute.Three.probes_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
