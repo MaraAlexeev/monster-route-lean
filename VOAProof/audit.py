@@ -197,7 +197,16 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "Twining.span_ordinary", "Twining.ratio", "Twining.formal_energy",
                  "Twining.weighted_trace", "Twining.moon_trace", "simple_trace", "simple_ward",
                  "eval_simple", "both_poles", "derivative_reads", "Twining.energy_converges",
-                 "hot_sequence", "Twining.hot_trace", "Twining.slope_of_rotation"):
+                 "hot_sequence", "Twining.hot_trace", "Twining.slope_of_rotation", "Twining.scale_mode",
+                 "Twining.scale_phase", "Twining.invariant_zero", "Twining.pull_filtered",
+                 "Twining.pull_vanish", "Twining.rotation_of_scalar", "Twining.correction_step",
+                 "Twining.scalar_expansion", "Twining.scalar_base", "Twining.centered_formula",
+                 "Twining.rotates_of_lambert", "Periods.difference", "Periods.cancel_step",
+                 "Periods.swap", "Periods.select", "Periods.phase_lipschitz", "Periods.exchange",
+                 "Periods.axis", "Periods.normal_factor", "Periods.fourier_axis",
+                 "Periods.axis_exchange", "Twining.constant_shift", "Twining.cold_read",
+                 "Twining.hot_read", "Twining.lambert_rotation", "Twining.lowest_from_insertion",
+                 "Twining.visible_on_bottom", "Twining.next_level", "Twining.exact_spacing"):
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
     for name in ("one_twist", "one_turn", "full_of_one", "unit_destination", "sign_test", "full_of_energy",

@@ -1797,6 +1797,49 @@ MonsterRoute.Heat.Twining.slope_of_rotation {A : Type} [AddCommGroup A] [Module 
       Tendsto x atTop (𝓝 0) ∧
         (∀ (i : ℕ), analyticValue (characterDisk sr g ⋯) (nome 1 (x i)) ≠ 0) ∧
           Tendsto (fun i => scale (x i) ^ 2 * (logSlope (characterDisk sr g ⋯) (x i) - 1)) atTop (𝓝 (s.w - 1))
+Checking ScaleRows
+'MonsterRoute.Heat.Twining.scale_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.scale_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.invariant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.pull_filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PeriodIdentity
+'MonsterRoute.Heat.Twining.pull_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.rotation_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Heat.Twining.rotation_of_scalar {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A}
+  {g : Aut V} {N : ℕ} (id : PeriodIdentity N) (s : Sample g N) (pos : 0 < N) (per : g ^ N = 1) (sr : StronglyRational V)
+  (hol : Holomorphic V) : rotates g pos
+Checking LambertRotation
+'MonsterRoute.Heat.Twining.correction_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.scalar_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.scalar_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.centered_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.rotates_of_lambert' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MonsterRoute.Heat.Twining.LambertRotation : ℕ → Prop :=
+fun N =>
+  ∀ (j : ℕ) (r : Fin N),
+    (↑↑r + ↑j) % ↑N = 0 → ∀ (x : ℝ) (hx : 0 < x) (m : ℕ), 0 < ↑r ∨ 0 < m → pull x (inserted ⋯ j hx) m = coldCoeff r hx m
+Checking PeriodSum
+'MonsterRoute.Heat.Periods.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Periods.cancel_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Periods.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Periods.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Periods.phase_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Periods.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisExchange
+'MonsterRoute.Heat.Periods.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Periods.normal_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Periods.fourier_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Periods.axis_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadSlope
+'MonsterRoute.Heat.Twining.constant_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.cold_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.hot_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.lambert_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.lowest_from_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExactSpacing
+'MonsterRoute.Heat.Twining.visible_on_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.next_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.Twining.exact_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

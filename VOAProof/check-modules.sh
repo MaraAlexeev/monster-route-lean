@@ -87,7 +87,8 @@ if [[ $mode != core ]]; then
     RowIsolation UniversalRatio DiskSeries InitialRatio WindowEquations FiniteReading EnergyReading EnergyCases \
     ColdLimit ColdRatio ColdReading Propagate UniversalWard CommonDenominator ScalarSolution NumericalExistence \
     LevelRecurrence CharacterLevels CharacterTest CurrentReading PowerReadings ReturnPeriod PrimeReturns \
-    InsertedWard TwiningRows TwiningTrace SimpleWard HotTrace TurnTemperature; do check "$m"; done
+    InsertedWard TwiningRows TwiningTrace SimpleWard HotTrace TurnTemperature \
+    ScaleRows PeriodIdentity LambertRotation PeriodSum AxisExchange ReadSlope ExactSpacing; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

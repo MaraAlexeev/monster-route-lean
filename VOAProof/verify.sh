@@ -42,6 +42,8 @@ if [[ $mode != core ]]; then
     VOA.Classification.COne.PlusTwistCharacters
     VOA.Moonshine.MoonshineLRCommutantFinal
     VOA.Moonshine.MoonshineCNTraceBounds VOA.Modularity.SqModeLinear
+    Mathlib.NumberTheory.BernoulliPolynomials Mathlib.NumberTheory.ZetaValues
+    Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion Mathlib.RingTheory.RootsOfUnity.Complex
     Mathlib.Analysis.Complex.LocallyUniformLimit Mathlib.Analysis.Analytic.IsolatedZeros
     Mathlib.Algebra.MvPolynomial.Funext Mathlib.Tactic.Algebra.Basic
     Mathlib.Algebra.Category.Grp.Injective Mathlib.Algebra.Lie.Weights.Killing Mathlib.Algebra.Lie.CartanExists Mathlib.Analysis.Normed.Module.Connected Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv Mathlib.Analysis.SpecialFunctions.Exponential

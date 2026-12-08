@@ -8,9 +8,9 @@ One way to count a room is to count everything in it. Another is to count with t
 
 There are two quite different uses for the same symmetry. We can switch it on while counting the old rooms, or use it to build a new stack with its own floor. We would like to learn the height of that floor just by counting in the old stack.
 
-Give higher rooms smaller weights. At low temperature those weights decay very fast, so the floor is easy to see. At high temperature many rooms contribute. The remarkable prospect is that **a hot count in the old stack could tell us the cold answer in the new one**.
+Give higher rooms smaller weights. At low temperature those weights decay very fast, so the floor is easy to see. At high temperature many rooms contribute. The remarkable fact is that **a hot count in the old stack tells us the cold answer in the new one**.
 
-This note separates the pieces of that argument that Lean checks from the change of variables that still needs proof.
+Lean proves this by comparing the same array of numbers in two directions. The precise result below uses a sequence of temperatures.
 
 ## Counting with a symmetry
 
@@ -54,19 +54,46 @@ This equation holds for the formal traces. It also holds for every numerical sol
 
 A nonzero analytic function cannot vanish on an interval. Apply this to $d A_g$, whose second factor starts with $1$. We can choose a sequence of positive values $x$ tending to zero, with $d A_g$ nonzero at $q=e^{-x}$ throughout. Along that sequence [Lean proves](VOAProof/HotTrace.lean) that every numerical solution with nonzero vacuum has energy ratio $B_g(e^{-x})$.
 
-## The missing change of periods
+## Why we may exchange the periods
 
-In a twisted sector the round trips have fractional steps. [A second Ward equation](VOAProof/SimpleWard.lean) handles a simple pole in every nonzero phase. The same scalar solution satisfies it and the earlier double pole equation. This uses cancellation of a nonzero formal vacuum series.
+Put $\tau=ix/(2\pi)$. Changing $\tau$ to $-1/\tau$ replaces $x$ by $4\pi^2/x$, so a very hot temperature becomes a very cold one. To prove the change of variables we work with the coefficients of the equations themselves. This avoids having to assume that the formal twisted traces converge.
 
-Put $\tau=ix/(2\pi)$. Exchanging periods replaces $x$ by $4\pi^2/x$. The precise hypothesis [`rotates`](VOAProof/TurnTemperature.lean) asks that after scaling each square weight $j$ by $\tau^{-j}$, the cold solution satisfy the inserted rows at the hot temperature. **This identity remains to be proved.**
+Consider a phase $\eta=e^{2\pi i a}$, where $0\le a<1$ is rational. For $k=m+2$ the same array of complex numbers gives both coefficients, up to a known normalization and the factor $\tau^k$ from the change of variables.
 
-At central charge 24 the vector of square weight two is $\omega-\mathbf1$. This subtraction explains both occurrences of $1$ in the following formula. If the change of periods holds, Lean proves that for a lowest irreducible twist of weight $h$, along a sequence as above,
+$$
+\frac{\eta^u}{(u\tau+v)^k},
+\qquad (u,v)\in\mathbb Z^2\setminus\{(0,0)\}.
+$$
+
+Sum over $v$ first. Every row carries the single multiplier $\eta^u$. The Fourier expansion of the row gives the round trips with the symmetry switched on.
+
+Sum over $u$ first. The multiplier now varies **inside** each row. Split the integers into residue classes modulo the order of $\eta$. Summing the roots of unity picks out one residue class in the Fourier expansion. This is exactly where the fractional steps of the twisted theory come from. The row through the origin gives a Bernoulli polynomial. The [calculation on the two axes](VOAProof/AxisExchange.lean) keeps that row, including its sign.
+
+### The one dangerous rearrangement
+
+Above weight two the whole array is absolutely summable. At weight two its absolute values have a divergent sum. Here is the [short way around the problem](VOAProof/PeriodSum.lean). Write $K(u,v)=(u\tau+v)^{-2}$, with $K(0,0)=0$. Exchange the two sums for
+
+$$
+\eta^u\bigl(K(u+1,v)-K(u,v)\bigr).
+$$
+
+Taking the difference gives cubic decay, enough for absolute summability in two dimensions. Shifting the index back in each iterated sum multiplies the original answer by $\eta^{-1}-1$. When $\eta\ne1$ we cancel that factor. When $\eta=1$ the problematic coefficient multiplies a zero-mode term that already vanishes in the trace equations. We need no rearrangement in that case.
+
+### Matching the equations
+
+The two sides count their initial terms differently. For a nonzero shift the [simple-pole equation](VOAProof/SimpleWard.lean) supplies exactly the missing endpoint. Translating the binomial polynomials in the double pole produces the same Bernoulli correction as the row through the origin. [The polynomial calculation](VOAProof/LambertRotation.lean) and [the two series evaluations](VOAProof/ReadSlope.lean) finish the match.
+
+Consequently a cold solution, with square weight $j$ scaled by $\tau^{-j}$, satisfies the inserted equations at the hot temperature. This is the property called `rotates` in [TurnTemperature](VOAProof/TurnTemperature.lean).
+
+## Reading the floor
+
+At central charge 24 the vector of square weight two is $\omega-\mathbf1$. This subtraction explains both occurrences of $1$ below. For a strongly rational holomorphic source and a lowest irreducible twist of weight $h$, [Lean proves](VOAProof/ReadSlope.lean) that along a sequence as above,
 
 $$
 h-1=\lim_{x\to0^+}
   -\frac{x^2}{4\pi^2}\bigl(B_g(e^{-x})-1\bigr).
 $$
 
-The reason is that the rotated energy ratio must equal the hot one, while the [cold energy theorem](Traces.md) reads the bottom weight of the twist. A separately known limit along the whole positive axis would therefore determine $h$.
+The rotated energy ratio must equal the hot one, while the [cold energy theorem](Traces.md) reads the bottom weight of the twist. Any independent evaluation of the limit along the whole positive axis therefore determines $h$. The sequence qualification matters because the elimination divided by analytic functions that can have zeros.
 
-Even determining the energy would leave a multiplication problem. The [reflection argument](Comparison.md) explains why particular products between sectors matter for identifying the destination with Moonshine.
+This result tells us where to look for the energy of each particular symmetry. Identifying the destination with Moonshine also requires control of multiplication. The [reflection argument](Comparison.md) explains which products between sectors matter.
