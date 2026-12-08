@@ -3568,3 +3568,9 @@ Checking HorizontalMeans
 'MonsterRoute.Torsion.wave_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.mean_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.mean_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeResidueIdentity
+'MonsterRoute.Torsion.geometric_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.horizontal_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.moving_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.prime_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.quiet_polar_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]

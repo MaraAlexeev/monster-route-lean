@@ -532,7 +532,8 @@ if [[ $mode != core ]]; then
     SplitFourier \
     WeightTwoPeriod \
     TorsionPairing \
-    HorizontalMeans; do check "$m"; done
+    HorizontalMeans \
+    PrimeResidueIdentity; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

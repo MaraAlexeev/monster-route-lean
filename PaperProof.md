@@ -20,7 +20,7 @@ Every minimizing path has these same three vertices up to isomorphism. Its final
 
 ### 1. Which moves count?
 
-Use nonzero simple, self-contragredient, rational, $C_2$-cofinite holomorphic VOAs of CFT type. Fix a symmetry $s$ of order $n>1$ on the source $V$. Put $U=V^s$. The target $Y$ contains $U$ conformally as the fixed algebra of another order-$n$ symmetry. Its eigenspaces $Y_i$ are numbered by powers of one fixed primitive root. Each $Y_i$ for $0<i<n$ must realize a specified summand of an irreducible twist by the corresponding power. Each whole twist has positive lowest weight and weights in $\frac1n\mathbb Z$. For a generator take the entire integral part. For other powers take the entire fixed space of a normalized lift, as detailed below.
+Use nonzero simple, self-contragredient, rational, $C_2$-cofinite holomorphic VOAs of CFT type. Fix a symmetry $s$ of order $n>1$ on the source $V$. Put $U=V^s$. The target $Y$ contains $U$ conformally as the fixed algebra of another order-$n$ symmetry. Its eigenspaces $Y^{[i]}$ are numbered by powers of one fixed primitive root. Each $Y^{[i]}$ for $0<i<n$ must realize a specified summand of an irreducible twist by the corresponding power. Each whole twist has positive lowest weight and weights in $\frac1n\mathbb Z$. For a generator take the entire integral part. For other powers take the entire fixed space of a normalized lift, as detailed below.
 
 **Comparison lemma.** From a classical source these rules give exactly the ordinary positive type-zero cyclic orbifold, up to isomorphism and with the same order.
 
@@ -32,7 +32,7 @@ $$V=\bigoplus_j W_{0j},\qquad O=\bigoplus_i W_{i0}.$$
 
 Each axis equals its orthogonal complement. EMS gives the holomorphic product on $O$. Conversely these formulas give the witnesses required for a move. The inverse lift $r$ implements $s$, has $r^n=1$, and on $W_{ij}$ satisfies $r^i=e(-ij/n)=e(-L_0)$. Its invariants are precisely $W_{i0}$, the whole integral part if $i$ is a unit. Every twist lies on the grid. The grading character of $O$ has exact order $n$. Projection onto its $i$th space followed by inclusion in the twist supplies the equivariant map of the definition.
 
-Why must an arbitrary permitted $Y$ be $O$? That map identifies $Y_i$ with its range, since it kills the other eigenspaces and is injective on $Y_i$. Each range is simple over $U$. For a non-generator any competing lift differs by a scalar by Schur’s lemma, so still selects one eigenspace. A commuting map has an eigenvector on a nonzero finite weight space. In particular $Y_1\simeq W_{10}$. In any simple VOA $Y(a,x)b\ne0$ for nonzero $a,b$. Indeed the annihilator of $b$ in the first slot is stable under every mode by weak associativity and cannot contain the vacuum. Thus multiplication by $Y_1$ and the fusion rule force $Y_i\simeq W_{i0}$ in succession.
+Why must an arbitrary permitted $Y$ be $O$? That map identifies $Y^{[i]}$ with its range, since it kills the other eigenspaces and is injective on $Y^{[i]}$. Each range is simple over $U$. For a non-generator any competing lift differs by a scalar by Schur’s lemma. Both lifts have $n$th power one, so this just shifts the selected eigenlabel. The required range is nonzero. A commuting map has an eigenvector on a nonzero finite weight space. In particular $Y^{[1]}\simeq W_{10}$. In any simple VOA $Y(a,x)b\ne0$ for nonzero $a,b$. Indeed the annihilator of $b$ in the first slot is stable under every mode by weak associativity and cannot contain the vacuum. Thus multiplication by $Y^{[1]}$ and the fusion rule force $Y^{[i]}\simeq W_{i0}$ in succession.
 
 **Uniqueness on a subgroup.** After matching the modules over the common base, the two products on every pair differ by nonzero scalars $c_{ij}$, normalized when either argument is zero by the base action and skew symmetry. Weak associativity on three nonzero homogeneous inputs gives $c_{ij}c_{i+j,k}=c_{jk}c_{i,j+k}$. The iterate is nonzero by applying the annihilator observation twice, and a common clearing polynomial cancels in the iterated Laurent space of the iterate. This reasoning works on any isotropic subgroup with nonvanishing products. Skew symmetry makes the cocycle symmetric. Its central extension is abelian, so lift generators of the cyclic direct factors and rescale each to have its prescribed order. This splitting gives the desired rescaling of all summands. This also works after transport by an automorphism of the base. In particular no common choice of phases for competing powers was assumed.
 
@@ -44,7 +44,7 @@ How many currents must survive? For a finite-order symmetry of order $N$ acting 
 
 In two moves the middle is therefore forced. It has only 24 currents. Applied to the three copies of $E_8$ the same estimate gives
 
-$24\ge\frac{3(248-8)}{N},\qquad N\ge30.$
+$$24\ge\frac{3(248-8)}{N},\qquad N\ge30.$$
 
 The second order is at least two by definition.
 
@@ -94,11 +94,11 @@ $$w=\exp(e_0)\exp(-f_0)\exp(e_0),\qquad wH=-H.$$
 
 On $E$ this is a conformal automorphism. On $M$ the same exponentials implement it by the zero-mode commutator formula on finite grades. Thus $w$ preserves the neutral highest subalgebra of $E$, acting there by some conformal automorphism $\alpha$ of $U$ (subtract the invariant lattice conformal vector from the total one).
 
-In $M$ the summand $B+jA$ has charges congruent to $1+2j$ modulo $2n$. At exact charge $1$ this forces $j=0$ modulo $n$, and at $-1$ it forces $j=-1$, even when $n$ is even. Each highest space (killed by the positive $H$ modes) retains just its $U$-factor. Thus the same $\alpha$ interchanges the two module classes $W_{10}$ and $W_{01}$. Transport preserves fusion by relabeling the base action in the intertwiner identity. Hence it swaps both coordinates everywhere, proving the claim by §1. This is the reflection of [Paquette–Persson–Volpato, §7](https://arxiv.org/pdf/1701.05169#page=15), with exact charges and the induced base action made explicit.
+In $M$ the summand $B+jA$ has charges congruent to $1+2j$ modulo $2n$. At exact charge $1$ this forces $j=0$ modulo $n$, and at $-1$ it forces $j=-1$, even when $n$ is even. Each highest space (killed by the positive $H$ modes) retains just its $U$-factor. Thus the same $\alpha$ interchanges the two module classes $W_{10}$ and $W_{01}$. Transport preserves fusion by relabeling the base action in the intertwiner identity. Hence it swaps both coordinates everywhere, taking $H_d$ to $H_{n/d}$. Apply §1. This is the reflection of [Paquette–Persson–Volpato, §7](https://arxiv.org/pdf/1701.05169#page=15), with exact charges and the induced base action made explicit.
 
 ### 5. Prime moves out of Leech
 
-Order two was settled in the minimum proof. Suppose $p$ is odd and the destination is quiet. The lattice action of the generator $g$ is fixed-point-free of order $p$. Lift the **negative** of that lattice action to $t$. All its eigenvalues on currents are primitive $2p$th roots, with common multiplicity $c=24/(p-1)$ by rationality. By §2 the lift has order $2p$, its $p$th power lifts inversion, and its $(p+1)$st power is conjugate to $g$.
+Order two was settled in the minimum proof. Suppose $p$ is odd and the destination is quiet. The lattice projection $\sigma$ of the generator $g$ is fixed-point-free of order $p$ by §2. Lift $-\sigma$ to $t$. All its eigenvalues on currents are primitive $2p$th roots, with common multiplicity $c=24/(p-1)$ by rationality. By §2 the lift has order $2p$, its $p$th power lifts inversion, and its $(p+1)$st power is conjugate to $g$ since $(-\sigma)^{p+1}=\sigma$.
 
 All nonidentity powers act without fixed vectors, hence their twists have positive weight by [MS §3.1, vacuum anomaly formula](https://arxiv.org/pdf/1910.04947#page=9). There is no fixed-space momentum term. For $t$ itself the characteristic polynomial is
 $$
@@ -114,7 +114,11 @@ In the grid for $t$, the neighbor lemma identifies $E(H_2)$ with the order-$p$ o
 
 Here the source can be any quiet holomorphic theory in our class at central charge 24. We prove that the generator twist has weight $1-1/p$ without knowing any trace coefficients in positive powers of $q$. Write $p$ for the prime, $\zeta=e^{2\pi i/p}$ and $q=e^{2\pi i\tau}$. Put
 $$T_{ab}=\sum_j\zeta^{bj}\,\mathrm{tr}_{W_{aj}}q^{L_0-1}.$$
-Under $S,T$ the functions transform by the right action on $(a,b)$. This follows by finite Fourier inversion from EMS Theorem 5.13 at type zero and the weight residues (central charge 24). Explicitly the permutations are $(b,-a)$ and $(a,b+a)$. All constant coefficients vanish. Indeed a weight-one state must lie on an axis since $p$ is prime, and both axes are quiet.
+Under $S,T$ the functions transform by the right action on $(a,b)$. This follows by finite Fourier inversion from EMS Theorem 5.13 at type zero and the weight residues (central charge 24). Writing $C_{aj}$ for the characters, the two identities are
+$
+T_{ab}(-1/\tau)=p^{-1}\sum_{j,k,\ell}\zeta^{j(b-k)-a\ell}C_{k\ell}(\tau)
+=T_{b,-a}(\tau),\qquad T_{ab}(\tau+1)=T_{a,b+a}(\tau).
+$ All constant coefficients vanish. Indeed a weight-one state must lie on an axis since $p$ is prime, and both axes are quiet.
 
 For each unit $r\bmod p$ form
 $$
@@ -122,9 +126,9 @@ D_r(\tau)=\sum_{(a,b)\ne(0,0)}
  T_{ab}(\tau)\,P\!\left(\frac{r(a\tau+b)}p,\tau\right),
 \qquad P(z,\tau)=\frac{\wp(z;\mathbb Z+\mathbb Z\tau)}{(2\pi i)^2}.
 $$
-The torsion values transform by the **same** permutations with weight two, by lattice scaling. Thus $D_r$ has weight two for the full modular group. It is holomorphic in the upper half-plane since the torsion points are nonzero and the traces are holomorphic. It is meromorphic at infinity. Its constant term vanishes by residues on $X(1)$ applied to $D_r\,d\tau$ (invariance gives regular descent even at elliptic points). Compare the weight-two pairing in [Möller–Scheithauer, Proposition 5.1](https://arxiv.org/pdf/1910.04947).
+The torsion values transform by the **same** permutations with weight two, by lattice scaling. Thus $D_r$ has weight two for the full modular group. It is holomorphic in the upper half-plane since the torsion points are nonzero and the traces are holomorphic. It is meromorphic at infinity. Its constant term vanishes. Indeed a primitive on the upper half-plane changes by additive constants under the modular group. These constants form a homomorphism into $(\mathbb C,+)$ and vanish since $S$ and $ST$ have finite order and generate. Integrate over a horizontal period. Compare the weight-two pairing in [Möller–Scheithauer, Proposition 5.1](https://arxiv.org/pdf/1910.04947).
 
-Here is the entire constant-term calculation. With $x=e^{2\pi iz}$ use the [Fourier expansion](https://dlmf.nist.gov/23.8), equivalently obtained by summing the defining series over horizontal translates,
+Here is the entire constant-term calculation. With $x=e^{2\pi iz}$ use the [Fourier expansion](https://dlmf.nist.gov/23.8#E1), equivalently obtained by summing the defining series over horizontal translates,
 $$
 P=\frac1{12}+\frac{x}{(1-x)^2}
  +\sum_{m,d\ge1}d\,q^{md}(x^d+x^{-d}-2).
@@ -132,18 +136,15 @@ $$
 
 * At $a=0$ each trace begins with $q^{-1}$ and has zero constant. The contribution summed over $b\ne0$ is $\sum(\zeta^{rb}+\zeta^{-rb}-2)=-2p$.
 * At $a\ne0$ write $m(a,k)$ for the dimension of twist weight $1-k/p$, $1\le k<p$. Positivity makes these the only possible poles. The trace coefficient there is $m(a,k)\zeta^{-bk/a}$ by the weight residue, with division modulo $p$.
-* Choose $1\le u<p$ representing $ra$ and set $x=q^{u/p}\zeta^{rb}$. Below exponent one the two positive-power series of interest are $\sum_{d>0}d x^d$ and $\sum_{d>0}d(q/x)^d$. They contribute at $k/p$ precisely when $d\mid k$ and $\pm dra=k\bmod p$, respectively. Indeed $k/d$ then equals $u$ or $p-u$ as an integer. In either case the phase cancels the trace phase, giving a factor $p$ from summing over $b$.
+* Let $u_a$ be the least positive residue of $ra$ and put $x=q^{u_a/p}\zeta^{rb}$. Below exponent one, the nonconstant terms come from $\sum_{d>0}d x^d$ and $\sum_{d>0}d(q/x)^d$. In the first series set $k=d u_a<p$. The trace phase is $\zeta^{-bdr}$, exactly canceling the phase of $x^d$. Summation over $b$ contributes a factor $p$. The second series gives the same total by replacing $a$ by $-a$ and using contragredience. Both terms occur even at two.
 
-The signs give equal totals by contragredience $m(-a,k)=m(a,k)$. At two both terms still occur. Dividing the zero constant term by $2p$ yields, **for every unit $r$**,
+Divide the zero constant term by $2p$. For **each** unit $r$ we get
 $$
-\boxed{\displaystyle
-\sum_{a\ne0}\sum_{1\le k<p}
- \sum_{\substack{d\mid k\\dra\equiv k\bmod p}}
- d\,m(a,k)=1.}
+\boxed{\displaystyle\sum_{a\ne0}\ \sum_{1\le d u_a<p} d\,m(a,d u_a)=1.}
 $$
-Fix $a$ and take $r=a^{-1}$. The term $d=k$ gives $k\,m(a,k)\le1$, so every $k>1$ disappears. With only $k=1$ left the equation says $m(a,1)=1$. In particular the generator twist has lowest weight $1-1/p$. The mirror interchanges the two axes, proving the prime quiet claim. Following the quiet tail finishes the proof.
+Fix $a$ and take $r=a^{-1}$. Then $u_a=1$. Nonnegativity gives $k\,m(a,k)\le1$ throughout this row. Thus every $k>1$ disappears in every row. Return to the same equation. Now $d=u_a=1$ is necessary for a contribution, selecting just that row, and $m(a,1)=1$. In particular the generator twist has lowest weight $1-1/p$. The mirror interchanges the two axes, proving the prime quiet claim. Following the quiet tail finishes the proof.
 
-**Corollary.** Any two quiet vertices joined by a path at central charge 24 are isomorphic. Subdivide it. If all vertices are quiet, apply §6 throughout. Otherwise apply §5 on both sides of the nonquiet part, reversing prime moves on the initial side. Both endpoints are then Moonshine.
+**Corollary.** In the classical class of §1 any two quiet vertices connected at central charge 24 are isomorphic, even if the edges are regarded as undirected. Subdivide and orient the path using reversibility of prime moves. If all vertices are quiet, apply §6 throughout. Otherwise apply §5 on both sides of the nonquiet part, reversing prime moves on the initial side. Both endpoints are then Moonshine.
 
 ### 7. Scope and verification
 
@@ -158,7 +159,7 @@ The [start](VOAProof/Start.lean) uses the [orthogonal sum](VOAProof/Powers.lean)
 
 Höhn–Seysen, Theorem 2.16, gives surjectivity of precisely this restriction on the complex FLM theory. Thus the subgroup is all of $R$. This proves the desired isomorphism without having to show generation of $R$ by a particular list. Complexification alone would give only an inclusion.
 
-**Lean status.** The [minimum](VOAProof/OptimalRoute.lean), [optimal destination](VOAProof/InversionUnique.lean), finiteness and the last nonquiet vertex are proved in Lean. The proof in §§3–6 is new to this draft and uses external theorems. Its first missing common formal input is the general isotropic extension and orthogonal coset theorem on the actual simple modules. This is needed both to subdivide and to reflect. The residue argument also needs the modular transformation of the whole split array and the torsion identity. The [finite arithmetic tests](Energy/prime_residues.py) check phase and index calculations only.
+**Lean status.** The [minimum](VOAProof/OptimalRoute.lean), [optimal destination](VOAProof/InversionUnique.lean), finiteness and the last nonquiet vertex are proved in Lean. The proof in §§3–6 is new to this draft and uses external theorems. Its first missing common formal input is the general isotropic extension and orthogonal coset theorem on the actual simple modules. This is needed both to subdivide and to reflect. Lean now proves the [per-unit residue identity and forced pole](VOAProof/PrimeResidueIdentity.lean) from explicit modular laws, separate Fourier expansions and equality of opposite multiplicities. Applying this result still requires those inputs for actual characters and torsion functions. The [finite arithmetic tests](Energy/prime_residues.py) check phase and index calculations only.
 
 On the older direct formal routes, Leech recognition still needs the comparison of actual modules over the fixed algebra. For Moonshine the [two-lattice construction](Comparison.md) still needs compatible joint fields including mixed associativity. On the separate [group route](VOAProof/Bridge/WithGeneration.lean) the [final import](VOAProof/WithCFSG.lean) of the upstream generation proof is awaiting local verification. The paper alternative uses external surjectivity of weight-two restriction. No complete Lean endpoint is claimed.
 

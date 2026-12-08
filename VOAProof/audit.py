@@ -1111,6 +1111,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Torsion.mean_zero","Torsion.mean_tail","Torsion.wave_add","Torsion.mean_wave","Torsion.mean_series"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.geometric_mean","Torsion.horizontal_mean","Torsion.moving_mean","Torsion.prime_residue","Torsion.quiet_polar_spectrum"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
