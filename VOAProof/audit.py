@@ -217,7 +217,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
             raise SystemExit(f"Missing twisted trace report for {name}")
     # Branch and sector reports
     for name in ("distinct", "clears", "compare", "detects", "disjoint", "integral_branch",
-                 "placement_does_not_extend", "move_does_not_extend", "reflection_does_not_extend"):
+                 "placement_does_not_extend", "move_does_not_extend", "reflection_does_not_extend",
+                 "every_phase", "fractional_mode", "fixed_span", "integral_simple", "every_residue",
+                 "live_strip", "fricke_support", "generator_sectors", "decompose", "inequivalent"):
         if "MonsterRoute.Branches." + name not in names:
             raise SystemExit(f"Missing branch or sector report for {name}")
     # Cusp and replication reports

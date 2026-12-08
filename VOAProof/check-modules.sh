@@ -100,7 +100,8 @@ if [[ $mode != core ]]; then
     OddFunction NoHalf \
     FirstTerm PrimeMarks DeltaOrder UnitOrder PoleGroup NoZero \
     FrickeLaw \
-    BranchDetection Nonextension; do check "$m"; done
+    BranchDetection Nonextension \
+    GeneratorSectors; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

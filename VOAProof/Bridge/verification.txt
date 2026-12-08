@@ -2039,6 +2039,17 @@ Checking Nonextension
 'MonsterRoute.Branches.placement_does_not_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Branches.move_does_not_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Branches.reflection_does_not_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GeneratorSectors
+'MonsterRoute.Branches.every_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.fractional_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.fixed_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.integral_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.every_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.live_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.fricke_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.generator_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Branches.inequivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

@@ -68,3 +68,33 @@ For ordinary fields the same Jacobi argument has an integer exponent. If a place
 ## What Lean checks
 
 [BranchDetection](VOAProof/BranchDetection.lean) proves recovery of the twisting power and vanishing of intertwiners between different powers. [Nonextension](VOAProof/Nonextension.lean) treats ordinary insertions, every actual cyclic move from a simple source, and the restriction of the reflection in the auxiliary construction. The proof explains why the new symmetry is needed. Constructing it in general remains part of the [route problem](README.md#what-still-needs-proof).
+
+## How many pieces are there?
+
+Now use the generator $g$ itself and take its actual order $N$. Think of the energies of the first twist as marks on a clock. Moving one whole energy unit goes once around the dial. There are $N$ possible positions, measured from the lowest energy. Does each position actually occur? Can a position hide several independent pieces?
+
+[GeneratorSectors](VOAProof/GeneratorSectors.lean) answers both questions. For a strongly rational source and any irreducible lowest $g$-twist with bottom weight $h$, put
+
+$$
+M_j=\bigoplus_{m\in\mathbb Z}T_{h+j/N+m},\qquad 0\le j<N.
+$$
+
+**All $N$ pieces are present.** Their direct sum is the entire twist. Each is irreducible under the fixed algebra, and no two are equivalent. In fact a single nonzero vector in one piece generates that whole piece by taking linear combinations of single modes of fixed states.
+
+### Why there are no missing positions
+
+First look in the original algebra. Mark $i$ if the eigenvalue $\zeta^i$ occurs. Zero is marked because the vacuum is fixed. If $i$ and $k$ are marked and $i\ge k$, then $i-k$ is marked. Indeed, choose a nonzero vector of phase $k$. Acting on it by single modes spans the algebra. To reach phase $i$ we must use some state of phase $i-k$.
+
+Let $m$ be the smallest positive mark. It exists since $N$ is marked. Repeated subtraction shows that $m$ divides every mark, including $N$. Then $g^{N/m}$ fixes the whole algebra. Since $g$ has order exactly $N$, we get $m=1$. Subtracting one from multiples of $N$ now gives every mark.
+
+Next, every nonzero state acts by at least one nonzero mode on a chosen bottom vector of the twist. Otherwise the states annihilating that vector by every mode would form a nonzero proper ideal by twisted associativity. The allowed mode indices of a state of phase $j$ put its output in $M_j$. This proves nonvanishing in every position.
+
+### Why each position is one piece
+
+Modes shift the fractional part of the energy by a definite amount. Thus the sum of these spaces is stable under the entire source. It contains the bottom vector, so it is the entire twist. The sum is direct because the weights of different pieces are disjoint.
+
+Take any nonzero vector in $M_j$. By irreducibility and [single-mode spanning](VOAProof/TwistTuple.lean), every other vector is a linear combination of single modes applied to it. Project back to $M_j$. Only the integral modes survive. Only fixed states contribute to those modes. This proves the stronger generation statement. Finally a map respecting the fixed algebra must respect the energy operator, which belongs to its action. Disjoint weights rule out a nonzero map between different pieces.
+
+In the [Fricke case](Temperature.md#when-does-a-move-return-to-leech) this has a visible consequence in the ordinary counting function. In **each** residue class modulo $N$ there is some weight with nonzero trace. The proof gives no uniform bound on how long one must wait.
+
+These are the pieces of the **generator** twist. Powers of smaller order require further care. Knowing the separate actions of the fixed algebra still leaves the problem of multiplying states belonging to different twists.

@@ -2,6 +2,8 @@
 
 *In memory of John Horton Conway.*
 
+[The question](#the-mathematical-question) · [What still needs proof](#what-still-needs-proof) · [Verification](#reproduce)
+
 ## Why should the Monster turn up?
 
 Turn a circle through any angle and it still looks the same. Turn a square and you have just four choices of angle. Both shapes have symmetry. Only the circle lets you move continuously through symmetries.
@@ -17,6 +19,8 @@ There is even a smallest pair of turns. Count how many repetitions of a symmetry
 Here is the surprise. Even if you take a long detour and end at some other candidate for finite symmetry, look back to the last stage whose first layer above the vacuum is occupied. The pieces in that layer are called currents. They generate continuous motions. Hidden in the multiplication at that stage is the answer to a problem about touching balls in 24 dimensions. You can recover all 196,560 directions of contact, including their angles. You can even recover the entire Leech lattice that gives rise to them.
 
 **At those smallest orders the destination is forced.** Anyone who follows the rules, uses three copies, takes turns of orders 30 and 2, and succeeds in eliminating continuous symmetry must arrive at Moonshine. They might give the pieces different names, but there is a way to match them that preserves every multiplication. The question that remains is whether a more complicated route can ever lead somewhere else.
+
+**Where the proof stands.** The [optimal route](VOAProof/OptimalRoute.lean), its [unique finite destination at those orders](VOAProof/InversionUnique.lean) and the [uniqueness of the touching directions](Spherical/Uniqueness.lean) have Lean proofs. The [argument for all routes](Comparison.md) still uses published results that we have yet to formalize. The independent check identifying the group with the rational Monster model is also outstanding. The [proof status](#what-still-needs-proof) lists the exact gaps.
 
 There is a useful surprise even on the longer routes. A turn of order 30 can split an algebra into 30 parts. One might expect to have to match a multiplication table with hundreds of combinations of parts. Lean proves that it suffices to match the fixed part and see how it acts on **one** well-chosen part. The rest of the multiplication is then forced up to a change of coordinates.
 
@@ -42,6 +46,8 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 **How the published mathematics fits together.** [Why one sector is enough](Comparison.md) follows the argument beyond the shortest route. It starts with a mirror that exchanges two pieces of Moonshine. The article distinguishes the steps checked here from the classical orbifold results still needed in Lean.
 
 **Why the mirror matters.** Suppose we can build Moonshine again starting from Moonshine itself. The old and new constructions have a part in common. Surely we can start the comparison by matching each shared piece to itself? [Lean proves this is impossible](Branches.md). Even if the two theories are identical up to renaming, every identification has to move some of those pieces.
+
+**How many pieces are there?** Imagine putting the energies of a twist on a clock, with one whole unit taking you once around the dial. A symmetry of order $N$ allows $N$ positions relative to the bottom. [Every position occurs](Branches.md#how-many-pieces-are-there). Choose any nonzero vector at a position. The shared algebra alone can reach the entire piece at that position from that vector.
 
 **How to make the multiplications agree.** Imagine walking east or north on squared paper. If both ways around each little square agree, can you choose the multiplication constants consistently, even when the labels repeat? [The gluing argument](Gluing.md) explains how Lean turns this observation into an algebra in which the mirror works. The individual operations used to build it still have to be found in the required cases.
 
@@ -147,6 +153,7 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `fricke_dimensions` in [FrickeLaw](VOAProof/FrickeLaw.lean) | Every twisted dimension divided by the bottom dimension equals the corresponding ordinary trace | The Fricke equation and a lowest irreducible twist |
 | `detects` in [BranchDetection](VOAProof/BranchDetection.lean) | One nonzero normalized matrix coefficient on the fixed algebra determines the twisting power as an automorphism | Simple source, twists by powers of a common finite-order symmetry |
 | `move_does_not_extend` and `reflection_does_not_extend` in [Nonextension](VOAProof/Nonextension.lean) | The shared embedding cannot extend across the original theory. The symmetry produced by reflection cannot come from a symmetry of the original theory | A move from a simple source, or the indicated reflection data for a nonidentity twist |
+| `generator_sectors` and `inequivalent` in [GeneratorSectors](VOAProof/GeneratorSectors.lean) | The first twist splits into exactly $N$ nonzero, inequivalent simple pieces over the fixed algebra | Strongly rational source, symmetry of order $N$, irreducible lowest twist |
 | `full_of_products` in [NoZero](VOAProof/NoZero.lean) | The full route follows from the group identification, the Leech sector identifications and compatible Moonshine products | All three inputs remain explicit |
 | `primitive_lattice_eigenvalue` in [ReturnCriterion](VOAProof/ReturnCriterion.lean) | Every primitive root of the full order occurs on the complexified Leech lattice for an isometry fixing no nonzero vector | None |
 | `returns_iff` in [ReturnCriterion](VOAProof/ReturnCriterion.lean) | At **any order**, a Moonshine move returns to Leech exactly when the first twist has a current. This can be read from the source alone | No assumption beyond the move and membership rules |
@@ -628,7 +635,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 515 local modules with Lean 4.35.0-rc3. It printed 945 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 516 local modules with Lean 4.35.0-rc3. It printed 955 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 
