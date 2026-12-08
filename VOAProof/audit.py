@@ -602,6 +602,15 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ['Canonical.Static.Data.Realized.window', 'Canonical.Quartic.quiet_window', 'Seeds.Six.split_square', 'CyclicFinite.compose', 'CyclicFinite.index', 'CyclicFinite.vanish_binomial', 'CyclicFinite.orders', 'CyclicFinite.product', 'CyclicFinite.cancel', 'CyclicFinite.propagate', 'CyclicFinite.torsion', 'CyclicFinite.uniform', 'CyclicFinite.generated', 'CyclicFinite.moving', 'CyclicFinite.row_bound', 'CyclicFinite.prime', 'CyclicFinite.simple_copy', 'CyclicFinite.restrict', 'CyclicFinite.strong_copy', 'CyclicFinite.descend', 'CyclicFinite.fixed', 'Seeds.Six.square_window']:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ReturnGrid.Column.fixed_diag","PowerSectors.Desc.ReturnGrid.Column.arrow_weight"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ReturnGrid.Column.energy","PowerSectors.Desc.ReturnGrid.Column.shift"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["PowerSectors.Desc.ReturnGrid.Column.asTwist"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

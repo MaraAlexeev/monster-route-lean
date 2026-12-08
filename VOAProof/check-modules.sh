@@ -246,7 +246,10 @@ if [[ $mode != core ]]; then
     PrimeDescent \
     FixedRestriction \
     CyclicDescent \
-    SquareWindow; do check "$m"; done
+    SquareWindow \
+    ColumnArrows \
+    ColumnField \
+    ColumnGrading; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

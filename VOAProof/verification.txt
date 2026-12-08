@@ -2683,3 +2683,13 @@ Checking CyclicDescent
 'MonsterRoute.CyclicFinite.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking SquareWindow
 'MonsterRoute.Seeds.Six.square_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColumnArrows
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.fixed_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.arrow_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking ColumnField
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColumnGrading
+'MonsterRoute.PowerSectors.Desc.ReturnGrid.Column.asTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
