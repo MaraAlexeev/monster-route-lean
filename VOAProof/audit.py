@@ -34,7 +34,10 @@ if mode in {"endpoint", "cfsg"}:
                  "Frame.sugawara", "Frame.shell_basis", "shortest_count", "Frame.lattice_geometry",
                  "highest_line", "charge_isometry", "leech_of_shell",
                  "Kissing.System.interpolate", "Kissing.System.moments", "Kissing.generated",
-                 "Kissing.axes_exist", "Kissing.shell_perfect"):
+                 "Kissing.axes_exist", "Kissing.shell_perfect", "Kissing.Axes.self_dual",
+                 "Kissing.Extremal.dodecad", "Kissing.Mark.normalize", "Kissing.equivalent",
+                 "Kissing.golay_unique", "leech_shell", "leech_unique", "kissing_unique",
+                 "Frame.leech_isometry"):
         if "MonsterRoute.Canonical." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     if mode == "cfsg" and "MonsterRoute.canonical_route_with_monster" not in names:

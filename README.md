@@ -14,7 +14,9 @@ three copies of E₈  ── order 30 ──▶  Leech  ── order 2 ──▶
 
 **Lean also proves what every successful route must pass through.** Follow any such route from three copies and stop at the last theory with weight-one states (currents). Its dimensions in every grade agree with the Leech lattice theory. Every subsequent theory has the graded dimensions of Moonshine. This holds even for routes with detours.
 
-**The last theory with currents carries an actual lattice.** Lean constructs it from the charges of the theory and proves it is even, positive definite and of rank 24. Its minimum squared length is four. It has exactly **196,560 distinct shortest vectors**.
+**The Leech lattice is forced.** Lean constructs a lattice from the charges of that last theory and proves it is isometric to the Leech lattice. In particular its **196,560 shortest vectors** are arranged in exactly the Leech kissing configuration. The proof recovers a coordinate system, then a binary code, then the whole lattice.
+
+A way to picture the surprise is to imagine placing balls around one central ball, all the same size. The contact points give directions. In 24 dimensions the Leech lattice gives 196,560 such directions. Here they emerge from the multiplication of states in a theory of symmetry. A small part of the proof comes down to drawing pentagons on five dots.
 
 Where does that number come from? At weight two there are 196,884 dimensions. Oscillations of the currents account for 24 + 300 of them. This leaves 196,560 dimensions. Counting dimensions alone would allow several states to have the same charge. The vertex product pairs opposite charges and lets us separate them. Lean constructs a basis with one ground state of each shortest charge.
 
@@ -31,7 +33,8 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `middle_structure`, `two_step_profiles` | In two moves that theory must be the middle one | None |
 | `Frame.lattice_geometry` in [ChargeLattice](VOAProof/ChargeLattice.lean) | Constructs the rank-24 lattice and counts its shortest vectors | None in the 24-dimensional abelian case at charge 24 |
 | `Frame.shell_basis` in [Shell24](VOAProof/Shell24.lean) | The shortest charges index a simultaneous eigenbasis of the weight-two ground space | Same setting |
-| `charge_isometry` in [ShellIsometry](VOAProof/ShellIsometry.lean) | Matching all inner products of shortest Leech vectors identifies the entire lattice | Such a matching |
+| `leech_unique`, `kissing_unique` in [LeechUnique](VOAProof/LeechUnique.lean) | The whole lattice and its shortest configuration are unique | Rank 24, even, integral, positive definite, minimum at least four, 196,560 vectors of squared length four |
+| `Frame.leech_isometry` | Identifies the charge lattice with the concrete Leech lattice used by LeanVOA | None in the 24-dimensional abelian case at charge 24 |
 | `endpoint_character` | Every finite endpoint at three copies has the full Moonshine character | None |
 | `character_first_order` | For a lattice character followed by one more move to finite symmetry, the first order is at least 30 | None |
 | `constructed_chain` in [Endpoint](VOAProof/Endpoint.lean) | Both fixed algebras embed, with the specified orders and dual fixed spaces. Moonshine has finite symmetry | None |
@@ -87,13 +90,21 @@ vanishes on every other shortest line. On *x* itself it equals 2,880. Choosing o
 - [KissingFace](VOAProof/KissingFace.lean) proves that each vector *w* of squared length eight admits exactly 46 ordered decompositions into two shortest vectors. The differences of the two summands give 23 perpendicular directions. Together with *w* these give the [24 axes](VOAProof/KissingAxes.lean). In [these coordinates](VOAProof/AxisCoordinates.lean) the ordinary dot product is eight times the lattice pairing.
 - [ShellPerfect](VOAProof/ShellPerfect.lean) proves unimodularity. A shortest representative of a nontrivial dual coset would contradict the first three moments modulo five.
 
-These results concern the integral lattice already extracted from the VOA. They do not yet classify arbitrary spherical configurations.
+## Why five dots determine 24 coordinates
 
-## Where the geometry meets the literature
+The perpendicular axes still have no preferred order or signs. [IntegralCoordinates](VOAProof/IntegralCoordinates.lean) fixes signs using a vector with odd coordinates. [BinaryShadow](VOAProof/BinaryShadow.lean) recovers the even part by halving coordinates and reading their parity. The possible strings form a self-dual binary code. Every weight is divisible by four. A word of weight four would give a forbidden short vector, so the [minimum distance](VOAProof/CodeBridge.lean) is at least eight.
 
-Here is the next inference on paper. Divide the shortest vectors by two. They give 196,560 unit vectors in 24 dimensions with pairwise inner products at most 1/2. The uniqueness result discussed by [Cohn and Kumar](https://arxiv.org/abs/math/0607446) identifies this configuration with the Leech kissing configuration up to an orthogonal transformation.
+How much choice is left in this code?
 
-**That finite configuration theorem is an outstanding Lean step.** [ShellIsometry](VOAProof/ShellIsometry.lean) handles what follows. A matching preserving the inner products extends uniquely to the whole lattice. Lean uses generation by the shortest Leech vectors and the perfect integral pairing to prove surjectivity. Even a complete lattice isometry would leave the task of matching the vertex products. The theorem `leech_of_shell` displays those two inputs separately.
+1. **Split the positions in half.** The [weight calculation](VOAProof/WeightTable.lean) gives 2,576 words with twelve ones. Pick any one. Set aside one position on each side. Knowing the eleven remaining bits on the first side and the set-aside bit on the second determines a [whole word](VOAProof/Dodecad.lean). All choices of these twelve bits occur.
+2. **Make an eleven by eleven table.** Turn on one of the eleven bits at a time. Mark the zeros on the opposite eleven positions. Each row has five marks. Two different rows overlap in two marks. The same holds for columns. This is a [biplane](VOAProof/Biplane.lean).
+3. **Draw the pentagons.** Pick one row. Its five marks are the dots. Each other row meets it in a pair, giving one edge between dots. No pair can repeat, since its two columns already meet in the chosen row and the row giving the edge. The ten rows therefore label all ten edges. Each outside column selects five edges, with two at every dot. That draws a pentagon.
+4. **Count what remains.** Label the dots around the first pentagon. Each other pentagon shares exactly two edges with it. Lean checks the [small enumeration](VOAProof/Pentagons.lean) in its kernel. There are precisely five possibilities, and the five remaining columns must all be different. This forces the [entire table](VOAProof/Design.lean) up to relabeling.
+5. **Put the positions back.** The [common labels](VOAProof/Labels.lean) match all 24 positions. The eleven rows and the complementary twelve-one word generate the code. [GolayUnique](VOAProof/GolayUnique.lean) proves equivalence in both directions, hence identifies the code with the concrete extended binary Golay code.
+
+The [coordinate criterion](VOAProof/CodeBridge.lean) now places the Leech vectors in our lattice. [ShellIsometry](VOAProof/ShellIsometry.lean) extends the matching to an isometry of lattices. This proves [the geometric theorem](VOAProof/LeechUnique.lean) within the same Lean build as the route. No external uniqueness theorem is a premise.
+
+This argument starts with an integral lattice. The broader question about arbitrary real directions has a separate history, discussed by [Cohn and Kumar](https://arxiv.org/abs/math/0607446).
 
 ## What happened to the original seven assumptions?
 
@@ -122,7 +133,7 @@ See the [earlier construction notes](VOAProof/README.md), [elementary calculatio
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 82 local modules with Lean 4.35.0-rc3. It printed 196 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 93 local modules with Lean 4.35.0-rc3. It printed 218 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

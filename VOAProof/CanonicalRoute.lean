@@ -4,7 +4,7 @@ import SimpleRoots
 import Endpoint
 import FiniteQuiet
 import Rigidity24
-import ShellPerfect
+import LeechUnique
 
 /-! The route problem on the full, fixed quotient graph. There is no
 parameter for a family, a step predicate, an endpoint, or a charge map.
@@ -41,17 +41,18 @@ def LeechRecognition : Prop :=
   ∀ X : Obj, Good X → X.V.centralCharge = 24 → X.comm →
     Module.finrank ℂ (X.V.grading 1) = 24 → Nonempty (Inclusion leechVOA X.V)
 
-/-- The geometric input only asks for a matching on the shortest
-vectors. The separate reconstruction input must respect vertex products. -/
-theorem leech_of_shell
-    (geometry : ∀ L : VOA.IntegralLattice.{0}, Frame.Geometry L → ShellMatch L)
-    (reconstruct : ∀ (X : Obj) (h : Good X) (c : X.V.centralCharge = 24) (F : Frame X.V)
-      (e : leech.carrier ≃ₗ[ℤ] (F.lattice h.2.1 h.2.2 c).carrier),
-      (∀ x y, (F.lattice h.2.1 h.2.2 c).form (e x) (e y) = leech.form x y) →
-      Nonempty (Inclusion leechVOA X.V)) : LeechRecognition := by
+/-- The charge lattice has already been identified. It remains to
+realize its vertex products inside the theory. -/
+def VertexReconstruction : Prop :=
+  ∀ (X : Obj) (h : Good X) (c : X.V.centralCharge = 24) (F : Frame X.V)
+    (e : leech.carrier ≃ₗ[ℤ] (F.lattice h.2.1 h.2.2 c).carrier),
+    (∀ x y, (F.lattice h.2.1 h.2.2 c).form (e x) (e y) = leech.form x y) →
+    Nonempty (Inclusion leechVOA X.V)
+
+theorem leech_of_shell (reconstruct : VertexReconstruction) : LeechRecognition := by
   intro X h c ab d
   obtain ⟨F⟩ := frame_exists X.V h.2.1 ab d
-  obtain ⟨e,t⟩ := charge_isometry F h.2.1 h.2.2 c (geometry _ (F.lattice_geometry h.2.1 h.2.2 c))
+  obtain ⟨e,t⟩ := F.leech_isometry h.2.1 h.2.2 c
   exact reconstruct X h c F e t
 
 theorem charge24_of_leech (l : LeechRecognition) : Charge24 := by
@@ -184,12 +185,15 @@ the form obtained by polarizing the conformal weights. -/
 def HasChargeLattice (X : Obj) : Prop :=
   ∃ (h : Good X) (c : X.V.centralCharge = 24) (F : Frame X.V),
     Frame.Geometry (F.lattice h.2.1 h.2.2 c) ∧
+    (∃ e : leech.carrier ≃ₗ[ℤ] (F.lattice h.2.1 h.2.2 c).carrier,
+      ∀ x y, (F.lattice h.2.1 h.2.2 c).form (e x) (e y) = leech.form x y) ∧
     ∃ b : Module.Basis (charges X.V) ℂ (ground X.V), ∀ i, Highest X.V i.val (b i).val
 
 theorem has_charge_lattice {X : Obj} (h : Good X) (c : X.V.centralCharge = 24)
     (ab : X.comm) (d : Module.finrank ℂ (X.V.grading 1) = 24) : HasChargeLattice X := by
   obtain ⟨F⟩ := frame_exists X.V h.2.1 ab d
-  exact ⟨h,c,F,F.lattice_geometry h.2.1 h.2.2 c,F.shell_basis h.2.1 h.2.2 c⟩
+  exact ⟨h,c,F,F.lattice_geometry h.2.1 h.2.2 c,
+    F.leech_isometry h.2.1 h.2.2 c,F.shell_basis h.2.1 h.2.2 c⟩
 
 /-- The middle theory determines a rank-24 even positive lattice
 with 196560 shortest vectors. Identifying the products is a further step. -/
@@ -381,8 +385,8 @@ def Goal (G : Type) [Group G] : Prop :=
 
 theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
     (members : ModuleInputs) (shift : ShiftSectors)
-    (leech : LeechRecognition) (id : QuietIdentifications) (coords : Coordinates) : Goal G := by
-  have split := charge24_of_leech leech
+    (reconstruct : VertexReconstruction) (id : QuietIdentifications) (coords : Coordinates) : Goal G := by
+  have split := charge24_of_leech (leech_of_shell reconstruct)
   refine ⟨⟨constructed members shift,moon_finite⟩,fun _ _ _ => copies_bound,?_,
     fun _ _ _ _ => optimal_orders split coords⟩
   intro ns y p fin
@@ -429,6 +433,7 @@ theorem route {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
 #check route
 #print ModuleInputs
 #print ShiftSectors
+#print VertexReconstruction
 #print LeechRecognition
 #print QuietIdentifications
 #print Coordinates
