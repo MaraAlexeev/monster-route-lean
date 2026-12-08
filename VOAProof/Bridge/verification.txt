@@ -1638,6 +1638,46 @@ Checking CircleTrace
 'MonsterRoute.Heat.circle_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Ward
 'MonsterRoute.Heat.ward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SquareHeads
+'MonsterRoute.Heat.square_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.head_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HeadProduct
+'MonsterRoute.Heat.head_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.heads_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ScaleHead
+'MonsterRoute.Heat.weighted_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FilteredCircle
+'MonsterRoute.Heat.circle_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CuspProduct
+'MonsterRoute.Heat.product_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CircleWindow
+'MonsterRoute.Heat.low_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullWindow
+'MonsterRoute.Heat.full_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WindowRows
+'MonsterRoute.Heat.reached_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpanProduct
+'MonsterRoute.Heat.span_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LimitProduct
+'MonsterRoute.Heat.limit_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceRank
+'MonsterRoute.Heat.trace_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniqueTwist
+'MonsterRoute.Heat.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Heat.unique_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Heat.unique_twist {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A} {g : Aut V}
+  {N : ℕ} (s t : Sample g N) (pos : 0 < N) (per : g ^ N = 1) (cof : C2Cofinite V) (nz : V.vacuum ≠ 0)
+  (dim : finrank ℂ (VOA.A V) = 1) : Same s t
+Checking HolomorphicZhu
+'MonsterRoute.Heat.holomorphic_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OneTurn
+'MonsterRoute.Canonical.one_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.one_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.one_turn {X Y Z : Obj} {N : ℕ} (h : Good X) {a : Aut X.V} (hy : Good Y) (hz : Good Z)
+  {e : ExtendsFixed a Y.V} {f : ExtendsFixed a Z.V} (cy : Cyclic N e) (cz : Cyclic N f) : point Y = point Z
+'MonsterRoute.Canonical.full_of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+MonsterRoute.Canonical.full_of_one {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA)) (l : FrameIdentifications)
+  (m : OneReference) : Goal G
 Checking WithGeneration
 def MonsterRoute.Canonical.SharpMonster : Prop :=
 Path (startAt 3) [30, 2] moonPoint ∧

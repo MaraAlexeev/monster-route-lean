@@ -49,6 +49,8 @@ if [[ $mode != core ]]; then
     Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Determinant
     Mathlib.LinearAlgebra.Matrix.Nondegenerate VOA.Modularity.ZhuNormalization
     VOA.Modularity.ExpLogBinomial VOA.Modules.Translation
+    VOA.Modularity.SqWeightSpanning VOA.Modularity.SqModeWeight VOA.Modularity.CuspDegeneration
+    VOA.Modularity.CuspLimit VOA.Modularity.ZhuModularityCanonical Mathlib.RingTheory.SimpleRing.Matrix
     VOA.Core.WeakAssoc VOA.Modules.Character VOA.Moonshine.TFormLattice VOA.Moonshine.SigmaExistGeneric)
 fi
 lake build "${targets[@]}"

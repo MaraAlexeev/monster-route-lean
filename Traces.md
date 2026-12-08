@@ -12,6 +12,10 @@ Consequently a difference on page ten can tell you something about page seven. R
 
 Why call this temperature? We can give later pages less weight, as statistical mechanics does for high energies. Turning up the temperature gradually removes that preference. In our equations there is a remarkable cancellation. After rescaling, the coefficients forget how far the symmetry shifted the page numbers. What remains is a familiar multiplication rule from the original algebra. That offers a way to test whether two apparently different books could agree in every essential respect.
 
+**The conclusion.** For every theory in our graph, once you specify the symmetry, there is at most one possible destination. You may still have to work very hard to build it or even to decide whether the move is possible. But two successful builders must get isomorphic answers. This holds all along the route, including moves that leave continuous symmetries alive.
+
+The proof makes a detour through the totals because suitable totals can distinguish two different sets of multiplication rules. The last step below explains why.
+
 ## A relation common to all twists
 
 Fix a symmetry of period $N$ and an irreducible lowest twisted module $S$. Write $Z_S(v)$ for the formal series whose coefficient of $Q^k$ is the trace of the weight-preserving mode of $v$ on level $k/N$ above the bottom. Extend linearly over weights.
@@ -68,6 +72,59 @@ Here $G_{m+2}(0)$ denotes the constant term in LeanVOA's normalization. The firs
 
 There is a subtlety about convergence. We used numerical limits of the scalar coefficients. We have made no analytic assumption on the twisted trace series. [The determinant argument](VOAProof/LimitRows.lean) explains how to exploit this distinction. On a finite space, a matrix killing a nonzero formal column has zero determinant. If its entries converge absolutely at a point, its numerical determinant is zero there as well. Even after a common linear rescaling of the rows, their limits cannot supply a basis.
 
-## What this establishes
+## How the limiting equations determine the answer
 
-The identity, scalar limit and determinant argument are checked in Lean. Applying them to uniqueness requires fitting enough relations into one finite space and showing that their rescaled limits, together with the vacuum normalization, span it. Even uniqueness of a twist would leave the problem of identifying the algebra built from that twist.
+**Theorem.** Suppose $V$ is a complex VOA of the type used here, with nonzero vacuum, $C_2$-cofiniteness and one-dimensional ordinary Zhu algebra. For an automorphism $g$ with $g^N=1$, any two irreducible lowest twisted modules in the sense of [Sample](VOAProof/TwistTuple.lean) are isomorphic.
+
+This is the uniqueness part of a classical theorem in the holomorphic setting. See [van Ekeren, Möller and Scheithauer, §4](https://arxiv.org/pdf/1507.08142). Here is the proof checked in this project. It compares formal series by taking a limit only on the equations they satisfy.
+
+### 1. Eliminate the unknown normalization
+
+For two candidates $S,T$, form the linear functional with formal power series values
+
+$$
+L(v)=Z_T(\mathbf1) Z_S(v)-Z_S(\mathbf1) Z_T(v).
+$$
+
+It satisfies all the common equations, and $L(\mathbf1)=0$. We will prove that any such $L$ vanishes.
+
+### 2. Find a finite space large enough for its own equations
+
+Let $E_D$ contain the ordinary weights from zero through $D$. The ordinary Zhu circle is $u\circ v=D_0(u,v)$. We need arbitrarily large $D$ for which $E_D$ is spanned by the vacuum and circles of homogeneous inputs satisfying $p+q+1\le D$. Merely knowing that the Zhu quotient has dimension one does not give the bound on the input weights.
+
+Here is where the two finiteness properties play different roles. By $C_2$-cofiniteness every sufficiently high weight is spanned by homogeneous products $u_{-2}v$. Subtracting $u\circ v$ leaves terms of strictly smaller weight. Below this threshold there are only finitely many basis vectors. Express each using the vacuum and circles, possible because the Zhu quotient is one-dimensional and the vacuum survives. Enlarge $D$ to accommodate all those finitely many expressions. Induction now works all the way up to $D$, and for every larger window. [The low weights](VOAProof/CircleWindow.lean) and [the induction](VOAProof/FullWindow.lean) are separate Lean proofs.
+
+### 3. Take the limit in the right coordinates
+
+The square grading and ordinary grading give the same filtration. For $u$ of ordinary weight $p$, let $u'$ be its leading square component of weight $p$. It differs from $u$ only by terms of smaller weight. The square mode $u[m]v$ has filtered weight at most $p+q-m-1$, with leading component $u'[m]v'$ at that degree. These facts follow from [triangularity](VOAProof/SquareHeads.lean) and [square mode homogeneity](VOAProof/HeadProduct.lean).
+
+Multiply a numerical relation row by $\lambda^{p+q+1}$, and rescale square degree $j$ by $\lambda^{-j}$. The leading component of $D_a(u,v)$ agrees with that of $u[-2]v$, because both start with $u_{-2}v$. The lower terms vanish in the limit. For the term with mode $m$ the remaining scalar power is
+
+$$
+(p+q+1)-(p+q-m-1)=m+2.
+$$
+
+This is exactly the exponent in the scalar limit above. Hence the [limiting row](VOAProof/LimitProduct.lean) is
+
+$$
+u'[-2]v'+\sum_{m\ge0} c_m u'[m]v',
+\qquad c_m=\lim_{x\downarrow0}\lambda^{m+2}H_m(a,Q).
+$$
+
+It matters that $c_m$ is independent of the phase. We may now combine different eigenvectors of $g$. By triangularity and bilinearity the span contains the same expression with arbitrary ordinary homogeneous inputs $u,v$ fitting in the window. For weight-zero first input it vanishes. For positive weight it is precisely $u\circ v$ by [the cusp calculation](VOAProof/CuspProduct.lean), using LeanVOA's `negTwoFamily_cusp`. The $-1/12$ term cancels the extra zero mode in that formula.
+
+The vacuum is already a relation and survives rescaling. Thus the limiting rows span $E_D$. The determinant argument forces $L$ to vanish there. Since $D$ can be arbitrarily large, [the rank theorem](VOAProof/TraceRank.lean) gives $L=0$ everywhere.
+
+### 4. Recover the module from the totals
+
+Take constant coefficients. The vacuum coefficients are the nonzero dimensions of the two lowest spaces. Consequently the normalized ground traces agree for every homogeneous state.
+
+If the modules were inequivalent, [simultaneous separation](VOAProof/SeparateBlocks.lean) would give a linear combination of modes acting as the identity on a basis of one lowest space and zero on a basis of the other. When taking the diagonal traces we can discard every mode that changes energy. That leaves only the weight-preserving readings, whose normalized traces agree. They cannot give one and zero. This proves [uniqueness](VOAProof/UniqueTwist.lean).
+
+## Why the theorem applies throughout the graph
+
+The ordinary Zhu algebra of a strongly rational holomorphic source has just one matrix factor by semisimplicity and the bound on the number of factors by the number of irreducible modules. It acts unitally on the vacuum line. A full matrix algebra admitting such an action must have size one. [HolomorphicZhu](VOAProof/HolomorphicZhu.lean) verifies this step.
+
+Finally, any actual move supplies a lowest irreducible twist and uses its integral part as a primitive sector. The theorem identifies that sector for any two moves with the same source and symmetry. [Cyclic rigidity](VOAProof/GeneratorTest.lean) then identifies their entire destinations. The graph theorem is [one_turn](VOAProof/OneTurn.lean).
+
+This result concerns uniqueness for **one specified symmetry**. Determining the destination for different symmetries remains the main problem.

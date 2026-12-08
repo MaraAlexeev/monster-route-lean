@@ -22,7 +22,7 @@ There is a useful surprise even on the longer routes. A turn of order 30 can spl
 
 **Where could a different answer first appear?** After that last Leech stage, look for the first destination different from Moonshine. The step just before it must start at Leech or Moonshine. Lean proves that even if we allow every possible turn at either starting point, there are only finitely many destinations without currents, up to renaming. We know one member of this finite set. We still need to show it is the only one.
 
-**One turn, one destination.** At the Leech stage, choose the exact symmetry to use. There appears to be another choice, namely which twisted pieces to build from it. Lean now proves that if one construction removes the currents, all successful constructions for that same symmetry agree, down to the multiplication. Even the choice of how to describe the turn drops out. On a regular pentagon, a turn through one corner and a turn through two corners generate the same five rotations. Lean proves that changing the generator this way makes no difference to the destination. The puzzle is whether genuinely different groups of turns can lead to different places.
+**One turn, one destination.** At any stage, choose the exact symmetry to use. There appears to be another choice, namely which twisted pieces to build from it. Lean proves that whenever the move is possible, all successful builders must agree on the result, down to the multiplication. This works even if continuous symmetries survive. At the Leech stage we can also change the generator. Think of a regular pentagon, where turns through one corner and through two corners generate the same five rotations. The puzzle is whether genuinely different groups of turns can lead to different destinations without currents.
 
 **Five primes.** Imagine setting 24 clocks, one for each direction in the Leech theory. Each hand turns through its own fraction of a circle. Those fractions tell you exactly which energy levels will be occupied in the new twisted piece. If the hands all return together for the first time after a prime number of turns, only **2, 3, 5, 7 or 13** can lead to a theory without currents. The reason is that the nontrivial fractions have to occur equally often, and there are only 24 clocks to share between them.
 
@@ -43,7 +43,7 @@ Put four marks on a sheet of paper. They might be the corners of a square, or th
 
 **How to make the multiplications agree.** Imagine walking east or north on squared paper. If both ways around each little square agree, can you choose the multiplication constants consistently, even when the labels repeat? [The gluing argument](Gluing.md) explains how Lean turns this observation into an algebra in which the mirror works. The individual operations used to build it still have to be found in the required cases.
 
-**Can two twists of the same symmetry really differ?** [What survives at high temperature](Traces.md) explains why the same equations govern every candidate, and how their coefficients forget the twist in a limit. This calculation is part of the effort to identify the remaining destinations.
+**How can one turn determine so much?** [What survives at high temperature](Traces.md) starts with a way of adding up round trips. Taking a limit makes the equations forget which symmetry we used. That lets us prove uniqueness for each one.
 
 ## The mathematical question
 
@@ -119,6 +119,9 @@ Where does that number come from? At weight two there are 196,884 dimensions. Os
 | `frame_condition` in [FrameCondition](VOAProof/FrameCondition.lean) | The lattice symmetry satisfies the fixed-point, positivity and integrality conditions in frame shape notation | None |
 | `grid_iff` in [GridRoute](VOAProof/GridRoute.lean) | Exact remaining comparisons. A weight-two vector suffices on the Leech side | None for the equivalence |
 | `finite_classification`, `moon_cutoff` in [FiniteTraces](VOAProof/FiniteTraces.lean) | A finite vector of normalized traces distinguishes the irreducible twists of any one symmetry. Only finitely many such vectors occur for a fixed turn | None |
+| `unique_twist` in [UniqueTwist](VOAProof/UniqueTwist.lean) | For one symmetry and period, any two irreducible lowest twists agree | Nonzero vacuum, $C_2$-cofiniteness and one-dimensional Zhu algebra |
+| `one_turn` in [OneTurn](VOAProof/OneTurn.lean) | Throughout the graph, any two moves using the same source symmetry have the same destination | None beyond the move and membership rules |
+| `full_of_one` in [OneTurn](VOAProof/OneTurn.lean) | One reference per realized Moonshine symmetry outside the sign class suffices | Group comparison, Leech frame identifications and the reference constructions |
 | `glue_isotropic`, `glue_selects` in [IsotropicLabels](VOAProof/IsotropicLabels.lean) | The two extra lattice directions give an isotropic subgroup and isolate the desired sectors | None |
 | `place_by_reflection` in [ReflectedSector](VOAProof/ReflectedSector.lean) | Reflection matches the twisted sector with an ordinary one, including the change of fixed coordinates | The ambient VOA, currents and charged spaces |
 | `ExtensionData.destination` in [FrickeExtension](VOAProof/FrickeExtension.lean) | A Fricke turn returns to the original theory up to conformal isomorphism | Strong rationality, no source currents, the Fricke ground weight and the specified summands in an auxiliary extension |
@@ -582,19 +585,19 @@ The normalized traces on the two bases now read one and zero. Modes changing the
 
 Finally, [twisted Jacobi](VOAProof/GroundAction.lean) reduces a $C_2$ product on the lowest space to smaller weights, uniformly across models. Above a cutoff every state is such a sum. It suffices to take a basis of the fixed states in each weight below the cutoff. [The resulting vectors](VOAProof/FiniteTraces.lean) agree exactly when the two twists are isomorphic. The cutoff depends only on the source. The earlier bound on inequivalent twists shows there are finitely many vectors for each turn.
 
-For a Moonshine turn outside the sign class, [MoonTests](VOAProof/MoonTraceTests.lean) asks us to cover the vectors arising in actual constructions. For each, find a model with those traces and place its first integral sector in either Leech or Moonshine, compatibly with the fixed algebra. That determines the destination. We have not enumerated these trace vectors or constructed all the placements.
+There is a stronger result for every source in this graph. The finite list of trace vectors for a given symmetry has **at most one entry**. The [proof by rescaling the equations](Traces.md) uses both $C_2$-cofiniteness and holomorphicity. In particular, the Moonshine comparison can use any single reference for a realized symmetry. No comparison of trace values is needed.
 
 ## What still needs proof
 
 - **Moonshine recognition beyond the optimum.** [GridRoute](VOAProof/GridRoute.lean) separates the two questions. For each realized Leech turn of order 3 through 78 in the finite list of representatives, find the fixed algebra inside Moonshine and match one weight-two matrix coefficient on all its homogeneous states. For Moonshine itself, identify each current-free successor outside the sign conjugacy class. [Carnahan’s 51 constructions](https://arxiv.org/abs/1707.02954) are relevant to the first question. Lean proves the [numerical conditions](Energy/README.md) and shows that one matching first sector per applicable class suffices. The sector identifications themselves still need proofs.
-- **The reflection construction.** [GluingRoute](VOAProof/GluingRoute.lean) gives one sufficient way to handle the Moonshine comparisons. For each required trace vector, provide a Leech placement or the Fricke weight and compatible projective fields with the specified summands. Lean now constructs the ambient algebra from those fields. Producing them in the relevant cases remains open here.
+- **The reflection construction.** [OneTurn](VOAProof/OneTurn.lean) gives one sufficient way to handle the Moonshine comparisons. For each realized symmetry outside the sign class, provide a single twist with either a Leech placement or the Fricke weight and compatible projective fields with the specified summands. Lean constructs the ambient algebra from those fields. Producing the references remains open here.
 - **The group name.** The standard build proves finiteness for Moonshine. The separate upstream [CFSG bridge](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1/MoonshineCFSG) identifies its automorphism group with the rational Monster model. The [checked group comparison](VOAProof/Bridge/WithGeneration.lean) proves the sharp route with this group under one precise hypothesis. The visible subgroup together with triality must generate the rational Griess group. The upstream bridge supplies that theorem. The final [local import](VOAProof/WithCFSG.lean) of its proof remains unverified here.
 
 See the [earlier construction notes](VOAProof/README.md), [elementary calculations](Elementary.md) and [compiler transcript](VOAProof/verification.txt). An axiom report checks proof dependencies. Always read the theorem type too, since explicit hypotheses do not appear in that report.
 
 ## Reproduce
 
-The [recorded run](VOAProof/verification.txt) compiled 410 local modules with Lean 4.35.0-rc3. It printed 734 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
+The [recorded run](VOAProof/verification.txt) compiled 424 local modules with Lean 4.35.0-rc3. It printed 753 axiom lists. The [audit](VOAProof/audit.py) found only standard Lean dependencies in those lists. The transcript includes some nonfatal style and deprecation warnings. The optional `WithCFSG` adapter is outside this count.
 
 Install Git, Python 3 and [elan](https://github.com/leanprover/elan). From this repository run
 

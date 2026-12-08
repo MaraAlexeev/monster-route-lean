@@ -183,9 +183,15 @@ if mode in {"endpoint", "mirror", "cfsg"}:
                  "lambert_limit", "thermal_limit", "reads.det", "dependent", "limits_proper",
                  "repeats_reads", "coeff_convolution", "thermal_reads", "shifted_binomial",
                  "bracket_expansion", "trace_pair", "recover", "Offset.choose", "comm_read", "ground",
-                 "halves", "circle_trace", "ward"):
+                 "halves", "circle_trace", "ward", "square_span", "head_diff", "head_product",
+                 "heads_span", "weighted_leading", "circle_first", "product_eq", "low_window",
+                 "full_window", "reached_all", "span_product", "limit_product", "trace_rank",
+                 "proportional", "unique_twist", "holomorphic_dimension"):
         if "MonsterRoute.Heat." + name not in names:
             raise SystemExit(f"Missing twisted trace report for {name}")
+    for name in ("one_twist", "one_turn", "full_of_one"):
+        if "MonsterRoute.Canonical." + name not in names:
+            raise SystemExit(f"Missing uniqueness report for {name}")
     for name in ("Match.agree_fixed", "Match.odd_scalar", "Match.odd_product", "Match.rigid",
                  "pull", "restrict_surj", "MoonData.identifies", "inversion_neighbor", "shortest_endpoint"):
         if "MonsterRoute.DoubleCover." + name not in names:

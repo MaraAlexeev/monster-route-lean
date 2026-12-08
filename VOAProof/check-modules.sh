@@ -82,7 +82,8 @@ if [[ $mode != core ]]; then
     OppositePartner NeutralPlane ChargeSymmetry ChargedCopies ChargedEnergy FrickeExtension \
     GridPrimitive GridAssociator GridBraiding PeriodCorrection CocycleDescent GluePeriods ProjectiveFields GluedLocality GluedGrading GluedVOA CircleSummands GlueTrace GluedReflection GluingRoute \
     HeatProfile ShiftedMoments LambertScale LambertLimit ThermalCoefficients SeriesReading FormalRows LimitRows RepeatSeries ThermalSeries FractionalBracket \
-    LevelCycle TraceDelay ShiftSides ModeTrace SideSeries CircleTrace Ward; do check "$m"; done
+    LevelCycle TraceDelay ShiftSides ModeTrace SideSeries CircleTrace Ward \
+    SquareHeads HeadProduct ScaleHead FilteredCircle CuspProduct CircleWindow FullWindow WindowRows SpanProduct LimitProduct TraceRank UniqueTwist HolomorphicZhu OneTurn; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
