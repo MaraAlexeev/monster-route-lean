@@ -482,7 +482,15 @@ if [[ $mode != core ]]; then
     GridOpposites \
     GridPoles \
     ChargedSupport \
-    ChargedLead; do check "$m"; done
+    ChargedLead \
+    CalibratedAxes \
+    SelectAxes \
+    LeechInput \
+    ReadAxes \
+    JoinReads \
+    JoinedPlacement \
+    PlusOrdinary \
+    OrdinaryRoute; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

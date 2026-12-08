@@ -1015,6 +1015,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Opposite.charged_lead"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ['OppositeTensor.Phases.Axis.calibrate', 'OppositeTensor.Phases.Axis.positive_of_pair', 'OppositeTensor.Phases.Axis.first_of_pair', 'OppositeTensor.Phases.subaxis', 'OppositeTensor.Phases.tensor_integral', 'Canonical.Quartic.old_read', 'Canonical.Quartic.axis_from_read', 'Canonical.Quartic.join_reads', 'Canonical.Quartic.place_join', 'Canonical.Quartic.plus_models', 'Canonical.Quartic.realize', 'Canonical.Quartic.odd_from_ordinary']:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

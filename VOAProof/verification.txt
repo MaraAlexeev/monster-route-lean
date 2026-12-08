@@ -3361,3 +3361,23 @@ Checking ChargedSupport
 'MonsterRoute.Opposite.charged_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ChargedLead
 'MonsterRoute.Opposite.charged_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CalibratedAxes
+'MonsterRoute.OppositeTensor.Phases.Axis.calibrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Axis.positive_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Axis.first_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SelectAxes
+'MonsterRoute.OppositeTensor.Phases.subaxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.tensor_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LeechInput
+'MonsterRoute.Canonical.Quartic.old_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadAxes
+'MonsterRoute.Canonical.Quartic.axis_from_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JoinReads
+'MonsterRoute.Canonical.Quartic.join_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JoinedPlacement
+'MonsterRoute.Canonical.Quartic.place_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlusOrdinary
+'MonsterRoute.Canonical.Quartic.plus_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryRoute
+'MonsterRoute.Canonical.Quartic.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.odd_from_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
