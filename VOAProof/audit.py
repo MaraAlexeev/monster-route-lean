@@ -348,6 +348,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["PowerSectors.Desc.mode_eq","PowerSectors.Desc.mode_cut"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ['Fractional.Column.Boundary.sides', 'Fractional.Column.Boundary.reverse_sum', 'Fractional.Column.Boundary.derivative', 'Fractional.Column.Boundary.full', 'Fractional.Column.Table.evaluated_observed', 'Fractional.Column.Test.laws', 'Fractional.Column.Table.criterion', 'DoubleCover.Match.rigid', 'Parity.Test.jacobi_at', 'Parity.Test.jacobi', 'Parity.uniform', 'Parity.odd_bound', 'Parity.finite_rows', 'Parity.row_bound', 'Parity.fixed_cofinite_of_control', 'Parity.fixed_cofinite', 'Canonical.leech_fixed_cofinite', 'Parity.fixed_simple', 'Parity.descend', 'Products.FixedCopy.ascend', 'Canonical.Quartic.sparse_cofinite', 'Canonical.Quartic.LineAndColumn.raw_finite', 'Canonical.Quartic.LineAndColumn.compare_zhu', 'Canonical.Quartic.LineAndColumn.finite_window', 'Canonical.Quartic.odd_from_zhu', 'Canonical.Quartic.three_from_zhu']:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

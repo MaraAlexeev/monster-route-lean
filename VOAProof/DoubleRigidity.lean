@@ -32,11 +32,11 @@ theorem scale_bijective (hg : g^2 = 1) {t : ℂ} (ht : t ≠ 0) :
   ⟨Function.LeftInverse.injective (scale_inverse hg (inv_mul_cancel₀ ht)),
     Function.RightInverse.surjective (scale_inverse hg (mul_inv_cancel₀ ht))⟩
 
-theorem normalized (sr : StronglyRational V) :
+theorem normalized_of_self (vac : V.vacuum ≠ 0) (sd : V.SelfDual) :
     ∃ P : InvariantForm V, P.IsFullyInvariant ∧ P.leftRadical = ⊥ ∧
       P.form V.vacuum V.vacuum = 1 := by
-  obtain ⟨P,hp,rp⟩ := sr.selfDual
-  have nz := form_vacuum_ne_zero_of_leftRadical_eq_bot sr.toStronglyFinite.vacuum_ne_zero rp
+  obtain ⟨P,hp,rp⟩ := sd
+  have nz := form_vacuum_ne_zero_of_leftRadical_eq_bot vac rp
   let a := (P.form V.vacuum V.vacuum)⁻¹
   refine ⟨P.scale a,hp.scale a,?_,by rw [InvariantForm.scale_form_apply,smul_eq_mul]; exact inv_mul_cancel₀ nz⟩
   apply eq_bot_iff.mpr
@@ -48,6 +48,11 @@ theorem normalized (sr : StronglyRational V) :
   have e := LinearMap.congr_fun hx y
   rw [InvariantForm.scale_form_apply,LinearMap.zero_apply,smul_eq_mul] at e
   exact (mul_eq_zero.mp e).resolve_left (inv_ne_zero nz)
+
+theorem normalized (sr : StronglyRational V) :
+    ∃ P : InvariantForm V, P.IsFullyInvariant ∧ P.leftRadical = ⊥ ∧
+      P.form V.vacuum V.vacuum = 1 :=
+  normalized_of_self sr.toStronglyFinite.vacuum_ne_zero sr.selfDual
 
 namespace Match
 variable (F : Match g z)

@@ -2,7 +2,7 @@ import OddTorsion
 import VOA.Modularity.C2GradedVanishing
 
 /-! High odd states are translations modulo the relative relations.
-A uniform torsion bound on a single graded piece therefore suffices. -/
+A uniform_of_control torsion_of_control bound on a single graded piece therefore suffices. -/
 noncomputable section
 namespace MonsterRoute.Parity
 open VOA VOA.VertexOperatorAlgebra Module
@@ -20,7 +20,7 @@ theorem aut_rel {v} (hv : v ∈ rel g) : g v ∈ rel g := by
     rw [g.map_smul',fix]
     exact Submodule.subset_span ⟨a,g b,p,q,i,ha,g.map_grading hb,fix,lo,rfl⟩
 
-theorem odd_reduction (p : Pair g) {v} (hv : v ∈ O₂ V) :
+theorem odd_reduction_of_control (p : Control g) {v} (hv : v ∈ O₂ V) :
     v - g v ∈ rel g ⊔ LinearMap.range D := by
   let S := rel g ⊔ LinearMap.range D
   change _ ∈ S
@@ -57,13 +57,13 @@ theorem half_mem {S : Submodule ℂ A} {x : A} (h : x+x ∈ S) : x ∈ S := by
   rw [← two_smul ℂ] at h
   simpa only [inv_smul_smul₀ (two_ne_zero : (2:ℂ) ≠ 0)] using S.smul_mem (2:ℂ)⁻¹ h
 
-theorem odd_bound (p : Pair g) (finite : C2Cofinite V) :
+theorem odd_bound_of_control (p : Control g) (finite : C2Cofinite V) :
     ∃ N : ℕ, ∀ n : ℤ, N ≤ n → ∀ v ∈ V.grading n, g v = -v → v ∈ rel g := by
   obtain ⟨m,hm⟩ := exists_grading_le_O₂ V finite
-  obtain ⟨k,hk⟩ := uniform p m
+  obtain ⟨k,hk⟩ := uniform_of_control p m
   have step (n : ℤ) (big : m ≤ n) (v) (hv : v ∈ V.grading n) (odd : g v = -v) :
       ∃ y ∈ V.grading (n-1), g y = -y ∧ v + v + (v + v) - D y ∈ rel g := by
-    obtain ⟨a,ha,_,⟨w,rfl⟩,e⟩ := Submodule.mem_sup.mp (odd_reduction p (hm n big hv))
+    obtain ⟨a,ha,_,⟨w,rfl⟩,e⟩ := Submodule.mem_sup.mp (odd_reduction_of_control p (hm n big hv))
     have t := congrArg (piHom V n) e
     rw [odd,sub_neg_eq_add,map_add,map_add,piHom_of_mem V hv,project_D] at t
     let b := piHom V (n-1) w
@@ -101,6 +101,14 @@ theorem odd_bound (p : Pair g) (finite : C2Cofinite V) :
   have e : n = m + ((n-m).toNat : ℤ) := by omega
   rw [e] at hv
   simpa using descend (n-m).toNat v hv odd 0 (by omega)
+
+theorem odd_reduction (p : Pair g) {v} (hv : v ∈ O₂ V) :
+    v - g v ∈ rel g ⊔ LinearMap.range D :=
+  odd_reduction_of_control p.controls hv
+
+theorem odd_bound (p : Pair g) (finite : C2Cofinite V) :
+    ∃ N : ℕ, ∀ n : ℤ, N ≤ n → ∀ v ∈ V.grading n, g v = -v → v ∈ rel g :=
+  odd_bound_of_control p.controls finite
 
 #print axioms odd_bound
 end MonsterRoute.Parity

@@ -99,7 +99,7 @@ structure PartialMap (a : ℂ) where
     f (V.smul (I.j.f u) i x) = W.smul (J.j.f u) i (f x)
   live : ∃ x ∈ part g a, f x ≠ 0
 
-theorem PartialMap.strip (P : I.PartialMap J a) (v : StronglyRational V) (w : StronglyRational W)
+theorem PartialMap.strip_of_self (P : I.PartialMap J a) (vac : V.vacuum ≠ 0) (v : V.SelfDual) (w : StronglyRational W)
     (c : Cycle g z n) (nz : a ≠ 0) (ra : a^n = 1) :
     ∃ b X, Strip g z (I.pairs J) a b X := by
   obtain ⟨x,hx,ne⟩ := P.live
@@ -107,13 +107,18 @@ theorem PartialMap.strip (P : I.PartialMap J a) (v : StronglyRational V) (w : St
   let f := (avg z n b).comp (P.f.comp (avg g n a))
   suffices Nonempty (Transfer (I.neutral J c.per c.pos) a b) by
     obtain ⟨T⟩ := this
-    exact ⟨b,T.graph,I.graph_pairs J c.per c.pos ▸ T.strip v w c nz nb ra rb⟩
+    exact ⟨b,T.graph,I.graph_pairs J c.per c.pos ▸ T.strip_of_self vac v w c nz nb ra rb⟩
   refine ⟨⟨f,?_,fun _ _ => avg_mem c.per' nb rb _,x,hx,?_⟩⟩
   · intro y hy i u
     obtain ⟨d,rfl⟩ := (I.range _).mp hy
     simp only [f,LinearMap.comp_apply,avg_act _ _ _ (I.fx d),
       P.acts _ _ _ (avg_mem c.per nz ra u),avg_act _ _ _ (J.fx d),I.neutral_val]
   · simpa only [f,LinearMap.comp_apply,avg_self c.pos nz hx] using t
+
+theorem PartialMap.strip (P : I.PartialMap J a) (v : StronglyRational V) (w : StronglyRational W)
+    (c : Cycle g z n) (nz : a ≠ 0) (ra : a^n = 1) :
+    ∃ b X, Strip g z (I.pairs J) a b X :=
+  P.strip_of_self I J v.toStronglyFinite.vacuum_ne_zero v.selfDual w c nz ra
 
 theorem coprime_compare {m : ℕ} (cop : n.Coprime m) (pn : 0 < n) (pm : 0 < m)
     (pa : IsPrimitiveRoot a n) (pb : IsPrimitiveRoot b m)

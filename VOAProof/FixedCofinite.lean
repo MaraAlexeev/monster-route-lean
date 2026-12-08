@@ -11,10 +11,10 @@ namespace MonsterRoute.Parity
 open VOA VOA.VertexOperatorAlgebra Module
 variable {A : Type} [AddCommGroup A] [Module ℂ A] {V : VertexOperatorAlgebra A} {g : Aut V}
 
-theorem even_bound (P : Pair g) (finite : C2Cofinite V) :
+theorem even_bound_of_control (P : Control g) (finite : C2Cofinite V) :
     ∃ N : ℕ, ∀ n : ℤ, N ≤ n → ∀ x ∈ V.grading n, x + g x ∈ rel g := by
   obtain ⟨m,hm⟩ := exists_grading_le_O₂ V finite
-  obtain ⟨k,hk⟩ := row_bound P finite
+  obtain ⟨k,hk⟩ := row_bound_of_control P finite
   refine ⟨m+k.toNat+1,fun n big x hx => ?_⟩
   have h := O₂_inf_grading_le_span_deg V n (show x ∈ O₂ V ⊓ V.grading n from
     ⟨hm n (by omega) hx,hx⟩)
@@ -63,7 +63,7 @@ theorem finite_of_bound (V : VertexOperatorAlgebra A) (N : ℕ)
 
 local notation "F" => orbifoldVOA (Subgroup.zpowers g)
 
-theorem project_fixed (P : Pair g) {x} (h : x ∈ rel g) :
+theorem project_fixed_of_control (P : Control g) {x} (h : x ∈ rel g) :
     x + g x ∈ (O₂ F).map (orbifold (Subgroup.zpowers g)).carrier.subtype := by
   induction h using Submodule.span_induction with
   | zero => simp
@@ -77,17 +77,29 @@ theorem project_fixed (P : Pair g) {x} (h : x ∈ rel g) :
     change V.smul a i (b+g b) = _
     rw [PreVertexAlgebra.smul_add_right,g.map_smul',fix]
 
-theorem fixed_cofinite (P : Pair g) (finite : C2Cofinite V) : C2Cofinite F := by
-  obtain ⟨N,h⟩ := even_bound P finite
+theorem fixed_cofinite_of_control (P : Control g) (finite : C2Cofinite V) : C2Cofinite F := by
+  obtain ⟨N,h⟩ := even_bound_of_control P finite
   apply finite_of_bound F N
   intro n big x hx
   have fix : g x.val = x.val := x.property g (Subgroup.mem_zpowers g)
   have a := h n big x.val hx
   rw [fix] at a
-  have b := project_fixed P (half_mem a)
+  have b := project_fixed_of_control P (half_mem a)
   rw [fix] at b
   obtain ⟨y,hy,eq⟩ := half_mem b
   rwa [← (show y = x from Subtype.ext eq)]
 
+theorem even_bound (P : Pair g) (finite : C2Cofinite V) :
+    ∃ N : ℕ, ∀ n : ℤ, N ≤ n → ∀ x ∈ V.grading n, x + g x ∈ rel g :=
+  even_bound_of_control P.controls finite
+
+theorem project_fixed (P : Pair g) {x} (h : x ∈ rel g) :
+    x + g x ∈ (O₂ F).map (orbifold (Subgroup.zpowers g)).carrier.subtype :=
+  project_fixed_of_control P.controls h
+
+theorem fixed_cofinite (P : Pair g) (finite : C2Cofinite V) : C2Cofinite F :=
+  fixed_cofinite_of_control P.controls finite
+
+#print axioms fixed_cofinite_of_control
 #print axioms fixed_cofinite
 end MonsterRoute.Parity

@@ -492,6 +492,7 @@ Checking ConcreteLattice
 Checking FactorialSequences
 'MonsterRoute.Parity.Regular.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking OddFunctional
+'MonsterRoute.Parity.Test.jacobi_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Parity.Test.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ParityQuotient
 Checking OddTorsion
@@ -504,6 +505,7 @@ Checking FiniteRows
 Checking RowSupport
 'MonsterRoute.Parity.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking FixedCofinite
+'MonsterRoute.Parity.fixed_cofinite_of_control' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Parity.fixed_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking MoonSummand
 'MonsterRoute.Canonical.twisted_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2355,3 +2357,30 @@ Checking DescendantTranslation
 Checking AssembleModes
 'MonsterRoute.PowerSectors.Desc.mode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.PowerSectors.Desc.mode_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HalfPascal
+'MonsterRoute.Fractional.Column.Boundary.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HalfSkew
+'MonsterRoute.Fractional.Column.Boundary.reverse_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HalfAssoc
+'MonsterRoute.Fractional.Column.Boundary.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HalfWeak
+'MonsterRoute.Fractional.Column.Boundary.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProbeObserved
+'MonsterRoute.Fractional.Column.Table.evaluated_observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProbeOrder
+'MonsterRoute.Fractional.Column.Test.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProbeCriterion
+'MonsterRoute.Fractional.Column.Table.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InvolutionDescent
+'MonsterRoute.Parity.fixed_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Parity.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InvolutionAscent
+'MonsterRoute.Products.FixedCopy.ascend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SparseCofinite
+'MonsterRoute.Canonical.Quartic.sparse_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedZhuOnly
+'MonsterRoute.Canonical.Quartic.LineAndColumn.raw_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.LineAndColumn.compare_zhu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.LineAndColumn.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.odd_from_zhu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Quartic.three_from_zhu' depends on axioms: [propext, Classical.choice, Quot.sound]

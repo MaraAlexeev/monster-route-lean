@@ -123,7 +123,18 @@ if [[ $mode != core ]]; then
     MovingTranslation \
     ExtremeDiagonal \
     DescendantTranslation \
-    AssembleModes; do check "$m"; done
+    AssembleModes \
+    HalfPascal \
+    HalfSkew \
+    HalfAssoc \
+    HalfWeak \
+    ProbeObserved \
+    ProbeOrder \
+    ProbeCriterion \
+    InvolutionDescent \
+    InvolutionAscent \
+    SparseCofinite \
+    MixedZhuOnly; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

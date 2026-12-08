@@ -12,6 +12,18 @@ structure Test (g : Aut V) (f : A →ₗ[ℂ] ℂ) : Prop where
   deriv : ∀ x, f (V.toPreVertexAlgebra.T x) = f x
   kill : ∀ b, g b = b → ∀ a i, i ≤ -2 → f (V.smul b i a) = 0
 
+open Polynomial in
+theorem Regular.shift_binomial {f : ℕ → ℂ} (h : Regular f) (b : ℤ) (j : ℕ) :
+    Regular (fun n => (negOnePow j * cbz (-(n:ℤ)-b) j) * f n) := by
+  obtain ⟨k,p,hp⟩ := h
+  refine ⟨k,C (negOnePow j) * ((∏ i ∈ Finset.range j, (-X-C (b:ℂ)-C (i:ℂ))) *
+    C ((j.factorial : ℂ)⁻¹)) * p,fun n => ?_⟩
+  dsimp only
+  rw [cbz_apply_nonneg _ (by omega),Int.toNat_natCast,gBinom]
+  simp only [eval_mul,eval_C,eval_prod,eval_sub,eval_neg,eval_X,← hp,Int.cast_sub,
+    Int.cast_neg,Int.cast_natCast]
+  ring
+
 namespace Test
 variable {f : A →ₗ[ℂ] ℂ} (h : Test g f)
 include h
@@ -51,23 +63,23 @@ theorem skew (a b : A) (hb : g b = b) (j : ℕ) :
     Y_apply_eq_smul,show -(-(l:ℤ))-1 = (l:ℤ)-1 by ring]
   rfl
 
-theorem jacobi (a v b : A) (ha : g a = -a) (hv : g v = -v) (hb : g b = -b)
-    (top : V.smul a 1 b = V.vacuum) (above : ∀ i, 1 < i → V.smul a i b = 0) :
+theorem jacobi_at (d : ℕ) (a v b : A) (ha : g a = -a) (hv : g v = -v) (hb : g b = -b)
+    (top : V.smul a (d:ℤ) b = V.vacuum) (above : ∀ i, (d:ℤ) < i → V.smul a i b = 0) :
     f v = 0 := by
   obtain ⟨N,van⟩ := V.toPreVertexAlgebra.smul_eventually_zero v b
-  let s := Finset.range (N+3).toNat
-  let u := fun j n : ℕ => (negOnePow j * cbz (-(n:ℤ)-2) j) *
-    f (V.smul a (-(n:ℤ)-1-j) (V.smul v (-3+j) b))
+  let s := Finset.range (N+d+2).toNat
+  let u := fun j n : ℕ => (negOnePow j * cbz (-(n:ℤ)-(2*(d:ℤ)+2)) j) *
+    f (V.smul a (-(n:ℤ)-1-((d+1+j:ℕ):ℤ)) (V.smul v (-(d:ℤ)-2+j) b))
   have even (x y : A) (hx : g x = -x) (hy : g y = -y) (i : ℤ) :
       g (V.smul x i y) = V.smul x i y := by
     rw [g.map_smul',hx,hy,← neg_one_smul ℂ x,← neg_one_smul ℂ y,
       PreVertexAlgebra.smul_smul_left,PreVertexAlgebra.smul_smul_right,neg_one_smul,neg_one_smul,neg_neg]
-  have reg := Regular.sum s u fun j _ => (h.skew a _ (even v b hv hb (-3+j)) j).binomial j
-  apply Regular.alternating 4
+  have reg := Regular.sum s u fun j _ => (h.skew a _ (even v b hv hb (-(d:ℤ)-2+j)) (d+1+j)).shift_binomial (2*(d:ℤ)+2) j
+  apply Regular.alternating (3*d+3)
   convert reg using 1
   funext n
-  let r := -(n:ℤ)-2
-  have t := congrArg f (V.borcherds a v b r 1 (-3))
+  let r := -(n:ℤ)-(2*(d:ℤ)+2)
+  have t := congrArg f (V.borcherds a v b r (d:ℤ) (-(d:ℤ)-2))
   unfold BL BR at t
   rw [map_sub,map_smul,map_finsum f (V.BR_fin _ _ _ _ _ _),finsum_eq_zero_of_forall_eq_zero
     (fun i => by
@@ -80,10 +92,14 @@ theorem jacobi (a v b : A) (ha : g a = -a) (hv : g v = -v) (hb : g b = -b)
     rcases lt_or_gt_of_ne ne with neg|pos
     · rw [cbz_apply_neg _ neg,mul_zero,zero_smul]
     rw [above _ (by omega),PreVertexAlgebra.smul_zero_right,smul_zero])] at t
-  rw [add_zero,top,sub_zero,show r + -3 = -(((n+4:ℕ):ℤ))-1 by dsimp [r]; omega,
+  rw [add_zero,top,sub_zero,show r + (-(d:ℤ)-2) = -(((n+(3*d+3):ℕ):ℤ))-1 by dsimp [r]; omega,
     creation_pow,cbz_zero,show negOnePow 0 = 1 by simp [negOnePow],one_mul,one_smul,
     map_smul,h.powers] at t
-  change negOnePow r • (((n+4).factorial : ℂ)⁻¹ • f v) = _
+  rw [show negOnePow (-(n:ℤ)-2) = negOnePow r by
+    rw [negOnePow,negOnePow]
+    simp only [Int.even_iff]
+    split_ifs <;> first | rfl | unfold r at *; omega]
+  change negOnePow r • (((n+(3*d+3)).factorial : ℂ)⁻¹ • f v) = _
   unfold Puv at t
   rw [← t,map_finsum f (V.Puv_fin _ _ _ _ _ _)]
   refine (finsum_eq_sum_of_support_subset _ (s := s.image (fun j : ℕ => (j:ℤ))) ?_).trans ?_
@@ -91,15 +107,21 @@ theorem jacobi (a v b : A) (ha : g a = -a) (hv : g v = -v) (hb : g b = -b)
     rw [Function.mem_support] at hi
     by_cases neg : i < 0
     · exact (hi (by rw [cbz_apply_neg _ neg,mul_zero,zero_smul,map_zero])).elim
-    have lt : i.toNat < (N+3).toNat := by
+    have lt : i.toNat < (N+d+2).toNat := by
       by_contra bad
       exact hi (by rw [van _ (by omega),PreVertexAlgebra.smul_zero_right,smul_zero,map_zero])
     exact Finset.mem_image.mpr ⟨_,Finset.mem_range.mpr lt,by omega⟩
   rw [Finset.sum_image (by intro i _ k _ e; dsimp at e; omega)]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_smul,show r+1-(j:ℤ) = -(n:ℤ)-1-j by dsimp [r]; ring]
+  rw [map_smul,show r+(d:ℤ)-(j:ℤ) = -(n:ℤ)-1-((d+1+j:ℕ):ℤ) by dsimp [r]; omega]
   rfl
 
+theorem jacobi (a v b : A) (ha : g a = -a) (hv : g v = -v) (hb : g b = -b)
+    (top : V.smul a 1 b = V.vacuum) (above : ∀ i, 1 < i → V.smul a i b = 0) :
+    f v = 0 :=
+  h.jacobi_at 1 a v b ha hv hb top above
+
 end Test
+#print axioms Test.jacobi_at
 #print axioms Test.jacobi
 end MonsterRoute.Parity
