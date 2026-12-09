@@ -1,0 +1,10 @@
+MonsterRoute.Canonical.recognize_stop {x y : Point} {ns : List ℕ} (c : At24 x) (start : Quiet x → x = moonPoint)
+  (p : Path x ns y) (q : Quiet y) : y = moonPoint
+MonsterRoute.Canonical.quiet_stop_iff {ns : List ℕ} {y : Point} (p : Path (startAt 3) ns y) : Quiet y ↔ FinSym y
+MonsterRoute.Canonical.final_passage {w : List (Point × ℕ)} {y : Point} (p : Walk (startAt 3) w y) (fin : FinSym y) :
+  y = moonPoint ∧ ∃ pre n post, w = pre ++ (leechPoint, n) :: post ∧ ∀ z ∈ post, z.1 = moonPoint
+MonsterRoute.Canonical.route_by_passage : Goal ↥MonsterGriess.AutO
+'MonsterRoute.Canonical.recognize_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.quiet_stop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.final_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.route_by_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
