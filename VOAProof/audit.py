@@ -1381,6 +1381,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["SourcePhases.two_columns","SourcePhases.distinct"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Phases.shift_assoc","OppositeTensor.Phases.shift_character"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

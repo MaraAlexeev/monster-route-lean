@@ -3874,3 +3874,6 @@ Checking SourceDecomposition
 Checking SourceDistinct
 'MonsterRoute.SourcePhases.two_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.SourcePhases.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleShift
+'MonsterRoute.OppositeTensor.Phases.shift_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.shift_character' depends on axioms: [propext, Classical.choice, Quot.sound]
