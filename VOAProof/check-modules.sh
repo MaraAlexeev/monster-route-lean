@@ -620,7 +620,8 @@ if [[ $mode != core ]]; then
     RowNormal \
     RowActual \
     RowComplete \
-    SourcePhases; do check "$m"; done
+    SourcePhases \
+    SourceDecomposition; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

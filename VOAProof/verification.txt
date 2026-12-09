@@ -3867,3 +3867,7 @@ Checking SourcePhases
 'MonsterRoute.SourcePhases.all_live' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.SourcePhases.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.SourcePhases.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourceDecomposition
+'MonsterRoute.SourcePhases.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
