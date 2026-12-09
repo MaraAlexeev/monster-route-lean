@@ -1,6 +1,18 @@
+import UseOrdinary
+import UseRows
 import FusionLines
-import VOA.Huang.GenusOneG1fSeparation
-import VOA.Huang.VerlindeVacuumFusion
+
+/-! Apply the genus-one theorem to the route and to the earlier
+formulation on an additively indexed family. -/
+namespace MonsterRoute.Canonical.Subdivision
+open VOA VOA.Moonshine AutMonster
+
+theorem goal_of_regular {G : Type} [Group G] (iso : Nonempty (G ≃* Aut VnatVOA))
+    (reg : RegularInputs) : Goal G :=
+  goal_of_regular_eigen iso reg VOA.Huang.GenusOneG1f.fusionEigenInput_holds
+
+#print axioms goal_of_regular
+end MonsterRoute.Canonical.Subdivision
 
 namespace MonsterRoute.Fusion
 open VOA

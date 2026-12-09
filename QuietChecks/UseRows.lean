@@ -1,7 +1,7 @@
 import VacuumRows
 import VOA.Huang.GenusOneG1fSeparation
 
-/-! Pending the upstream genus-one import. Both vacuum identities
+/-! Apply the upstream genus-one theorem. Both vacuum identities
 have already been applied to the pinned family in VacuumRows. -/
 namespace MonsterRoute.Fusion
 open VOA

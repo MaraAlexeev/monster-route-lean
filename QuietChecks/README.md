@@ -2,6 +2,14 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
+## The modular input is proved
+
+[UseEigen](UseEigen.lean) proves `goal_of_regular`. Its conclusion is the original `Goal G`, including paths of arbitrary length. The two arguments are now the isomorphism with the full Moonshine group and `RegularInputs`. The group is identified separately below. The remaining mathematical application is admissible rationality of the finite cyclic fixed algebra of each good source. A combined check must use the same Moonshine imports throughout.
+
+[UseRows](UseRows.lean) applies the genus-one theorem on precisely the family used by the route. The right and left vacuum formulas were already proved on that family. [UseEigen](UseEigen.lean) also supplies the earlier formulation `HuangAt`. See the reports for the [upstream theorem](genus-verification.txt), the [row application](use-rows-verification.txt) and the [route application](use-eigen-verification.txt).
+
+To reproduce the checks, put the ordinary check output and its dependencies on `LEAN_PATH`, set `LEAN_VOA_ROOT` to the pinned v1.1 tree and run `bash check-genus.sh`. The [assembler](assemble_genus.py) verifies [142 source hashes](genus-sources.txt) and groups these files into ten units. It keeps the transport proof and drops the subsequent central-charge-one application and its import. It qualifies one ambiguous antidiagonal name. All ten generated files were reproduced byte for byte. The upstream run printed 326 warnings, including deprecated names and unused simplifications. Neither local application printed a warning. The check used combined imports. The individual upstream import path has its own build.
+
 ## The optimal route with the rational Monster
 
 [SharpFromAxes](SharpFromAxes.lean) proves `MonsterRoute.Canonical.sharp_from_axes : SharpMonster` without hypotheses. Read the [definition](../VOAProof/Bridge/WithGeneration.lean) for the exact quantifiers. It gives the witnessed path, finiteness, all three minima, and the two destinations and group for **every** successful pair with second order two. Arbitrary detours are a separate question.
@@ -67,7 +75,7 @@ The [additional report](sign-verification.txt) used the three combined subdivisi
 
 ## Starting with one row
 
-[GoalFromRows](GoalFromRows.lean) proves `ordinary_table` and `goal_of_rows`. On a good source, take an ordinary family with an actual source row, fixed rationality, positivity and the pinned fusion input `RowHuang`. Exclude other simple outputs when the row generator multiplies another source summand. Lean constructs the preliminary table, including type residues, and proves the support rule at type zero on the same labels. This calculation precedes the twisted generator test. The goal still needs a generator sample, divisor and coset constructions in the indicated cases, and the group identification. [UseRows](Pending/UseRows.lean) is the unverified upstream specialization for `RowHuang`.
+[GoalFromRows](GoalFromRows.lean) proves `ordinary_table` and `goal_of_rows`. On a good source, take an ordinary family with an actual source row, fixed rationality, positivity and the pinned fusion input `RowHuang`. Exclude other simple outputs when the row generator multiplies another source summand. Lean constructs the preliminary table, including type residues, and proves the support rule at type zero on the same labels. This calculation precedes the twisted generator test. The goal still needs a generator sample, divisor and coset constructions in the indicated cases, and the group identification. [UseRows](UseRows.lean) supplies the upstream specialization for `RowHuang`.
 
 [GoalFromSource](GoalFromSource.lean) also removes the requirement to supply a complete family. Start with the irredundant source summands, their restriction maps and the exclusion on the generator. Strong rationality gives finiteness. The proof retains all the given summands when it adjoins representatives of the other classes.
 
@@ -108,7 +116,7 @@ With all dependencies built separately, omit the two environment variables for t
 
 [QuietEdge](QuietEdge.lean) obtains both trace realizations using the actual source copy and the graded tensor cube. This gives the same conclusion without assuming a modular matrix. The cube construction itself is an input.
 
-[EdgeFromFusion](EdgeFromFusion.lean) uses only the two endpoints to normalize inversion, assuming the three upstream fusion statements collected in `HuangAt`. It then gives the same comparison. This is the preferred calculation. [UseVerlinde](Pending/UseVerlinde.lean) is the proposed specialization of LeanVOA to remove that premise. It is awaiting the large genus-one import, is excluded from the script and has no verification report.
+[EdgeFromFusion](EdgeFromFusion.lean) uses only the two endpoints to normalize inversion, assuming the three upstream fusion statements collected in `HuangAt`. It then gives the same comparison. This is the preferred calculation. [UseEigen](UseEigen.lean) supplies this premise in the separate genus-one check above.
 
 The hypotheses still include a strongly rational base of charge 24, a positive split spectrum, the full simple fusion grid, actual conformal copies at the two good quiet endpoints, and the auxiliary lattice extension with its ordinary module. A conditional implication between these structures does not construct them on an arbitrary edge.
 

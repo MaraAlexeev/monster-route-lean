@@ -36,7 +36,7 @@ This fixes the sign, including at two. No Galois action, general congruence theo
 
 [Multiplicity one](VOAProof/FusionLines.lean) and [normalized inversion](VOAProof/FusionApplication.lean) are now checked with the explicit premise `HuangAt`. The [joint application](QuietChecks/EdgeFromFusion.lean) uses the same family and the two given copies to prove the quiet prime comparison.
 
-[VacuumRows](VOAProof/VacuumRows.lean) applies both upstream vacuum theorems and checks the weight needed in the row argument. For a label $i$, the numerical formula gives multiplicity one at its chosen partner. The upper bound for that same coefficient is zero unless the partner represents the contragredient of $i$. Transport of the occupied weight along that isomorphism proves the claim on the pinned list. Thus only the exact eigenvector theorem remains in [the joint fusion application](QuietChecks/GoalFromOrdinary.lean). Its [upstream specialization](QuietChecks/Pending/UseRows.lean) is still pending.
+[VacuumRows](VOAProof/VacuumRows.lean) applies both upstream vacuum theorems and checks the weight needed in the row argument. For a label $i$, the numerical formula gives multiplicity one at its chosen partner. The upper bound for that same coefficient is zero unless the partner represents the contragredient of $i$. Transport of the occupied weight along that isomorphism proves the claim on the pinned list. Thus only the exact eigenvector theorem remains in [the joint fusion application](QuietChecks/GoalFromOrdinary.lean). Its [upstream specialization](QuietChecks/UseRows.lean) has passed the combined Lean check.
 
 ## Remaining work
 
