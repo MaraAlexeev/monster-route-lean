@@ -2,7 +2,7 @@
 
 *In memory of John Horton Conway.*
 
-**Private research draft.** The [paper proof](PaperProof.md) treats the minimum and detours separately. It uses published theorems. The [residue proof in Lean](Residues.md) gives the weight needed for reflection on ordinary modules, assuming the split spectrum, normalized inversion and the stated conditions on the base and axes. The [one-cube proof](OneCube.md) derives inversion under holomorphic trace hypotheses. The [fusion argument](FusionMatrix.md) uses just the two endpoints. [Cyclic regularity by the vacuum summand argument](VacuumSummand.md) and [the cyclic module table](CyclicTable.md) explain how to derive major inputs on paper. The [joint checks](QuietChecks/README.md) connect the prime residue, reflection and comparison arguments under explicit extension hypotheses. The full detour theorem remains conditional in Lean.
+**Private research draft.** The [paper proof](PaperProof.md) treats the shortest route and arbitrary detours separately. Lean verifies the minima and identifies the destination on an optimal route. The [full theorem including detours](QuietChecks/GoalFromNative.lean) is still conditional. Its [remaining hypotheses](QuietChecks/README.md) concern cyclic regularity, ordinary tensor products, a modular identity and the group identification.
 
 [The question](#the-mathematical-question) · [What still needs proof](#what-still-needs-proof) · [Verification](#reproduce)
 
