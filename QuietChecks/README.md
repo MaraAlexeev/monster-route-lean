@@ -2,6 +2,20 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
+## Where the joint proof stands
+
+[GoalFromNative](GoalFromNative.lean) proves `goal_of_native` for the original problem, including arbitrary detours. This is a conditional theorem. Its exact remaining arguments are
+
+* an isomorphism of the proposed group with the full conformal group of Moonshine,
+* `RegularInputs`, admissible rationality of the fixed algebra of every finite cyclic action on a good source,
+* `OrdinaryTheory`, correspondence between ordinary tensor maps and fields for strongly rational algebras,
+* `NativeInputs`, coherent ordinary tensor products whose associator evaluates the four-point functions and whose braiding is the upper exchange,
+* the LeanVOA fusion eigenvector statement.
+
+The two ordinary inputs can use the same tensor structure. The latter applies both over the fixed base and to the strongly rational rank-one lattice. Its ordinary arrows give the two scalar comparisons, hence the sign and coset constructions below. No assumption in this implication asks for a cyclic table, a twisted sample, or a multiplication on a proposed Moonshine extension.
+
+The [20 native reports](native-core-verification.txt) and [two joint reports](native-verification.txt) use the same family throughout. Run the series check described below with `LEAN_VOA_ROOT` set to the LeanVOA v1.1 root and its imports through `TensorCatUnit` and `AssocConverseAnalytic` available. The script also checks the [eight upstream sources](tensor-sources.txt). They were combined intact, with their imports gathered and their sections closed. Lean emitted three tactic suggestions for that upstream batch. The two downstream transcripts were clean. This does not verify the full upstream hexagon, genus-one, logarithmic or group imports.
+
 ## Ordinary tensor maps and the vacuum calculation
 
 [GoalFromOrdinary](GoalFromOrdinary.lean) proves `goal_of_eigen` with five inputs. These are the group isomorphism, rationality of the cyclic fixed algebra, ordinary tensor correspondence on strongly rational algebras, the localized comparisons, and the exact upstream fusion eigenvector statement. The [two reports](ordinary-verification.txt) extend the sign check. [OrdinaryInduction](../VOAProof/OrdinaryInduction.lean) supplies both uses of the action below. [VacuumRows](../VOAProof/VacuumRows.lean) applies both vacuum theorems to the same pinned family and identifies the weight of the dual partner. Only the eigenvector theorem remains to specialize for this fusion calculation.

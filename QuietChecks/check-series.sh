@@ -19,3 +19,12 @@ check SeriesCore series-core
 sed -e 's/^import MirrorCoherent$/import SeriesCore/' -e '/^import MirrorSubgroup$/d' \
   "$here/GoalFromSeries.lean" > GoalFromSeries.lean
 check GoalFromSeries series
+python3 "$here/assemble_tensor.py" "${LEAN_VOA_ROOT:?Absolute LeanVOA v1.1 path}" SeriesTensor.lean > tensor-sources
+diff -u "$here/tensor-sources.txt" tensor-sources
+lean -j1 -o SeriesTensor.olean SeriesTensor.lean > SeriesTensor.log 2>&1 || { cat SeriesTensor.log; exit 1; }
+if grep -Eq 'sorryAx|uses .sorry.|error:' SeriesTensor.log; then cat SeriesTensor.log; exit 1; fi
+sed -e 's/^import VOA.Huang.BraidRibbonBraiding$/import SeriesTensor/' \
+  -e '/^import VOA.Huang.TensorCatEvaluation$/d' SeriesNative.lean > SeriesNativeBatch.lean
+check SeriesNativeBatch native-core
+sed 's/^import MirrorFromHuang$/import SeriesNativeBatch/' "$here/GoalFromNative.lean" > GoalFromNative.lean
+check GoalFromNative native
