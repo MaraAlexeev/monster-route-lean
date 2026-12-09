@@ -2,6 +2,10 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
+## Ordinary tensor maps and the vacuum calculation
+
+[GoalFromOrdinary](GoalFromOrdinary.lean) proves `goal_of_eigen` with five inputs. These are the group isomorphism, rationality of the cyclic fixed algebra, ordinary tensor correspondence on strongly rational algebras, the localized comparisons, and the exact upstream fusion eigenvector statement. The [two reports](ordinary-verification.txt) extend the sign check. [OrdinaryInduction](../VOAProof/OrdinaryInduction.lean) supplies both uses of the action below. [VacuumRows](../VOAProof/VacuumRows.lean) applies both vacuum theorems to the same pinned family and identifies the weight of the dual partner. Only the eigenvector theorem remains to specialize for this fusion calculation.
+
 ## Constructing the second axis at the right time
 
 [GoalFromSeries](GoalFromSeries.lean) proves `comparisons_of_series`. The remaining data at this step are ordinary skew and associativity comparisons on the base and their coherent pairing with the rank-one lattice. They replace the separate sign tests, projective exchange and single coset.

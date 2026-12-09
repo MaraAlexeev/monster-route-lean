@@ -1,0 +1,2 @@
+'MonsterRoute.Canonical.Subdivision.goal_of_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.Subdivision.goal_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]

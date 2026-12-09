@@ -65,4 +65,5 @@ check_more rows GoalFromRows GoalFromSource
 if [[ ${WITH_SIGNS:-0} == 1 ]]; then
   check_more sign GoalFromSigns
   check_more actions GoalFromActions
+  check_more ordinary GoalFromOrdinary
 fi
