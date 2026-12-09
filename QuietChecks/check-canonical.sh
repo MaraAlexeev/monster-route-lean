@@ -62,3 +62,6 @@ check_more() {
   echo "Reports in $out/$report-verification.txt"
 }
 check_more rows GoalFromRows GoalFromSource
+if [[ ${WITH_SIGNS:-0} == 1 ]]; then
+  check_more sign GoalFromSigns
+fi

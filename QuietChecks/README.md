@@ -2,6 +2,15 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
+## Removing the divisor extensions
+
+[GoalFromSigns](GoalFromSigns.lean) proves `goal_of_comparisons` with the localized diagonal argument from subdivision. It reaches the full goal, detours included. Use the same ordinary row computation as below. In the admissible branch the table is required only at actions selected by `Needed`. There is still a generator sample requirement on every admissible action. After type zero and the preliminary tests, supply normalized ordinary arrows, their scalar comparison cocycle, the skew tests, projective exchange on the proper divisor subgroups, and the indicated single coset when the diagonal is trivial. The proof obtains the diagonal from earlier witnesses, constructs the divisor extensions, and proves the overlap, reflection and current implications. The actual comparison data, the ordinary hypotheses, the samples, the upstream specialization and the group identification are still inputs.
+
+The [additional report](sign-verification.txt) used the three combined subdivision modules at `7e1a9d1`. All 59 bodies and their combined imports were compared with that revision. In the reproduction instructions below use that revision throughout instead of the earlier subdivision revision. After the direct build, put its output on the path and run `python3 integration/prime-check.py BOX --boxes`. Add BOX to the path and run `python3 integration/prime-check.py SIGN --sign`. Add SIGN to the path as well. Set `WITH_SIGNS=1` when running the canonical script. The extra combined source SHA-256 values are
+
+* `BoxCheck` — `8e668ef3d21ff03c41b82b84aabac6fde4578081dd2c91e7b3d7c183b0afef23`
+* `SignCheck` — `06ce334c374d32eb9daf0b5ccbee3a009c6ceb40eb1672f60c2979a901328baa`
+
 ## Starting with one row
 
 [GoalFromRows](GoalFromRows.lean) proves `ordinary_table` and `goal_of_rows`. On a good source, take an ordinary family with an actual source row, fixed rationality, positivity and the pinned fusion input `RowHuang`. Exclude other simple outputs when the row generator multiplies another source summand. Lean constructs the preliminary table, including type residues, and proves the support rule at type zero on the same labels. This calculation precedes the twisted generator test. The goal still needs a generator sample, divisor and coset constructions in the indicated cases, and the group identification. [UseRows](Pending/UseRows.lean) is the unverified upstream specialization for `RowHuang`.
