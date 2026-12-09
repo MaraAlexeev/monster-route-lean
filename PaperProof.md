@@ -2,6 +2,8 @@
 
 *In memory of John Horton Conway. Proof for review, 9 December 2026.*
 
+[Illustrated paper](Illustrated/Paper.md) · [Alternative approaches](Illustrated/Paper.md#alternatives) · [Mathematical companion](Companion.md)
+
 [The original question](Question.md) · [Scope and Lean verification](#7-scope-and-verification)
 
 The [formal statement and axiom reports](QuietChecks/monster-verification.txt) cover the minimum and arbitrary detours. This paper also gives a literature argument. The [independent AI review](Review.md) explains how the conclusions answer the original question. The [replay guide](QuietChecks/Replay.md) explains which route Lean follows.

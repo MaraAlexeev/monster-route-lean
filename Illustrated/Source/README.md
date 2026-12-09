@@ -1,0 +1,24 @@
+# Maintaining the illustrated paper
+
+Edit [article.md](article.md) for the text and mathematics. This is the common source of the [GitHub reading copy](../Paper.md) and the interactive edition. The [short paper](../../PaperProof.md) and [mathematical companion](../../Companion.md) serve different purposes and are edited separately.
+
+From the repository root, with Python 3 and Pandoc installed, run
+
+```sh
+python3 Illustrated/Source/build.py
+```
+
+This generates the Markdown reading copy, the standalone page in `docs/index.html` and the identical offline copy at the original HTML download path. The build checks section links, the figure order and the correspondence between source equations and rendered MathML. Keep the stable section identifiers when revising headings. Update the edition date in the builder for a new revision.
+
+For the six static figures and the browser checks, use Node with Playwright and Chromium. Set `CHROME` to the path to your browser if using an existing Chrome installation. Run
+
+```sh
+node Illustrated/Source/figures.cjs
+node Illustrated/Source/check-reader.cjs
+```
+
+The figures are snapshots of the examples in the paper. Check their captions and alternative text if the default examples change. The browser test checks navigation, phone and desktop layouts, the diagram calculations and the static fallback. It writes preview images to a temporary directory.
+
+GitHub Pages serves `/docs` from `main`. It needs only the standalone HTML and the empty `.nojekyll` marker. To update the separately hosted reading copy, use the same HTML file unchanged. Compare SHA-256 hashes before deployment. Website visibility and repository visibility are separate settings.
+
+The proof release is a fixed snapshot. Editing the paper does not change its Lean sources or its checksum.
