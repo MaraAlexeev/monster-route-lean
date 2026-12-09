@@ -1,0 +1,2 @@
+MonsterRoute.Canonical.monster_of_regular (reg : RegularInputs) : Goal ↥MonsterGriess.AutO
+'MonsterRoute.Canonical.monster_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+'MonsterRoute.Reflection.Single.Series.Native.actual_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.actual_association' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.back_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.back_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.list_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.list_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.left_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.right_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Pointed.Rel.exists_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Pointed.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Pointed.Scalars.pent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Pointed.Scalars.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Pointed.Scalars.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Gluing.Pointed.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.ordinary_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.ordinary_lattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Reflection.Single.Series.Native.from_huang' depends on axioms: [propext, Classical.choice, Quot.sound]

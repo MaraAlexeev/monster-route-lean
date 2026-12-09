@@ -1,0 +1,4 @@
+'MonsterRoute.CyclicFinite.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.identity_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.split_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.cyclic_regular' depends on axioms: [propext, Classical.choice, Quot.sound]

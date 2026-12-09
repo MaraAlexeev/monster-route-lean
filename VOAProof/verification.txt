@@ -3307,6 +3307,7 @@ Checking OrbitGeneration
 'MonsterRoute.OppositeTensor.Phases.Axis.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking OrbitSpectrum
 'MonsterRoute.OppositeTensor.Phases.Axis.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.Axis.covering_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking AxisWeights
 'MonsterRoute.OppositeTensor.Phases.Axis.weight_char' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Phases.Axis.integral_only' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3588,3 +3589,318 @@ Checking DiskTail
 'MonsterRoute.Torsion.nome_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.wave_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Torsion.wave_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorsionSections
+'MonsterRoute.Torsion.choose_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.section_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.section_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.section_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LambertLines
+'MonsterRoute.Torsion.geom_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.stripped_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lambert_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lambert_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HorizontalLattice
+'MonsterRoute.Torsion.strip_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.paired_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LambertCut
+'MonsterRoute.Torsion.lambert_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lambert_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StripLift
+'MonsterRoute.Torsion.strip_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.strip_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LambertModel
+'MonsterRoute.Torsion.model_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.model_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.model_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LatticeModel
+'MonsterRoute.Torsion.off_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.lattice_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.section_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ScalarCharacters
+'MonsterRoute.Torsion.scalar_hol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.scalar_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.scalar_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ModuleGrades
+'MonsterRoute.Torsion.Spectrum.grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.quiet_of_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuietPrime
+'MonsterRoute.Torsion.restriction_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.torsion_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.quiet_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HolomorphicInversion
+'MonsterRoute.Canonical.insertion_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReflectingWeight
+'MonsterRoute.Torsion.reflecting_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.reflecting_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.Grades.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.scalar_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ModuleCharacters
+'MonsterRoute.Torsion.module_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.module_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.Spectrum.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeForms
+'MonsterRoute.Three.Tests.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeLabels
+'MonsterRoute.Three.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.determine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeSpan
+'MonsterRoute.Three.span_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeCurrent
+'MonsterRoute.Torsion.Spectrum.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.prime_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RecoverSplit
+'MonsterRoute.Torsion.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.sum_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeNormalize
+'MonsterRoute.Three.from_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeRelations
+'MonsterRoute.Three.TestLaw.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisHeat
+'MonsterRoute.Torsion.heat_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.vacuum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeSupports
+'MonsterRoute.Three.pair_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.point_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.graph_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeProbes
+'MonsterRoute.Three.probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CommonLabel
+'MonsterRoute.Three.common_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeTests
+'MonsterRoute.Three.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ForceInversion
+'MonsterRoute.Torsion.excess_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.row_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Torsion.force_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PointTests
+'MonsterRoute.Three.point_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.point_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DistinctTests
+'MonsterRoute.Three.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FourierProbes
+'MonsterRoute.Three.probes_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadGrades
+'MonsterRoute.Three.Terms.Sums.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.pieces_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.read_grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TracePieces
+'MonsterRoute.Three.Block.tr_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.BlocksAt.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ActualTests
+'MonsterRoute.Three.actual_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.actual_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.actual_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeExtensions
+'MonsterRoute.Three.Realized.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.Extensions.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeKernel
+'MonsterRoute.Three.altK_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.altK_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.additive_of_altK' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubePermutation
+'MonsterRoute.Three.mix_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.mix_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.mix_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CurrentFromExtensions
+'MonsterRoute.Three.derived_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.current_from_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeLabel
+'MonsterRoute.Three.mixed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.Cube.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeInversion
+'MonsterRoute.Three.normalized_of_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.cube_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.cube_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LayerDecomposition
+'MonsterRoute.Three.Layers.terms_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.single_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.Decomposition.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourceTrace
+'MonsterRoute.Three.include_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.SourceSum.formal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.SourceSum.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.source_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeGrades
+'MonsterRoute.Three.perpendicular3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.integral3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.finite3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionShift
+'MonsterRoute.Fusion.multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradedCube
+'MonsterRoute.Three.cube_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.graded_cube_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.graded_cube_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionEntry
+'MonsterRoute.Fusion.vacuum_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.split_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TensorCube
+'MonsterRoute.Three.align3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.TensorCube.grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.reflecting_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubeSelection
+'MonsterRoute.Three.integral_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Three.cyclic_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PinnedGrid
+'MonsterRoute.Fusion.ArrayData.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.ArrayData.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.ArrayData.nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.ArrayData.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionLines
+'MonsterRoute.Fusion.Pinned.fusion_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.dimension_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisModular
+'MonsterRoute.Fusion.Pinned.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.Pinned.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NaturalGrade
+'MonsterRoute.OppositeTensor.Grade.grade_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.grade_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeTensor
+'MonsterRoute.OppositeTensor.Grade.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionDetect
+'MonsterRoute.Fusion.modular_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.diagonal_of_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.vacuum_of_preserves_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeProject
+'MonsterRoute.OppositeTensor.Grade.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeAction
+'MonsterRoute.OppositeTensor.Grade.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.cancel_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeSection
+'MonsterRoute.OppositeTensor.Grade.descend' depends on axioms: [propext, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FusionApplication
+'MonsterRoute.Fusion.Pinned.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeReduction
+'MonsterRoute.OppositeTensor.Grade.split_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeightTransfer
+'MonsterRoute.WeightTransfer.mode_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PositiveRestriction
+'MonsterRoute.WeightTransfer.translation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.WeightTransfer.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.WeightTransfer.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PositivePower
+'MonsterRoute.Fractional.pad_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fractional.positive_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeContract
+'MonsterRoute.OppositeTensor.Grade.contract_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeVacuum
+'MonsterRoute.OppositeTensor.Grade.neutral_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.vacuum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GradeHorizontal
+'MonsterRoute.OppositeTensor.Grade.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PositiveInduction
+'MonsterRoute.WeightTransfer.nice_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.WeightTransfer.nice_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogImages
+'MonsterRoute.LogRestriction.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.LogRestriction.quotient_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogRestriction
+'MonsterRoute.LogRestriction.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogPoints
+'MonsterRoute.LogRestriction.point_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GaloisProjection
+'MonsterRoute.OppositeTensor.Grade.fixed_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.move_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GaloisPieces
+'MonsterRoute.OppositeTensor.Grade.Cyclic.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Grade.Cyclic.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GaloisAction
+'MonsterRoute.OppositeTensor.Grade.from_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowCommutant
+'MonsterRoute.Fusion.RowData.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.transpose_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.first_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowRatio
+'MonsterRoute.Fusion.RowData.Translation.change_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Translation.grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularUnit
+'MonsterRoute.CyclicFinite.identity_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.rational_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.CyclicFinite.onto_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowAxis
+'MonsterRoute.Fusion.RowData.Axis.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowTranslate
+'MonsterRoute.Fusion.RowData.invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Translation.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Translation.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowPrimitive
+'MonsterRoute.Fusion.RowData.Translation.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowTrace
+'MonsterRoute.Fusion.source_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.Pinned.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowLabels
+'MonsterRoute.Fusion.RowData.Axis.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowPinned
+'MonsterRoute.Fusion.RowHuang.huang' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.Pinned.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowHorizontal
+'MonsterRoute.Fusion.RowData.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowNormal
+'MonsterRoute.Fusion.RowData.Axis.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.RowData.Axis.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowActual
+'MonsterRoute.Fusion.ArrayData.channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.actual_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowComplete
+'MonsterRoute.Fusion.complete_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourcePhases
+'MonsterRoute.SourcePhases.all_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourceDecomposition
+'MonsterRoute.SourcePhases.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SourceDistinct
+'MonsterRoute.SourcePhases.two_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleShift
+'MonsterRoute.OppositeTensor.Phases.shift_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Phases.shift_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleOrbit
+'MonsterRoute.SimpleOrbit.twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SimpleOrbit.covering_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleInduction
+'MonsterRoute.SourcePhases.sample_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.some_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.first_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.generator_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryInduction
+'MonsterRoute.OppositeTensor.Ordinary.Correspondence.only_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Correspondence.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.piece_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.only_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.source_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.from_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VacuumRows
+'MonsterRoute.Fusion.rows_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogExact
+'MonsterRoute.LogRestriction.epic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.LogRestriction.nontrivial_of_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.LogRestriction.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.LogRestriction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]

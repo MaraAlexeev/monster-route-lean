@@ -970,7 +970,7 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["Opposite.every_pair"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
-    for name in ['Canonical.Quartic.odd_from_transverse', 'Canonical.Quartic.three_from_transverse', 'OppositeTensor.Phases.Axis.generates', 'OppositeTensor.Phases.Axis.spectrum', 'OppositeTensor.Phases.Axis.weight_char', 'OppositeTensor.Phases.Axis.integral_only', 'OppositeTensor.Phases.Axis.read_at', 'Fractional.enlarge']:
+    for name in ['Canonical.Quartic.odd_from_transverse', 'Canonical.Quartic.three_from_transverse', 'OppositeTensor.Phases.Axis.generates', 'OppositeTensor.Phases.Axis.spectrum', 'OppositeTensor.Phases.Axis.covering_sample', 'OppositeTensor.Phases.Axis.weight_char', 'OppositeTensor.Phases.Axis.integral_only', 'OppositeTensor.Phases.Axis.read_at', 'Fractional.enlarge']:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ["Opposite.pull_pair","Opposite.pull_act"]:
@@ -1121,6 +1121,282 @@ if mode in {"endpoint", "mirror", "cfsg"}:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     for name in ["Torsion.nome_mem","Torsion.wave_eval","Torsion.wave_tail"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.choose_lifts","Torsion.section_T","Torsion.section_S","Torsion.section_weight"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.geom_sum","Torsion.stripped_hol","Torsion.lambert_sum","Torsion.lambert_head"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.strip_exp","Torsion.grouped","Torsion.paired_lines"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.lambert_order","Torsion.lambert_low"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.strip_geom","Torsion.strip_lift"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.model_hol","Torsion.model_center","Torsion.model_moving"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.off_center","Torsion.lattice_model","Torsion.section_hol"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.scalar_hol","Torsion.scalar_T","Torsion.scalar_line"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.Spectrum.grades","Torsion.quiet_of_embedding"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.restriction_data","Torsion.torsion_sections","Torsion.quiet_prime"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Canonical.insertion_S"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.reflecting_dimension","Torsion.reflecting_weight","Torsion.Grades.integral","Torsion.scalar_poles"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.module_sum","Torsion.module_series","Torsion.Spectrum.series"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.Tests.linear"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.coordinates","Three.determine"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.span_tests"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.Spectrum.inversion","Torsion.prime_current"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.recover","Torsion.sum_row"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.from_axis"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.TestLaw.relations"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.heat_decreases","Torsion.vacuum_limit"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.pair_table","Three.point_table","Three.graph_table"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.probes","Three.separate"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.common_label"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.simultaneous"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Torsion.excess_change","Torsion.row_limit","Torsion.force_S"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.point_separates","Three.point_spans"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.distinguish"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.probes_of_span"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.Terms.Sums.product","Three.pieces_sum","Three.read_grades"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.Block.tr_tensor","Three.BlocksAt.trace"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.actual_vacuum","Three.actual_T","Three.actual_tests"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.Realized.invert","Three.Extensions.laws"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.altK_column","Three.altK_detect","Three.additive_of_altK"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.mix_span","Three.mix_right","Three.mix_permutation"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.derived_inversion","Three.current_from_extensions"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.mixed_table","Three.Cube.label"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.normalized_of_label","Three.cube_S","Three.cube_dimension"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.Layers.terms_product","Three.single_sum","Three.Decomposition.realized"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.include_square","Three.SourceSum.formal","Three.SourceSum.read","Three.source_realized"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.perpendicular3","Three.integral3","Three.finite3"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.multiplicities","Fusion.translated"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.cube_traces","Three.graded_cube_S","Three.graded_cube_current"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.vacuum_column","Fusion.split_entry"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.align3","Three.TensorCube.grades","Three.reflecting_line"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Three.integral_weights","Three.cyclic_selection"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.ArrayData.complete","Fusion.ArrayData.vacuum","Fusion.ArrayData.nice","Fusion.ArrayData.pinned"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.Pinned.fusion_laws","Fusion.dimension_one"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.Pinned.axis","Fusion.Pinned.normalized"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.grade_spec","OppositeTensor.Grade.multiply","OppositeTensor.Grade.powers","OppositeTensor.Grade.grade_pow"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.tensor","OppositeTensor.Grade.induced"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.modular_word","Fusion.diagonal_of_commuting","Fusion.vacuum_of_preserves_T"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.total","OppositeTensor.Grade.eigen","OppositeTensor.Grade.through","OppositeTensor.Grade.square"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.action","OppositeTensor.Grade.cancel_phase"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.descend","OppositeTensor.Grade.translate","OppositeTensor.Grade.shift","OppositeTensor.Grade.assemble"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.Pinned.translation","Fusion.normalized"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.split_all"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["WeightTransfer.mode_zero"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["WeightTransfer.translation_zero","WeightTransfer.vacuum","WeightTransfer.restrict"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fractional.pad_sample","Fractional.positive_power"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.contract_project"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.neutral_lift","OppositeTensor.Grade.vacuum_split"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.horizontal"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["WeightTransfer.nice_source","WeightTransfer.nice_fixed"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["LogRestriction.image","LogRestriction.quotient_generated"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["LogRestriction.sub"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["LogRestriction.point_generated"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.fixed_part","OppositeTensor.Grade.delta","OppositeTensor.Grade.move_to_zero"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.Cyclic.pieces","OppositeTensor.Grade.Cyclic.split"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Grade.from_group"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.reflected","Fusion.RowData.transpose_S","Fusion.RowData.first_col","Fusion.RowData.independent"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.Translation.change_column","Fusion.RowData.Translation.grade"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["CyclicFinite.identity_rational","CyclicFinite.rational_copy","CyclicFinite.onto_unit"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.Axis.neutral","Fusion.RowData.Axis.occupied"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.invertible","Fusion.RowData.Translation.compose","Fusion.RowData.Translation.rate"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.Translation.quadratic","Fusion.RowData.Axis.primitive"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.source_natural","Fusion.Pinned.indicator"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.Axis.bijective","Fusion.RowData.Axis.twist","Fusion.RowData.Axis.torsion","Fusion.RowData.Axis.split"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowHuang.huang","Fusion.Pinned.rows"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.live","Fusion.RowData.horizontal"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.RowData.Axis.normal","Fusion.RowData.Axis.table"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.ArrayData.channel","Fusion.actual_table"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.complete_row"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["SourcePhases.all_live","SourcePhases.simple","SourcePhases.family"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["SourcePhases.decomposition","SourcePhases.generator","SourcePhases.vacuum"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["SourcePhases.two_columns","SourcePhases.distinct"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Phases.shift_assoc","OppositeTensor.Phases.shift_character"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["SimpleOrbit.twisted","SimpleOrbit.covering_sample"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["SourcePhases.sample_at","SourcePhases.some_power","SourcePhases.nice","Fusion.first_test","SourcePhases.generator_sample"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["OppositeTensor.Ordinary.Correspondence.only_target","OppositeTensor.Ordinary.Correspondence.off","OppositeTensor.Ordinary.piece_eq","OppositeTensor.Ordinary.presentation","OppositeTensor.Ordinary.only_next","OppositeTensor.Ordinary.source_integral","OppositeTensor.Ordinary.translates","OppositeTensor.Ordinary.from_ordinary"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.rows_of_eigen"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["LogRestriction.epic","LogRestriction.nontrivial_of_id","LogRestriction.balanced","LogRestriction.complete"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:

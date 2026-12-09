@@ -27,7 +27,9 @@ structure Spectrum (B : Axis A a R H) (F : Orbit A a R) (s : Sample g N) where
   weights : ∀ w, s.twist.weight w ≠ ⊥ ↔ ∃ i, (F.row i).isMod.weight w ≠ ⊥
 
 include period c match_phase in
-theorem spectrum (per : g^N = 1) : ∃ s : Sample g N, Nonempty (B.Spectrum F s) := by
+theorem covering_sample (per : g^N = 1) :
+    ∃ (s : Sample g N) (P : B.Spectrum F s),
+      (⨆ i, LinearMap.range (P.put i)) = ⊤ := by
   have pos := NeZero.pos N
   let T := B.twisted F c pos match_phase
   obtain ⟨x,_,nx⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (F.row 0).realized
@@ -42,11 +44,27 @@ theorem spectrum (per : g^N = 1) : ∃ s : Sample g N, Nonempty (B.Spectrum F s)
       rw [eq,m,map_zero]
     have all := generates F pos period c match_phase i y ny _ st (LinearMap.mem_ker.mpr z)
     exact live (LinearMap.mem_ker.mp (all.ge trivial))
-  refine ⟨s,⟨⟨fun i => q.comp (RowSum.put F.row i),?_,?_,?_⟩⟩⟩
+  have onto : LinearMap.range q = ⊤ := by
+    have st : CyclicQuotient.stable s.twist (LinearMap.range q) := by
+      rintro u k _ ⟨z,rfl⟩
+      exact ⟨_,eq u k z⟩
+    exact (s.simple _ st).resolve_left fun h =>
+      live (h.le (show q (RowSum.put F.row 0 x) ∈ LinearMap.range q from ⟨_,rfl⟩))
+  let put := fun i => q.comp (RowSum.put F.row i)
+  have span : (⨆ i, LinearMap.range (put i)) = ⊤ := by
+    apply top_unique
+    intro y _
+    obtain ⟨z,rfl⟩ := LinearMap.range_eq_top.mp onto y
+    rw [← RowSum.total F.row z,map_sum]
+    exact Submodule.sum_mem _ fun i _ =>
+      (le_iSup (fun j => LinearMap.range (put j)) i) ⟨z i,rfl⟩
+  refine ⟨s,⟨put,?_,?_,?_⟩,span⟩
+
   · intro i
     apply LinearMap.ker_eq_bot.mp
     exact bot_unique fun y m => Classical.byContradiction fun n => inj i y n (LinearMap.mem_ker.mp m)
   · intro i u k y
+    unfold put
     rw [LinearMap.comp_apply,← B.integral_on F N pos]
     exact eq _ _ _
   · intro w
@@ -61,5 +79,11 @@ theorem spectrum (per : g^N = 1) : ∃ s : Sample g N, Nonempty (B.Spectrum F s)
       obtain ⟨y,m,n⟩ := Submodule.exists_mem_ne_zero_of_ne_bot nz
       exact fun z => inj i y n (z.le ⟨_,RowSum.put_weight _ i m,rfl⟩)
 
+include period c match_phase in
+theorem spectrum (per : g^N = 1) : ∃ s : Sample g N, Nonempty (B.Spectrum F s) := by
+  obtain ⟨s,P,_⟩ := covering_sample F period c match_phase per
+  exact ⟨s,⟨P⟩⟩
+
 #print axioms spectrum
+#print axioms covering_sample
 end MonsterRoute.OppositeTensor.Phases.Axis

@@ -1,5 +1,7 @@
 # Does minimizing a cyclic orbifold construction single out Moonshine?
 
+> This note records the original question. For the completed proof, see the [final theorem](QuietChecks/MonsterGoal.lean) and [verification guide](QuietChecks/Replay.md).
+
 **A question for expert review** · 8 December 2026 · [Current paper proof](PaperProof.md) · [Proof overview](README.md) · [Comparison with the literature](Comparison.md)
 
 The motivation was Conway's question about why the Monster exists. An OpenAI agent proposed this extremal formulation before the Lean work began, with the classical construction already in view. The mathematical issue is how much of that construction is forced once one specifies the starting family, the legal operations and a stopping condition.
