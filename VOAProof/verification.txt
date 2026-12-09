@@ -3886,3 +3886,14 @@ Checking SimpleInduction
 'MonsterRoute.SourcePhases.nice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.Fusion.first_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.SourcePhases.generator_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrdinaryInduction
+'MonsterRoute.OppositeTensor.Ordinary.Correspondence.only_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.Correspondence.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.piece_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.only_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.source_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.OppositeTensor.Ordinary.from_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]

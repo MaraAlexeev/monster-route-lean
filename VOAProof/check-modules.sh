@@ -625,7 +625,8 @@ if [[ $mode != core ]]; then
     SourceDistinct \
     SimpleShift \
     SimpleOrbit \
-    SimpleInduction; do check "$m"; done
+    SimpleInduction \
+    OrdinaryInduction; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
