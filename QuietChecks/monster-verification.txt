@@ -1,0 +1,18 @@
+def MonsterRoute.Canonical.Goal : (G : Type) → [Group G] → Prop :=
+fun G [Group G] =>
+  (Path (startAt 3) [30, 2] moonPoint ∧ FinSym moonPoint) ∧
+    (∀ (m : ℕ) (ns : List ℕ) (y : Point), 0 < m → Path (startAt m) ns y → FinSym y → 3 ≤ m) ∧
+      (∀ (ns : List ℕ) (y : Point), Path (startAt 3) ns y → FinSym y → y = moonPoint ∧ HasGroup y G ∧ 2 ≤ ns.length) ∧
+        ∀ (a b : ℕ) (x y : Point), Edge (startAt 3) a x → Edge x b y → FinSym y → x = leechPoint ∧ 30 ≤ a ∧ 2 ≤ b
+def MonsterRoute.Canonical.SharpMonster : Prop :=
+Path (startAt 3) [30, 2] moonPoint ∧
+  FinSym moonPoint ∧
+    IsLeast counts 3 ∧
+      IsLeast lengths 2 ∧
+        IsLeast orders (30, 2) ∧
+          ∀ (a : ℕ) (x y : Point),
+            Edge (startAt 3) a x →
+              Edge x 2 y → FinSym y → 30 ≤ a ∧ x = leechPoint ∧ y = moonPoint ∧ HasGroup y ↥MonsterGriess.AutO
+MonsterRoute.Canonical.monster_goal : Goal ↥MonsterGriess.AutO
+'MonsterRoute.Canonical.monster_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Canonical.sharp_and_arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
