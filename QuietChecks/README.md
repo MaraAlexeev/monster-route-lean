@@ -2,6 +2,14 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
+## Constructing the second axis at the right time
+
+[GoalFromSeries](GoalFromSeries.lean) proves `comparisons_of_series`. The remaining data at this step are ordinary skew and associativity comparisons on the base and their coherent pairing with the rank-one lattice. They replace the separate sign tests, projective exchange and single coset.
+
+The order of the argument matters. The ordinary data first supply the skew tests and exchange on each divisor subgroup. Subdivision proves the diagonal identity using its earlier witness. Only **after** that identity is available do we construct the subgroup extension for divisor one. Its presentation becomes a copy over the original base by projection, using simplicity, distinctness and fusion support. The reflection argument now has both actual axes. The coset conclusion only asserts existence, so no equality between two independently chosen vertical realizations is needed. This uses the subdivision project's sign adapter and the reflection project's skew calculation.
+
+The [120 reports](series-core-verification.txt) and [two applications](series-verification.txt) used the same combined imports. To reproduce them, first run the canonical script with `PRIME_COMBINED=1 WITH_SIGNS=1` as below and prepend its output directory to `LEAN_PATH`. Keep the compiled dependencies there, including the LeanVOA imports of the reflection files. Set `MIRROR_SRC` to the absolute reflection `VOAProof` directory at `5da0c12` and `SUBDIVISION_SRC` to subdivision's at `7e1a9d1`. Run `bash check-series.sh`. The [manifest](series-sources.txt) records the 100 source hashes for both stages, including the 13 shared files. The additional subdivision file is unchanged at `2f8fbeb`. The assembler strips internal imports, closes one open section and keeps the original declaration bodies. The checked first stage has SHA-256 `d1edd2b09ec40ea09c0afbdfc9ea8c1b6182079815ec23c72e1fdc5ac8bb643c`. Individual imports remain untested.
+
 ## Removing the twisted input
 
 [GoalFromActions](GoalFromActions.lean) proves `goal_of_actions`. This is a conditional theorem with the full original conclusion. The [three reports](actions-verification.txt) are part of the sign check below. It takes
