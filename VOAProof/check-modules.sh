@@ -623,7 +623,8 @@ if [[ $mode != core ]]; then
     SourcePhases \
     SourceDecomposition \
     SourceDistinct \
-    SimpleShift; do check "$m"; done
+    SimpleShift \
+    SimpleOrbit; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
