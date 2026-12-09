@@ -17,7 +17,7 @@ def render(md, heads, used, repo, count):
 
 *In memory of John Horton Conway.*
 
-[Interactive edition (download the HTML)]({repo}/raw/refs/heads/main/docs/index.html) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
+[Interactive edition (download the HTML)]({repo}/raw/refs/heads/main/docs/index.html) · [Works cited](#works-cited) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
 
 <details>
 <summary>Contents</summary>

@@ -283,3 +283,5 @@ main>.subnav{margin-top:.25rem;margin-bottom:1.1rem;border:0;padding:0;font:norm
 .sources a {display:block;margin-bottom:.55rem}
 @media screen and (max-width:540px){.top{flex-wrap:wrap;gap:.55rem}.top nav{white-space:nowrap}}
 @media print{.top nav,.sources{display:none}}
+.terms { margin: 1em 0; }
+.terms pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85em; line-height: 1.45; }

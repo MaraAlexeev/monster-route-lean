@@ -2,7 +2,7 @@
 
 *In memory of John Horton Conway.*
 
-**[Read the illustrated paper](Illustrated/Paper.md)** · [Download the interactive edition](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Download the Lean proof (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/releases/download/lean-proof-v1/monster-lean-proof-v1.zip)
+**[Read the illustrated paper](Illustrated/Paper.md)** · [Works cited](Illustrated/Paper.md#works-cited) · [Download the interactive edition](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Download the Lean proof (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/releases/download/lean-proof-v1/monster-lean-proof-v1.zip)
 
 Start with copies of the $E_8$ lattice theory. Allow cyclic orbifolds satisfying the conditions in the paper. How few copies and how few steps does it take to reach a theory with only finitely many symmetries?
 
@@ -29,6 +29,10 @@ The [proof release](https://github.com/MaraAlexeev/monster-route-lean/releases/t
 <a id="the-mathematical-question"></a>
 
 [Source for the illustrated editions](Illustrated/Source/README.md) · [Verification history](Companion.md#reproduce)
+
+## Licenses
+
+The original Lean proofs and software use the [Apache License 2.0](LICENSE). The paper, documentation and illustrations use [Creative Commons Attribution 4.0](LICENSE-CONTENT.txt). Third-party terms and credits are preserved. See [scope and suggested attribution](LICENSING.md).
 
 ## Acknowledgments
 

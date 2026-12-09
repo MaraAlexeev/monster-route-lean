@@ -26,6 +26,18 @@ def plain(s):
     return html.escape(html.unescape(re.sub('<[^>]+>','',s)))
 
 md=read('article.md')
+
+# Both papers use the same bibliography. Catch divergent edits and missing
+# records even when one link points to a PDF page and another to an abstract.
+article, refs = md.split('## Works cited {#works-cited}\n', 1)
+short, short_refs = (project/'PaperProof.md').read_text().split('## Works cited\n', 1)
+catalogue = refs.split('### Licenses', 1)[0]
+assert catalogue.replace(' {#formal-sources}', '') == short_refs.split('### Licenses', 1)[0], 'Synchronize the two bibliographies'
+def citations(text):
+    return {url.split('#')[0].rstrip('/').replace('arxiv.org/pdf/', 'arxiv.org/abs/')
+            for url in re.findall(r'https://(?:arxiv.org|doi.org|dlmf.nist.gov|portal.research.lu.se)/[^)\s]+', text)}
+missing_refs = citations(article + short) - citations(catalogue)
+assert not missing_refs, ('Missing references', sorted(missing_refs))
 assert all(line.strip() != '$' for line in md.splitlines()), 'A display needs two dollar signs on each delimiter line'
 arch={'arm64':'aarch64'}.get(platform.machine(),platform.machine())
 pandoc=shutil.which('pandoc') or f'/Applications/quarto/bin/tools/{arch}/pandoc'
@@ -79,6 +91,11 @@ def section_menu(m):
     return m[1]+menu+m[2]
 body=re.sub(r'(<h2 id="[^"]+">.*?</h2>)(.*?)(?=<h2 id="|\Z)',section_menu,body,flags=re.S)
 assert used == list(assets)
+# Keep the complete terms with the text, figures and scripts in offline copies.
+for title, filename in [('Creative Commons Attribution 4.0 International', 'LICENSE-CONTENT.txt'),
+                        ('Apache License 2.0', 'LICENSE')]:
+    terms = html.escape((project / filename).read_text())
+    body += f'<details class="terms"><summary>{title} · full text</summary><pre>\n{terms}</pre></details>'
 fig_names={key:entry[0] for key,entry in assets.items()}
 guide=''.join(f'<li><a href="#fig-{k}">{j}. {fig_names[k]}</a></li>' for j,k in enumerate(used,1))
 body=re.sub(r'<p>(<strong>(?:Theorem|Proposition|Question|Lemma|Corollary)\b)',r'<p class="result">\1',body)
@@ -102,7 +119,7 @@ page=f'''<!doctype html>
 <details><summary>The Coxeter plane projection</summary><p>The points are the roots of one E<sub>8</sub> projected onto a Coxeter plane. A segment joins two roots with inner product one before projection. A Coxeter element rotates each ring through 12 degrees. Each orbit has length 30, the Coxeter number. The proof below derives the order bound for the first orbifold from the fixed Lie algebra.</p></details></figcaption></figure></header>
 <div class="layout"><aside id="contents"><nav aria-label="Article"><details open id="toc"><summary>Contents</summary><ol>{toc}</ol></details><details id="illustrations"><summary>Illustrations</summary><ol>{guide}</ol></details><div class="sources"><a href="{repo}/blob/main/Companion.md">Mathematical companion</a><a href="{repo}/releases/tag/lean-proof-v1">Lean proof and download</a><a href="{repo}">GitHub repository</a></div><a class="back" href="#top">Back to the beginning</a></nav></aside>
 <main id="paper">{body}</main></div>
-<footer class="end">{label}. <a href="#top">Return to the beginning</a>.</footer></div>
+<footer class="end">{label}. <a href="#top">Return to the beginning</a> · <a href="#works-cited">Works cited</a> · <a href="#licenses">Licenses</a>.</footer></div>
 <script>const DATA={json.dumps(data,separators=(',',':'))};
 if(matchMedia('(max-width:960px)').matches)document.getElementById('toc').open=false;
 {read('reader.js')}</script></body></html>'''

@@ -12,6 +12,8 @@ This generates the Markdown reading copy, the standalone page in `docs/index.htm
 
 Run `python3 Illustrated/Source/check_niemeier.py` separately to reproduce the exact arithmetic for the Niemeier proposition and the example at prime seven. This check uses only the Python standard library.
 
+Keep the [works cited](../Paper.md#works-cited) in the article source and short paper synchronized. The builder checks both lists against each other and checks coverage of the main bibliographic links. It also embeds the two full [license texts](../../LICENSING.md) in the offline HTML.
+
 For the six static figures and the browser checks, use Node with Playwright and Chromium. Set `CHROME` to the path to your browser if using an existing Chrome installation. Run
 
 ```sh

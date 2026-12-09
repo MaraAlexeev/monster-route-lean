@@ -563,7 +563,7 @@ Two lattices can start with the same number of currents and have different optim
 | $E_8^3$ | 30 | 32 | 32 |
 | $D_{16}E_8$ | 30 | 32 | 32 |
 
-**Why only six candidates?** There are $24h$ roots and 24 Cartan currents. The same telescoping inequality gives $(24h+24+24)/24=h+2$. At equality every step is an involution, so $h+2$ is a power of two. In the [Niemeier list](https://arxiv.org/pdf/1112.5073#page=6) the largest $h$ is 46. This leaves $2,6,14,30$. Taking simply laced components of the same Coxeter number and total rank 24 gives the table. The path above and its final segments settle four rows.
+**Why only six candidates?** There are $24h$ roots and 24 Cartan currents. The same telescoping inequality gives $(24h+24+24)/24=h+2$. At equality every step is an involution, so $h+2$ is a power of two. In [Niemeier’s classification](https://doi.org/10.1016/0022-314X%2873%2990068-1), tabulated by [Mongardi](https://arxiv.org/pdf/1112.5073#page=6), the largest $h$ is 46. This leaves $2,6,14,30$. Taking simply laced components of the same Coxeter number and total rank 24 gives the table. The path above and its final segments settle four rows.
 
 **A second entrance to the same path.** From $D_{16}E_8$ use the preceding neighbor construction with
 $$
@@ -880,3 +880,91 @@ The first research question was recorded on 7 December 2026 at 21:24:21 Eastern 
 The [companion](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Companion.md) develops the lattice coordinates, fractional modes and earlier recognition arguments. The [short paper](https://github.com/MaraAlexeev/monster-route-lean/blob/main/PaperProof.md) gives a compact version of the proof. The [original question](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Question.md) and [review of the formulation](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Review.md) explain the choices of starting theory, allowed moves and stopping condition.
 
 The [proof release](https://github.com/MaraAlexeev/monster-route-lean/releases/tag/lean-proof-v1) preserves the checked version with its sources, instructions and checksum. Later changes to the exposition can be read in the [repository](https://github.com/MaraAlexeev/monster-route-lean).
+
+## Works cited {#works-cited}
+
+This list covers the illustrated and short papers. Links in the arguments point to the specific theorems, equations and pages used. Dates for arXiv entries give the year of the first posting. EMS denotes van Ekeren, Möller and Scheithauer.
+
+* Abe, Toshiyuki, Geoffrey Buhl, and Chongying Dong (2002). [Rationality, Regularity, and C₂-cofiniteness](https://arxiv.org/abs/math/0204021). arXiv math/0204021.
+
+* Abe, Toshiyuki, Chongying Dong, and Haisheng Li (2003). [Fusion rules for the vertex operator algebras M(1)⁺ and V<sub>L</sub>⁺](https://arxiv.org/abs/math/0310425). arXiv math/0310425.
+
+* Carnahan, Scott (2017). [51 constructions of the Moonshine module](https://arxiv.org/abs/1707.02954). arXiv 1707.02954.
+
+* Carnahan, Scott and Masahiko Miyamoto (2016). [Regularity of fixed-point vertex operator subalgebras](https://arxiv.org/abs/1603.05645). arXiv 1603.05645.
+
+* Carnahan, Scott, Takahiro Komuro, and Satoru Urano (2017). [Characterizing Moonshine Functions by Vertex-Operator-Algebraic Conditions](https://arxiv.org/abs/1712.10160). arXiv 1712.10160.
+
+* Chigira, Naoki, Ching Hung Lam, and Masahiko Miyamoto (2021). [Orbifold construction and Lorentzian construction of Leech lattice vertex operator algebra](https://arxiv.org/abs/2104.03098). arXiv 2104.03098.
+
+* Conway, J. H. (1985). [A simple construction for the Fischer-Griess monster group](https://doi.org/10.1007/BF01388521). *Inventiones Mathematicae* **79**, 513–540.
+
+* Creutzig, Thomas, Shashank Kanade, and Robert McRae (2017). [Tensor categories for vertex operator superalgebra extensions](https://arxiv.org/abs/1705.05017). arXiv 1705.05017.
+
+* Diatlyk, Oleksandr, Conghuan Luo, Yifan Wang, and Quinten Weller (2023). [Gauging Non-Invertible Symmetries: Topological Interfaces and Generalized Orbifold Groupoid in 2d QFT](https://arxiv.org/abs/2311.17044). arXiv 2311.17044.
+
+* Dong, Chongying and Geoffrey Mason (2002). [Holomorphic Vertex Operator Algebras of Small Central Charges](https://arxiv.org/abs/math/0203005). arXiv math/0203005.
+
+* Dong, Chongying and Geoffrey Mason (2002). [Rational Vertex Operator Algebras and the Effective Central Charge](https://arxiv.org/abs/math/0201318). arXiv math/0201318.
+
+* Dong, Chongying and Xingjun Lin (2013). [Unitary vertex operator algebras](https://arxiv.org/abs/1308.2361). arXiv 1308.2361.
+
+* Dong, Chongying, Haisheng Li, and Geoffrey Mason (1995). [Regularity of rational vertex operator algebras](https://arxiv.org/abs/q-alg/9508018). arXiv q-alg/9508018.
+
+* Dong, Chongying, Haisheng Li, and Geoffrey Mason (1995). [Simple currents and extensions of vertex operator algebras](https://arxiv.org/abs/q-alg/9504008). arXiv q-alg/9504008.
+
+* Dong, Chongying, Haisheng Li, and Geoffrey Mason (1996). [Compact automorphism groups of vertex operator algebras](https://arxiv.org/abs/q-alg/9608009). arXiv q-alg/9608009.
+
+* Frenkel, Igor, James Lepowsky, and Arne Meurman (1988). [Vertex Operator Algebras and the Monster](https://portal.research.lu.se/en/publications/vertex-operator-algebras-and-the-monster). Pure and Applied Mathematics **134**. Academic Press. Cited as FLM.
+
+* Griess, Robert L., Jr. (1982). [The friendly giant](https://doi.org/10.1007/BF01389186). *Inventiones Mathematicae* **69**, 1–102.
+
+* Guu, Jin-Cheng (2026). [Moonshine Conjecture Formalized](https://arxiv.org/abs/2611.27001). arXiv 2611.27001.
+
+* Höhn, Gerald and Martin Seysen (2025). [The Order of the Monster Finite Simple Group](https://arxiv.org/abs/2508.01037). arXiv 2508.01037.
+
+* Höhn, Gerald and Sven Möller (2023). [Classification of Self-Dual Vertex Operator Superalgebras of Central Charge at Most 24](https://arxiv.org/abs/2303.17190). arXiv 2303.17190.
+
+* Huang, Yi-Zhi (2004). [Vertex operator algebras and the Verlinde conjecture](https://arxiv.org/abs/math/0406291). arXiv math/0406291.
+
+* Huang, Yi-Zhi, James Lepowsky, and Lin Zhang (2010). [Logarithmic tensor category theory, II: Logarithmic formal calculus and properties of logarithmic intertwining operators](https://arxiv.org/abs/1012.4196). arXiv 1012.4196.
+
+* Lam, Ching Hung and Hiroshi Yamauchi (2006). [On the structure of framed vertex operator algebras and their pointwise frame stabilizers](https://arxiv.org/abs/math/0605176). arXiv math/0605176.
+
+* Lin, Ying-Hsuan and Shu-Heng Shao (2019). [Duality Defect of the Monster CFT](https://arxiv.org/abs/1911.00042). arXiv 1911.00042.
+
+* McRae, Robert (2019). [Twisted modules and G-equivariantization in logarithmic conformal field theory](https://arxiv.org/abs/1910.13226). arXiv 1910.13226.
+
+* McRae, Robert (2021). [On rationality for C₂-cofinite vertex operator algebras](https://arxiv.org/abs/2108.01898). arXiv 2108.01898.
+
+* Miyamoto, Masahiko (1996). [Griess algebras and conformal vectors in vertex operator algebras](https://doi.org/10.1006/jabr.1996.0023). *Journal of Algebra* **179**, 523–548.
+
+* Miyamoto, Masahiko (2013). [C₂-cofiniteness of cyclic-orbifold models](https://arxiv.org/abs/1306.5031). arXiv 1306.5031.
+
+* Möller, Sven and Brandon C. Rayhaun (2024). [Equivalence Relations on Vertex Operator Algebras, II: Witt Equivalence and Orbifolds](https://arxiv.org/abs/2410.18166). arXiv 2410.18166.
+
+* Möller, Sven and Nils R. Scheithauer (2019). [Dimension Formulae and Generalised Deep Holes of the Leech Lattice Vertex Operator Algebra](https://arxiv.org/abs/1910.04947). arXiv 1910.04947.
+
+* Mongardi, Giovanni (2011). [On symplectic automorphisms of hyperkähler fourfolds of K3<sup>\[2\]</sup> type](https://arxiv.org/abs/1112.5073). arXiv 1112.5073.
+
+* National Institute of Standards and Technology. [Trigonometric series and products](https://dlmf.nist.gov/23.8#E1). *Digital Library of Mathematical Functions*, §23.8, especially equation 23.8.1.
+
+* Niemeier, Hans-Volker (1973). [Definite quadratische Formen der Dimension 24 und Diskriminante 1](https://doi.org/10.1016/0022-314X%2873%2990068-1). *Journal of Number Theory* **5**, 142–178.
+
+* Paquette, Natalie M., Daniel Persson, and Roberto Volpato (2017). [BPS Algebras, Genus Zero, and the Heterotic Monster](https://arxiv.org/abs/1701.05169). arXiv 1701.05169.
+
+* Popov, Fedor K. and Leonardo Rastelli (2026). [Vertex Operator Algebras in Lean: a formal library and its companion book](https://arxiv.org/abs/2611.06616). arXiv 2611.06616.
+
+* Reeder, Mark (2021). [Thomae's function on a Lie group](https://arxiv.org/abs/2108.00235). arXiv 2108.00235.
+
+* van Ekeren, Jethro, Sven Möller, and Nils R. Scheithauer (2015). [Construction and Classification of Holomorphic Vertex Operator Algebras](https://arxiv.org/abs/1507.08142). arXiv 1507.08142.
+
+### Formal sources {#formal-sources}
+
+* AxiomMath and contributors. [CFSG](https://github.com/AxiomMath/CFSG/tree/5437cdc31389dd9aeaa5c2a9465a4e164f8dea33). The group argument uses the rational Griess algebra and its automorphisms at this revision.
+* Popov, Fedor K., Leonardo Rastelli, and contributors. [LeanVOA, version 1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965). The paper links individual declarations in this library.
+* [The route to the Monster, proof release](https://github.com/MaraAlexeev/monster-route-lean/releases/tag/lean-proof-v1) (2026). The [replay guide](https://github.com/MaraAlexeev/monster-route-lean/blob/lean-proof-v1/QuietChecks/Replay.md) identifies the toolchain, dependencies and verification procedure.
+
+### Licenses {#licenses}
+
+The original text and illustrations of *The route to the Monster* are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit Mara Alexeev and the project contributors, link to the source and license, and identify changes. The original Lean proofs and software, including the interactive reader, use the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0). Third-party material retains its own terms. See [licensing and attribution](https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md).
