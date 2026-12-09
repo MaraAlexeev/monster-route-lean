@@ -2,6 +2,12 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
+## Starting with one row
+
+[GoalFromRows](GoalFromRows.lean) proves `ordinary_table` and `goal_of_rows`. On a good source, take an ordinary family with an actual source row, fixed rationality, positivity and the pinned fusion input `RowHuang`. Exclude other simple outputs when the row generator multiplies another source summand. Lean constructs the preliminary table, including type residues, and proves the support rule at type zero on the same labels. This calculation precedes the twisted generator test. The goal still needs a generator sample, divisor and coset constructions in the indicated cases, and the group identification. [UseRows](Pending/UseRows.lean) is the unverified upstream specialization for `RowHuang`.
+
+The [three reports](rows-verification.txt) extend the combined check below. The script checks them against the saved output.
+
 ## The full conditional implication
 
 [CanonicalGoal](CanonicalGoal.lean) proves `local_goal`, whose conclusion is the original four-part [Goal](../VOAProof/CanonicalRoute.lean). This includes every detour at the minimum number of copies. Lean still requires three inputs.

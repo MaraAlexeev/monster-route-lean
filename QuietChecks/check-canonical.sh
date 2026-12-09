@@ -44,3 +44,21 @@ if seen != names or len(reports) != len(names):
     raise SystemExit(f"Unexpected report inventory {seen}")
 PY
 echo "Reports in $out/canonical-verification.txt"
+
+check_more() {
+  local report=$1
+  shift
+  : > "$report-verification.txt"
+  for m in "$@"; do
+    if [[ ${PRIME_COMBINED:-0} == 1 ]]; then
+      sed 's/^import PrimeCoherence$/import SignCheck/' "$here/$m.lean" > "$m.lean"
+    else
+      cp "$here/$m.lean" .
+    fi
+    compile "$m"
+    cat "$m.log" >> "$report-verification.txt"
+  done
+  diff -u "$here/$report-verification.txt" "$report-verification.txt"
+  echo "Reports in $out/$report-verification.txt"
+}
+check_more rows GoalFromRows
