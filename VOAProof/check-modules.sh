@@ -617,7 +617,10 @@ if [[ $mode != core ]]; then
     RowLabels \
     RowPinned \
     RowHorizontal \
-    RowNormal; do check "$m"; done
+    RowNormal \
+    RowActual \
+    RowComplete \
+    SourcePhases; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
