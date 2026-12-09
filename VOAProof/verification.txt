@@ -3897,3 +3897,5 @@ Checking OrdinaryInduction
 'MonsterRoute.OppositeTensor.Ordinary.source_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Ordinary.translates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.OppositeTensor.Ordinary.from_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking VacuumRows
+'MonsterRoute.Fusion.rows_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]

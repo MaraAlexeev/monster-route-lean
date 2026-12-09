@@ -1393,6 +1393,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["OppositeTensor.Ordinary.Correspondence.only_target","OppositeTensor.Ordinary.Correspondence.off","OppositeTensor.Ordinary.piece_eq","OppositeTensor.Ordinary.presentation","OppositeTensor.Ordinary.only_next","OppositeTensor.Ordinary.source_integral","OppositeTensor.Ordinary.translates","OppositeTensor.Ordinary.from_ordinary"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["Fusion.rows_of_eigen"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:

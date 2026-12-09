@@ -73,6 +73,7 @@ if [[ $mode != core ]]; then
     VOA.Classification.COne.McRaeO5bLaurent
     VOA.Huang.Convergence
     VOA.Huang.FusionC2
+    VOA.Huang.VerlindeVacuumFusion
     VOA.Huang.SchurWeylDLMProofDensity
     VOA.Huang.FusionProductFiniteness VOA.Huang.FusionProductOrdinary VOA.Huang.PzTensorDecompPBW
     VOA.Huang.HKLLocRational
