@@ -3880,3 +3880,9 @@ Checking SimpleShift
 Checking SimpleOrbit
 'MonsterRoute.SimpleOrbit.twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MonsterRoute.SimpleOrbit.covering_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleInduction
+'MonsterRoute.SourcePhases.sample_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.some_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.Fusion.first_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.SourcePhases.generator_sample' depends on axioms: [propext, Classical.choice, Quot.sound]

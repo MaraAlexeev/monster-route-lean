@@ -1387,6 +1387,9 @@ if mode in {"endpoint", "mirror", "cfsg"}:
     for name in ["SimpleOrbit.twisted","SimpleOrbit.covering_sample"]:
         if "MonsterRoute." + name not in names:
             raise SystemExit(f"Missing axiom report for {name}")
+    for name in ["SourcePhases.sample_at","SourcePhases.some_power","SourcePhases.nice","Fusion.first_test","SourcePhases.generator_sample"]:
+        if "MonsterRoute." + name not in names:
+            raise SystemExit(f"Missing axiom report for {name}")
     if mode in {"mirror", "cfsg"}:
         for name in ("sharp_of_generation", "full_of_generation"):
             if "MonsterRoute.Canonical." + name not in names:
