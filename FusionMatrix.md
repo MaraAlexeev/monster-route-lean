@@ -40,4 +40,4 @@ This fixes the sign, including at two. No Galois action, general congruence theo
 
 ## Remaining work
 
-This removes the charge-72 cube from the main argument. The [joint proof](QuietChecks/README.md) derives the split table, support, and completeness under its ordinary hypotheses. The outstanding checks concern fixed regularity, the ordinary tensor results including the comparison for reflection, the eigenvector application, and the independent group verification.
+This removes the charge-72 cube from the main argument. The [joint proof](QuietChecks/README.md) derives the split table, support, and completeness under its ordinary hypotheses. The outstanding checks concern fixed regularity, the eigenvector application and the independent group verification. [Both ordinary inputs](QuietChecks/UseOrdinary.lean) are now proved.
