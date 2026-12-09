@@ -2,7 +2,17 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
-## Where the joint proof stands
+## The two ordinary inputs are proved
+
+[UseOrdinary](UseOrdinary.lean) proves `ordinary_and_native` and applies it to the full problem in `goal_of_regular_eigen`. The remaining arguments are the group isomorphism, fixed rationality and LeanVOA's fusion eigenvector statement. The [two reports](use-ordinary-verification.txt) are separate from the main transcript.
+
+For each strongly rational algebra, choose the actual representing tensor products. Take the associator defined by their four-point evaluations and the braiding from upper exchange. The five-point sewing, triangle and hexagon theorems give the required coherence. Faithfulness of the iterate and continuation from a small interval give the correspondence on general ordinary modules. The same choices supply the pointed comparisons on the fixed algebra and the auxiliary lattice. No agreement between arbitrary choices of bases on overlapping lists is presumed.
+
+To reproduce this step, keep the series output and its dependencies on `LEAN_PATH`. Set `LEAN_VOA_ROOT` as below and use subdivision revision `2f8fbeb` for `SUBDIVISION_SRC`. Run `bash check-ordinary.sh`. Supply the imports outside the batches on the path, including the original six chart files used by the reflection project in `MirrorChecks/ordinary-piece.sh`. The subdivision check uses [four sources](law-sources.txt) and gives [six reports](law-verification.txt).
+
+The [upstream manifest](ordinary-sources.txt) contains the eight tensor files from the previous check and 75 more files from LeanVOA v1.1. The [assembler](assemble_ordinary.py) checks their hashes. All declarations are retained. Combining files changes name resolution. In the temporary input it qualifies references to Mathlib's monoidal tensor and unitors in two Tannakian files. It also relaxes transparency for matching a linear map in `TensorCatFaithful`. The five new upstream batches produced 145 warnings. Both downstream reports were clean. This is a combined source check. The separate imports have yet to be checked together.
+
+## Reduction to ordinary data
 
 [GoalFromNative](GoalFromNative.lean) proves `goal_of_native` for the original problem, including arbitrary detours. This is a conditional theorem. Its exact remaining arguments are
 
