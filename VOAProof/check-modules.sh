@@ -621,7 +621,8 @@ if [[ $mode != core ]]; then
     RowActual \
     RowComplete \
     SourcePhases \
-    SourceDecomposition; do check "$m"; done
+    SourceDecomposition \
+    SourceDistinct; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi
