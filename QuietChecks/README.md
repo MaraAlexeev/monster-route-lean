@@ -2,6 +2,14 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
+## The optimal route with the rational Monster
+
+[SharpFromAxes](SharpFromAxes.lean) proves `MonsterRoute.Canonical.sharp_from_axes : SharpMonster` without hypotheses. Read the [definition](../VOAProof/Bridge/WithGeneration.lean) for the exact quantifiers. It gives the witnessed path, finiteness, all three minima, and the two destinations and group for **every** successful pair with second order two. Arbitrary detours are a separate question.
+
+The input is `MonsterRoute.AxisClass.exact_group` in the reflection checkout, `GroupChecks/ActualLift.lean` at `6299a79`. The liftable subgroup of the rational Griess group contains a whole nonidentity conjugacy class. The construction gives the sign on every conjugate axis using a common positive form. It does not presuppose that the conjugating element lifts. Simplicity gives the whole group. This avoids the stronger matrix generation theorem. The identification here is with the specified rational model. There is no new order calculation in this adapter.
+
+The [two reports](axes-verification.txt) used the earlier route mirror through `InversionUnique` (the incremental tree for `9637443`), the unchanged `WithGeneration` adapter compiled afresh and the reflection team's combined `ExactGroupCheck` import. To repeat the check, include the compiled route mirror and the group output and its dependencies on `LEAN_PATH`, all using LeanVOA v1.1's MoonshineCFSG imports. See `GroupChecks/verify.sh` in that checkout. Run `GROUP_COMBINED=1 bash check-axes.sh`. The default separate group imports have not been tested here. Do not mix the ordinary Moonshine imports with their mirror copies.
+
 ## The two ordinary inputs are proved
 
 [UseOrdinary](UseOrdinary.lean) proves `ordinary_and_native` and applies it to the full problem in `goal_of_regular_eigen`. The remaining arguments are the group isomorphism, fixed rationality and LeanVOA's fusion eigenvector statement. The [two reports](use-ordinary-verification.txt) are separate from the main transcript.
