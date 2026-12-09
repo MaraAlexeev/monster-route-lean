@@ -4,6 +4,8 @@
 
 These notes preserve the longer calculations and the development of the proof. The paper follows the shortest argument we found. Here one can see what the other arguments prove, where they stop, and which parts survived in the final proof.
 
+For the later paper results see the [minimum product proof](Illustrated/Paper.md#product-cost) and the [classification of equality](Illustrated/Paper.md#niemeier).
+
 **How to read the status reports.** The main theorem, including arbitrary detours, is proved in Lean. The [passage theorem](QuietChecks/Passage.lean) identifies every stop after the last departure from Leech. Earlier statements below are retained with the hypotheses they had at the time. A comparison described as missing in an earlier approach may have been bypassed entirely. For the final dependencies use the [verification record](QuietChecks/Replay.md).
 
 ## A guide to the calculations

@@ -10,6 +10,8 @@ python3 Illustrated/Source/build.py
 
 This generates the Markdown reading copy, the standalone page in `docs/index.html` and the identical offline copy at the original HTML download path. The build checks section links, the figure order and the correspondence between source equations and rendered MathML. Keep the stable section identifiers when revising headings. Update the edition date in the builder for a new revision.
 
+Run `python3 Illustrated/Source/check_niemeier.py` separately to reproduce the exact arithmetic for the Niemeier proposition and the example at prime seven. This check uses only the Python standard library.
+
 For the six static figures and the browser checks, use Node with Playwright and Chromium. Set `CHROME` to the path to your browser if using an existing Chrome installation. Run
 
 ```sh

@@ -84,7 +84,7 @@ def mirror():
         if n==2:note+=' The upper labels coincide at this order. The charges are still different.'
         views[n]=(svg(460,324,'The Weyl reflection negates charge. Above, it interchanges the roots of charges two and minus two. Below, it exchanges the highest spaces of charges one and minus one.',s),note)
     return states('mirror','The Weyl reflection exchanges the two generators',sel('n','Order',[(n,n) for n in views]),views,
-        'Each box gives the integer charge and the label of its Heisenberg highest space. Both rows extend in both directions. At charge zero this space is the fixed algebra. The current <i>H</i> is obtained by applying the lattice oscillator to the vacuum. The reflection preserves the fixed algebra and may act on it by a nontrivial automorphism.')
+        'Each box gives the integer charge and the label of its Heisenberg highest space. Both rows extend in both directions. At charge zero this space is the fixed algebra. The current <i>H</i> is obtained by applying the lattice oscillator to the vacuum. The reflection acts nontrivially on the fixed algebra since it exchanges two inequivalent modules.')
 def heat(p,r,stage):
     a0=pow(r,-1,p)
     step=min(51,306/(p-1));x0=100;y0=73

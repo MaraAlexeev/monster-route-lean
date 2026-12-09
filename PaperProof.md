@@ -204,6 +204,10 @@ Fix $a$ and take $r=a^{-1}$. Then $u_a=1$. Nonnegativity gives $k\,m(a,k)\le1$ t
 
 **Corollary.** In the classical class of §1 any two quiet vertices connected at central charge 24 are isomorphic, even if the edges are regarded as undirected. Subdivide and orient the path using reversibility of prime moves. If all vertices are quiet, apply §6 throughout. Otherwise apply §5 on both sides of the nonquiet part, reversing prime moves on the initial side. Both endpoints are then Moonshine.
 
+### A different minimum
+
+If the cost is the product of the orders, the minimum from three copies is 32, attained by five involutions. More generally, among rooted Niemeier lattices of Coxeter number $h$, exactly five attain the lower bound $h+2$. The distinction is already visible at $h=6$. From $D_4^6$ the minimum is eight. From $A_5^4D_4$ the first halving would leave too little rank for a second, and the minimum is twelve. The [full argument](Illustrated/Paper.md#niemeier) is a paper result.
+
 ### 7. Scope and verification
 
 **Opening the cyclic theorem.** The short proof above uses EMS directly. For a path toward formalizing that input, [the vacuum summand proof of cyclic regularity](VacuumSummand.md) starts at the cofinite fixed algebra and [the cyclic table](CyclicTable.md) recovers the actual twists, labels, residues and fusion. These notes explain two steps in the formal proof. The latter explains how the [fractional Jacobi calculation](FractionalJacobi.md) can reuse previously checked ordinary intertwiners.
