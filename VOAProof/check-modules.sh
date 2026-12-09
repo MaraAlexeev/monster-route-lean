@@ -627,7 +627,8 @@ if [[ $mode != core ]]; then
     SimpleOrbit \
     SimpleInduction \
     OrdinaryInduction \
-    VacuumRows; do check "$m"; done
+    VacuumRows \
+    LogExact; do check "$m"; done
 fi
 if [[ $mode == mirror || $mode == cfsg ]]; then check WithGeneration; fi
 if [[ $mode == cfsg ]]; then check WithCFSG; fi

@@ -3899,3 +3899,8 @@ Checking OrdinaryInduction
 'MonsterRoute.OppositeTensor.Ordinary.from_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking VacuumRows
 'MonsterRoute.Fusion.rows_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogExact
+'MonsterRoute.LogRestriction.epic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.LogRestriction.nontrivial_of_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.LogRestriction.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonsterRoute.LogRestriction.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
