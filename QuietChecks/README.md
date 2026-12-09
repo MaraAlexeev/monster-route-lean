@@ -2,6 +2,16 @@
 
 This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
 
+## Removing the twisted input
+
+[GoalFromActions](GoalFromActions.lean) proves `goal_of_actions`. This is a conditional theorem with the full original conclusion. The [three reports](actions-verification.txt) are part of the sign check below. It takes
+
+* the group identification and admissible rationality of the finite cyclic fixed algebras of good sources,
+* the ordinary [action squares](../SimpleOrbit.md) on every simple over the indicated admissible fixed algebras, and the exclusion of other simple outputs for a horizontal generator times another source piece,
+* the localized comparisons below, including the required single coset, and the upstream fusion input.
+
+The prime test brings positivity with it. For admissible turns the same ordinary action data first give positivity and then, after the one-row computation, a generator sample. All the source summands, their separation, the completion of the ordinary list and the two applications to twisted modules are now proved. This removes both the independently supplied twisted sample and the hypothesis of a positive table on the admissible branch.
+
 ## Removing the divisor extensions
 
 [GoalFromSigns](GoalFromSigns.lean) proves `goal_of_comparisons` with the localized diagonal argument from subdivision. It reaches the full goal, detours included. Use the same ordinary row computation as below. In the admissible branch the table is required only at actions selected by `Needed`. There is still a generator sample requirement on every admissible action. After type zero and the preliminary tests, supply normalized ordinary arrows, their scalar comparison cocycle, the skew tests, projective exchange on the proper divisor subgroups, and the indicated single coset when the diagonal is trivial. The proof obtains the diagonal from earlier witnesses, constructs the divisor extensions, and proves the overlap, reflection and current implications. The actual comparison data, the ordinary hypotheses, the samples, the upstream specialization and the group identification are still inputs.
