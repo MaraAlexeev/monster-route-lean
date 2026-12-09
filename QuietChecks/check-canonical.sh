@@ -61,4 +61,4 @@ check_more() {
   diff -u "$here/$report-verification.txt" "$report-verification.txt"
   echo "Reports in $out/$report-verification.txt"
 }
-check_more rows GoalFromRows
+check_more rows GoalFromRows GoalFromSource

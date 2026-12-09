@@ -6,7 +6,9 @@ This is an optional integration check. It is separate from the main verification
 
 [GoalFromRows](GoalFromRows.lean) proves `ordinary_table` and `goal_of_rows`. On a good source, take an ordinary family with an actual source row, fixed rationality, positivity and the pinned fusion input `RowHuang`. Exclude other simple outputs when the row generator multiplies another source summand. Lean constructs the preliminary table, including type residues, and proves the support rule at type zero on the same labels. This calculation precedes the twisted generator test. The goal still needs a generator sample, divisor and coset constructions in the indicated cases, and the group identification. [UseRows](Pending/UseRows.lean) is the unverified upstream specialization for `RowHuang`.
 
-The [three reports](rows-verification.txt) extend the combined check below. The script checks them against the saved output.
+[GoalFromSource](GoalFromSource.lean) also removes the requirement to supply a complete family. Start with the irredundant source summands, their restriction maps and the exclusion on the generator. Strong rationality gives finiteness. The proof retains all the given summands when it adjoins representatives of the other classes.
+
+The [five reports](rows-verification.txt) extend the combined check below. The script checks them against the saved output.
 
 ## The full conditional implication
 
