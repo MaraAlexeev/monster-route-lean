@@ -1,6 +1,10 @@
-# The prime comparison across the three checkouts
+# The full route in Lean
 
-This is an optional integration check. It is separate from the main verification transcript. It uses the actual types and theorems from the subdivision and reflection work.
+**[MonsterGoal](MonsterGoal.lean) proves the full theorem.** The [compiler output](monster-verification.txt) prints both propositions and both axiom lists. Neither theorem has outstanding assumptions. Use the [replay guide](Replay.md) for the complete source manifest and the three-checkout build.
+
+The decisive step is that the [cyclic regularity theorem](UseLogarithmic.lean) applies to every source encountered along a path. The [arbitrary-path argument](AllTurns.lean) then needs only the group identification. The [one-class proof](SharpFromAxes.lean) supplies it. We checked the final application with the same Moonshine imports throughout. The [last three compilation units](check-finish.sh) gave the same regularity and path reports as the standard imports.
+
+The rest of this file records intermediate implications and the separate checks that led to the proof. Their hypotheses describe those individual results.
 
 ## Cyclic regularity and arbitrary paths
 
