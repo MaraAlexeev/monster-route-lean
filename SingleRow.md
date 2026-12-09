@@ -69,3 +69,5 @@ For a positive strongly rational base with the pinned fusion results, this leave
 
 
 [SourcePhases](VOAProof/SourcePhases.lean) constructs all the actual ordinary modules in this row and proves simplicity by the single-mode spanning lemma with fixed inputs. [SourceDecomposition](VOAProof/SourceDecomposition.lean) gives the actual graded splitting, vacuum and generator. [SourceDistinct](VOAProof/SourceDistinct.lean) proves separation by two columns. [RowComplete](VOAProof/RowComplete.lean) proves the extension of the list. [RowActual](VOAProof/RowActual.lean) proves the ordinary table statement with its hypotheses displayed. The [proposed upstream specialization](QuietChecks/Pending/UseRows.lean) is awaiting verification. [SimpleOrbit](SimpleOrbit.md) discusses how to supply positivity and a twisted generator on the same branch of the proof.
+
+[OrdinaryInduction](VOAProof/OrdinaryInduction.lean) now proves the exclusion used above from ordinary correspondence. [VacuumRows](VOAProof/VacuumRows.lean) reduces the pinned fusion input to the eigenvector theorem. See the [joint checks](QuietChecks/README.md) for the remaining hypotheses.

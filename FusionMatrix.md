@@ -34,8 +34,10 @@ This fixes the sign, including at two. No Galois action, general congruence theo
 
 ## Checked steps
 
-[Multiplicity one](VOAProof/FusionLines.lean) and [normalized inversion](VOAProof/FusionApplication.lean) are now checked with the explicit premise `HuangAt`. The [joint application](QuietChecks/EdgeFromFusion.lean) uses the same family and the two given copies to prove the quiet prime comparison. This invocation still takes `HuangAt`. The [pending application](QuietChecks/Pending/UseVerlinde.lean) of the named upstream results has yet to compile.
+[Multiplicity one](VOAProof/FusionLines.lean) and [normalized inversion](VOAProof/FusionApplication.lean) are now checked with the explicit premise `HuangAt`. The [joint application](QuietChecks/EdgeFromFusion.lean) uses the same family and the two given copies to prove the quiet prime comparison.
+
+[VacuumRows](VOAProof/VacuumRows.lean) applies both upstream vacuum theorems and checks the weight needed in the row argument. For a label $i$, the numerical formula gives multiplicity one at its chosen partner. The upper bound for that same coefficient is zero unless the partner represents the contragredient of $i$. Transport of the occupied weight along that isomorphism proves the claim on the pinned list. Thus only the exact eigenvector theorem remains in [the joint fusion application](QuietChecks/GoalFromOrdinary.lean). Its [upstream specialization](QuietChecks/Pending/UseRows.lean) is still pending.
 
 ## Remaining work
 
-The formal route needs the actual strong rationality, split spectrum and fusion support, completeness and two endpoint copies already used in reflection. It can dispense with the charge-72 cube. It still needs the rank-one extension and ordinary module for reflection, the subdivision data and the independent group verification. The new practical issue is checking the upstream genus-one imports and their application to exactly the same pinned family. The independently checked cube route remains useful while those imports are unavailable.
+This removes the charge-72 cube from the main argument. The [joint proof](QuietChecks/README.md) derives the split table, support, and completeness under its ordinary hypotheses. The outstanding checks concern fixed regularity, the ordinary tensor results including the comparison for reflection, the eigenvector application, and the independent group verification.
