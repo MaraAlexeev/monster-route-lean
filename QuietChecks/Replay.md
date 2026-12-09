@@ -30,7 +30,25 @@ Use [LeanVOA v1.1](https://github.com/Fedor-Popov/Lean_VOA/tree/v1.1), including
 
 The VOA proof uses the toolchain of the upstream `MoonshineCFSG` directory. The top-level toolchain of the route checkout also serves other work. Run the supplied script so the intended compiler is selected.
 
-## Prepare and replay
+## Rebuild from source
+
+Start in the directory containing the three private projects. For a clean check use a new LeanVOA tree and the pinned Lean distribution. Do not fetch precompiled libraries. Lake can fetch Git sources at the revisions in the upstream manifest. The driver rejects preexisting Lean objects, isolates the artifact cache and disables package build downloads. It creates two links in the MoonshineCFSG working directory for relative certificate data paths. A case-sensitive volume is recommended.
+
+```sh
+git clone --depth 1 --branch v1.1 https://github.com/Fedor-Popov/Lean_VOA.git Lean_VOA_clean
+SOURCE_ONLY=1 LEAN_NUM_THREADS=2 bash monster-route-lean/QuietChecks/replay.sh \
+  Lean_VOA_clean monster-multiplication monster-order-three clean-check
+```
+
+The [external audit](audit_external.py) checks package revisions, search paths, source provenance from Lake traces and transitive import names from compiled objects. It stops tracing at the supplied Lean toolchain. The output includes source hashes and an import graph. The clean starting condition and compilation logs matter independently of this audit.
+
+The [passage proof](Passage.lean) was added after the 630-unit baseline. It uses the same staged module names. Both replay modes check it separately and compare the [four additional reports](passage-verification.txt). To check just this supplement in an already completed stage, run the following from the upstream MoonshineCFSG directory.
+
+```sh
+lake env bash /path/to/monster-route-lean/QuietChecks/check-passage.sh /path/to/clean-check
+```
+
+## Replay with existing dependencies
 
 With Git, Python 3, Bash and elan available, run the following in the directory containing the three projects. Use a fresh output path. The build can take substantial time, memory and disk space.
 
