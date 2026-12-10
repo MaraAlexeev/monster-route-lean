@@ -285,3 +285,20 @@ main>.subnav{margin-top:.25rem;margin-bottom:1.1rem;border:0;padding:0;font:norm
 @media print{.top nav,.sources{display:none}}
 .terms { margin: 1em 0; }
 .terms pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85em; line-height: 1.45; }
+
+/* The introduction uses an unnumbered demonstration before the proof. */
+.start-here{font:500 1rem/1.6 var(--sans)}
+#what-is-the-monster{margin-top:0;padding:0;border:0;color:var(--teal)}
+main>.monster-order{color:var(--teal);text-align:center;font-size:clamp(1.26rem,2.15vw,1.625rem);line-height:1.45;max-width:32rem;text-wrap:balance;overflow-wrap:normal;font-variant-numeric:lining-nums tabular-nums}
+.monster-order strong{font-weight:400}
+.turn-demo{max-width:var(--measure);display:grid;grid-template-columns:minmax(12rem,44%) 1fr;gap:1rem 1.8rem;align-items:center;margin:2rem auto;padding:1.3rem 0 1rem;border-block:1px solid var(--line);font:1rem/1.5 var(--sans);break-inside:avoid}
+.turn-demo svg{width:100%;max-width:19rem;justify-self:center;display:block}
+.enhanced .turn-demo svg{touch-action:none;cursor:grab}
+.enhanced .turn-demo svg:active{cursor:grabbing}
+.turn-demo .controls{justify-content:start;margin:.8rem 0}
+.turn-title{font:1.52rem/1.2 var(--serif)}
+.turn-demo button{min-height:44px}
+.turn-demo input{width:100%;height:28px;accent-color:var(--teal);margin:0 0 .5rem;cursor:pointer}
+.turn-demo p{margin:.8rem 0;min-height:4.5em}
+.turn-demo figcaption{grid-column:1/-1;color:#334d58;font:.94rem/1.5 var(--sans)}
+@media(max-width:670px){.turn-demo{grid-template-columns:1fr;gap:.85rem}.turn-demo svg{max-width:15.5rem}.turn-panel{width:100%}.turn-demo p{min-height:3em}}

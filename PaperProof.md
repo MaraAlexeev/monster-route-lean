@@ -243,6 +243,12 @@ This list covers the illustrated and short papers. Links in the arguments point 
 
 * Abe, Toshiyuki, Chongying Dong, and Haisheng Li (2003). [Fusion rules for the vertex operator algebras M(1)⁺ and V<sub>L</sub>⁺](https://arxiv.org/abs/math/0310425). arXiv math/0310425.
 
+* ATLAS of Finite Group Representations. [Monster group M](https://brauer.maths.qmul.ac.uk/Atlas/spor/M/). Group order and representations.
+
+* Borcherds, Richard E. [What is the Monster?](https://math.berkeley.edu/~reb/papers/whatismonster/whatismonster.pdf). An introduction to McKay’s observation.
+
+* Borcherds, Richard E. (1992). [Monstrous moonshine and monstrous Lie superalgebras](https://math.berkeley.edu/~reb/papers/monster/monster.pdf). Inventiones Mathematicae 109, 405–444.
+
 * Carnahan, Scott (2017). [51 constructions of the Moonshine module](https://arxiv.org/abs/1707.02954). arXiv 1707.02954.
 
 * Carnahan, Scott and Masahiko Miyamoto (2016). [Regularity of fixed-point vertex operator subalgebras](https://arxiv.org/abs/1603.05645). arXiv 1603.05645.

@@ -12,12 +12,13 @@ ALT = {
 }
 
 def render(md, heads, used, repo, count):
+    live = 'https://maraalexeev.github.io/monster-route-lean/'
     toc = '\n'.join(f'- [{title}](#{key})' for key,title in heads)
     header = f"""# The route to the Monster
 
 *In memory of John Horton Conway.*
 
-[Interactive edition (download the HTML)]({repo}/raw/refs/heads/main/docs/index.html) · [Works cited](#works-cited) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
+[Read the interactive edition]({live}) · [Download the HTML]({repo}/raw/refs/heads/main/docs/index.html) · [Works cited](#works-cited) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
 
 <details>
 <summary>Contents</summary>
@@ -45,6 +46,7 @@ def render(md, heads, used, repo, count):
     for name in used:
         figure = f'<a name="fig-{name}"></a>\n\n![{ALT[name]}](figures/{name}.png)'
         md = md.replace('<!-- FIGURE:'+name+' -->', figure)
+    md = md.replace('<!-- ROTATIONS -->', f'[Try a turn of 15 degrees]({live}#circle-turns) on both circles. It works only on the plain one. A turn of 90 degrees works on both.')
     md = md.replace(repo+'/blob/main/', '../')
     md = md.replace('Try $'+tick+'p=5'+tick+'$ and', 'Take $'+tick+'p=5'+tick+'$ and')
     anchors = set(re.findall(r'<a name="([^"]+)">', md))

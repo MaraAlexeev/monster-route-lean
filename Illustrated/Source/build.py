@@ -72,6 +72,8 @@ assert requested_headings==rendered_headings,('Section headings differ',set(requ
 assert heads and len(set(k for k,v in heads))==len(heads)
 toc=''.join(f'<li><a href="#{k}">{plain(s)}</a></li>' for k,s in heads)
 body=re.sub(r'<table\b.*?</table>',lambda m:'<div class="scroll" tabindex="0">'+m[0]+'</div>',body,flags=re.S)
+body=body.replace('<!-- ROTATIONS -->',read('rotations.html'))
+body=re.sub(r'<p><strong>(808,017,[0-9,]+)</strong></p>',lambda m:'<p class="monster-order"><strong>'+m[1].replace(',',',<wbr>')+'</strong></p>',body)
 used=[]
 def insert(m):
     name=m[1]
@@ -97,12 +99,12 @@ for title, filename in [('Creative Commons Attribution 4.0 International', 'LICE
     terms = html.escape((project / filename).read_text())
     body += f'<details class="terms"><summary>{title} · full text</summary><pre>\n{terms}</pre></details>'
 fig_names={key:entry[0] for key,entry in assets.items()}
-guide=''.join(f'<li><a href="#fig-{k}">{j}. {fig_names[k]}</a></li>' for j,k in enumerate(used,1))
+guide='<li><a href="#circle-turns">Rotations of a circle</a></li>'+''.join(f'<li><a href="#fig-{k}">{j}. {fig_names[k]}</a></li>' for j,k in enumerate(used,1))
 body=re.sub(r'<p>(<strong>(?:Theorem|Proposition|Question|Lemma|Corollary)\b)',r'<p class="result">\1',body)
 data=dict(rings=diagram(),marks=MARKS)
 art=base64.b64encode(Path('figures/roots.svg').read_bytes()).decode()
 orbits=''.join(f'<option value="{i}">Orbit {i+1}</option>' for i in range(8))
-label='Illustrated proof · 9 December 2026'
+label='Illustrated proof · 10 December 2026'
 page=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
@@ -111,8 +113,8 @@ page=f'''<!doctype html>
 <div class="wrap"><div class="top"><span>{label}</span><nav><a href="#contents">Contents</a> · <a href="#illustrations">Figures</a></nav></div>
 <header class="mast"><div><div class="kicker">Lattices &amp; finite groups</div>
 <h1>The route to<br>the <em>Monster</em></h1>
-<p class="deck">Why every successful cyclic orbifold path from three copies of E<sub>8</sub> leads to Moonshine</p>
-<p class="dedication">In memory of John Horton Conway.</p></div>
+<p class="deck">How much symmetry can remain when the last continuous motion disappears?</p>
+<p class="dedication">In memory of John Horton Conway.</p><a class="start-here" href="#what-is-the-monster">What is the Monster?</a> &nbsp; · &nbsp; <a class="start-here" href="#statements">The theorems</a></div>
 <figure class="cover"><div class="root-art"><img src="data:image/svg+xml;base64,{art}" width="480" height="480" alt="All 240 roots of one E eight system projected onto a Coxeter plane. The roots form eight rings of thirty points."><svg viewBox="0 0 480 480" aria-hidden="true" id="orbit-overlay"></svg></div>
 <figcaption><span id="orbit-note" aria-live="polite">All 240 roots · eight orbits of length 30</span>
 <div class="controls js"><label>Coxeter orbit <select id="orbit"><option value="-1">All roots</option>{orbits}</select></label></div>

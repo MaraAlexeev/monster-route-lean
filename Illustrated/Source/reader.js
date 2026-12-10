@@ -59,3 +59,35 @@ const bar=$('#read-progress');function progress(){bar.style.width=100*window.scr
 window.addEventListener('scroll',progress,{passive:true});progress();
 document.documentElement.classList.add('enhanced');
 })();
+
+(()=>{
+ const by=id=>document.getElementById('turn-'+id);
+ const dial=by('dial'), range=by('angle');
+ let marked=true;
+ function turn(deg){
+   const a=(Math.round(deg)%360+360)%360, match=!marked||a%90===0;
+   range.value=a;range.setAttribute('aria-valuetext',a+' degrees');
+   by('moving').setAttribute('transform','rotate('+a+' 150 150)');
+   by('plain').setAttribute('aria-pressed',String(!marked));
+   by('marked').setAttribute('aria-pressed',String(marked));
+   for(const key of ['targets','dots'])by(key).style.display=marked?'':'none';
+   by('degrees').textContent=a+'°';
+   by('match').textContent=match?'Exact match':'No match';
+   by('match').setAttribute('fill',match?'#0b6066':'#943b1e');
+   by('explain').textContent='At '+a+'° '+(marked?
+      (match?'each dot falls on a starting position. ':'the dots miss their original positions. ')+'Only 0°, 90°, 180° and 270° work.':
+      'the circle fits its old outline. Every angle works, including angles between the marks on this dial.');
+ }
+ by('plain').onclick=()=>{marked=false;turn(range.value)};
+ by('marked').onclick=()=>{marked=true;turn(range.value)};
+ range.oninput=()=>turn(range.value);
+ by('quarter').onclick=()=>turn(90*(1+Math.floor(+range.value/90)));
+ by('reset').onclick=()=>{marked=true;turn(15)};
+ function drag(e){
+   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(dial.getScreenCTM().inverse());
+   if(Math.hypot(p.x-150,p.y-150)>24)turn(Math.atan2(p.x-150,150-p.y)*180/Math.PI);
+ }
+ dial.onpointerdown=e=>{if(e.isPrimary&&e.button===0){dial.setPointerCapture(e.pointerId);drag(e)}};
+ dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))drag(e)};
+ turn(15);
+})();

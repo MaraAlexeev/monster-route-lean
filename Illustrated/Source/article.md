@@ -1,10 +1,42 @@
-When does asking for a finite symmetry group force the answer to be the Monster?
+## What is the Monster? {#what-is-the-monster}
 
-Start with the lattice algebra built from copies of $E_8$. It has infinitely many symmetries. At each step choose a symmetry of finite order, keep the part it fixes, and replace the rest according to the [cyclic orbifold rule](#rule).
+Turn a circle about its center by the smallest angle you can imagine. It still fits exactly over its old outline. Every angle works.
 
-With one or two copies the symmetry group stays infinite, however many steps we take. With **three copies**, two steps suffice. An orbifold of order 30 gives the Leech lattice algebra. A second orbifold, by lattice inversion, gives Moonshine.
+Now put four identical dots a quarter of a turn apart on the rim. Try that small turn again. The circle fits, but the dots miss. Only four rotations match the whole drawing, counting the choice to leave it alone.
 
-What if we take a longer path? From three copies, **every path that ends with finitely many symmetries leads to Moonshine**. Its full symmetry group is the Monster.
+You can follow any of those four rotations by another. You can also undo each one. The rotations, together with the rule for combining them, form a **group**.
+
+<!-- ROTATIONS -->
+
+Mathematicians have classified the basic building blocks of finite groups. Most belong to infinite families. There are also 26 exceptions, called the *sporadic groups*. The largest of these is the **Monster**. Here is the [number of its symmetries](https://brauer.maths.qmul.ac.uk/Atlas/spor/M/).
+
+**808,017,424,794,512,875,886,459,904,961,710,757,005,754,368,000,000,000**
+
+Symmetries of what? One answer is a mathematical object called **Moonshine**. It has infinitely many levels and rules for combining things on those levels. Just as a rotation can move each dot while preserving the drawing, a symmetry of Moonshine can move individual elements while preserving the structure. All those symmetries together form the Monster.
+
+### Two numbers one apart {#one-apart}
+
+What could the Monster have to do with the shapes of repeating patterns in the plane?
+
+There is an old formula, called *j*, that distinguishes the shapes of repeating grids of points in the plane. When you expand it in powers of a variable, one of the first numbers you see is **196,884**. John McKay noticed that this is one more than a number already familiar to people studying the Monster.
+
+To describe a point in the plane you need two coordinates. A rotation gives a rule for changing those two numbers. You can represent the Monster’s symmetries by similar rules, but you need at least **196,883** coordinates to tell all the symmetries apart. Mathematicians call this a faithful linear representation. Even allowing complex numbers, you cannot use fewer.
+
+In Moonshine you can see [why the difference is one](https://math.berkeley.edu/~reb/papers/whatismonster/whatismonster.pdf). One level has 196,884 independent directions. One direction plays the role of the number 1 in multiplication. Every symmetry must leave it alone. The remaining 196,883 dimensions give exactly that smallest representation.
+
+The next number in the formula is 21,493,760. That is the size of the next level. Subtract the constant 744 from *j* and the numbers give the dimensions of [every level of Moonshine](https://math.berkeley.edu/~reb/papers/monster/monster.pdf), in order, forever.
+
+### Could we have arrived at anything else? {#why-this-question}
+
+Imagine trying to get rid of all continuous motion, as we did with the circle. We would be satisfied with **any finite number of symmetries**. Even an object whose only symmetry is to leave everything alone would do.
+
+We start with copies of a particular eight-dimensional grid called $E_8$. From them we build an algebra with infinitely many symmetries. At each step we choose a symmetry of finite order, keep the part it fixes, and rebuild the rest by a [specified rule](#rule). We can choose a different symmetry each time.
+
+How few copies do we need? At that minimum, how short can the route be? If we take a longer way around, can we succeed with a different answer?
+
+With one or two copies, infinitely many symmetries always remain. With **three copies**, two steps suffice. The first gives the theory built from the 24-dimensional Leech lattice. The second gives Moonshine.
+
+Here is the surprise. Starting from those three copies, **every allowed route that ends with finitely many symmetries leads to Moonshine**. We asked only for the number of symmetries to be finite. We get the entire Monster.
 
 <!-- FIGURE:route -->
 
@@ -888,6 +920,12 @@ This list covers the illustrated and short papers. Links in the arguments point 
 * Abe, Toshiyuki, Geoffrey Buhl, and Chongying Dong (2002). [Rationality, Regularity, and C₂-cofiniteness](https://arxiv.org/abs/math/0204021). arXiv math/0204021.
 
 * Abe, Toshiyuki, Chongying Dong, and Haisheng Li (2003). [Fusion rules for the vertex operator algebras M(1)⁺ and V<sub>L</sub>⁺](https://arxiv.org/abs/math/0310425). arXiv math/0310425.
+
+* ATLAS of Finite Group Representations. [Monster group M](https://brauer.maths.qmul.ac.uk/Atlas/spor/M/). Group order and representations.
+
+* Borcherds, Richard E. [What is the Monster?](https://math.berkeley.edu/~reb/papers/whatismonster/whatismonster.pdf). An introduction to McKay’s observation.
+
+* Borcherds, Richard E. (1992). [Monstrous moonshine and monstrous Lie superalgebras](https://math.berkeley.edu/~reb/papers/monster/monster.pdf). Inventiones Mathematicae 109, 405–444.
 
 * Carnahan, Scott (2017). [51 constructions of the Moonshine module](https://arxiv.org/abs/1707.02954). arXiv 1707.02954.
 
