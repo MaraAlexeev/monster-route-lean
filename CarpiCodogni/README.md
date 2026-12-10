@@ -8,7 +8,7 @@ Carpi and Codogni [CC, Conjecture 14.4] ask whether the partition function subal
 **Theorem.** Let $`V`$ be a simple unitary vertex operator algebra (VOA) as in [CC]. Write $`P^V`$ for its partition function subalgebra and $`H`$ for its group of unitary VOA automorphisms. Then
 
 ```math
-                 P^V=V^{\operatorname{Aut}(V)}=V^H.
+                 P^V=V^{\mathrm{Aut}(V)}=V^H.
 ```
 
 In particular, for the Moonshine module $`V^\natural`$ and the Monster $`\mathbb{M}`$,
@@ -129,7 +129,7 @@ Both sums terminate. The left side belongs to $`P^V`$. On the right the first te
 Give every occurrence of a field its own variable, even for equal labels. In an order $`\sigma`$ let $`F_\sigma`$ be the vector series obtained by applying the fields to the vacuum and summing the paired labels. Locality implies that all orders have identical coefficient arrays after multiplication by
 
 ```math
-                       R=\prod_{i<j}(z_i-z_j)^N
+                       R=\prod_{j > i}(z_i-z_j)^N
 ```
 
 for sufficiently large $`N`$. Indeed one can perform adjacent exchanges, and there are finitely many basis assignments. The variable stays with its field.
@@ -180,7 +180,7 @@ For example, in a monomial using a two-slot and a three-slot form, the output te
 Consequently $`v=f(T)`$ is a limit of linear combinations of the vectors from §3. Their span in $`E_n`$ is finite dimensional and therefore closed. Complexifying in each grade gives $`V^H\subseteq P^V`$. Combining this with §1,
 
 ```math
-           V^H\subseteq P^V\subseteq V^{\operatorname{Aut}(V)}\subseteq V^H .
+           V^H\subseteq P^V\subseteq V^{\mathrm{Aut}(V)}\subseteq V^H .
 ```
 
 This proves the theorem. The Moonshine module is unitary [DL, Theorem 4.15] and has automorphism group $`\mathbb{M}`$ [FLM, CC §14]. The theorem therefore gives Conjecture 14.4.
@@ -201,11 +201,11 @@ Here equality means equality in all independent variables in [CC, Definition 3.2
 
 **Proof.** Consider a complete contraction, with no free slot. Concatenate the mode products as in §3 and take the vacuum coefficient. The displayed data give that coefficient for adjacent pairs. For arbitrary order apply the same locality argument to the difference of the two scalar series, choosing a common exponent $`N`$. In each desired order the difference vanishes after multiplication by $`R`$, hence vanishes in its Laurent field. Thus all complete contractions agree.
 
-The dimensions can also be read from these contractions. Regard $`Q_n`$ from §2 as a matrix in a real orthonormal basis. Each $`\operatorname{tr}(Q_n^r)`$ is a complete contraction around a cycle. Therefore both theories give the same polynomial
+The dimensions can also be read from these contractions. Regard $`Q_n`$ from §2 as a matrix in a real orthonormal basis. Each $`\mathrm{tr}(Q_n^r)`$ is a complete contraction around a cycle. Therefore both theories give the same polynomial
 
 ```math
  \det(I-uQ_n)=\exp\left(-\sum_{r\geq1}
-                   \frac{\operatorname{tr}(Q_n^r)}{r}u^r\right)
+                   \frac{\mathrm{tr}(Q_n^r)}{r}u^r\right)
 ```
 
 as a formal series in $`u`$. Its degree is $`\dim E_n`$ by nondegeneracy, including degree zero for an absent grade.
