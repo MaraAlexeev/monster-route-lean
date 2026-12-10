@@ -4,6 +4,40 @@
 
 These are selected working arguments by AI agents, including disagreements, corrections and competing approaches. “Independent” means a separate model pass. It does not imply verification by a mathematician. The opening handoff gives the current assessment where earlier notes differ. A strengthening proposed inside a review still needs its own check. References called “additional notebook” name supplementary local files outside this selection. The main arguments and the reports most relevant to them are included here.
 
+## The first return and its scope
+
+* [The Monster from the first return](HairFirstReturn.md)
+* [Why a polyhedral split cannot return at sixteen](HairRotationTest.md)
+* [How accurately must we see a return?](HairReturnAccuracy.md)
+* [An approximate stress can be corrected](HairReturnRepair.md)
+* [Evening results and further questions](HairDecemberAddendum.md)
+
+## Finiteness, simplicity and the source of the extra symmetries
+
+* [Why the full symmetry group is finite and simple](HairNoThree.md)
+* [Independent check of the two-octad argument](HairNoThreeReview.md)
+* [Why one sign leads to two more](HairExchange.md)
+* [Reciprocal frame signs without assuming triality](HairReciprocalReview.md)
+* [Two energy evolutions give the extra rotation](HairReturns.md)
+* [Review of the half-period argument](HairReturnsReview.md)
+* [A mixing symmetry from the first transverse momenta](HairObservable.md)
+* [What the first transverse shell determines](HairThresholdLatticeReview.md)
+* [Recovering the families from the minimizing stresses](HairClosest.md)
+
+## Temperature, measurement and obstructions
+
+* [What survives when the energy cutoff is removed?](HairWarmLines.md)
+* [Can a stable energy measurement pick a direction?](HairPhysicalMechanism.md)
+* [Why an indivisible energy channel can still grow too fast](HairThresholdOrigin.md)
+* [What critical point counts can see at charge one](HairCriticalForcing.md)
+
+## The smaller finite genus bound and its inputs
+
+* [Transferring identities to a complex rival by counting polynomials](HairGenusAdvance.md)
+* [Independent check of the finite genus comparison](HairGenusAdvanceCheck.md)
+* [A gap around the symmetry orbit](FirstOrbit.md)
+* [Review of the tetrahedron and orthogonal average](Review-FirstOrbit.md)
+
 ## One adjustable contribution
 
 * [A continuously adjustable energy in a theory with finite symmetry](HairMoving.md)

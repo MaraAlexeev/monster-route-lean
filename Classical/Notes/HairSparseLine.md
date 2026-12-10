@@ -2,6 +2,8 @@
 
 [Research handoff](../README.md) · [Technical index](README.md) · Private AI research note for expert review
 
+The strict endpoint matters. See [what changes when the endpoint is included or thermal weights are used](HairWarmLines.md) and [how these particular minimizing lines give signs at time 24](HairReturns.md).
+
 Divide the energy into two commuting parts. Keep the second part below one unit. Count the independent ways that a **new** excitation of the first part can occur, ignoring repetitions obtained by applying its Virasoro lowering operators. Require infinitely many new excitations. How few can there be?
 
 **Proposed answer.** In a smallest complete unitary chiral theory with finite symmetry, the sparsest choice gives Moonshine. Inside its Leech construction it selects a line of squared lattice length **six**. The exact count through integer energy $`N`$ on such a line is

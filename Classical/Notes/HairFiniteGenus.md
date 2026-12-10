@@ -2,6 +2,8 @@
 
 [Research handoff](../README.md) · [Technical index](README.md) · Private AI research note for expert review
 
+A later [polynomial argument](HairGenusAdvance.md) and its [independent check](HairGenusAdvanceCheck.md) substantially reduce the bound below. This note supplies the original channel comparison.
+
 The [independent review](HairGenusBoundReview.md) caught a moment calculation, now corrected, and proposes a smaller bound. For the main conclusion one can go directly to the elementary fallback after the general separation argument.
 
 **Claim for review.** Set $`n=196884`$, $`D=415`$, $`b=3D=1245`$. The following integer suffices.

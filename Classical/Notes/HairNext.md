@@ -2,6 +2,8 @@
 
 [Research handoff](../README.md) · [Technical index](README.md) · Private AI research note for expert review
 
+For the latest results start with [the first return](HairFirstReturn.md) and the [current handoff](../README.md). The following account describes earlier routes.
+
 **Start with [A continuously adjustable energy](HairMoving.md).** The proposed criterion needs just one continuously variable charge-one contribution to the total stress. In the smallest complete unitary chiral theories with no currents, this already appears to force Moonshine. See the [independent model review](HairArcAudit.md) and the [geometric interpretation of the symmetry group](HairDistances.md). Human verification remains open.
 
 The shortest description of the group itself is now [The Monster from a list of triples](HairTriangles.md). There is also a [direct proof of rigidity](HairMetricRigidity.md) for the marked geometry. The [controls](HairGluingControl.md) explain why deriving the whole list from local conditions is still an open step here.

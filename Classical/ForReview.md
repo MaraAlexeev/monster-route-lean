@@ -1,16 +1,13 @@
 # Why does the Monster exist?
 
-**If you read one argument, please check [the moving energy argument](Notes/HairSingleFlex.md), especially §§3–4.**
+**If you have time for one argument, please read [The Monster from the first return](Notes/HairFirstReturn.md).**
 
-Can a theory have only finitely many symmetries and still allow a continuous choice of how to divide its energy? Suppose a unitary, strongly rational holomorphic theory at central charge 24 has no weight-one states and admits a continuously variable charge-one part. We think this alone forces Moonshine, whose symmetry group is the Monster.
+In Moonshine, choose a Leech direction and let its part of the energy evolve. Watch the first excited level. Among the choices that return every state in the shortest time, look at the transformation halfway through that period. Some halfway transformations preserve multiplication and give generators of the Monster. Each failure appears to identify exactly three generators whose product is one. We think this recovers the classical presentation of Ivanov, Pasechnik and Shpectorov.
 
-Does the four-point calculation force a weight-four primary belonging entirely to that part? Does the [torus argument](Notes/HairOneAxis.md) then recover a missing current? This would lead to the Leech lattice, where [an explicit rotation](Notes/LeechReason.md) explains the extra symmetries.
+Does the fixed-space test recover precisely their triples? Does the [modular argument](Notes/HairRotationTest.md) exclude every other charge-one case?
 
-Two other questions may be of interest.
+The deeper question remains open. Why should a smallest current-free theory admit even one such energy contribution?
 
-* [Geometry](Notes/HairTriangles.md). Give each family of energy divisions an involution. Whenever three families meet, set their product to one. Does this give exactly the classical Ivanov–Pasechnik–Shpectorov presentation of the Monster?
-* [An extremal problem](Notes/HairSparseLine.md). We predict that the sparsest infinite spectrum of new excitations, with the other part below one unit of energy, selects exactly the Leech directions of squared length six.
+A separate [two-octad argument](Notes/HairNoThree.md) may answer Carnahan’s question about proving finiteness and simplicity without assuming triality. Both proposals await expert review.
 
-The main gap is explaining **why a charge-one contribution should exist**. These are private proposals awaiting expert review.
-
-[Separate Carpi–Codogni proof](../CarpiCodogni/README.md) · [Full research handoff](README.md)
+[Research handoff](README.md) · [Moving energy argument](Notes/HairSingleFlex.md) · [Carpi–Codogni manuscript](../CarpiCodogni/README.md)

@@ -2,6 +2,8 @@
 
 [Research handoff](../README.md) · [Technical index](README.md) · Private AI research note for expert review
 
+For the subsequent, much smaller proposed bound see [the polynomial argument](HairGenusAdvance.md).
+
 I reviewed the draft with $`D=415`$. The elementary cutoff $`1+3^{n^2}`$ passes independently. The sharper bound and the assertion about one full channel also pass, with one arithmetic correction in the last moment argument. Here $`n=196884`$. There is a further reduction to
 
 ```math

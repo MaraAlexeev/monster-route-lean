@@ -12,7 +12,7 @@ The key is to find the last step at which the weight-one currents disappear. The
 
 ## Read the mathematics
 
-* **Why does the Monster exist?** See the [one-minute guide for reviewers](Classical/ForReview.md) and the [classical research handoff](Classical/README.md) for new proposals, counterexamples and open questions. These investigations are separate from the Lean theorem below. The [Carpi–Codogni review draft](CarpiCodogni/README.md) concerns the partition function subalgebra.
+* **Why does the Monster exist?** Start with the [one-minute guide for reviewers](Classical/ForReview.md). [The first return](Classical/Notes/HairFirstReturn.md) proposes a way to recover generators and relations from the first excited level. The [classical research handoff](Classical/README.md) ([download ZIP](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/Classical/ResearchHandoff.zip)) explains the evidence, counterexamples and open questions. These investigations are separate from the Lean theorem below. The [Carpi–Codogni review draft](CarpiCodogni/README.md) concerns the partition function subalgebra.
 
 * The [illustrated paper](Illustrated/Paper.md) gives the proof, [alternative approaches](Illustrated/Paper.md#alternatives) and [further questions](Illustrated/Paper.md#connections). For the six interactive figures, save the [HTML file](docs/index.html) using **Download raw file** and open it in a browser. It works offline.
 * The [mathematical companion](Companion.md) develops the Leech geometry, the calculations with twisted modules and the earlier attempts at recognition. The [short proof](PaperProof.md) is a more compact reference.

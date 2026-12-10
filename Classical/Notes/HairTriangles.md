@@ -2,6 +2,8 @@
 
 [Research handoff](../README.md) · [Technical index](README.md) · Private AI research note for expert review
 
+The [first-return argument](HairFirstReturn.md) gives a second way to obtain these same triples using only operators on the first excited level.
+
 Imagine we have lost every coordinate in the [geometry of adjustable energy](HairMoving.md). All that remains is a list of families and a record of which three families meet. Even the 24 points at each meeting have been replaced by a single entry on the list.
 
 **For the proposed Moonshine geometry, that list specifies the Monster by two rules.**
