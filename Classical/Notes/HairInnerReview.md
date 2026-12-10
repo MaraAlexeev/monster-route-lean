@@ -1,0 +1,49 @@
+# Review of one-sided reconstruction
+
+[Research handoff](../README.md) · [Technical index](README.md) · Private AI research note for expert review
+
+**Pass, with Han's theorem as a cited input.** I found no unjustified inference in [HairInner](HairInner.md) read with [the vacuum word argument](HairBlindPartition.md). The finite unitary symmetry case passes independently of Han. The result concerns equality of all ordinary formal partition functions with all sewing and insertion variables retained. It includes a unitary holomorphic reference in the conventions of Carpi–Codogni. It gives a complex VOA isomorphism and hence allows transport of the unitary structure to the rival.
+
+The most vulnerable shortcut would have been to estimate the stabilizer from words using only low grades. Those words could admit extra symmetries. Allowing arbitrarily high internal grades before selecting the finite sublist repairs exactly that problem.
+
+## Inputs and the first possible ambiguity
+
+[Han v1, Theorem 1.1(1)](https://arxiv.org/pdf/2611.28814v1#page=1) applies to a simple rational $`C_2`$-cofinite VOA of CFT type. His derivations fix the vacuum and conformal vector infinitesimally and satisfy the Leibniz rule for all modes. Differentiating the unitary automorphisms gives exactly the required kind of derivation. Only surjectivity from $`V_1`$ is used. The theorem is a preprint result. I checked its statement and use here, without independently certifying all of its dependencies. In particular, faithfulness of the current action on **each cutoff** would be an unwarranted inference even from Han's global injectivity. The draft avoids it.
+
+[Carpi–Codogni v1, §§2.2 and 3](https://arxiv.org/pdf/2605.26972v1#page=14) supply a nondegenerate normalized symmetric invariant bilinear form on the self-dual CFT-type rival, including on each grade. Their §12.1 gives the real structure and CFT type on the simple unitary side. The ordinary sequence of Definition 3.2 supplies all complete contractions. Give every field its own variable, clear locality factors uniformly for the finitely many assignments and cancel only in the expansion for the desired order. For fixed labels each zero-shift word preserves the vacuum line, so concatenation multiplies its scalars before summation. This works for crossing pairings, self-pairings and repeated copies.
+
+The first place a reader might worry about scope is [Remark 3.3](https://arxiv.org/pdf/2605.26972v1#page=18). Its conclusion on graded dimensions is explicitly formal. To avoid any question about analytic convergence of the rival's character, here is a direct substitute. In genus one take the coefficient of $`q^h w^{-2h}z^0`$. Invariance and creation identify it with
+
+```math
+(-1)^h\sum_{j=0}^h \frac{A(h,j)}{(j!)^2},
+\qquad
+A(h,j)=\operatorname{tr}_{V_h}(D^jL_1^j),\qquad D=L_{-1}.
+```
+
+For $`j>0`$ cycle the two rectangular factors to compute the trace of $`L_1^jD^j`$ on grade $`h-j`$. The relations $`[L_1,D]=2L_0`$, $`[L_0,D]=D`$ and $`[L_0,L_1]=-L_1`$ put this operator in the span of $`D^s P_s(L_0)L_1^s`$ with universal polynomials $`P_s`$. Thus its trace uses only $`A(h-j,s)`$, with coefficient $`P_s(h-j-s)`$ and zero contribution for $`s>h-j`$. Inducting in $`h`$ determines all the terms with $`j>0`$ before reading off $`A(h,0)=\dim V_h`$. The same computation works on $`W`$. No growth bound enters.
+
+## Infinite stabilizers
+
+Specify that a recipe for $`S_N`$ uses a **finite tensor product with repetitions**, pairing any selection of like-weight slots and leaving only low slots free. Each internal edge has one specified grade. There is no summation over grades. With this convention every finite-list polynomial invariant expands by polarization and orthogonal invariant theory into known complete contractions.
+
+Suppose a low real rotation $`k`$ fixes $`S_N`$. Any real polynomial invariant under the high product on the original tuple is a linear combination of coordinates of precisely such partial contractions. Indeed the low indices are spectators and all high indices must be paired after polarization. Consequently $`T,kT`$ agree on those polynomials. If the two high orbits were distinct, approximate their indicator on the compact union by finite-coordinate polynomials and average over the high product. The average still uses a finite sum of finite tensor representations and separates the orbits, a contradiction. Thus a **single** high rotation $`u`$ satisfies $`uT=kT`$. Then $`u^{-1}k`$ stabilizes all the raw tensors, so the reconstruction below identifies it as a unitary automorphism. This proves the exact image assertion even when the full compact group is infinite dimensional.
+
+The infinitesimal equations for the complex stabilizer have real coefficients. Their real solutions exponentiate and fix each entry. Hence its complex dimension is the real Lie dimension of the compact image. Noetherianity may now freeze the entire complex stabilizer on a finite sublist. A finite image gives dimension zero directly.
+
+In the rational case finite generation and compactness identify $`H`$ topologically with a closed subgroup on generating grades. Its continuous homomorphisms on each grade are smooth. Differentiation gives a complex-linear derivation on the algebraic sum, and the derivative onto each compact image is surjective. Han then bounds the image dimension by $`r_N`$ since independent real matrices remain independent after complexification. Conversely on **both** VOAs, $`L_1x=0`$ for $`x`$ in weight one by transposition against vacuum. Invariance gives $`x_{(0)}^t=-x_{(0)}`$, the commutator formula gives derivation, and primarity gives commutation with Virasoro. These actions kill internal contractions in pairs and stabilize every exterior tensor. On the reference this gives the reverse dimension bound.
+
+There is even a way to omit the finite generation paragraph. Let $`H_M`$ denote the compact Lie image on grades through $`M`$. The maps $`H_{M+1}\to H_M`$ are onto, hence onto on Lie algebras. Lift any tangent at $`N`$ successively to compatible tangents. At every real time their exponentials preserve all raw tensors, since each tensor fits into some cutoff. This gives a grade-wise differentiable unitary automorphism path and therefore a global derivation extending the original tangent. The argument needs only surjectivity for such derivations.
+
+## Closed orbit and rank
+
+Take the ordinary tensor product Hermitian norms from the common orthonormal coordinates, including on dual slots. At a real tuple, the derivative in every imaginary skew direction vanishes and convexity makes it a norm minimum by polar decomposition. The affine Kempf–Ness criterion gives a closed identity-component orbit even with a positive-dimensional stabilizer. There are finitely many translates. If this orbit union missed the rival closure, the Nullstellensatz would give a complex polynomial zero on the former and one on the latter. Compact averaging preserves the two values and yields a holomorphic polynomial invariant under the full group by Zariski density, including the other components. Hence the whole reference orbit lies in the rival closure.
+
+The simultaneous flattening has domain the **same** weight-one space for all $`h`$, and target $`\bigoplus_{h\le N}(E_h^*\otimes E_h^*)`$ over the complex numbers. The action changes bases invertibly, also when $`h=1`$ and the three slots transform together. Vanishing of minors persists on the closure. Thus the rival rank is at least the reference rank, which is $`r_N`$ by nondegeneracy of the reference $`Q_h`$. The rival flattening factors through its own current action even if its $`Q_h`$ is singular. Therefore its stabilizer has dimension at least $`r_N`$. Adding further entries from the list preserves both bounds. The rival orbit has dimension at most that of the reference. A proper boundary point belongs to the boundary of some connected-component orbit. Each such orbit is locally closed, irreducible and of the same dimension, and its boundary has strictly smaller dimension. The full boundary is invariant, so it cannot contain the reference orbit. This also handles zero ranks and disconnected orthogonal groups.
+
+## Simultaneous alignment and reconstruction
+
+The finite intersection argument takes place in one Noetherian group at a time. For the next step write an alignment set as a translate of the reference stabilizer. The restriction map is an algebraic homomorphism on ambient groups, so its image on this coset is closed by the closed subgroup image theorem. For fixed $`N`$ these nonempty closed cosets descend and stabilize. If $`x`$ belongs to the stable image at $`N`$, choose an alignment projecting to it from a stage past stabilization at both $`N`$ and $`N+1`$. Its next projection belongs to the stable image at $`N+1`$ and lifts $`x`$. This proves the required countable compatibility without any compactness claim for the complex groups.
+
+The resulting isometry preserves vacuum by the length-one entry. The reference $`Q_h`$ is nonsingular by the sum of squares on real vectors after the common sign. It transfers to the rival under alignment. Every nonnegative-weight product is recovered by testing its output with $`Q_h`$ in the length-three word, and negative weights vanish. Translation transfers by creation. Use the **bilinear transpose** to transfer $`L_1`$ to the rival. The conformal-vector difference $`d`$ then satisfies $`L_1d=0`$ and $`d_{(1)}=0`$ since both gradings agree. Skew symmetry gives $`0=d_{(1)}\omega=2d-DL_1d+D^2L_2d/2=2d`$ as $`L_2d`$ is a vacuum multiple. Thus the isometry really is a VOA isomorphism.
+
+Nothing here forces identical partition functions from graded dimensions, supplies a uniform genus cutoff, or rules out the Heisenberg degeneration when the stabilizer dimension exceeds the current rank.

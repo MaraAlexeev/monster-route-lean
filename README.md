@@ -12,6 +12,8 @@ The key is to find the last step at which the weight-one currents disappear. The
 
 ## Read the mathematics
 
+* **Why does the Monster exist?** See the [one-minute guide for reviewers](Classical/ForReview.md) and the [classical research handoff](Classical/README.md) for new proposals, counterexamples and open questions. These investigations are separate from the Lean theorem below. The [Carpi–Codogni review draft](CarpiCodogni/README.md) concerns the partition function subalgebra.
+
 * The [illustrated paper](Illustrated/Paper.md) gives the proof, [alternative approaches](Illustrated/Paper.md#alternatives) and [further questions](Illustrated/Paper.md#connections). For the six interactive figures, save the [HTML file](docs/index.html) using **Download raw file** and open it in a browser. It works offline.
 * The [mathematical companion](Companion.md) develops the Leech geometry, the calculations with twisted modules and the earlier attempts at recognition. The [short proof](PaperProof.md) is a more compact reference.
 * The [original question](Question.md) and [review of the formulation](Review.md) explain the choices behind the theorem. Uniqueness here concerns the specified paths. The general uniqueness conjecture for Moonshine lies outside the result.
