@@ -2,7 +2,7 @@
 
 *In memory of John Horton Conway.*
 
-**[Read the illustrated paper](Illustrated/Paper.md)** · [Works cited](Illustrated/Paper.md#works-cited) · [Download the interactive edition](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Download the Lean proof (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/releases/download/lean-proof-v1/monster-lean-proof-v1.zip)
+**[Read the interactive paper](https://maraalexeev.github.io/monster-route-lean/)** · [GitHub edition](Illustrated/Paper.md) · [Works cited](Illustrated/Paper.md#works-cited) · [Download the interactive edition](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Download the Lean proof (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/releases/download/lean-proof-v1/monster-lean-proof-v1.zip)
 
 Start with copies of the $E_8$ lattice theory. Allow cyclic orbifolds satisfying the conditions in the paper. How few copies and how few steps does it take to reach a theory with only finitely many symmetries?
 
@@ -14,7 +14,7 @@ The key is to find the last step at which the weight-one currents disappear. The
 
 * **Why does the Monster exist?** Start with the [one-minute guide for reviewers](Classical/ForReview.md). [The first return](Classical/Notes/HairFirstReturn.md) proposes a way to recover generators and relations from the first excited level. The [classical research handoff](Classical/README.md) ([download ZIP](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/Classical/ResearchHandoff.zip)) explains the evidence, counterexamples and open questions. These investigations are separate from the Lean theorem below. The [Carpi–Codogni review draft](CarpiCodogni/README.md) concerns the partition function subalgebra.
 
-* The [illustrated paper](Illustrated/Paper.md) gives the proof, [alternative approaches](Illustrated/Paper.md#alternatives) and [further questions](Illustrated/Paper.md#connections). For the six interactive figures, save the [HTML file](docs/index.html) using **Download raw file** and open it in a browser. It works offline.
+* The [illustrated paper](Illustrated/Paper.md) gives the proof, [alternative approaches](Illustrated/Paper.md#alternatives) and [further questions](Illustrated/Paper.md#connections). Explore the six interactive figures [online](https://maraalexeev.github.io/monster-route-lean/). For offline reading, save the [HTML file](docs/index.html) using **Download raw file** and open it in a browser.
 * The [mathematical companion](Companion.md) develops the Leech geometry, the calculations with twisted modules and the earlier attempts at recognition. The [short proof](PaperProof.md) is a more compact reference.
 * The [original question](Question.md) and [review of the formulation](Review.md) explain the choices behind the theorem. Uniqueness here concerns the specified paths. The general uniqueness conjecture for Moonshine lies outside the result.
 
