@@ -1,8 +1,8 @@
 # Why does the Monster exist?
 
-**[11 December update · The extra symmetries and the genus-18 proposal](GeometryAndSymmetry.md)**
+**[11 December update · The extra symmetries and the proposed comparison through genus 19](GeometryAndSymmetry.md)**
 
-The new notes and both scripts are in the [current repository archive](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip). The dated handoff below preserves the earlier stage of the investigation.
+The [genus-19 argument](Notes/Genus19Proof.md), [six-mark calculation](Notes/MarkedPencil.md) and three scripts are in the [current repository archive](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip). The dated handoff below preserves the earlier stage of the investigation.
 
 **Research handoff · 9 December 2026 · Classical mathematics**
 

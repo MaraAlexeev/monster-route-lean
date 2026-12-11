@@ -2,6 +2,8 @@
 
 [The proposed comparison through genus 18](Genus18.md) · [Exact arithmetic](check_pencils.py) · [Classical investigation](../README.md)
 
+**Later development.** The [proposed proof in genus 19](Genus19Proof.md) treats all seven identities together and does not require this reduction.
+
 **A further proposal for independent review.** This note is optional. The genus-18 argument does not use it. The [next note](TwoMoreHandles.md) continues to seventeen orders, and the [last note](SevenTests.md) proposes a list of seven possible first coefficients. The result below does not prove agreement in genus 19.
 
 ## The proposed restriction

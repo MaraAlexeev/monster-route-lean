@@ -1,6 +1,6 @@
 # Can two such theories differ before genus 19?
 
-[Classical investigation](../README.md) · [The genus-19 test](Genus19.md) · [Exact arithmetic](check_pencils.py)
+[Classical investigation](../README.md) · [The proposed genus-19 proof](Genus19Proof.md) · [Exact arithmetic](check_pencils.py)
 
 **Proposed proof for human review.** This AI-generated research note uses published results on families of algebraic curves. The arithmetic has been checked exactly. The geometric deductions are independent of the repository’s Lean theorem. No claim of priority or of unrestricted Moonshine uniqueness is made.
 
@@ -132,7 +132,7 @@ The first two numbers are strictly negative. In genus 18 the decisive arithmetic
 3d^2-4(H D)d-12D^2=2179>0.
 ```
 
-The genus-19 row is a control. The same proof does **not** exclude a difference there. A [separate calculation](Genus19.md) followed by [two more handle restrictions](TwoMoreHandles.md) and an [elliptic argument](SevenTests.md) proposes seven possible first coefficients for such a difference.
+The genus-19 row is a control. The same family leaves room for a difference there. The [new genus-19 argument](Genus19Proof.md) uses a different family with prescribed double points. An earlier [separate calculation](Genus19.md) followed by [two more handle restrictions](TwoMoreHandles.md) and an [elliptic argument](SevenTests.md) proposes seven possible first coefficients for such a difference.
 
 ## What follows and what to test
 

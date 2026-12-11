@@ -9,7 +9,8 @@ These are selected working arguments by AI agents, including disagreements, corr
 Start with [the short overview and review questions](../GeometryAndSymmetry.md).
 
 * [Three pieces and the rotation](ThreePieces.md) · [Individual states](FollowTheTurn.md) · [Finite checks](check_triality.py)
-* [Genus 18](Genus18.md) · [Fifteen orders](Genus19.md) · [Two more handles](TwoMoreHandles.md) · [Seven proposed tests](SevenTests.md) · [Arithmetic](check_pencils.py)
+* [Genus 18](Genus18.md) · [Genus 19](Genus19Proof.md) · [Six marks and two double points](MarkedPencil.md) · [Degree checks](check_genus19.py)
+* Earlier approach · [Fifteen orders](Genus19.md) · [Two more handles](TwoMoreHandles.md) · [Seven proposed tests](SevenTests.md) · [Arithmetic](check_pencils.py)
 
 ## The first return and its scope
 

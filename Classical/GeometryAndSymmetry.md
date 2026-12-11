@@ -2,7 +2,7 @@
 
 **Classical research notes · 11 December 2026 · AI-generated arguments for human review**
 
-[The extra symmetry](Notes/ThreePieces.md) · [The genus-18 proposal](Notes/Genus18.md) · [Seven tests for genus 19](Notes/SevenTests.md) · [Earlier investigation](README.md)
+[The extra symmetry](Notes/ThreePieces.md) · [The genus-18 proposal](Notes/Genus18.md) · [The genus-19 proposal](Notes/Genus19Proof.md) · [Earlier investigation](README.md)
 
 Imagine building a cube from two parallel squares and joining their corners. The finished cube has three pairs of opposite faces. A rotation can carry the two squares you drew first onto either of the other pairs. The construction singled out a direction. The equal lengths and right angles make all three directions equivalent.
 
@@ -25,32 +25,36 @@ The rotation and three-way permutation are classical results of the Moonshine co
 
 Take a strongly rational holomorphic vertex operator algebra of CFT type with central charge 24 and no states of weight one. A competing theory would need to differ from Moonshine somehow. One way to look for a difference is to compare the partition functions the two theories assign to surfaces with increasing numbers of handles.
 
-The proposed argument is short in principle. At the first difference, pinching a handle must produce a double zero. Carrying that condition down to a surface with fewer handles imposes a calculable restriction. Through genus 18 our test families appear to make that restriction impossible.
+At a first difference, pinching a handle must produce a double zero. The vacuum term agrees because it comes from one genus lower. The next term is absent because there are no weight-one states. Our [earlier argument](Notes/Genus18.md) uses this condition to propose agreement through genus 18.
 
-**If you are an algebraic geometer, please start with [the proposed vanishing theorem](Notes/Genus18.md).** Its statement is independent of vertex algebras. Check the passage from one boundary divisor to the next and the coverage and collision counts of the genus-15 family. In particular the claim in genus 18 concerns the nonseparating boundary alone.
+**The [new draft for genus 19](Notes/Genus19Proof.md) gives one proposed explanation for all seven identities.** Cutting a pinched handle produces two marked points. If its two ends come together, the difference must vanish to high order. The only way the degree count could still work would be for ends from different handles to meet with much lower orders of vanishing.
 
-The case of 19 handles is open. The same family gives a positive upper bound there, so we tried to restrict the first possible difference instead.
+Two disjoint collisions of this kind would produce six marked points on a curve of genus 15. We found a family on which the proposed difference would have negative degree. A nonzero regular section on a complete curve cannot have negative degree. Once we set aside one exceptional collision, the remaining handles give the same contradiction on a family of plane cubics.
 
-| Argument | Proposed conclusion if the preceding steps hold |
-|---|---|
-| [Comparison through genus 18](Notes/Genus18.md) | Agreement of normalized partition functions in that range |
-| [Tracking collisions in genus 19](Notes/Genus19.md) | The first fifteen successive orders must all be two |
-| [Two more handles](Notes/TwoMoreHandles.md) | Orders sixteen and seventeen must also be two |
-| [Seven possible first coefficients](Notes/SevenTests.md) | The last two orders are bounded by three and five respectively |
+**What would this tell us about the Monster?** It would force a competitor to match a large set of numerical tests of Moonshine’s multiplication. Put one copy of the multiplication tensor at every vertex of a graph with three edges at each vertex. Pair along all the edges to get a number. The proposed agreement through genus 19 would [match the Moonshine value for each connected graph with up to 36 vertices](Notes/Genus19Proof.md#what-this-says-about-multiplication).
 
-The proposed result is seven specific identities to test, each as a function of the positions of 38 points on a sphere. The identities have not been proved here. Even agreement in genus 19 would leave higher genera open. The [separate reconstruction draft](../CarpiCodogni/README.md) asks what follows from agreement in every genus.
+There is a simple interpretation if the inner product on a real form is positive. Set aside the distinguished energy direction and use multiplication on the remaining 196,883 dimensions. Leave two ends of a diagram free so it takes one vector in and produces one vector out. With up to 18 multiplication tensors, [the output must be the same scalar multiple of the input in every direction](Notes/Genus19Proof.md#can-multiplication-pick-out-a-direction). In Moonshine the symmetry group explains that fact. The question is how much of the symmetry we can recover from such identities.
+
+### Where to try to break the argument
+
+* [Genus 19, §2](Notes/Genus19Proof.md#2-two-three-pointed-spheres-cannot-both-occur-at-low-order) treats six nodes at once. Does the order bound still hold when further handles are cut?
+* [The six-mark calculation](Notes/MarkedPencil.md) is the main question for an algebraic geometer. Do the two moving curves with prescribed double points cover general marked curves, with exactly the claimed collision multiplicities? In the tightest case the upper bound is $-448/4761$.
+* [Agreement through genus 18](Notes/Genus18.md) remains a separate input to the comparison with Moonshine. The proposed genus-19 vanishing theorem itself stands independently.
+
+The earlier route through [fifteen successive orders](Notes/Genus19.md), [two more orders](Notes/TwoMoreHandles.md) and [seven possible coefficients](Notes/SevenTests.md) explains how the question arose. The new proof does not use that reduction. The [separate reconstruction draft](../CarpiCodogni/README.md) concerns agreement in every genus.
 
 ## Check or reuse this work
 
-The evidence here consists of mathematical arguments, separate AI review passes and two exact checks. Human review is outstanding. The proofs here were not run through Lean. The [formal route theorem](../README.md#check-the-proof) concerns a different question about specified paths from lattice theories.
+The evidence here consists of mathematical arguments, separate AI review passes and three scripts for exact checks. Human review is outstanding. The proofs here were not run through Lean. The [formal route theorem](../README.md#check-the-proof) concerns a different question about specified paths from lattice theories.
 
 Run these from the repository root with Python 3.8 or later. No third-party packages or downloaded data are required.
 
 ```sh
 python3 Classical/Notes/check_triality.py
 python3 Classical/Notes/check_pencils.py
+python3 Classical/Notes/check_genus19.py
 ```
 
-[The first script](Notes/check_triality.py) checks the code, line counts, binary projections and energy residues. [The second](Notes/check_pencils.py) checks the rational arithmetic, including failed bounds. Neither checks the geometric existence claims, the sewing theorem or the existence of the rotation.
+[The first script](Notes/check_triality.py) checks the code, line counts, binary projections and energy residues. [The second](Notes/check_pencils.py) checks the rational arithmetic, including failed bounds. [The third](Notes/check_genus19.py) checks all four six-mark cases and the closing degree bounds. None checks the geometric existence claims, the sewing theorem or the existence of the rotation.
 
 Corrections are especially useful when they identify the first implication that fails or an example satisfying all the stated hypotheses. The [source archive](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip) includes these notes and the scripts. The original text and diagrams are available under CC BY 4.0 and the code under Apache 2.0. See [licensing and attribution](../LICENSING.md).

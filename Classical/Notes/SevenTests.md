@@ -2,7 +2,7 @@
 
 [Comparison through genus 18](Genus18.md) · [The first fifteen orders](Genus19.md) · [Orders sixteen and seventeen](TwoMoreHandles.md) · [Arithmetic](check_pencils.py)
 
-**Conjectural application of the proposed geometric arguments.** This is a reduction to seven identities of rational functions. The identities themselves remain to be verified. This is an AI-generated research draft for review.
+**Earlier reduction for review.** The [new proposed proof in genus 19](Genus19Proof.md) would imply all seven identities simultaneously. It bypasses the reduction below. Both arguments are AI-generated and await independent human review.
 
 ## A finite target
 
@@ -83,6 +83,6 @@ This excludes $m_{19}\ge6$. Together with monotonicity it gives the seven listed
 
 ## What would make this useful?
 
-A counterexample to any step of the reduction would help narrow the claim. In particular, check the normal-line sign, cusp extension when several marks coincide, and the additivity of lower bounds under a sequence of pole extractions. If the reduction holds, the proposed next task is to derive the seven identities from lower-genus sewing and weight-two products, or identify the first genuinely independent invariant. The count alone does not decide any of the seven identities.
+A counterexample to any step of the reduction would help narrow the claim. In particular, check the normal-line sign, cusp extension when several marks coincide, and the additivity of lower bounds under a sequence of pole extractions. An independent way to check the new proposal would be to derive the seven identities from lower-genus sewing and weight-two products, or identify the first genuinely independent invariant. The count alone does not decide any of the seven identities.
 
 [Reuse terms](../../LICENSING.md)

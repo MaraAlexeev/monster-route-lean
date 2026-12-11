@@ -2,6 +2,8 @@
 
 [Previous fifteen orders](Genus19.md) · [Comparison through genus 18](Genus18.md) · [Arithmetic](check_pencils.py)
 
+**Later development.** The [proposed proof in genus 19](Genus19Proof.md) treats all seven identities together and does not require this reduction.
+
 **Further AI-generated argument for review.** This is the most tentative part of the geometric calculation. It is logically separate from the genus-18 result. The goal is to force $m_{16}=m_{17}=2$ in the notation of the [previous argument](Genus19.md). It would leave a genus-two coefficient with 34 marked points. It would still allow a difference in genus 19.
 
 ## Changing the number of marks without changing genus

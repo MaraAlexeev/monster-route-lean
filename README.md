@@ -12,7 +12,7 @@ The key is to find the last step at which the weight-one currents disappear. The
 
 ## Read the mathematics
 
-* **[Where the extra symmetries come from](Classical/GeometryAndSymmetry.md)** explains one rotation in Moonshine and introduces a [proposed genus-18 comparison](Classical/Notes/Genus18.md). These classical drafts include reproducible numerical checks and questions for human reviewers.
+* **[Where the extra symmetries come from](Classical/GeometryAndSymmetry.md)** explains one rotation in Moonshine and asks whether a competing theory could give different partition functions. See the proposed comparisons [through genus 18](Classical/Notes/Genus18.md) and [in genus 19](Classical/Notes/Genus19Proof.md). These classical drafts include reproducible numerical checks and questions for human reviewers.
 
 * **Why does the Monster exist?** Start with the [one-minute guide for reviewers](Classical/ForReview.md). [The first return](Classical/Notes/HairFirstReturn.md) proposes a way to recover generators and relations from the first excited level. The [classical research handoff](Classical/README.md) ([download ZIP](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/Classical/ResearchHandoff.zip)) explains the evidence, counterexamples and open questions. These investigations are separate from the Lean theorem below. The [Carpi–Codogni review draft](CarpiCodogni/README.md) concerns the partition function subalgebra.
 
