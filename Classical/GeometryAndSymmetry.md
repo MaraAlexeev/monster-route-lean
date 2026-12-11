@@ -43,6 +43,12 @@ There is a simple interpretation if the inner product on a real form is positive
 
 The earlier route through [fifteen successive orders](Notes/Genus19.md), [two more orders](Notes/TwoMoreHandles.md) and [seven possible coefficients](Notes/SevenTests.md) explains how the question arose. The new proof does not use that reduction. The [separate reconstruction draft](../CarpiCodogni/README.md) concerns agreement in every genus.
 
+## 3. Can the numerical tests force Ising axes?
+
+The [new calculation](AxisMoments/Fourth.md) uses just the proposed comparison through genus 17 and assumes a positive real form. It gives consistent averages through degree eight, even in a candidate where we have yet to find one actual axis. A [counterexample](AxisMoments/Counterexample.md) shows why positivity alone needs extra hypotheses.
+
+The [shortest argument for the pair](AxisMoments/Pair.md) uses much less data once real points exist. If the multiplication cubic is a linear combination of cubes of centered axes, even allowing negative coefficients, some Ising sign sends an axis to a perpendicular one. The open question is why the multiplication must have such a decomposition. See the [proofs, independent checks and remaining problems](AxisMoments/README.md).
+
 ## Check or reuse this work
 
 The evidence here consists of mathematical arguments, separate AI review passes and three scripts for exact checks. Human review is outstanding. The proofs here were not run through Lean. The [formal route theorem](../README.md#check-the-proof) concerns a different question about specified paths from lattice theories.

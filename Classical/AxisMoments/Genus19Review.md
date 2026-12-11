@@ -1,0 +1,32 @@
+# Adversarial review of the proposed genus-19 vanishing
+
+**11 December 2026.** This is an independent AI check of [Genus19Proof.md](../Notes/Genus19Proof.md), [MarkedPencil.md](../Notes/MarkedPencil.md) and the relevant induction in [Genus18.md](../Notes/Genus18.md).
+
+**Verdict.** I found no counterexample or fatal inference. The draft now includes a clarification of the simultaneous generality argument discussed below. The cited geometry supplies the starting twice-pointed pencil. The four additional marked points and the orders of the joint coefficients still rely on the draft's own arguments. This review does not certify a new theorem.
+
+## The most exposed inference
+
+The exceptional-section derivative is proved at a general point of the surface, whereas the two chosen points must belong to a single fiber of the degree-nine map. One cannot deduce that the two points are an unrestricted general pair on the surface. The argument needs only a separate open condition on each point, followed by a condition on the pencil member.
+
+Here is an explicit justification. Keep the surface and the divisor class of its net fixed and vary the flag $t\in\ell\subset\mathbf P^2$. Its smooth member is $C_\ell=f^{-1}(\ell)$, and the pencil on that member is $\mathcal O_{C_\ell}(C_\ell)$ by adjunction. The original good-pair conditions persist on an open subset of the net. The flag variety projects dominantly onto the plane. Since $f$ is finite, a general center $t$ avoids the images of the branch locus and the proper closed bad loci for lines, conics and third jets. All nine points above it satisfy the required conditions. Once $y,z$ are fixed, both birational maps are isomorphisms on dense opens of their source surfaces. A general member of the pencil meets each such open, since the pencil covers the surface. Hence the two restricted maps are birational on the same general member. For coverage, one can also start with a general good twice-pointed pencil and then vary the smooth member within it. The complement of the locus where a given nonzero section vanishes on the whole four-point configuration space is open and nonempty for a general such pencil.
+
+The starting geometry is documented by [Farkas–Verra, Theorem 3 and pp. 6–7](https://www.mathematik.hu-berlin.de/~farkas/note16.pdf#page=6) and [Agostini–Barros, Lemma 4.6 and (6.1)](https://arxiv.org/pdf/2008.12826#page=18). In particular the latter gives $\lambda=22$, total boundary $145$ and both initial cotangent degrees $1$, and excludes separating contributions.
+
+## Attempts to break the argument
+
+* **Loss of a node factor at a self-intersection.** On labelled stack charts the smoothing equations are independent parameters. For an additional parameter $q$, the monomial ideal $I=(u_1u_2u_3u_4rs)^2(u_1,u_2,u_3,u_4,r^2,s^2)$ satisfies $(I:q^j)=I$. Specializing $q=0$ after the division therefore preserves the asserted ideal. After extracting the four squares, the remaining germ is in $(r^4s^2,r^2s^4)$. Its first coefficient of order two or three in $r$ is divisible by $s^4$. This survives multiplication of local equations by units. No coordinate-independent higher Taylor coefficient is required.
+* **A mixed symbol spoiled by pure terms.** Before taking the mixed component, the orders zero and one have both vanished. The degree-two symbol then lives in the symmetric square of the split conormal, and its mixed projection is intrinsic. The two pure components already belong to the ideal to be proved. The same splitting gives the initial homogeneous term on the two-exit elliptic stratum. Its restriction to a varying two-pointed cubic pencil retains both cusp powers. This gives total order at least $12$, hence $12-w$ at a collision when the unused exit has exponent $w$. See [Graber–Pandharipande, Appendix A.4](https://arxiv.org/pdf/math/0104057#page=17) and [Arbarello–Cornalba, Lemma 1.3](https://arxiv.org/pdf/math/9803001#page=4).
+* **Failure of the double-point system at a tangent direction.** On an integral hyperplane section through the length-three scheme, a nonzero map from its ideal twisted by $H$ to $\mathcal O_B(C)$ would be injective. The source has at least three sections and the target at most three. The target is generated, so the injection would be an isomorphism, contradicting degrees $13$ and $19$. This works on a singular integral Gorenstein section. The length-three arc test then eliminates an exceptional base point. The dimension bound on second jets and the derivative of their span justify the nonzero initial cubic at a general point. Together with the nonconstant degree-two restriction to the exceptional line it supplies the two independent tangent directions.
+* **Extra factors in collision counts.** At a ramification point of index $e$, the residual ordered cover after removing the diagonal has $e-1$ local branches, each with contact one. No factor of two is missing. Mixed intersections count the two partners with degree $(d-1)^2$. When a partner ramifies these are scheme degrees. The normalized covers are finite over the base and every curve component dominates it. On a smooth fiber where the restrictions are birational, distinct points with common image occur only over finitely many exceptional images, which general hyperplanes avoid. The incidence count then excludes a proper bad locus simultaneously on all components.
+
+## Independent degree checks
+
+For multiplicity $m$, set $d=48-m$, $K=29+m$, $R=39-m^2+K+2d$. Summing the contributions gives
+
+```math
+-26+a+b+8(2+K/d)+(a+b-16)\left(\frac R{d(d-1)}+\frac{2m}{d}\right)+\frac{312}{d^2}.
+```
+
+The maximum occurs at $a=b=3$. For $m=0,1,2$ the respective values are $1091/4512$, $3698/50807$ and $-448/4761$. At $m=2$, the values for $(2,2)$ and $(2,3)$ are $-19208/7935$ and $-29932/23805$. The three plane tests have bounds $-2,-14,-21$ at their respective thresholds. I recomputed these with exact fractions separately from the supplied script.
+
+The earlier genus-17 and genus-18 upper bounds are $-149958/13225$ and $-4358/13225$. The degree test using the genus-11 K3 pencil is at most $-4$ in the preceding range. [Carpi–Codogni, Theorem 8.1 and the proof of Corollary 9.1](https://arxiv.org/pdf/2605.26972#page=46) supply the common sewing normalization and the two vanishing terms at the first discrepancy. Their discussion on p. 48 records the starting range through genus 12. The [asymptotic slope theorem of Bakker–Grushevsky](https://arxiv.org/abs/2612.02343) does not produce a counterexample at this fixed genus and weight.

@@ -28,6 +28,8 @@ K_S=H,\quad H^2=16,\quad HC=19,\quad C^2=9.
 
 The free net $|C|$ defines a degree-nine map to the plane. Take the inverse images of the lines through a general point of the plane. Two of the nine base points are our $y,z$. Varying the data gives a general twice-pointed genus-15 curve. On a given general surface the two points are constrained to the same fiber of the net map. Each separately avoids any given proper closed subset of that surface, since the center of the plane pencil is general. We will only require one-point open conditions on $S$.
 
+More explicitly, fix the surface and the net and vary the flag $t\in\ell\subset\mathbb P^2$ of a center and a line through it. The smooth member over $\ell$ has the pencil cut out by the net through $t$. The initial good conditions hold on an open set of flags. The flag space dominates the plane, and the finite map to the plane sends the proper closed exceptional sets for the one-point conditions below to proper closed subsets. A general center therefore works for all nine points in its fiber. After choosing the two points, the pencil covers the surface. A general member meets both open sets where the two birational maps below are isomorphisms, so both restrictions are birational on the same member. This argument only varies the member in a general twice-pointed pencil. See the [separate review of the generality issue](../AxisMoments/Genus19Review.md).
+
 Blow up the nine base points to get $\pi:X\to\mathbb P^1$. Denote the exceptional sections by $E_i$, the fiber class by $F$ and pullbacks from $S$ by their old names. Thus $F=C-\sum E_i$ and $K_X=H+\sum E_i$. The pencil has integral nodal singular fibers, with degrees
 
 ```math
