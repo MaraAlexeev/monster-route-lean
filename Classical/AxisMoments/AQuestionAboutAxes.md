@@ -4,7 +4,7 @@
 
 ## Why this is worth trying
 
-An Ising axis is a special weight-two vector that generates a copy of the Ising conformal theory. In Moonshine it supplies a symmetry of order two. There are almost $10^{20}$ such axes. Can we deduce the presence of even one without assuming the Monster? A particularly useful target is a **pair of commuting Ising factors**, since the [earlier reconstruction argument](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Notes/Two-Ising-vectors.md) would then recover the Leech lattice.
+An Ising axis is a special weight-two vector that generates a copy of the Ising conformal theory. In Moonshine it supplies a symmetry of order two. There are almost $10^{20}$ such axes. Can we deduce the presence of even one without assuming the Monster? Under the hypotheses of the [quadratic test](Quadratic.md), two perpendicular Ising axes already identify Moonshine by [Abe, Lam and Yamada, Theorem A.1](https://arxiv.org/pdf/1705.09022#page=10).
 
 Instead of prescribing an axis, consider the averages of powers of the projections onto all axes. The first calculation shows why a finite number of these averages might suffice. The second shows how to compute the first six from multiplication in the reference example. The gap is to show such formulas define a genuine distribution of axes in a candidate algebra.
 

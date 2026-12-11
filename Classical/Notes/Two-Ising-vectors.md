@@ -14,7 +14,9 @@ The numerical reason the argument starts is
 
 The two halves are the weights of the Ising fermions. Neither fermion has to be present in the original theory. Modular inversion puts their product in a twisted sector. The switched vacuum supplies one current. In the situation below the existence of that one current forces twenty-four.
 
-## The proposed recognition theorem
+## Recognition and the marked pair
+
+[Abe, Lam and Yamada, Theorem A.1](https://arxiv.org/pdf/1705.09022#page=10) already proves that two mutually orthogonal Ising vectors identify Moonshine under the hypotheses below. Their argument also passes through the Leech lattice. Here we examine how the given pair determines a grading sign and a shortest lattice line, and give a derivation using one-point insertions.
 
 Let $`V`$ be a strongly rational holomorphic complex vertex operator algebra of CFT type at central charge 24, with $`V_1=0`$. Suppose that two weight-two Ising vectors $`e,f`$ generate commuting copies of the simple Virasoro algebra $`I=L(1/2,0)`$, so together they generate $`I\otimes I`$. Their sum is the conformal vector of this subalgebra. The remaining central charge is 23.
 
@@ -169,7 +171,7 @@ See also the [independent AI review](Ising-referee-private.md), the second deriv
 
 ## What to challenge
 
-The main claim for independent review is the two-factor recognition argument, especially the use of all one-point insertions in (1) when the commutant is unknown. The triangle then combines established lattice facts with elementary group theory. Compare [Griess and Lam, Appendix A](https://arxiv.org/pdf/1103.1414#page=25) on conjugate involutions and [Höhn and Seysen, Lemmas 5.3–5.5](https://arxiv.org/pdf/2508.01037#page=24) on the group argument. The normal-subgroup ideas have clear precedents. No claim of priority is intended.
+The main points for independent review are the use of all one-point insertions in (1) when the commutant is unknown and the identification of the shortest line attached to the pair. The triangle then combines established lattice facts with elementary group theory. Compare [Griess and Lam, Appendix A](https://arxiv.org/pdf/1103.1414#page=25) on conjugate involutions and [Höhn and Seysen, Lemmas 5.3–5.5](https://arxiv.org/pdf/2508.01037#page=24) on the group argument. The normal-subgroup ideas have clear precedents. No claim of priority is intended.
 
 One Ising factor alone would move the vacuum to weight $`1/2`$, which would be discarded in an integral extension. The pair puts it at exactly the first weight where a Lie algebra can occur. The ambient hypothesis $`V_1=0`$ does two jobs. It prevents the switched spectrum from dropping too low, and it forces the new Lie algebra to be abelian.
 

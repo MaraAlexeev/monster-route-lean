@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Exact arithmetic](pair_test.py) · [Why two Ising factors matter](../Notes/Two-Ising-vectors.md)
 
-**Proposed classical argument for review.** A sign change attached to one Ising axis can send a second axis to a perpendicular one. We give a small polynomial that forces this to happen under a condition on the multiplication cubic. The condition is still open.
+**Proposed classical argument for review.** A sign change attached to one Ising axis can send a second axis to a perpendicular one. We give a small polynomial that forces this to happen under a condition on the multiplication cubic. The condition is still open. A [subsequent argument](Quadratic.md) uses only the signed second moment.
 
 Work with a strongly rational holomorphic VOA of CFT type at central charge 24 with $V_1=0$. Assume a compact real form with positive invariant form throughout. Use the product $u_{(1)}v$ and vacuum norm one. Write $P=\omega^\perp\subset V_2$ in the real form and $f$ for the multiplication cubic on $P$. Use the metric to identify tensors and forms. The centered version of an Ising vector $e$ is $x=e-\omega/48$.
 
@@ -108,6 +108,6 @@ For a compact real form an actual real $x$ satisfying the two centered equations
 
 Thus one precise target is to show that any homogeneous cubic vanishing on the real solutions of those two quadratics has zero tensor pairing with $f$. In finite dimensions this is equivalent to the span hypothesis. It would already rule out an empty solution set. Formal averages on polynomials do not by themselves establish vanishing on the real zero set.
 
-The [eleven-slot argument](AxisConstruction.md) supplies a positive measure under its stronger assumption. Its third moment has the required form since the reference invariant cubic is unique up to scale and transfer preserves $f$. The [counterexample](Counterexample.md) explains a difficulty with obtaining actual points from truncated positivity. The [two-Ising reconstruction](../Notes/Two-Ising-vectors.md) describes the proposed implication for Moonshine.
+The [eleven-slot argument](AxisConstruction.md) supplies a positive measure under its stronger assumption. Its third moment has the required form since the reference invariant cubic is unique up to scale and transfer preserves $f$. The [counterexample](Counterexample.md) explains a difficulty with obtaining actual points from truncated positivity. The implication from a perpendicular pair to Moonshine is [Abe, Lam and Yamada, Theorem A.1](https://arxiv.org/pdf/1705.09022#page=10). See also the [reconstruction of the marked pair](../Notes/Two-Ising-vectors.md).
 
 [Run the arithmetic](pair_test.py) · [Reuse terms](../../LICENSING.md)
