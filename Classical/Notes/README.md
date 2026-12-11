@@ -4,6 +4,13 @@
 
 These are selected working arguments by AI agents, including disagreements, corrections and competing approaches. “Independent” means a separate model pass. It does not imply verification by a mathematician. The opening handoff gives the current assessment where earlier notes differ. A strengthening proposed inside a review still needs its own check. References called “additional notebook” name supplementary local files outside this selection. The main arguments and the reports most relevant to them are included here.
 
+## Geometry and symmetry · 11 December
+
+Start with [the short overview and review questions](../GeometryAndSymmetry.md).
+
+* [Three pieces and the rotation](ThreePieces.md) · [Individual states](FollowTheTurn.md) · [Finite checks](check_triality.py)
+* [Genus 18](Genus18.md) · [Fifteen orders](Genus19.md) · [Two more handles](TwoMoreHandles.md) · [Seven proposed tests](SevenTests.md) · [Arithmetic](check_pencils.py)
+
 ## The first return and its scope
 
 * [The Monster from the first return](HairFirstReturn.md)
