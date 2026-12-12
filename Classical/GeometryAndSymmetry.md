@@ -16,6 +16,8 @@ An ordinary rotation in a related lattice theory cycles three axes. On the commo
 
 There is a particularly direct way to see the connection between the two added parts. Multiply by just one suitable lattice state. The result is a one-to-one correspondence between them at every weight. This works because two energy contributions differ by an odd multiple of one sixteenth. They can never cancel.
 
+There is also a way to see why the rotation works from multiplication at the first excited level. Imagine erasing every product between two different parts among the three equal-sized spaces, but keeping the common algebra and how it acts on each. How many ways can one fill in the table? The [short argument using four multiplications](Notes/MixedRigidity.md) leaves a single overall sign. The [sharper argument](Notes/ThirdTrace.md) shows that tests with three multiplications already suffice. Changing just one line shows why two are insufficient. This calculation takes the common pieces and their actions as given.
+
 * [Why a rotation can mix the two parts](Notes/ThreePieces.md) gives the energy calculation and the proof that the turn preserves multiplication.
 * [Follow a lattice state through triality](Notes/FollowTheTurn.md) identifies a particular twisted oscillator, recovers all the individual lines from products, and explains the remaining sign choices. [The longer construction](Notes/LeechReason.md) supplies the lattice and group theory.
 
@@ -27,13 +29,15 @@ Take a strongly rational holomorphic vertex operator algebra of CFT type with ce
 
 At a first difference, pinching a handle must produce a double zero. The vacuum term agrees because it comes from one genus lower. The next term is absent because there are no weight-one states. Our [earlier argument](Notes/Genus18.md) uses this condition to propose agreement through genus 18.
 
-**The [new draft for genus 19](Notes/Genus19Proof.md) gives one proposed explanation for all seven identities.** Cutting a pinched handle produces two marked points. If its two ends come together, the difference must vanish to high order. The only way the degree count could still work would be for ends from different handles to meet with much lower orders of vanishing.
+**The [draft for genus 19](Notes/Genus19Proof.md) gives one proposed explanation for all seven identities.** Cutting a pinched handle produces two marked points. If its two ends come together, the difference must vanish to high order. The only way the degree count could still work would be for ends from different handles to meet with much lower orders of vanishing.
 
 Two disjoint collisions of this kind would produce six marked points on a curve of genus 15. We found a family on which the proposed difference would have negative degree. A nonzero regular section on a complete curve cannot have negative degree. Once we set aside one exceptional collision, the remaining handles give the same contradiction on a family of plane cubics.
 
 **What would this tell us about the Monster?** It would force a competitor to match a large set of numerical tests of Moonshine’s multiplication. Put one copy of the multiplication tensor at every vertex of a graph with three edges at each vertex. Pair along all the edges to get a number. The proposed agreement through genus 19 would [match the Moonshine value for each connected graph with up to 36 vertices](Notes/Genus19Proof.md#what-this-says-about-multiplication).
 
 There is a simple interpretation if the inner product on a real form is positive. Set aside the distinguished energy direction and use multiplication on the remaining 196,883 dimensions. Leave two ends of a diagram free so it takes one vector in and produces one vector out. With up to 18 multiplication tensors, [the output must be the same scalar multiple of the input in every direction](Notes/Genus19Proof.md#can-multiplication-pick-out-a-direction). In Moonshine the symmetry group explains that fact. The question is how much of the symmetry we can recover from such identities.
+
+The [shorter geometric argument](Notes/BoundaryAudit.md) keeps track of the zero along the boundary where a genus-one component attaches. It would suffice to use ordinary hyperplanes through genus 18. In the genus-19 test those hyperplanes handle three of the four coefficients. The fourth, which varies to first order in each of two directions at once, is where the harder geometric construction enters.
 
 ### Where to try to break the argument
 

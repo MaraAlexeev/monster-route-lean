@@ -22,6 +22,11 @@ Two independent AI reviews checked the counting and algebraic implications of th
 
 **Another way forward is to count the axes.** [The counting argument](Count.md) needs no information about their distribution. More than 7,199,743,533,955,426 distinct axes would suffice. The standard example has over 13,500 times that many. The [algebraic question](Count.md#3-an-algebraic-target-with-room-for-error) is how much of the formal polynomial rank remains after restriction to actual solutions.
 
+## New calculations
+
+* [How large must a local maximum be?](MixedMaximum.md) A modular identity excludes the old charge-two example. A new integer spectrum survives that identity and 54 tests on products. These are numerical data only.
+* [Ninth moment](Ninth.md) tests how far the multiplication diagrams can recover the reference axes. The [five-dimensional alternative](CancellationAudit.md) focuses on a single quartic summand. The [first two maps](FirstTwo.md) are independent. Reaching five would settle one finite step.
+
 ## What we can prove under explicit hypotheses
 
 | Starting point | Conclusion proposed for review |
@@ -52,6 +57,8 @@ python3 -B geometry_test.py
 python3 -B moment_bound.py
 python3 -B quadratic_test.py
 python3 -B rank_test.py
+python3 -B mixed_maximum.py
+python3 -B ninth.py
 python3 -B pair_test.py
 python3 -B check_axes.py --cross-check
 python3 -B independent_hexagon.py
@@ -71,6 +78,9 @@ python3 -B two_blocks.py
 python3 -B fourth.py
 python3 -B eighth.py
 python3 -B local_words.py
+python3 -B cancellation_audit.py
+python3 -B ninth_relations.py
+python3 -B ninth.py --rebuild
 ```
 
 The longer programs can take several minutes. [The early moments](AQuestionAboutAxes.md) and [their separate check](HexagonReview.md) explain the normalization. [The fourth-order proof](Fourth.md) gives the rank certificate and the arithmetic for the eighth moment. [The Schur complement calculation](SchurCheck.md) provides an alternative positivity check and exact spectral data.

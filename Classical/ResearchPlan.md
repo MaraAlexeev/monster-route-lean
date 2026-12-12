@@ -2,6 +2,8 @@
 
 **Research plan · 11 December 2026 · Open classical questions**
 
+**[Results of the first round](WhatForcesTheProducts.md)** give the findings, failed tests and questions for independent review. This page preserves the plan as proposed.
+
 [One symmetry explained](Notes/ThreePieces.md) · [Ising axes](AxisMoments/README.md) · [A reproducible failure](AxisMoments/RankTest.md) · [Earlier work](README.md)
 
 The Monster exists. We can construct it as the group of symmetries of a mathematical theory called Moonshine. What we want to understand is **why simple conditions on a theory should require so many symmetries**. In particular, why should there be a symmetry that takes a state inherited from a lattice to a state added in a different part of the construction?

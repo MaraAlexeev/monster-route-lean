@@ -1,5 +1,7 @@
 # Why does the Monster exist?
 
+**[Findings from all four investigations](WhatForcesTheProducts.md)** · [How much of the multiplication is forced?](Notes/ThirdTrace.md) · [A shorter geometric argument](Notes/BoundaryAudit.md) · [Local maxima](AxisMoments/MixedMaximum.md) · [The ninth moment](AxisMoments/Ninth.md)
+
 **[Current research plan](ResearchPlan.md)** · [The Ising axis problem](AxisMoments/README.md) · [A small algebra with no cyclic symmetry of the three planes](Notes/PairingControl.md) · [A reproducible rank test](AxisMoments/RankTest.md)
 
 **[11 December update · The extra symmetries and the proposed comparison through genus 19](GeometryAndSymmetry.md)**
