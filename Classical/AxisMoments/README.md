@@ -10,6 +10,18 @@
 
 **A result without an assumed axis.** [Two dimension bounds](RankIdentity.md) force the third and fourth mixed trace identities from the first two. The key is that the available spaces in weights three and four have exactly the dimensions required by pairs of weight-two states. This gives a short real rigidity argument. It still leaves open why any nonidentity symmetry must exist.
 
+## How much of a sign change is enough?
+
+Imagine assigning a plus or minus sign to each direction in an orthonormal basis. Multiplication should respect the usual sign rule. For instance, the product of two negative directions should lie in the positive space. We can measure the error by adding the squares of the multiplication coefficients that violate the rule.
+
+* **A partial symmetry.** [Omit any three directions](PartialSymmetry.md) and discard all coefficients involving them. Under the two rank bounds, the initial trace and metric assumptions and the unit slice bound, every orthogonal symmetry of the restricted cubic extends uniquely to the full table.
+* **An approximate symmetry.** [An error of at most 138,580](ApproximateSign.md) in the specified normalization implies an exact sign change with at most 600 more or fewer negative directions. The subspaces can change. In particular, if 98,304 visible directions are negative and the rule holds on all visible triples, we can leave up to **twenty** directions unassigned. The proposed lifting and involution arguments would then identify Moonshine.
+* **Why random averages fall short.** Even in Moonshine, the [first eight billion moments](RandomSigns.md) of a random splitting's score at the target dimension agree with those of a distribution in which every splitting misses that tolerance. This limits what positivity of the averages alone can prove.
+
+**What could select the first splitting?** The error bound would be useful if the eigenspaces of multiplication by a single carefully chosen vector could supply the two signs. We have yet to find such a vector from the hypotheses alone.
+
+The same two rank bounds also give [the fifth trace up to an alternating term](FifthFromRanks.md) and [positive averages through degree six for the Ising equations](SixthFromRanks.md), even for an abstract table with the stated trace and metric assumptions. The equations pass these tests without our having to produce a single axis. We do not know whether the averages must come from a distribution on actual solutions.
+
 ## The idea in a minute
 
 An Ising axis gives a symmetry that changes the signs of some states and fixes the others. Two perpendicular axes give commuting copies of the Ising model. Under the hypotheses below, [Abe, Lam and Yamada, Theorem A.1](https://arxiv.org/pdf/1705.09022#page=10) proved that such a pair identifies Moonshine. The [reconstruction note](../Notes/Two-Ising-vectors.md) follows the pair back to a shortest line in the Leech lattice. [A rotation relating different lattice descriptions](../Notes/ThreePieces.md) accounts for symmetries beyond those of a single lattice description.
@@ -74,6 +86,12 @@ Use Python 3.9 or later with assertions enabled. The arithmetic uses the standar
 
 ```sh
 python3 -B rank_identity.py
+python3 -B partial_symmetry.py
+python3 -B random_signs.py
+python3 -B fifth_from_ranks.py
+python3 -B sixth_from_ranks.py
+python3 -B sixth_fusion.py
+python3 -B sixth_independent.py
 python3 -B strict_norton.py
 python3 -B two_charges.py
 python3 -B flat_directions.py
