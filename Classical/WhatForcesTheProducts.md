@@ -2,7 +2,7 @@
 
 **Classical results for human review · 11 December 2026**
 
-[The short proof](Notes/MixedRigidity.md) · [The sharp result](Notes/ThirdTrace.md) · [The research plan](ResearchPlan.md) · [How to reproduce the checks](#how-to-reproduce-the-checks)
+[Physics tests and the lattice saddle](PhysicsTests.md) · [The short proof](Notes/MixedRigidity.md) · [The sharp result](Notes/ThirdTrace.md) · [The research plan](ResearchPlan.md) · [How to reproduce the checks](#how-to-reproduce-the-checks)
 
 A construction of Moonshine starts with two kinds of states. Some come from a lattice. Others are added in a step called twisting. The Monster contains symmetries that take one kind to the other. **Why does multiplication allow that exchange?**
 
@@ -38,7 +38,7 @@ Why should the required pieces be present at all? Start with a strongly rational
 
 The function $q(u)=(u^2,u)$ on unit vectors measures how much of the square points back along the original direction. A value above $\sqrt{80/7}$ would force an Ising vector at the global maximum. We obtain a [lower bound of $\sqrt{20/13}$, strictly exceeded](AxisMoments/MixedMaximum.md), from modularity of two commuting energies. This uses the whole theory.
 
-The new seventh-order identity rules out [the old example at charge two](AxisMoments/RealDegree.md#3-a-control-for-an-attempted-lower-bound). A replacement list of integer multiplicities passes it and 54 additional equations on sums of squared products. No algebra realizing that list is known here. A useful next test would keep track of which products share the same individual vector before adding their squares.
+The new seventh-order identity rules out [the old example at charge two](AxisMoments/RealDegree.md#3-a-control-for-an-attempted-lower-bound). A replacement list of integer multiplicities passes it and 54 additional equations on sums of squared products. The list survives the [next energy level](AxisMoments/ThermalTest.md). Three specific tables of squared products fail [stronger matrix tests](AxisMoments/MatrixTest.md). Any realization of the list would have to contain a further direction determined by its multiplication.
 
 ### How much do finite averages tell us about actual axes?
 

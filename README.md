@@ -14,6 +14,8 @@ The key is to find the last step at which the weight-one currents disappear. The
 
 * **[What forces the extra symmetry?](Classical/WhatForcesTheProducts.md)** Erase the products between three pieces of Moonshine. Given the common algebra and its actions, traces of three multiplications would recover those products up to a single sign. The [one-line sign change](Classical/Notes/ThirdTrace.md#5-why-the-second-traces-alone-fail) shows why two multiplications are insufficient. This classical proposal and the other new results await human review.
 
+* **[What physics suggests about the Monster](Classical/PhysicsTests.md)** A triangle in the Leech lattice explains why a possible maximum is a saddle and recovers a direction from the three-state Potts model. The [order-three argument](Classical/Notes/DefectTest.md) asks how little symmetry would suffice to force Moonshine.
+
 * **[Research plan · Why should the Monster arise?](Classical/ResearchPlan.md)** The open problem is to explain why the multiplication should force so many symmetries. Two small examples show why [invertible products](Classical/Notes/PairingControl.md) and [apparently stable polynomial ranks](Classical/AxisMoments/RankTest.md) can mislead us.
 
 * **[Where the extra symmetries come from](Classical/GeometryAndSymmetry.md)** explains one rotation in Moonshine and asks whether a competing theory could give different partition functions. See the proposed comparisons [through genus 18](Classical/Notes/Genus18.md) and [in genus 19](Classical/Notes/Genus19Proof.md). These classical drafts include reproducible numerical checks and questions for human reviewers.

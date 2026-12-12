@@ -95,6 +95,6 @@ Seventh residual 32919040/6561 positive triples 43
 Seventh residual 0 positive triples 43
 ```
 
-These are aggregate masses. The calculation does not supply a trilinear form whose matrices satisfy the trace identities on individual vectors, or verify global maximality. The next test should retain information about products sharing the same vector before summing their squares.
+These are aggregate masses. The calculation does not supply a trilinear form whose matrices satisfy the trace identities on individual vectors, or verify global maximality. The [matrix test](MatrixTest.md) now excludes both displayed supports and a third one. The second spectrum still passes the [grade-three test](ThermalTest.md).
 
 [Licenses](../../LICENSING.md)
