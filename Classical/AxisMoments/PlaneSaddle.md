@@ -1,6 +1,6 @@
 # How a hexagon reveals a saddle in Moonshine
 
-[Physics tests](../PhysicsTests.md) · [The grade-three puzzle](ThermalTest.md) · [Exact counts](plane_test.py)
+[Converse from just the products](TriangleToMoonshine.md) · [Physics tests](../PhysicsTests.md) · [The grade-three puzzle](ThermalTest.md) · [Exact counts](plane_test.py)
 
 **Classical calculation for human review.** In Moonshine there are directions for which every second derivative is consistent with a maximum, yet the function increases along an arbitrarily small perturbation. The reason is a triangle of lattice vectors whose sum is zero. Their product detects the saddle and gives a familiar vector of central charge $4/5$ from the three-state Potts model.
 

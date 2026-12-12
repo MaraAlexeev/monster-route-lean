@@ -4,6 +4,8 @@
 
 **Classical research draft · 11 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
 
+[From a triangle to Moonshine](TriangleToMoonshine.md) gives a second target for the search. It suffices to find [two charge-four-fifths directions with specified products](TriangleToMoonshine.md#a-test-using-just-two-real-states). A [local maximum at the Potts value](TriangleToMoonshine.md#two-useful-limits) gives one order-three symmetry.
+
 ## The idea in a minute
 
 An Ising axis gives a symmetry that changes the signs of some states and fixes the others. Two perpendicular axes give commuting copies of the Ising model. Under the hypotheses below, [Abe, Lam and Yamada, Theorem A.1](https://arxiv.org/pdf/1705.09022#page=10) proved that such a pair identifies Moonshine. The [reconstruction note](../Notes/Two-Ising-vectors.md) follows the pair back to a shortest line in the Leech lattice. [A rotation relating different lattice descriptions](../Notes/ThreePieces.md) accounts for symmetries beyond those of a single lattice description.

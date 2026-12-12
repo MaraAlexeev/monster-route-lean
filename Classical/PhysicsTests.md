@@ -14,6 +14,8 @@ Now take three shortest lattice vectors that add to zero and project halfway int
 
 [Read the short calculation, including the counts](AxisMoments/PlaneSaddle.md)
 
+**Follow-up.** A [proposed converse](AxisMoments/TriangleToMoonshine.md) starts with the three-dimensional multiplication table, with no lattice assumed. Under the stated charge-24 hypotheses, the triangle would force Moonshine. We still have to show that a candidate must contain one.
+
 This is a test inside the known example. It explains why an energy calculation can miss a decisive feature of the multiplication. Our aim is to find a similarly direct argument that works before a lattice or any symmetry is given.
 
 ## What survived the other tests?
