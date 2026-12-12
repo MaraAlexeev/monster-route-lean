@@ -2,6 +2,8 @@
 
 **Research plan · 11 December 2026 · Open classical questions**
 
+**[Follow-up plan · 12 December](AxisMoments/TwoStates.md)** explores equal divisions of energy, the products of their variations and a test using vacuum correlations.
+
 **[Results of the first round](WhatForcesTheProducts.md)** give the findings, failed tests and questions for independent review. This page preserves the plan as proposed.
 
 [One symmetry explained](Notes/ThreePieces.md) · [Ising axes](AxisMoments/README.md) · [A reproducible failure](AxisMoments/RankTest.md) · [Earlier work](README.md)

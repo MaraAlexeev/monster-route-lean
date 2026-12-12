@@ -6,6 +6,8 @@
 
 **Classical research draft · 12 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
 
+**[Literature update and next research plan](TwoStates.md).** In Moonshine two pairs of states yield operations that each reverse 98,304 directions. Only one preserves multiplication. How the equal divisions of energy vary gives a way to distinguish them. See [the two examples](PairControls.md) and [the bound at weight three](WeightThreeCount.md).
+
 **One critical point would suffice.** The [two-charge argument](TwoCharges.md) starts from a single real solution of $p^2=2p$ of central charge $4/5$ or $6/7$. Even a saddle qualifies. It reduces the question to a [Potts maximum](PottsRotations.md) or a direct Leech identification. Either route gives Moonshine and three independent commuting symmetries of order three. Forcing the first critical point of either charge remains open.
 
 **A result without an assumed axis.** [Two dimension bounds](RankIdentity.md) force the third and fourth mixed trace identities from the first two. The key is that the available spaces in weights three and four have exactly the dimensions required by pairs of weight-two states. This gives a short real rigidity argument. It still leaves open why any nonidentity symmetry must exist.
