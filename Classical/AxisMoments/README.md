@@ -1,5 +1,7 @@
 # Can multiplication force an Ising axis?
 
+**[A sharp bound and a tetrahedral symmetry](FirstCoordinateSearch.md)**. The bound is universal under positivity and vanishing weight one. Equality produces the starting coordinate. Whether equality must occur is open. The [exchange proof](FrameSymmetries.md) and the [sign obstruction](FrameSpaces.md) describe what follows if it does.
+
 [Guide for human review](../FirstSymmetry.md) · [Where the proposed arguments stop](../FirstSymmetry.md#what-the-failed-tests-tell-us)
 
 [Quadratic test](Quadratic.md) · [Counting axes](Count.md) · [Review and axis equations](Certificates.md) · [Fourth-order comparison](Fourth.md) · [Source of the extra symmetries](../GeometryAndSymmetry.md)

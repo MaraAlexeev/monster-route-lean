@@ -66,4 +66,6 @@ Negating a set of coordinates preserves $L$ exactly when its indicator is a word
 
 This leaves 4,096 coordinate sign patterns on the lattice, of which opposite patterns agree on the matrix table. For a symmetry of the entire theory preserving that table, preservation of these common lines is necessary. The calculation by itself supplies no lift of those sign patterns to all states.
 
+**Follow-up.** The [sign calculation](FrameSymmetries.md#4-exactly-which-signs-extend) realizes the code signs simultaneously on two tables and determines the image on the three tables. The [commutator calculation](FrameSpaces.md) explains why the image does not split.
+
 [Licenses and reuse](../../LICENSING.md)

@@ -1,5 +1,7 @@
 # Where could the first coordinate come from?
 
+**[Follow-up results](FirstCoordinateSearch.md)**. The exchange question in this plan has a conditional answer on the full theory via the Ising actions. The starting point remains open. See the [sharp inequality](SquareZeroBound.md) and [isolated stresses](IsolatedCoordinates.md).
+
 **Literature review, results and research plan · 12 December 2026**
 
 Classical, AI-generated mathematics for human review. The existence question remains open.
@@ -12,7 +14,7 @@ Here is a proposed reason to expect several descriptions. Start by isolating one
 
 The result is a way of choosing lines in a 24-dimensional space. At some lines there are **three different families** of choices. Multiplication forces the families to agree on a whole frame of 24 axes. On their combined 852-dimensional space, cycling the families preserves all products. Outside it, additional states single out the Leech lattice and constrain which choices of signs can work. The [classical construction of triality](../Notes/ThreePieces.md) explains how a compatible choice can carry an inherited lattice state into a twisted sector.
 
-**Two gaps matter.** We have yet to show that every candidate admits the initial split with a positive measurement. And although the classical lattice construction produces the symmetry, this direct argument stops short of showing which permutations extend to every state using the remaining multiplication laws alone. It does not give a new unconditional proof of Moonshine uniqueness.
+**Two gaps at the start of this round.** We have yet to show that every candidate admits the initial split with a positive measurement. And although the classical lattice construction produces the symmetry, this direct argument stops short of showing which permutations extend to every state using the remaining multiplication laws alone. It does not give a new unconditional proof of Moonshine uniqueness.
 
 ## What to read
 

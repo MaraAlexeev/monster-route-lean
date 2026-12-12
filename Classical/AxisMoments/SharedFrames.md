@@ -156,4 +156,6 @@ The [lattice calculation](LeechFromProducts.md) refines the obstruction to a bin
 
 Thus the permutation of the three descriptions is compatible with a large part of multiplication. The particular signs matter beyond that part. In the lattice presentation the [classical triality argument](../Notes/ThreePieces.md) supplies a compatible rotation on the full theory. Deriving that extension directly from the remaining products, with no lattice identification, is a distinct problem.
 
+**Follow-up.** The [exchange proof](FrameSymmetries.md) constructs the permutation on the entire VOA using Ising involutions. The [kernel calculation](FrameSpaces.md) gives a further obstruction to lifting commuting signs.
+
 [Licenses and reuse](../../LICENSING.md)

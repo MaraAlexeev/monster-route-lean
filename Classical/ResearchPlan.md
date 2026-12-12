@@ -1,8 +1,10 @@
 # Why should the Monster arise?
 
+**[12 December · New results and the next three questions](AxisMoments/FirstCoordinateSearch.md)**. The exchange of coordinate systems now follows from the Ising actions conditional on a table. The main open problem is to force a square-zero state attaining the sharp bound, or to recover Ising vectors from the obstruction at an isolated coordinate.
+
 **Research plan · 11 December 2026 · Open classical questions**
 
-**[Latest review and next experiments · 12 December](AxisMoments/FirstCoordinate.md)** start from one coordinate. The proposed derivation recovers 23 further directions, counts shared frames and reconstructs the Leech lattice. The first priority is to force the initial split.
+**[Earlier review and experiments · 12 December](AxisMoments/FirstCoordinate.md)** start from one coordinate. The proposed derivation recovers 23 further directions, counts shared frames and reconstructs the Leech lattice. The first priority is to force the initial split.
 
 **[Follow-up plan · 12 December](AxisMoments/TwoStates.md)** explores equal divisions of energy, the products of their variations and a test using vacuum correlations. The latest results are the [two-state test](AxisMoments/TwoVectorTest.md), [geometric proof](AxisMoments/EqualDivisions.md) and [examples at the boundary](AxisMoments/SplitTests.md).
 
