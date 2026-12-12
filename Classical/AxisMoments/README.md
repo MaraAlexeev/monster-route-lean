@@ -2,7 +2,7 @@
 
 [Quadratic test](Quadratic.md) · [Counting axes](Count.md) · [Review and axis equations](Certificates.md) · [Fourth-order comparison](Fourth.md) · [Source of the extra symmetries](../GeometryAndSymmetry.md)
 
-**Classical research draft · 11 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
+**Classical research draft · 12 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
 
 [From a triangle to Moonshine](TriangleToMoonshine.md) gives a second target for the search. It suffices to find [two charge-four-fifths directions with specified products](TriangleToMoonshine.md#a-test-using-just-two-real-states). A [local maximum at the Potts value](TriangleToMoonshine.md#two-useful-limits) gives one order-three symmetry. The [two-cusp test](SignedSpectra.md) excludes nine consecutive alternatives. Any local maximum above $\sqrt{320/39}$ must be Ising or Potts. Reaching that threshold is open.
 
@@ -26,6 +26,7 @@ Two independent AI reviews checked the counting and algebraic implications of th
 
 ## New calculations
 
+* [Eight flat directions force twenty-three](FlatDirections.md). At a local maximum of height $2\sqrt2$, eight directions of zero second derivative suffice for a family of maxima and two perpendicular Ising axes. The [weight-four identity](FlatModes.md) uses only low grades and traces. [A counterexample](FlatDirections.md#a-counterexample-when-holomorphicity-is-dropped) has seven flat directions at a unique maximum when holomorphicity is dropped.
 * [One large derivative gives two perpendicular Ising axes](Slope.md). For a unit vector, measure the length of the component of its square perpendicular to it. The upper bound is $2\sqrt2$. A single value of at least $2.81$ would identify Moonshine. Forcing such a value remains open.
 * [Where a local maximum becomes a saddle](LeechBoundary.md). In Moonshine the widest neighborhoods of charge-one local maxima have 552 nearest boundary points. The paths to them give the 276 equiangular lines, and the cubic at each endpoint recovers a perpendicular pair.
 
