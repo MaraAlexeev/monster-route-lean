@@ -4,7 +4,7 @@
 
 **Classical research draft · 11 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
 
-[From a triangle to Moonshine](TriangleToMoonshine.md) gives a second target for the search. It suffices to find [two charge-four-fifths directions with specified products](TriangleToMoonshine.md#a-test-using-just-two-real-states). A [local maximum at the Potts value](TriangleToMoonshine.md#two-useful-limits) gives one order-three symmetry.
+[From a triangle to Moonshine](TriangleToMoonshine.md) gives a second target for the search. It suffices to find [two charge-four-fifths directions with specified products](TriangleToMoonshine.md#a-test-using-just-two-real-states). A [local maximum at the Potts value](TriangleToMoonshine.md#two-useful-limits) gives one order-three symmetry. The [two-cusp test](SignedSpectra.md) excludes nine consecutive alternatives. Any local maximum above $\sqrt{320/39}$ must be Ising or Potts. Reaching that threshold is open.
 
 ## The idea in a minute
 
@@ -60,6 +60,7 @@ python3 -B moment_bound.py
 python3 -B quadratic_test.py
 python3 -B rank_test.py
 python3 -B mixed_maximum.py
+python3 -B signed_spectra.py
 python3 -B ninth.py
 python3 -B pair_test.py
 python3 -B check_axes.py --cross-check
