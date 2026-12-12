@@ -26,6 +26,9 @@ Two independent AI reviews checked the counting and algebraic implications of th
 
 ## New calculations
 
+* [One large derivative gives two perpendicular Ising axes](Slope.md). For a unit vector, measure the length of the component of its square perpendicular to it. The upper bound is $2\sqrt2$. A single value of at least $2.81$ would identify Moonshine. Forcing such a value remains open.
+* [Where a local maximum becomes a saddle](LeechBoundary.md). In Moonshine the widest neighborhoods of charge-one local maxima have 552 nearest boundary points. The paths to them give the 276 equiangular lines, and the cubic at each endpoint recovers a perpendicular pair.
+
 * [How large must a local maximum be?](MixedMaximum.md) A modular identity excludes the old charge-two example. A new integer spectrum survives that identity and 54 tests on products. These are numerical data only.
 * [Ninth moment](Ninth.md) tests how far the multiplication diagrams can recover the reference axes. The [five-dimensional alternative](CancellationAudit.md) focuses on a single quartic summand. The [first two maps](FirstTwo.md) are independent. Reaching five would settle one finite step.
 
