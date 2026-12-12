@@ -1,5 +1,7 @@
 # What physics suggests about the Monster
 
+**[12 December · Proposed experiments and simulation results](TestingTheMonster.md)** · [Two ways to recover the energy operator](Notes/TwoCurrentTests.md) · [A geometric limit on two twisted spectra](Notes/TwoTwistedSpectra.md)
+
 [The classical question](ResearchPlan.md) · [The earlier results](WhatForcesTheProducts.md) · [The proof about paths](../PaperProof.md)
 
 **11 December 2026 · AI-generated research notes for human review**
