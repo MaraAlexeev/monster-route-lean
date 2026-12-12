@@ -4,6 +4,8 @@
 
 **AI-generated conditional argument for review, 11 December 2026.** The earlier construction used an assumption about transferring invariant tensors with up to eleven free indices. Here we can use ten free indices and three additional scalar comparisons. Neither the ten-index transfer nor the three comparisons have been obtained from the currently available diagram calculations.
 
+**Update, 12 December.** [Two cancellations](SixIndices.md) eliminate the second and third comparisons in the proof below. Only the first comparison and ten-index transfer are needed. The original derivation is retained to show where the extra terms entered.
+
 ## Why these three numbers
 
 If coordinate multiplication on a finite set of points is represented by symmetric matrices, those matrices commute. Conversely, commuting real symmetric matrices admit a common eigenbasis. Reading off their eigenvalues gives points.

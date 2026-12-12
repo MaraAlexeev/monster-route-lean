@@ -20,7 +20,7 @@ $$
 
 To see the implication, take $e=2u/M$ at a positive local maximum. The first and second variations give $e^2=2e$, $c=2(e,e)=8/M^2$ and the required [energy bound](MixedMaximum.md#a-degree-seven-test). Above the stated threshold $c<39/40=c_{15}$. The [unitary list](TriangleAlgebra.md#1-from-critical-values-to-small-central-charges) starts at $m=3$. At $m=4$, charge $7/10$, the first six ordinary moments force a state of energy $3/2$ as checked in [the earlier calculation](triangle_potts.py). The two remaining indices are $3,5$.
 
-**What is still missing.** We have no proof that a maximum exceeds this threshold, approximately $2.864$. In particular this calculation leaves the entire range $c\ge1$ untouched. One Potts direction also leaves the [second direction](PottsSquare.md) to be found.
+**What is still missing.** We have no proof that a maximum exceeds this threshold, approximately $2.864$. In particular this calculation leaves the entire range $c\ge1$ untouched. The later [reconstruction](PottsRotations.md) obtains Moonshine from one Potts maximum alone. The [two-charge argument](TwoCharges.md) also allows certain saddles.
 
 ## The two counts
 

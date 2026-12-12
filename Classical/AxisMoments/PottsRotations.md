@@ -6,7 +6,7 @@
 
 Suppose the cubic $(x^2,x)$ on the unit sphere has **one local maximum of value $\sqrt{10}$**. Then $V$ has three independent commuting automorphisms of order three. We also obtain two perpendicular Ising vectors and hence Moonshine by [Abe, Lam and Yamada, Theorem A.1](https://arxiv.org/pdf/1705.09022#page=10). This route is independent of the [order-three recognition argument](../Notes/DefectTest.md).
 
-**The first maximum is still an assumption.** The proof removes the need to find a second compatible direction, or even to assume that the smaller cubic has a root. It leaves open whether the original hypotheses alone force Moonshine.
+A [further argument](TwoCharges.md) shows how to use this result starting with any critical point of charge $4/5$ or $6/7$, including a saddle. The existence of even one such critical point remains open.
 
 ## Where the extra symmetries come from
 

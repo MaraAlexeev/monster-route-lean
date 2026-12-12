@@ -4,7 +4,7 @@
 
 **Classical research draft · 12 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
 
-[From a triangle to Moonshine](TriangleToMoonshine.md) gives a second target for the search. It suffices to find [two charge-four-fifths directions with specified products](TriangleToMoonshine.md#a-test-using-just-two-real-states). The newer [single-maximum argument](PottsRotations.md) starts with just one local maximum at the Potts value $\sqrt{10}$ and produces three independent commuting order-three symmetries and two perpendicular Ising vectors. The [two-cusp test](SignedSpectra.md) excludes nine consecutive alternatives. Any local maximum above $\sqrt{320/39}$ must be Ising or Potts. Reaching that threshold is open.
+**One critical point would suffice.** The [two-charge argument](TwoCharges.md) starts from a single real solution of $p^2=2p$ of central charge $4/5$ or $6/7$. Even a saddle qualifies. It reduces the question to a [Potts maximum](PottsRotations.md) or a direct Leech identification. Either route gives Moonshine and three independent commuting symmetries of order three. Forcing the first critical point of either charge remains open.
 
 ## The idea in a minute
 
@@ -26,6 +26,9 @@ Two independent AI reviews checked the counting and algebraic implications of th
 
 ## New calculations
 
+* [One critical point at either of two charges](TwoCharges.md). On the unit sphere it is enough to find any stationary value strictly between $\sqrt{224/25}$ and $\sqrt{80/7}$. The argument at charge $6/7$ finds three Ising vectors on the peaks of a cubic in two variables.
+* [From a triangle to Moonshine](TriangleToMoonshine.md). The earlier [pair criterion](TriangleToMoonshine.md#a-test-using-just-two-real-states) asks for two charge-$4/5$ directions with specified products. The [two-cusp test](SignedSpectra.md) rules out nine possible charges for a local maximum.
+
 * [One Potts maximum forces three rotations](PottsRotations.md). The [783-dimensional cubic](PottsCubic.md) satisfies a matrix identity that [forces 306,936 root rays](RootExtraction.md). Their [Ising signs](PottsRoots.md) produce the rotations. The first local maximum is still an assumption.
 * [All roots of the Conway–Parker algebra](RootLaw.md). The fourth moment of Höhn's family of reflecting roots yields the same matrix identity. It forces every complex solution of the root equations in this example to be reflecting.
 * [Eight flat directions force twenty-three](FlatDirections.md). At a local maximum of height $2\sqrt2$, eight directions of zero second derivative suffice for a family of maxima and two perpendicular Ising axes. The [weight-four identity](FlatModes.md) uses only low grades and traces. [A counterexample](FlatDirections.md#a-counterexample-when-holomorphicity-is-dropped) has seven flat directions at a unique maximum when holomorphicity is dropped.
@@ -44,7 +47,7 @@ Two independent AI reviews checked the counting and algebraic implications of th
 | The closed multiplication diagrams through 32 vertices agree with Moonshine, and the real metric is positive. | [Three cuts of a single diagram](Fourth.md) give all 146 equivariant operators on the fourth symmetric power. One can assign consistent averages through degree eight, positive on squares through degree four, with the same rank as Moonshine. |
 | The reference invariant tensors and their joins can be copied through eleven free indices. | [Two quadratic identities](AxisConstruction.md) force the coordinate operators to commute. Joint eigenvalues give actual points with the needed third moment. [An independent calculation](CommutatorAudit.md) checks the last step. |
 
-An [alternative argument](TenSlots.md) uses transfer through ten free indices and three extra scalar checks. It recovers the last equation from a single trace pairing.
+An [alternative argument](TenSlots.md) used transfer through ten free indices and three extra scalar checks. [Two cancellations](SixIndices.md) reduce this to one extra scalar. A rank calculation shows why two families of linear tests together still miss that scalar.
 
 **The closed-diagram comparison does not yet establish either transfer hypothesis.** The number of vertices counts multiplications in a formula. The number of free indices counts inputs and outputs. A bound on one gives no automatic control of the other. The [proposed genus comparison](../Notes/Genus18.md) through genus 17 would give the closed-diagram hypothesis. An [independent review of genus 19](Genus19Review.md) found a point about the simultaneous choice of marked points worth clarifying. The fourth-order proof needs no genus-19 vanishing theorem.
 
