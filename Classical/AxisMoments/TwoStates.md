@@ -4,6 +4,8 @@
 
 Classical, AI-generated work for review. No claim of uniqueness or priority.
 
+**Results of this round.** The [geometric argument](EqualDivisions.md) now recovers matrix multiplication and gives a bound on the variations that detect a change in multiplication order. A [shorter test on two states](TwoVectorTest.md) avoids assuming a smooth family. The [boundary example and the one-bit obstruction](SplitTests.md) limit what these approaches can explain. The plan below records the starting questions.
+
 [Two calculations in Moonshine](PairControls.md) · [A bound from weight three](WeightThreeCount.md) · [Exact checks](check_pairs.py)
 
 **Try to find a family of ways to divide the energy equally.** In the known Moonshine theory one such family has 144 independent directions of motion. At a typical point, one state and a direction of motion suffice to reconstruct which states came from the Leech lattice. The unresolved question is why a theory specified without a lattice would have to contain such a family, or enough of its geometry.

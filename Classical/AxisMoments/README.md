@@ -6,7 +6,11 @@
 
 **Classical research draft · 12 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
 
-**[Literature update and next research plan](TwoStates.md).** In Moonshine two pairs of states yield operations that each reverse 98,304 directions. Only one preserves multiplication. How the equal divisions of energy vary gives a way to distinguish them. See [the two examples](PairControls.md) and [the bound at weight three](WeightThreeCount.md).
+**[Two states can force three coordinates](TwoVectorTest.md).** In the known theory two products of coordinates, say the first with the second and the first with the third, determine the third product. We propose a way to recognize this situation in a multiplication table without first naming any coordinates. The main question is whether every candidate theory must contain such a pair at the required scale.
+
+**[Why 73 directions suffice](EqualDivisions.md).** As the energy is divided equally in continuously many ways, the multiplication rules on the variations must obey a matrix identity. In the known example 144 independent variations are detected by changing the order of two multiplications. More than 72 would suffice for the proposed argument. There is also [a test using one direction](EqualDivisions.md#8-a-test-on-one-direction). [Examples and failures](SplitTests.md) show why the cutoffs matter and why preserving the geometry alone does not select one bit of lost information.
+
+[Six-coordinate proof](SixCoordinates.md) · [Integral charge from three coordinates](ModeDet.md) · [Scalar case](ScalarDirections.md) · [Reproduce the calculations](check_moving.py) · [Literature and original plan](TwoStates.md)
 
 **One critical point would suffice.** The [two-charge argument](TwoCharges.md) starts from a single real solution of $p^2=2p$ of central charge $4/5$ or $6/7$. Even a saddle qualifies. It reduces the question to a [Potts maximum](PottsRotations.md) or a direct Leech identification. Either route gives Moonshine and three independent commuting symmetries of order three. Forcing the first critical point of either charge remains open.
 
