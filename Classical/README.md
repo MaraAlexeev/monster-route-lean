@@ -1,5 +1,7 @@
 # Why does the Monster exist?
 
+**[12 December · From one coordinate to the Leech lattice](AxisMoments/FirstCoordinate.md)**. A conditional classical argument recovers the 24 coordinates, the frames shared by three families, and the code restricting their symmetries. The [next experiments](AxisMoments/FirstCoordinate.md#next-round) focus on producing the first coordinate.
+
 **[12 December · Where could the first symmetry come from?](FirstSymmetry.md)** · [Read on GitHub Pages](https://maraalexeev.github.io/monster-route-lean/symmetry.html). Start with the summary, then follow the arguments, counterexamples and open questions. The dated handoff and its ZIP below predate these results.
 
 **[Findings from all four investigations](WhatForcesTheProducts.md)** · [How much of the multiplication is forced?](Notes/ThirdTrace.md) · [A shorter geometric argument](Notes/BoundaryAudit.md) · [Local maxima](AxisMoments/MixedMaximum.md) · [The ninth moment](AxisMoments/Ninth.md)

@@ -8,6 +8,8 @@ In the oscillator model take the products of coordinates one and two, and of coo
 
 The calculation below runs this argument backwards. We can test two states before we have any coordinates. If their squares and their product meet three conditions, then the multiplication on six states is exactly that of symmetric matrices of order three. A positivity argument makes the charge per coordinate an integer. There is a gap between one and two.
 
+**[Follow-up](FirstCoordinate.md#the-failed-product-that-points-to-a-third-family).** The first two rows alone can hold with zero product. The example leads to three different coordinate families. A [second test](CoordinateQuartic.md) starts from one stress and measures the square of one direction.
+
 ## The test
 
 Work in the real weight-two space of a unitary VOA of CFT type with $V_1=0$, compact real form and vacuum norm one. Use $xy=x_{(1)}y$ and the invariant positive inner product. Take **unit** vectors $x,y$ and a real number $\lambda>0$. Require

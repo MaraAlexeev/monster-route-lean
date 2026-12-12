@@ -6,6 +6,8 @@
 
 **Classical research draft · 12 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
 
+**[Where could the first coordinate come from?](FirstCoordinate.md)** One charge-one stress and a positive value of a quartic would give a 24-dimensional coordinate space. The proposed proof recovers the [three families through a shared frame](SharedFrames.md) and [the Leech lattice](LeechFromProducts.md) from products and traces. The initial stress and strict inequality remain to be forced.
+
 **[Two states can force three coordinates](TwoVectorTest.md).** In the known theory two products of coordinates, say the first with the second and the first with the third, determine the third product. We propose a way to recognize this situation in a multiplication table without first naming any coordinates. The main question is whether every candidate theory must contain such a pair at the required scale.
 
 **[Why 73 directions suffice](EqualDivisions.md).** As the energy is divided equally in continuously many ways, the multiplication rules on the variations must obey a matrix identity. In the known example 144 independent variations are detected by changing the order of two multiplications. More than 72 would suffice for the proposed argument. There is also [a test using one direction](EqualDivisions.md#8-a-test-on-one-direction). [Examples and failures](SplitTests.md) show why the cutoffs matter and why preserving the geometry alone does not select one bit of lost information.
