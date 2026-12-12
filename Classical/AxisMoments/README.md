@@ -26,6 +26,9 @@ Two independent AI reviews checked the counting and algebraic implications of th
 
 ## New calculations
 
+* [Four high directions after one Ising vector](FourPeaks.md). On the 4,371-dimensional space where the axis acts by one half, look for four orthogonal unit vectors with $\|x^2\|^2>31/5$. A contradiction between two traces would force Moonshine. We have yet to force the axis or these directions.
+* [A sixth moment from the same quartic](BabyMoments.md). Its rank bounds the number of peak lines by 13,571,955,000, with equality in Moonshine. A [positive eighth moment of the same rank](BabyLift.md) would give the actual lines. All formulas from at most four copies of the quartic fail.
+
 * [One critical point at either of two charges](TwoCharges.md). On the unit sphere it is enough to find any stationary value strictly between $\sqrt{224/25}$ and $\sqrt{80/7}$. The argument at charge $6/7$ finds three Ising vectors on the peaks of a cubic in two variables.
 * [From a triangle to Moonshine](TriangleToMoonshine.md). The earlier [pair criterion](TriangleToMoonshine.md#a-test-using-just-two-real-states) asks for two charge-$4/5$ directions with specified products. The [two-cusp test](SignedSpectra.md) rules out nine possible charges for a local maximum.
 
