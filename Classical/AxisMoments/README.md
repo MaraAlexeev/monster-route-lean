@@ -6,6 +6,8 @@
 
 **One critical point would suffice.** The [two-charge argument](TwoCharges.md) starts from a single real solution of $p^2=2p$ of central charge $4/5$ or $6/7$. Even a saddle qualifies. It reduces the question to a [Potts maximum](PottsRotations.md) or a direct Leech identification. Either route gives Moonshine and three independent commuting symmetries of order three. Forcing the first critical point of either charge remains open.
 
+**A result without an assumed axis.** [Two dimension bounds](RankIdentity.md) force the third and fourth mixed trace identities from the first two. The key is that the available spaces in weights three and four have exactly the dimensions required by pairs of weight-two states. This gives a short real rigidity argument. It still leaves open why any nonidentity symmetry must exist.
+
 ## The idea in a minute
 
 An Ising axis gives a symmetry that changes the signs of some states and fixes the others. Two perpendicular axes give commuting copies of the Ising model. Under the hypotheses below, [Abe, Lam and Yamada, Theorem A.1](https://arxiv.org/pdf/1705.09022#page=10) proved that such a pair identifies Moonshine. The [reconstruction note](../Notes/Two-Ising-vectors.md) follows the pair back to a shortest line in the Leech lattice. [A rotation relating different lattice descriptions](../Notes/ThreePieces.md) accounts for symmetries beyond those of a single lattice description.
@@ -27,7 +29,9 @@ Two independent AI reviews checked the counting and algebraic implications of th
 ## New calculations
 
 * [Four high directions after one Ising vector](FourPeaks.md). On the 4,371-dimensional space where the axis acts by one half, look for four orthogonal unit vectors with $\|x^2\|^2>31/5$. A contradiction between two traces would force Moonshine. We have yet to force the axis or these directions.
-* [A sixth moment from the same quartic](BabyMoments.md). Its rank bounds the number of peak lines by 13,571,955,000, with equality in Moonshine. A [positive eighth moment of the same rank](BabyLift.md) would give the actual lines. All formulas from at most four copies of the quartic fail.
+* [A sixth moment from the same quartic](BabyMoments.md). Its rank bounds the number of peak lines by 13,571,955,000, with equality in Moonshine. A [positive eighth moment of the same rank](BabyLift.md) would give the actual lines. The [square rule](BabySquare.md) excludes every formula built by contracting up to six copies of the quartic.
+* [The complex peak equations](PeakIdeal.md). Every projective solution is real and simple. In the 4,371-dimensional space of a given Ising vector, multiplication by a nonzero vector has rank 1,939 on the peak lines and at least 2,354 everywhere else. We do not yet know if any line of the smaller rank must exist.
+* [A multiplication table with no symmetry](StrictNorton.md). In the full dimension 196,884, the first two mixed traces and even strict positivity on alternating pairs allow a trivial automorphism group. The example fails the weight-three rank test, the third mixed trace and the cubic bound required of a vertex operator algebra.
 
 * [One critical point at either of two charges](TwoCharges.md). On the unit sphere it is enough to find any stationary value strictly between $\sqrt{224/25}$ and $\sqrt{80/7}$. The argument at charge $6/7$ finds three Ising vectors on the peaks of a cubic in two variables.
 * [From a triangle to Moonshine](TriangleToMoonshine.md). The earlier [pair criterion](TriangleToMoonshine.md#a-test-using-just-two-real-states) asks for two charge-$4/5$ directions with specified products. The [two-cusp test](SignedSpectra.md) rules out nine possible charges for a local maximum.

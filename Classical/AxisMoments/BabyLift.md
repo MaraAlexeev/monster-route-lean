@@ -113,7 +113,7 @@ $$
 
 But group the four left vertices into two pairs. The four right vertices give the operator $U^{\otimes4}$ between the two copies of $U\otimes U$, ordering slots by their neighbors. This operator is positive semidefinite by (1) and the Gram construction of $U$. Thus $K\ge0$, a contradiction.
 
-### What to test next
+### The next candidate
 
 At five vertices the complete bipartite graph $K_{2,3}$ gives a further candidate
 
@@ -121,7 +121,7 @@ $$
  \sum_{a,b,c,d,e,f} U(x,a,b,c)U(x,d,e,f)(C_x)_{ad}(C_x)_{be}(C_x)_{cf}.
 $$
 
-It has neither a double edge nor a triangle. We do not know if adjoining it suffices. In particular, the negative test above does not disprove existence of a positive extension of rank $N$.
+It has neither a double edge nor a triangle. The [square rule](BabySquare.md#the-five-vertex-candidate) reduces this candidate to the same six polynomials. The obstruction now covers all contractions with at most six vertices. Existence of a positive extension of rank $N$ remains open.
 
 Run `python3 -B baby_lift.py` in this directory with the [sixth moment script](baby_moments.py) alongside it. Both use only the Python standard library.
 
