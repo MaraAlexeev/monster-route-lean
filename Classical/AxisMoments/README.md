@@ -1,6 +1,6 @@
 # Can multiplication force an Ising axis?
 
-[Quadratic test](Quadratic.md) · [Cubic test](Pair.md) · [Fourth-order comparison](Fourth.md) · [Last commutator](AxisConstruction.md) · [Source of the extra symmetries](../GeometryAndSymmetry.md)
+[Quadratic test](Quadratic.md) · [Counting axes](Count.md) · [Review and axis equations](Certificates.md) · [Fourth-order comparison](Fourth.md) · [Source of the extra symmetries](../GeometryAndSymmetry.md)
 
 **Classical research draft · 11 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
 
@@ -18,6 +18,10 @@ Remove the energy direction from the first nontrivial space. In the remaining 19
 
 The [quadratic test](Quadratic.md) shows how this would force a perpendicular pair. Count how often two axes share a neighbor at a specified angle. Without perpendicular axes the count would put every axis in one orbit. Averaging would then give equal weights, incompatible with the allowed angles. **The open problem is to prove this squared-length formula for actual real axes.**
 
+Two independent AI reviews checked the counting and algebraic implications of that test. The [review note](Certificates.md) gives a smaller system of defining equations and an example that exposes a gap between interpolation and proof from generators.
+
+**Another way forward is to count the axes.** [The counting argument](Count.md) needs no information about their distribution. More than 7,199,743,533,955,426 distinct axes would suffice. The standard example has over 13,500 times that many. The [algebraic question](Count.md#3-an-algebraic-target-with-room-for-error) is how much of the formal polynomial rank remains after restriction to actual solutions.
+
 ## What we can prove under explicit hypotheses
 
 | Starting point | Conclusion proposed for review |
@@ -27,7 +31,9 @@ The [quadratic test](Quadratic.md) shows how this would force a perpendicular pa
 | The closed multiplication diagrams through 32 vertices agree with Moonshine, and the real metric is positive. | [Three cuts of a single diagram](Fourth.md) give all 146 equivariant operators on the fourth symmetric power. One can assign consistent averages through degree eight, positive on squares through degree four, with the same rank as Moonshine. |
 | The reference invariant tensors and their joins can be copied through eleven free indices. | [Two quadratic identities](AxisConstruction.md) force the coordinate operators to commute. Joint eigenvalues give actual points with the needed third moment. [An independent calculation](CommutatorAudit.md) checks the last step. |
 
-**The closed-diagram comparison does not establish transfer through eleven free indices.** The number of vertices counts multiplications in a formula. The number of free indices counts inputs and outputs. A bound on one gives no automatic control of the other. The [proposed genus comparison](../Notes/Genus18.md) through genus 17 would give the closed-diagram hypothesis. An [independent review of genus 19](Genus19Review.md) found a point about the simultaneous choice of marked points worth clarifying. The fourth-order proof needs no genus-19 vanishing theorem.
+An [alternative argument](TenSlots.md) uses transfer through ten free indices and three extra scalar checks. It recovers the last equation from a single trace pairing.
+
+**The closed-diagram comparison does not yet establish either transfer hypothesis.** The number of vertices counts multiplications in a formula. The number of free indices counts inputs and outputs. A bound on one gives no automatic control of the other. The [proposed genus comparison](../Notes/Genus18.md) through genus 17 would give the closed-diagram hypothesis. An [independent review of genus 19](Genus19Review.md) found a point about the simultaneous choice of marked points worth clarifying. The fourth-order proof needs no genus-19 vanishing theorem.
 
 ### What failed and what to try next
 
@@ -40,6 +46,8 @@ The [quadratic test](Quadratic.md) shows how this would force a perpendicular pa
 Use Python 3.9 or later with assertions enabled. The arithmetic uses the standard library. Run in this directory. These checks need no external data.
 
 ```sh
+python3 -B geometry_test.py
+python3 -B moment_bound.py
 python3 -B quadratic_test.py
 python3 -B pair_test.py
 python3 -B check_axes.py --cross-check

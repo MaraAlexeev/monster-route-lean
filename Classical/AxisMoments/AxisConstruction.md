@@ -4,7 +4,7 @@
 
 In Moonshine the coordinate functions of the Ising axes act by commuting matrices on the space of functions on the axes. We would like to construct matrices with the same properties in another algebra using only tensors of bounded order. Their joint eigenvalues would give actual points.
 
-A direct check of commutativity uses twelve tensor slots. The obstruction occurs only in the last diagonal block. We show how to build that block from the preceding one, then force commutativity from the two quadratic axis equations. This reduces the requirement to **eleven slots**.
+A direct check of commutativity uses twelve tensor slots. The obstruction occurs only in the last diagonal block. We show how to build that block from the preceding one, then force commutativity from the two quadratic axis equations. This reduces the requirement to **eleven slots**. A [further argument](TenSlots.md) gives a different sufficient condition using ten slots and three scalar comparisons.
 
 ## Statement and inputs
 

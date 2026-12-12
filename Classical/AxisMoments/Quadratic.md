@@ -1,6 +1,6 @@
 # A quadratic test for Moonshine
 
-[Overview](README.md) · [Cubic test](Pair.md) · [Check the arithmetic](quadratic_test.py)
+[Overview](README.md) · [Review and axis equations](Certificates.md) · [Counting axes](Count.md) · [Cubic test](Pair.md) · [Check the arithmetic](quadratic_test.py)
 
 **AI-generated classical argument for review, 11 December 2026.** The hypothesis below remains open. This note is separate from the Lean result.
 
