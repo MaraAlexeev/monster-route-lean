@@ -1,5 +1,7 @@
 # Why should the Monster arise?
 
+**[12 December · The first current-free twist](ThreeIsingSigns.md)** The [short proof](Notes/FirstTwist.md) starts with a single involution. At the least twisted energy we find a maximum of 24 currents. At both limits, a count above 2,048 ground states forces the Leech construction up to an independent factor. A [coupled example](Notes/TwistedGroundCount.md) reaches 2,048. [Icosahedral tests](Notes/IcosahedronTest.md) · [Next research plan](ThreeIsingSigns.md#next-research-plan)
+
 **[12 December · Testing two independent ways to recover the energy operator](TestingTheMonster.md)**. The [new argument](Notes/TwoCurrentTests.md) starts without specifying a lattice or central charge. Its first test is to challenge the ceiling of 32 on the smaller twisted count. The open question for a ceiling of 24 now concerns counts from 25 through 32. An independent reason to demand complete recovery twice remains open.
 
 **[12 December · What changes at 24?](WhatCommutingReveals.md)** This round set aside uniqueness and asked which features of the construction disappear in higher ranks. The [comparison](Notes/InversionSigns.md) leads to a [test using only products through weight three](Notes/WeightThree.md) in two rank-48 examples. The next question is whether one can locate the noncommuting signs at 24 from the products, starting without a chosen lattice division.
