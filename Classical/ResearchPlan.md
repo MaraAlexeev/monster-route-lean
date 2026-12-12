@@ -1,6 +1,8 @@
 # Why should the Monster arise?
 
-**[12 December · New results and the next three questions](AxisMoments/FirstCoordinateSearch.md)**. The exchange of coordinate systems now follows from the Ising actions conditional on a table. The main open problem is to force a square-zero state attaining the sharp bound, or to recover Ising vectors from the obstruction at an isolated coordinate.
+**[12 December · What changes at 24?](WhatCommutingReveals.md)** This round set aside uniqueness and asked which features of the construction disappear in higher ranks. The [comparison](Notes/InversionSigns.md) leads to a [test using only products through weight three](Notes/WeightThree.md) in two rank-48 examples. The next question is whether one can locate the noncommuting signs at 24 from the products, starting without a chosen lattice division.
+
+**[Earlier on 12 December · Three questions about a first coordinate](AxisMoments/FirstCoordinateSearch.md)**. The exchange of coordinate systems now follows from the Ising actions conditional on a table. The open problem in this approach is to force a square-zero state attaining the sharp bound, or to recover Ising vectors from the obstruction at an isolated coordinate.
 
 **Research plan · 11 December 2026 · Open classical questions**
 

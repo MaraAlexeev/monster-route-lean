@@ -1,5 +1,7 @@
 # Why does the Monster exist?
 
+**[12 December · What changes at 24?](WhatCommutingReveals.md)** Two sign changes can fail to commute in Moonshine. In the higher-rank lattice orbifolds compared here all their counterparts commute, ruling out a simple symmetry group. [How to recover the signs from weight three](Notes/WeightThree.md) gives two contrasting examples.
+
 **[12 December · Why three coordinate systems can be exchanged](AxisMoments/FirstCoordinateSearch.md)**. A direct construction gives the tetrahedral symmetries on all states once a coordinate table exists. There is a sharp bound for producing the first coordinate, and an example in which all 23 apparent directions of motion fail.
 
 **[12 December · From one coordinate to the Leech lattice](AxisMoments/FirstCoordinate.md)**. A conditional classical argument recovers the 24 coordinates, the frames shared by three families, and the code restricting their symmetries. The [next experiments](AxisMoments/FirstCoordinate.md#next-round) focus on producing the first coordinate.
