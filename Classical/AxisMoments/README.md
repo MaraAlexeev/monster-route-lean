@@ -41,6 +41,8 @@ An [alternative argument](TenSlots.md) uses transfer through ten free indices an
 * [Looking at fewer than five tensor positions at a time](LocalSupport.md) cannot distinguish the required last component from three other components of the fifth tensor power. The calculation reduces the first possible connected tests to seven cycle patterns. The next direct experiment is to compute their actions on all four components.
 * The [quadratic test](Quadratic.md#what-to-try-to-disprove) suggests a concrete challenge. Can a trace-one quadratic form vanish at every real solution of the two axis equations? Ruling that out would suffice. The [algebraic approach](Quadratic.md#an-algebraic-way-to-attack-the-open-condition) explains why the full fusion equations force even complex solutions to be real. The [earlier cubic test](Pair.md) used a third moment as well.
 
+The [research plan](../ResearchPlan.md) starts with the first possible loss of the quartic rank bound. The [rank test](RankTest.md) gives two small systems with identical early ranks and different numbers of solutions, together with a sufficient condition for counting the points.
+
 ## Reproducing the calculations
 
 Use Python 3.9 or later with assertions enabled. The arithmetic uses the standard library. Run in this directory. These checks need no external data.
@@ -49,6 +51,7 @@ Use Python 3.9 or later with assertions enabled. The arithmetic uses the standar
 python3 -B geometry_test.py
 python3 -B moment_bound.py
 python3 -B quadratic_test.py
+python3 -B rank_test.py
 python3 -B pair_test.py
 python3 -B check_axes.py --cross-check
 python3 -B independent_hexagon.py

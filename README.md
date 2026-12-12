@@ -12,6 +12,8 @@ The key is to find the last step at which the weight-one currents disappear. The
 
 ## Read the mathematics
 
+* **[Research plan · Why should the Monster arise?](Classical/ResearchPlan.md)** The open problem is to explain why the multiplication should force so many symmetries. Two small examples show why [invertible products](Classical/Notes/PairingControl.md) and [apparently stable polynomial ranks](Classical/AxisMoments/RankTest.md) can mislead us.
+
 * **[Where the extra symmetries come from](Classical/GeometryAndSymmetry.md)** explains one rotation in Moonshine and asks whether a competing theory could give different partition functions. See the proposed comparisons [through genus 18](Classical/Notes/Genus18.md) and [in genus 19](Classical/Notes/Genus19Proof.md). These classical drafts include reproducible numerical checks and questions for human reviewers.
 
 * **[Can multiplication force an Ising axis?](Classical/AxisMoments/README.md)** A [quadratic test](Classical/AxisMoments/Quadratic.md) would force two perpendicular axes if squared length can be recovered from projections onto real axes. A [counting argument](Classical/AxisMoments/Count.md) would also suffice if enough axes exist. The [review and equations](Classical/AxisMoments/Certificates.md) explain what remains open.

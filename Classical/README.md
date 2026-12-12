@@ -1,5 +1,7 @@
 # Why does the Monster exist?
 
+**[Current research plan](ResearchPlan.md)** · [The Ising axis problem](AxisMoments/README.md) · [A small algebra with no cyclic symmetry of the three planes](Notes/PairingControl.md) · [A reproducible rank test](AxisMoments/RankTest.md)
+
 **[11 December update · The extra symmetries and the proposed comparison through genus 19](GeometryAndSymmetry.md)**
 
 The [genus-19 argument](Notes/Genus19Proof.md), [six-mark calculation](Notes/MarkedPencil.md) and three scripts are in the [current repository archive](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip). The dated handoff below preserves the earlier stage of the investigation.
@@ -68,8 +70,8 @@ Three proposed routes are worth keeping distinct.
 
 ## Evidence and working instructions
 
-These are private classical proposals. Independent reviews here are separate AI calculations, sometimes of earlier drafts. They do not establish priority or human acceptance. Read the hypotheses of recent preprints in the cited versions. The [earlier route theorem](../Question.md) has a [Lean record](../QuietChecks/monster-verification.txt) for specified cyclic paths. None of the new claims above gains formal verification from that result.
+The December 9 handoff records the earlier working hypotheses. See the [current plan](ResearchPlan.md) for priorities and corrections. Independent reviews here are separate AI calculations, sometimes of earlier drafts. They do not establish priority or human acceptance. Read the hypotheses of recent preprints in the cited versions. The [earlier route theorem](../Question.md) has a [Lean record](../QuietChecks/monster-verification.txt) for specified cyclic paths. None of the new claims above gains formal verification from that result.
 
 Work on paper first. Give independent critics specific ways the argument could fail and common controls. Ask for the first unjustified implication. Have a fresh reader rederive a surviving key step from its statement. Record counterexamples and narrowed claims. When repeated reviews add no evidence, isolate a precise question for a human. Prefer a shorter explanation over another equivalent criterion.
 
-Keep the research private. Leave Lean stopped and preserve the manuscript already circulated for review. Do not publish, change access, contact anyone or restart scheduled research without a new request. The separate GitHub Pages follow-up remains in place.
+The dated archive retains its original project instructions. The material in this repository is now shared under the [project licenses](../LICENSING.md).

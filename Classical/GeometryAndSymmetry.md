@@ -47,7 +47,9 @@ The earlier route through [fifteen successive orders](Notes/Genus19.md), [two mo
 
 The [new calculation](AxisMoments/Fourth.md) uses just the proposed comparison through genus 17 and assumes a positive real form. It gives consistent averages through degree eight, even in a candidate where we have yet to find one actual axis. A [counterexample](AxisMoments/Counterexample.md) shows why positivity alone needs extra hypotheses.
 
-The [shortest argument for the pair](AxisMoments/Pair.md) uses much less data once real points exist. If the multiplication cubic is a linear combination of cubes of centered axes, even allowing negative coefficients, some Ising sign sends an axis to a perpendicular one. The open question is why the multiplication must have such a decomposition. See the [proofs, independent checks and remaining problems](AxisMoments/README.md).
+The [quadratic test](AxisMoments/Quadratic.md) needs less than the [earlier cubic condition](AxisMoments/Pair.md). If squared length can be recovered by adding and subtracting squared projections onto actual centered axes, two axes must be perpendicular. The [counting argument](AxisMoments/Count.md) would also suffice if enough distinct axes exist. Both starting conditions remain open.
+
+The [research plan](ResearchPlan.md) asks which polynomial calculations would force actual solutions. It also gives [a seven-dimensional example](Notes/PairingControl.md) showing why invertibility alone cannot explain the rotation in §1.
 
 ## Check or reuse this work
 
