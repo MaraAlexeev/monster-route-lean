@@ -4,6 +4,8 @@
 
 **Classical research note for review.** Suppose one vector in the [pair test](TriangleToMoonshine.md#a-test-using-just-two-real-states) is already known and it is a local maximum after normalization. Can we find the other one by squaring a state in a single eigenspace?
 
+**Later development.** The [783-dimensional cubic](PottsRotations.md) gives three independent rotations and a perpendicular pair from the same single local maximum. The calculation here concerns a different question, finding a particular triangle through that vertex. Its hypothetical global case is excluded by the later argument.
+
 ## The test
 
 Use the compact real setting of [the triangle criterion](TriangleToMoonshine.md#statement). Write $Q(y)=(y^2,y)$ and $M=\max_{\|y\|=1}Q(y)$. Suppose $p^2=2p$, $(p,p)=2/5$ and the direction of $p$ is a local maximum on this sphere. Its value is $\sqrt{10}$. Set

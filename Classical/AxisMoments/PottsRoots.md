@@ -16,7 +16,7 @@ call an Ising vector **moving** if $g$ moves it. The subscript denotes the compa
 
 Thus the last ten percent of the possible range suffices. Once there is a root, the maximum is $10/3$. Roots correspond one-to-one to the moving Ising vectors in this subalgebra. The root formula for a symmetry of the cubic follows from the Ising sign on the whole vertex algebra.
 
-We use the normalization of [Höhn, equations (2.2)–(2.3)](https://arxiv.org/pdf/2609.33331#page=13). The problem of finding even one root here remains open. The resulting triple consists of Ising vectors. The [triangle of charge-four-fifths vectors](TriangleToMoonshine.md#statement) used to recognize Moonshine is a separate target. No identification of the whole symmetry group follows here.
+We use the normalization of [Höhn, equations (2.2)–(2.3)](https://arxiv.org/pdf/2609.33331#page=13). The [matrix argument](RootExtraction.md) now gives all 306,936 root rays under the assumed Potts maximum. The [application](PottsRotations.md) finds two perpendicular Ising vectors using these rays. It bypasses the earlier [triangle test](TriangleToMoonshine.md#statement).
 
 ## From a complex vector to a real one
 
@@ -120,7 +120,7 @@ $$
 
 Indeed pair both sides with $z$ and use $(c,z\bar z)=(b_x,b_z)-10/9$ for unit $z$. Compress $M_e$ to the real moving part using (2). On the complex perpendicular space to $x$ the resulting real operator is $I/8+3A_x/16$. Here $3A_x$ is an antiunitary involution. On the real lines of $x$ and $ix$ the compression has eigenvalues $21/16$ and $1/16$ respectively. Thus its eigenspace at $1/16$ is exactly the negative space of $\rho_r$, of real dimension 783. The negative space of $\tau_e$ on this same real space has dimension 783 by antilinearity and lies in that eigenspace. The two signs coincide.
 
-Since $\tau_e$ preserves the ambient product, this formula preserves the conjugate-linear product on $S$ and conjugates the scalar cubic. It explains how one root supplies a symmetry on all coordinates. **Existence is the unresolved part.** Even obtaining the first Potts maximum is an independent open step in this approach.
+Since $\tau_e$ preserves the ambient product, this formula preserves the conjugate-linear product on $S$ and conjugates the scalar cubic. It explains how one root supplies a symmetry on all coordinates. The open step is obtaining the first Potts maximum.
 
 Run `python3 -B Classical/AxisMoments/potts_cubic.py` from the repository root. Independent AI checks covered the overlap argument, the endpoint and the action on the moving space. Human review is still needed.
 

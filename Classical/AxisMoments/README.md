@@ -4,7 +4,7 @@
 
 **Classical research draft · 12 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
 
-[From a triangle to Moonshine](TriangleToMoonshine.md) gives a second target for the search. It suffices to find [two charge-four-fifths directions with specified products](TriangleToMoonshine.md#a-test-using-just-two-real-states). A [local maximum at the Potts value](TriangleToMoonshine.md#two-useful-limits) gives one order-three symmetry. The [two-cusp test](SignedSpectra.md) excludes nine consecutive alternatives. Any local maximum above $\sqrt{320/39}$ must be Ising or Potts. Reaching that threshold is open.
+[From a triangle to Moonshine](TriangleToMoonshine.md) gives a second target for the search. It suffices to find [two charge-four-fifths directions with specified products](TriangleToMoonshine.md#a-test-using-just-two-real-states). The newer [single-maximum argument](PottsRotations.md) starts with just one local maximum at the Potts value $\sqrt{10}$ and produces three independent commuting order-three symmetries and two perpendicular Ising vectors. The [two-cusp test](SignedSpectra.md) excludes nine consecutive alternatives. Any local maximum above $\sqrt{320/39}$ must be Ising or Potts. Reaching that threshold is open.
 
 ## The idea in a minute
 
@@ -26,7 +26,8 @@ Two independent AI reviews checked the counting and algebraic implications of th
 
 ## New calculations
 
-* [A cubic in 783 dimensions](PottsCubic.md). Starting at one local Potts maximum, two multiplication identities from the Conway–Parker model follow without a Fischer group assumption. If the cubic reaches 3 on the complex unit sphere it reaches $10/3$. [The equality case](PottsRoots.md) gives a root, an Ising axis and a formula for its action on all 783 coordinates. We have yet to force the first maximum or the value 3.
+* [One Potts maximum forces three rotations](PottsRotations.md). The [783-dimensional cubic](PottsCubic.md) satisfies a matrix identity that [forces 306,936 root rays](RootExtraction.md). Their [Ising signs](PottsRoots.md) produce the rotations. The first local maximum is still an assumption.
+* [All roots of the Conway–Parker algebra](RootLaw.md). The fourth moment of Höhn's family of reflecting roots yields the same matrix identity. It forces every complex solution of the root equations in this example to be reflecting.
 * [Eight flat directions force twenty-three](FlatDirections.md). At a local maximum of height $2\sqrt2$, eight directions of zero second derivative suffice for a family of maxima and two perpendicular Ising axes. The [weight-four identity](FlatModes.md) uses only low grades and traces. [A counterexample](FlatDirections.md#a-counterexample-when-holomorphicity-is-dropped) has seven flat directions at a unique maximum when holomorphicity is dropped.
 * [One large derivative gives two perpendicular Ising axes](Slope.md). For a unit vector, measure the length of the component of its square perpendicular to it. The upper bound is $2\sqrt2$. A single value of at least $2.81$ would identify Moonshine. Forcing such a value remains open.
 * [Where a local maximum becomes a saddle](LeechBoundary.md). In Moonshine the widest neighborhoods of charge-one local maxima have 552 nearest boundary points. The paths to them give the 276 equiangular lines, and the cubic at each endpoint recovers a perpendicular pair.
@@ -60,6 +61,10 @@ The [research plan](../ResearchPlan.md) starts with the first possible loss of t
 Use Python 3.9 or later with assertions enabled. The arithmetic uses the standard library. Run in this directory. These checks need no external data.
 
 ```sh
+python3 -B triangle_potts.py
+python3 -B potts_cubic.py
+python3 -B root_graphs.py
+python3 -B root_counts.py
 python3 -B geometry_test.py
 python3 -B moment_bound.py
 python3 -B quadratic_test.py

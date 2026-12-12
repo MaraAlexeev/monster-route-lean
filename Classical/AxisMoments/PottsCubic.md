@@ -6,7 +6,7 @@
 
 One order-three symmetry splits off a complex space of dimension 783. Multiplication on it gives a cubic. We derive an operator identity for this cubic and recover two constants, **98** and **1002**, that also appear in Höhn's construction of the largest Fischer group. The same calculation puts an upper bound on the cubic. [Attaining the bound](PottsRoots.md) gives an Ising vector and explains the action of its involution on all 783 coordinates.
 
-The missing step is specific. Does the cubic have a unit vector of absolute value at least $3$? That much would force the exact maximum $10/3$. Matching two contractions does not identify the cubic with the Conway–Parker algebra or prove that it has roots.
+The [root reconstruction](RootExtraction.md) uses the full matrix identity (3) to force 306,936 root rays. Together with [the Ising argument](PottsRotations.md) it reduces the existence question on this route to finding the first Potts maximum. Matching two scalar contractions alone would not justify the reconstruction.
 
 ## The smaller multiplication
 
@@ -17,7 +17,7 @@ Use the bilinear invariant form $(\ ,\ )$, compact conjugation and $\langle x,y\
 | Dimension | 57,478 | 129,168 | 8,671 | 1,566 | 1 |
 | Action of $g$ | fixed | moving | fixed | moving | fixed |
 
-Let $C=\ker H\cap B$. Choose one primitive cube root of unity. Write $S$ for its eigenspace at energy $h$. The other one is $\bar S$, so $n=\dim S=783$. The [Virasoro fusion rule and Potts module list, Lam–Yamauchi (2.2) and Theorems 2.5–2.6](https://arxiv.org/pdf/1311.2829#page=4) give
+Let $C=\ker H\cap B$. Choose one primitive cube root of unity. Write $S$ for its eigenspace at energy $h$. The other one is $\bar S$, so $n=\dim S=783$. Indeed compact conjugation preserves the Potts algebra by uniqueness of its extra primary line. It therefore permutes its isotypic types. Positivity of $(x,\bar x)$ and invariance of the form under $g$ force the conjugate type to carry the inverse eigenvalue. In particular $g$ commutes with compact conjugation. The [Virasoro fusion rule and Potts module list, Lam–Yamauchi (2.2) and Theorems 2.5–2.6](https://arxiv.org/pdf/1311.2829#page=4) give
 
 $$
  SS\subseteq\bar S,\qquad S\bar S\subseteq C+\mathbb C p,\qquad CS\subseteq S .
@@ -70,7 +70,7 @@ $$
 
 Only three values enter.
 
-* $R(1)=3(a+w)J$. The only nonzero energy of $U_1$ is three. Its two components there are the half-translation of the $p$ component of $\bar x y$ and the extra primary. The derivative coefficient follows from $L_1U_1=H(\bar x y)$, and $V_{-1}=0$.
+* $R(1)=3(a+w)J$. The only nonzero energy of $U_1$ is three. Its two components there are the half-translation of the $p$ component of $\bar x y$ and the extra primary. Energy two in this grade would require a vacuum-type highest vector in ambient grade one, which is absent. The derivative coefficient follows from $L_1U_1=H(\bar x y)$, and $V_{-1}=0$.
 * $R(0)=2aJ-hG$ by the two products in grade two.
 * $R(-1)=-h(G-B'+A)+hG/2$. Here $U_{-1}=0$. The two possible energies of $V_1$ are $h,h+1$. Since $L_1V_1=hxy$, the higher component is $D(xy)/2$ of squared norm $hG/2$.
 
@@ -181,7 +181,7 @@ $$
 
 Even this local test permits $t=2$, far below the target 9. Take one leading entry 2, then 128 copies each of $3/8\pm1/\sqrt{128}$ and 526 zeros. The entries have exactly the required first two power sums and obey the transverse cap. This is a list of numbers only. It need not arise from a cubic satisfying (3).
 
-**What the average misses.** Averaging $\|x\ast x\|^2$ over the complex unit sphere gives $2\|T\|^2/(n(n+1))=1/4$, by the complex fourth moment and $\|T\|^2=98n$. The upper endpoint is over forty times the mean. The next question is whether the full operator law (3), together with the origin of $T$ in a vertex algebra, forces the [large value needed for a root](PottsRoots.md#how-close-is-close-enough).
+**What the average misses.** Averaging $\|x\ast x\|^2$ over the complex unit sphere gives $2\|T\|^2/(n(n+1))=1/4$, by the complex fourth moment and $\|T\|^2=98n$. The upper endpoint is over forty times the mean. The [reconstruction](RootExtraction.md) gets around this failure by using (3) on the full matrix space. It supplies the endpoint directly.
 
 Run `python3 -B Classical/AxisMoments/potts_cubic.py` for the arithmetic. Independent AI calculations checked the mixed identity, normalization and contractions. These arguments await human review.
 
