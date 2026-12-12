@@ -26,6 +26,7 @@ Two independent AI reviews checked the counting and algebraic implications of th
 
 ## New calculations
 
+* [A cubic in 783 dimensions](PottsCubic.md). Starting at one local Potts maximum, two multiplication identities from the Conway–Parker model follow without a Fischer group assumption. If the cubic reaches 3 on the complex unit sphere it reaches $10/3$. [The equality case](PottsRoots.md) gives a root, an Ising axis and a formula for its action on all 783 coordinates. We have yet to force the first maximum or the value 3.
 * [Eight flat directions force twenty-three](FlatDirections.md). At a local maximum of height $2\sqrt2$, eight directions of zero second derivative suffice for a family of maxima and two perpendicular Ising axes. The [weight-four identity](FlatModes.md) uses only low grades and traces. [A counterexample](FlatDirections.md#a-counterexample-when-holomorphicity-is-dropped) has seven flat directions at a unique maximum when holomorphicity is dropped.
 * [One large derivative gives two perpendicular Ising axes](Slope.md). For a unit vector, measure the length of the component of its square perpendicular to it. The upper bound is $2\sqrt2$. A single value of at least $2.81$ would identify Moonshine. Forcing such a value remains open.
 * [Where a local maximum becomes a saddle](LeechBoundary.md). In Moonshine the widest neighborhoods of charge-one local maxima have 552 nearest boundary points. The paths to them give the 276 equiangular lines, and the cubic at each endpoint recovers a perpendicular pair.
