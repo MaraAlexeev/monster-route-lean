@@ -1,6 +1,14 @@
 # Why does the Monster exist?
 
-**If you have time for one argument, please read [The Monster from the first return](Notes/HairFirstReturn.md).**
+**[Read the current guide to the investigation](FirstSymmetry.md)** · [GitHub Pages edition](https://maraalexeev.github.io/monster-route-lean/symmetry.html)
+
+Why should a theory with the same basic energy constraints as Moonshine have any symmetry at all? [Two rank bounds](AxisMoments/RankIdentity.md) leave only finitely many multiplication tables up to changes of coordinates. [A single stationary point of either of two charges](AxisMoments/TwoCharges.md) would suffice to identify Moonshine. We have yet to prove that such a point exists.
+
+**If you have time for one calculation**, try [recovering 306,936 lines from a cubic](AxisMoments/RootExtraction.md). Does the five-index interchange give commuting coordinate maps? Does positivity make each joint eigenvector a square? [Other review questions](FirstSymmetry.md#questions-for-reviewers) include the passage back to automorphisms. These are AI-generated proposals for human review.
+
+## A different question inside Moonshine
+
+[The Monster from the first return](Notes/HairFirstReturn.md) starts with the known construction.
 
 In Moonshine, choose a Leech direction and let its part of the energy evolve. Watch the first excited level. Among the choices that return every state in the shortest time, look at the transformation halfway through that period. Some halfway transformations preserve multiplication and give generators of the Monster. Each failure appears to identify exactly three generators whose product is one. We think this recovers the classical presentation of Ivanov, Pasechnik and Shpectorov.
 

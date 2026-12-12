@@ -26,3 +26,7 @@ The figures are snapshots of the examples in the paper. Check their captions and
 GitHub Pages serves `/docs` from `main`. It needs only the standalone HTML and the empty `.nojekyll` marker. To update the separately hosted reading copy, use the same HTML file unchanged. Compare SHA-256 hashes before deployment. Website visibility and repository visibility are separate settings.
 
 The proof release is a fixed snapshot. Editing the paper does not change its Lean sources or its checksum.
+
+## Classical research guide
+
+Edit [FirstSymmetry.md](../../Classical/FirstSymmetry.md) for both the repository and [GitHub Pages](https://maraalexeev.github.io/monster-route-lean/symmetry.html). Run `python3 Illustrated/Source/symmetry.py` from the repository root to regenerate `docs/symmetry.html`. The builder uses Pandoc, embeds the graph and the stylesheet, renders formulas as MathML and checks relative links and section references. The guide is separate from the illustrated route theorem.

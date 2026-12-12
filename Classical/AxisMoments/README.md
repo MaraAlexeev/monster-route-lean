@@ -1,5 +1,7 @@
 # Can multiplication force an Ising axis?
 
+[Guide for human review](../FirstSymmetry.md) · [Where the proposed arguments stop](../FirstSymmetry.md#what-the-failed-tests-tell-us)
+
 [Quadratic test](Quadratic.md) · [Counting axes](Count.md) · [Review and axis equations](Certificates.md) · [Fourth-order comparison](Fourth.md) · [Source of the extra symmetries](../GeometryAndSymmetry.md)
 
 **Classical research draft · 12 December 2026.** AI-generated proofs and computations for human review. The existence question is open. These notes are separate from the Lean theorem in this repository.
@@ -71,6 +73,15 @@ The [research plan](../ResearchPlan.md) starts with the first possible loss of t
 Use Python 3.9 or later with assertions enabled. The arithmetic uses the standard library. Run in this directory. These checks need no external data.
 
 ```sh
+python3 -B rank_identity.py
+python3 -B strict_norton.py
+python3 -B two_charges.py
+python3 -B flat_directions.py
+python3 -B slope.py
+python3 -B peak_ideal.py
+python3 -B baby_moments.py
+python3 -B baby_lift.py
+python3 -B baby_square.py
 python3 -B triangle_potts.py
 python3 -B potts_cubic.py
 python3 -B root_graphs.py

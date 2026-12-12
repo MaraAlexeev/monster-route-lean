@@ -12,9 +12,11 @@ The key is to find the last step at which the weight-one currents disappear. The
 
 ## Read the mathematics
 
+* **[Where could the first symmetry come from?](https://maraalexeev.github.io/monster-route-lean/symmetry.html)** Start here for the classical investigation. Two dimension bounds would force rigidity. One stationary point of the right kind would suffice for Moonshine. What connects the two? The [GitHub reading copy](Classical/FirstSymmetry.md) includes the argument in 783 dimensions, counterexamples, and questions for reviewers. These proposals await human review.
+
 * **[What forces the extra symmetry?](Classical/WhatForcesTheProducts.md)** Erase the products between three pieces of Moonshine. Given the common algebra and its actions, traces of three multiplications would recover those products up to a single sign. The [one-line sign change](Classical/Notes/ThirdTrace.md#5-why-the-second-traces-alone-fail) shows why two multiplications are insufficient. This classical proposal and the other new results await human review.
 
-* **[From a multiplication triangle to Moonshine](Classical/AxisMoments/TriangleToMoonshine.md)** A proposed classical proof for human review. A small multiplication table would force Moonshine under the stated assumptions. The [two-vector test](Classical/AxisMoments/TriangleToMoonshine.md#a-test-using-just-two-real-states) states exactly what remains to be found.
+* **[From a multiplication triangle to Moonshine](Classical/AxisMoments/TriangleToMoonshine.md)** The original test looks for two vectors with specified products. A [later argument](Classical/AxisMoments/TwoCharges.md) needs just one stationary point of either of two charges. Its existence is open.
 
 * **[What physics suggests about the Monster](Classical/PhysicsTests.md)** A triangle in the Leech lattice explains why a possible maximum is a saddle and recovers a direction from the three-state Potts model. The [order-three argument](Classical/Notes/DefectTest.md) asks how little symmetry would suffice to force Moonshine.
 

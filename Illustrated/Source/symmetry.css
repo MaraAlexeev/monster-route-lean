@@ -1,0 +1,78 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+:root{--ink:#162f40;--teal:#075e63;--accent:#913c21;--paper:#fbfaf5;--rule:#c8d2cc;--sans:"Avenir Next","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.25rem}
+body{width:min(92%,69rem);margin:auto;background:var(--paper);color:var(--ink);font:clamp(17px,1.36vw,20px)/1.63 Georgia,"Times New Roman",serif}
+a{color:var(--teal);text-underline-offset:.16em;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #b25020;outline-offset:.18em}
+.skip{position:fixed;top:-6rem;left:1rem;background:white;padding:.5rem;z-index:3}
+.skip:focus{top:.5rem}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap;padding:1.25rem 0;font:600 .91rem/1.45 var(--sans)}
+header{border-bottom:1px solid var(--ink)}
+header a:first-child{color:var(--ink);font:1.35rem Georgia,serif;text-decoration:none;letter-spacing:-.03em}
+footer{margin:3rem 0 1rem;border-top:1px solid var(--ink)}
+.grid{display:grid;grid-template-columns:14.5rem minmax(0,1fr);gap:clamp(2rem,5vw,4.7rem);padding-top:2.8rem}
+main{max-width:45.5rem;min-width:0}
+aside{font:.92rem/1.35 var(--sans)}
+nav{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow:auto;padding:.3rem .5rem .6rem .3rem}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:.43rem 0 .43rem .64rem;border-left:2px solid transparent}
+nav a[aria-current]{color:var(--teal);border-color:var(--teal);font-weight:600}
+nav a:hover{text-decoration:underline}
+nav ol{list-style:none;padding:0;counter-reset:chapters;margin:0}
+nav li a::before{content:counter(chapters,decimal-leading-zero);counter-increment:chapters;color:var(--accent);font-size:.73rem;font-weight:600;margin-right:.5rem}
+nav .index{font-size:.85rem;color:var(--teal);margin-top:1em;border-top:1px solid var(--rule);padding-top:1em}
+summary,.kicker{font:600 .74rem/1.55 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+summary{cursor:pointer;margin-bottom:.65rem}
+h1,h2,h3{font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.75rem,5.55vw,4.45rem);letter-spacing:-.045em;line-height:1.03;margin:.24em 0 .48em}
+h2{font-size:clamp(2rem,3.45vw,2.75rem);letter-spacing:-.034em;margin:1.4em 0 .6em;border-top:1px solid var(--rule);padding-top:.82em}
+h3{font-size:clamp(1.47rem,2.25vw,1.84rem);letter-spacing:-.02em;margin:1.4em 0 .5em;color:var(--teal)}
+p{margin:1em 0}
+main ul,main ol{padding-left:1.35em}
+main li{margin:.65em 0}
+main li::marker{color:var(--accent)}
+section>p:first-child{font-size:1.15em;line-height:1.48}
+section ul{list-style:none;padding:0;border-top:1px solid var(--rule)}
+section li{margin:0;border-bottom:1px solid var(--rule);padding:.9em 0}
+section li strong:first-child,main p>strong:first-child{color:var(--teal)}
+section li:last-child strong:first-child{color:var(--accent)}
+section>p:last-child{font:.93rem/1.55 var(--sans);color:#40576a}
+main p:has(>a:first-child+a:last-child),main p:has(>a:first-child:nth-last-child(n+3)){font-size:.97em}
+math{font-size:1.025em}
+.formula,pre{max-width:100%;overflow:auto;background:#f0f3ed;border-left:3px solid var(--teal);margin:1.25rem 0;padding:1rem}
+.formula math{margin:.2em auto;width:max-content}
+pre{font: .87rem/1.6 ui-monospace,monospace}
+figure{margin:1.3em auto;break-inside:avoid}
+figure img{width:100%;height:auto;display:block}
+@media(max-width:920px){
+ body{width:min(90%,45.5rem)}
+ .grid{display:block;padding-top:0}
+ nav{position:static;padding:.85rem 0;border-bottom:1px solid var(--rule);max-height:none;margin-bottom:1.5rem}
+ nav .index{display:none}
+ summary{margin:0}
+ nav details[open]{padding-bottom:.4rem}
+ nav a{padding-block:.65rem}
+}
+@media(max-width:520px){
+ header{font-size:.82rem;padding:.85rem 0}
+ header a:first-child{font-size:1.12rem}
+ .kicker{font-size:.67rem;letter-spacing:.07em}
+ .formula{padding:.85rem .35rem;font-size:.93em}
+ pre{font-size:.76rem;padding:.85rem .48rem}
+ h1{font-size:clamp(2.25rem,10vw,3rem)}
+}
+@media print{
+ body{width:100%;background:white;color:black;font-size:11pt}
+ header,footer,aside,.skip{display:none}
+ .grid{display:block;padding-top:0}
+ main{max-width:none}
+ a{color:inherit}
+ h1{font-size:33pt}
+ h2{font-size:21pt}
+ h3{font-size:16pt}
+ h1,h2,h3{break-after:avoid}
+ p{orphans:3;widows:3}
+ .formula,pre{break-inside:avoid}
+ figure{max-width:29rem}
+}

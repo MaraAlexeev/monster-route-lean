@@ -1,5 +1,7 @@
 # Why does the Monster exist?
 
+**[12 December · Where could the first symmetry come from?](FirstSymmetry.md)** · [Read on GitHub Pages](https://maraalexeev.github.io/monster-route-lean/symmetry.html). Start with the summary, then follow the arguments, counterexamples and open questions. The dated handoff and its ZIP below predate these results.
+
 **[Findings from all four investigations](WhatForcesTheProducts.md)** · [How much of the multiplication is forced?](Notes/ThirdTrace.md) · [A shorter geometric argument](Notes/BoundaryAudit.md) · [Local maxima](AxisMoments/MixedMaximum.md) · [The ninth moment](AxisMoments/Ninth.md)
 
 **[Current research plan](ResearchPlan.md)** · [The Ising axis problem](AxisMoments/README.md) · [A small algebra with no cyclic symmetry of the three planes](Notes/PairingControl.md) · [A reproducible rank test](AxisMoments/RankTest.md)

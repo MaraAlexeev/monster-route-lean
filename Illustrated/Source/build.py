@@ -114,7 +114,8 @@ page=f'''<!doctype html>
 <header class="mast"><div><div class="kicker">Lattices &amp; finite groups</div>
 <h1>The route to<br>the <em>Monster</em></h1>
 <p class="deck">How much symmetry can remain when the last continuous motion disappears?</p>
-<p class="dedication">In memory of John Horton Conway.</p><a class="start-here" href="#what-is-the-monster">What is the Monster?</a> &nbsp; · &nbsp; <a class="start-here" href="#statements">The theorems</a></div>
+<p class="dedication">In memory of John Horton Conway.</p><a class="start-here" href="#what-is-the-monster">What is the Monster?</a> &nbsp; · &nbsp; <a class="start-here" href="#statements">The theorems</a>
+<p class="start-here">Research for review · <a href="https://maraalexeev.github.io/monster-route-lean/symmetry.html">Where could the first symmetry come from?</a></p></div>
 <figure class="cover"><div class="root-art"><img src="data:image/svg+xml;base64,{art}" width="480" height="480" alt="All 240 roots of one E eight system projected onto a Coxeter plane. The roots form eight rings of thirty points."><svg viewBox="0 0 480 480" aria-hidden="true" id="orbit-overlay"></svg></div>
 <figcaption><span id="orbit-note" aria-live="polite">All 240 roots · eight orbits of length 30</span>
 <div class="controls js"><label>Coxeter orbit <select id="orbit"><option value="-1">All roots</option>{orbits}</select></label></div>

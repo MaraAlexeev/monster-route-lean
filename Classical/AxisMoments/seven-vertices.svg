@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="696" height="306" viewBox="0 0 696 306" role="img" aria-labelledby="title desc">
+<title id="title">Why a small cubic bipartite graph has a square</title>
+<desc id="desc">One teal vertex joins three rust diamonds. Without repeated edges or four-cycles they each lead to two distinct teal vertices. This requires at least seven teal vertices. The two color classes must have the same size, so the graph needs at least fourteen vertices.</desc>
+<rect width="696" height="306" rx="10" fill="#eff4ee"/>
+<g fill="none" stroke="#456774" stroke-width="2.7" stroke-linejoin="round">
+<path d="M118 123 300 55 482 123M300 55V123M50 198 118 123 186 198M232 198 300 123 368 198M414 198 482 123 550 198"/>
+</g>
+<g fill="#0b6066">
+<circle cx="300" cy="55" r="12"/>
+<circle cx="50" cy="198" r="12"/><circle cx="186" cy="198" r="12"/>
+<circle cx="232" cy="198" r="12"/><circle cx="368" cy="198" r="12"/>
+<circle cx="414" cy="198" r="12"/><circle cx="550" cy="198" r="12"/>
+</g>
+<g fill="#a04423">
+<path d="M118 107l16 16-16 16-16-16zM300 107l16 16-16 16-16-16zM482 107l16 16-16 16-16-16z"/>
+</g>
+<path d="M578 55H596M578 123H596M578 198H596" stroke="#99a9a4" stroke-width="2"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold" font-size="23">
+<text x="626" y="63" fill="#0b6066">1</text><text x="626" y="131" fill="#a04423">3</text><text x="626" y="206" fill="#0b6066">6</text>
+</g>
+<path d="M35 234H661" stroke="#afc3ba"/>
+<text x="348" y="278" font-family="Georgia,serif" fill="#162f40" font-size="26" text-anchor="middle">1 + 6 = 7 vertices of the same color</text>
+</svg>
