@@ -10,6 +10,12 @@
 
 **A result without an assumed axis.** [Two dimension bounds](RankIdentity.md) force the third and fourth mixed trace identities from the first two. The key is that the available spaces in weights three and four have exactly the dimensions required by pairs of weight-two states. This gives a short real rigidity argument. It still leaves open why any nonidentity symmetry must exist.
 
+## Can a physical process reveal the symmetry?
+
+**[A test using local probabilities](LocalDisturbance.md).** Repeat a compatible quantum channel and average over the number of repetitions. Suppose the worst change in any local yes-or-no probability is strictly below two thirds, yet the average removes more than half the directions at one energy. The proposed proof identifies Moonshine from these two inequalities. The known example passes at energy three by just 1,024 directions. A thermal average hides the effect at every positive temperature. Finding a process that meets both requirements from the physics alone remains open.
+
+**[A test using multiplication](ReversedDirections.md).** A channel that reverses 62,780 primary directions at weight two must already be a symmetry. At 96,257 directions the proposed involution calculation would identify Moonshine. Two cubic identities test a proposed negative space of the latter size using products with at most eleven inputs.
+
 ## How much of a sign change is enough?
 
 Imagine assigning a plus or minus sign to each direction in an orthonormal basis. Multiplication should respect the usual sign rule. For instance, the product of two negative directions should lie in the positive space. We can measure the error by adding the squares of the multiplication coefficients that violate the rule.
