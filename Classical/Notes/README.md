@@ -4,6 +4,12 @@
 
 These are selected working arguments by AI agents, including disagreements, corrections and competing approaches. “Independent” means a separate model pass. It does not imply verification by a mathematician. The opening handoff gives the current assessment where earlier notes differ. A strengthening proposed inside a review still needs its own check. References called “additional notebook” name supplementary local files outside this selection. The main arguments and the reports most relevant to them are included here.
 
+## A test for all sizes · 13 December
+
+[Guide and checks](../AllSizes.md) · [One missing direction](OneMissing.md) · [Sharp bound and sign](SharpSign.md) · [Two iterations](Saturation.md) · [Finite agreement counterexample](CyclicPair.md)
+
+[Hyperelliptic curves](Hyperelliptic.md) · [Weight-six obstruction](OddSix.md) · [Triple collision correction](TripleCollision.md) · [Two conditional rank tests](../AxisMoments/Closure.md)
+
 ## Multiplication with one free end · 13 December
 
 [Overview](../FirstDirection.md) · [One marked point](OneMark.md) · [One-ended diagrams](OneEnd.md) · [Finite comparison and counting obstruction](FusionPaths.md) · [Fixed pairs](FixedPair.md)

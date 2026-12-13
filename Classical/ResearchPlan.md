@@ -2,6 +2,8 @@
 
 **[Research status and counterexamples](../ResearchStatus.md)** · This plan retains earlier questions. Check the later arguments before starting one.
 
+**[13 December · All diagram sizes](AllSizes.md)** Search for a [stress difference identity](Notes/Hyperelliptic.md#6-a-collision-criterion), starting by characterizing the full projection at [weight six](Notes/OddSix.md). In a positive table, seek an independent reason for [one deletion to prevent spanning](Notes/OneMissing.md). The scalar-action variant already implies the sharp bound is attained. Avoid treating it as a weaker assumption.
+
 **[13 December · Can multiplication single out a vector?](FirstDirection.md)** Check the [collision bound](Notes/OneMark.md#5-the-collision-that-must-vanish-to-fourth-order) in the pointed genus-18 argument. For all genera, try to construct the [transition maps](Notes/FusionPaths.md) directly. The count there excludes spanning every invariant at the available cost. At 59 test the [commutator of two fixed multiplications](Notes/FixedPair.md) for cyclicity in the known example.
 
 **[13 December · Finite symmetries](FiniteSymmetry.md)** The first four traces give [two generators](Notes/TwoVectors.md) under positivity. The [example at 19](Notes/Asymmetric19.md) rules out using only generation and three reduced traces. Next, test the [commutant of fixed multiplications at 59](Notes/FixedQuotient.md#5-two-linear-systems-for-the-known-example) using the first two layers of a known action. Separate that calculation from the missing construction without an assumed action.

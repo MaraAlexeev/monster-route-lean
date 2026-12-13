@@ -4,6 +4,8 @@
 
 **13 December 2026 · Classical research proposals for human review**
 
+**Follow-up.** [What would keep every construction inside a proper subspace?](AllSizes.md) A test with chosen input vectors would force the result for all sizes. The general existence question stays open.
+
 The weight-two multiplication table has a built-in identity. Set aside that one direction and project each product onto the remaining 196,883 dimensions. This is the primary space.
 
 Under the [first four trace identities and a positive real inner product](Notes/TwoVectors.md), two suitably chosen vectors generate this entire space by products and linear combinations. **What can we construct if we have no starting vectors at all?**

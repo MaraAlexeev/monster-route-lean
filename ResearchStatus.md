@@ -8,6 +8,14 @@
 
 If you have time for one page, read [Two ways to reach Moonshine](Classical/CircleAndMonster.md). It explains how an elementary phase change in one construction mixes two kinds of states in another. The unresolved physical question is **why a system should favor the proposed energy gap**.
 
+## When a single round of products misses a direction · 13 December
+
+**[Guide and checks](Classical/AllSizes.md).** In a positive primary table with the stated mixed traces, take a unit stationary direction, remove one eigenspace of its multiplication operator and span all products of the remaining vectors. The [proposed dichotomy](Classical/Notes/OneMissing.md) gives either the entire space or exactly 100,627 dimensions. In the second case the [sharp bound and sign argument](Classical/Notes/SharpSign.md) forces an Ising sign, so outputs with one free end lie in that same proper space at every size. The subalgebra search with a scalar action on the complement is equivalent to attaining this bound. Existence is still open.
+
+**Separate question for algebraic geometry.** The [hyperelliptic argument](Classical/Notes/Hyperelliptic.md) proposes vanishing through normal order 17 in every genus. One stress difference identity with exponent between two and nine would suffice for complete vanishing. The [weight-six test](Classical/Notes/OddSix.md) excludes eight specific candidates. The [discriminant correction](Classical/Notes/TripleCollision.md) invalidates one stronger estimate.
+
+**Controls.** [Two iterations](Classical/Notes/Saturation.md) detect exact orthogonal symmetries up to sign under the mixed traces. A [pair of positive tables](Classical/Notes/CyclicPair.md) agreeing through 2,236 junctions demonstrates the limitations of the first two traces. They fail the fourth. The [reference calculation](Classical/AxisMoments/Closure.md) leaves two span tests and ten-index transfer open. These are classical proposals for review.
+
 ## The first symmetry and one marked point · 13 December
 
 **[Can multiplication single out a vector?](Classical/FirstDirection.md)** Over a positive real metric a nonidentity orthogonal symmetry exists exactly when the vectors obtained by contracting copies of the multiplication tensor with one free end fail to span the primary space. This uses [Regts's theorem](Classical/Notes/OneEnd.md#1-an-exact-test-for-the-first-symmetry). Finite vanishing alone leaves the question open.
