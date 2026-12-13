@@ -14,6 +14,8 @@ The key is to find the last step at which the weight-one currents disappear. The
 
 ## Read the mathematics
 
+* **[Can arithmetic tensor geometry force a first symmetry?](Classical/TensorGeometry.md)** Two proposed routes from approximate symmetries to exact ones, and a finite test in Moonshine that produced 56 plausible vectors. The full spectrum ruled out all 56 for the proposed order-three construction.
+
 * **[Where could the first symmetry come from?](https://maraalexeev.github.io/monster-route-lean/symmetry.html)** This guide covers the search for an initial symmetry. Two dimension bounds would force rigidity. One stationary point of the right kind would suffice for Moonshine. What connects the two? The [GitHub reading copy](Classical/FirstSymmetry.md) includes the argument in 783 dimensions, counterexamples, and questions for reviewers. These proposals await human review.
 
 * **[What forces the extra symmetry?](Classical/WhatForcesTheProducts.md)** Erase the products between three pieces of Moonshine. Given the common algebra and its actions, traces of three multiplications would recover those products up to a single sign. The [one-line sign change](Classical/Notes/ThirdTrace.md#5-why-the-second-traces-alone-fail) shows why two multiplications are insufficient. This classical proposal and the other new results await human review.

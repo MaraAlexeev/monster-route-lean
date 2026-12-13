@@ -110,6 +110,10 @@ $$
 
 The variations above need not stay closed under multiplication. This rules out an unrestricted optimization over subspaces. It leaves open what closure itself forces.
 
+## Later test
+
+[Reducing modulo five](FivePlanes.md) tests necessary consequences of the proposed formula, including a characteristic-polynomial check that excludes false positives. It leaves the existence of a suitable subalgebra open.
+
 ## What to ask next
 
 Can the hypothesis about an order-three action be replaced by conditions on a **subalgebra** $D$ of the real weight-two table? Starting with a unital 66,150-dimensional subalgebra, compute the vector above. Seek a trace or positivity argument forcing $(p,p)=2/5$ and $p^2=2p$, or construct a subalgebra for which one fails. First try this on the known fixed space and on a random subspace of the same dimension containing $\omega$. The random example tests dimension alone. It is not a counterexample to a statement requiring closure.

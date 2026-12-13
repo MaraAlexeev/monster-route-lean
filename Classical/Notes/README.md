@@ -4,6 +4,10 @@
 
 These are selected working arguments by AI agents, including disagreements, corrections and competing approaches. “Independent” means a separate model pass. It does not imply verification by a mathematician. The opening handoff gives the current assessment where earlier notes differ. A strengthening proposed inside a review still needs its own check. References called “additional notebook” name supplementary local files outside this selection. The main arguments and the reports most relevant to them are included here.
 
+## Arithmetic tensor geometry · 13 December
+
+[Overview](../TensorGeometry.md) · [Lifting](LiftTable.md) · [Tensor powers](PowerDescent.md) · [Modulo-five test and counterexamples](FivePlanes.md) · [Exact checks](check_tensor_arithmetic.py)
+
 ## Research questions from the literature · 12 December
 
 [Survey](../ResearchConnections.md) · [One rotation and the Potts operator](OneRotation.md) · [Sewing in genus 20](Genus20Test.md) · [Neutral free strings](NeutralCount.md) · [Mathieu eta products](MathieuCount.md) · [Arithmetic checks](literature_checks.py)

@@ -1,12 +1,20 @@
 # Continuing the Monster investigation
 
-**Research handoff for people and agents · 12 December 2026**
+**Research handoff for people and agents · 13 December 2026**
 
 [Mathematics and physics survey](Classical/ResearchConnections.md) · [Current source ZIP](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip) · [Classical index](Classical/README.md) · [Technical notes](Classical/Notes/README.md)
 
 **What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
 
 If you have time for one page, read [Two ways to reach Moonshine](Classical/CircleAndMonster.md). It explains how an elementary phase change in one construction mixes two kinds of states in another. The unresolved physical question is **why a system should favor the proposed energy gap**.
+
+## Arithmetic tensor geometry · 13 December
+
+[What worked and what failed](Classical/TensorGeometry.md) · These proposals do not yet force a nonidentity symmetry.
+
+* **Full table.** [Lifting](Classical/Notes/LiftTable.md) starts with exact integral solutions of the trace equations and perfect metric. At a good unramified prime of residue characteristic at least 17, one isometric equivalence of the reductions suffices. At five, find a symmetry nontrivial modulo five and solve the displayed linear system modulo 25. The existence of a suitable table at five is open for unknown candidates.
+* **Many copies.** [Descent](Classical/Notes/PowerDescent.md) needs actual comparisons by linear maps. In a self-comparison test motion of one copy against every plain relabeling. Matching tensor costs or obtaining small relative error alone fails.
+* **Individual vectors.** [The two-plane example](Classical/Notes/FivePlanes.md) gives 56 normalized square-zero vectors modulo five, eight real charge-$4/5$ lifts and no compatible lift to the specified order-three spectrum. Check characteristic polynomials, since the multiplicity mismatch is invisible to an ordinary trace. The full subalgebra question is still open.
 
 ## New questions from the literature
 
@@ -48,6 +56,8 @@ git grep -inE 'winding|crossing|Casimir' -- 'Classical/*.md'
 For a quick check of the published arithmetic and counterexamples, run these with Python 3.9 or later and assertions enabled.
 
 ~~~sh
+python3 -B Classical/Notes/check_local_rigidity.py
+python3 -B Classical/Notes/check_tensor_arithmetic.py
 python3 -B Classical/Notes/literature_checks.py
 python3 -B Classical/Notes/shifted_circle.py
 python3 -B Classical/Notes/check_third_trace.py

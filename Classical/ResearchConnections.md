@@ -123,6 +123,10 @@ Dividing by the doubled product simply cancels the even terms. This also gives e
 
 **Question.** In the code examples, when does changing presentation actually enlarge the visible group? For two presentations of the same theory, construct an isomorphism, transport the phase symmetries and test whether they preserve the original decomposition of states. Compare with a change obtained by a coordinate relabeling. Two code descriptions alone do not imply an extra symmetry.
 
+## Follow-up on 13 December
+
+[Arithmetic tensor geometry](TensorGeometry.md) examines two recent OpenAI manuscripts separately from the original survey. It gives a proposed correction of a symmetry modulo 25, a comparison of tensor powers and a counterexample to using the square-zero condition alone.
+
 ## What to try first
 
 **Can multiplication force a Potts energy vector without assuming a rotation?** This is the most direct mathematical question because it can be tested inside a single finite-dimensional algebra. The following order would avoid interpreting a successful recognition test as an existence proof.
