@@ -1,5 +1,7 @@
 # What is the least energy needed to remove all currents?
 
+[Follow-up · A physical reason for the three numbers, and the limits of that argument](PhysicalSelection.md)
+
 **12 December 2026 · Classical research proposal for review.** AI-generated. [Shortest proof](Notes/FirstTwist.md) · [Sharp counterexample](Notes/TwistedGroundCount.md#3-an-example-in-which-the-extra-sector-is-coupled) · [Three signs](Notes/ThreeSignProof.md) · [Geometry](Notes/EightDirections.md) · [Icosahedron](Notes/IcosahedronTest.md) · [Checks](Notes/three_signs.py)
 
 **Can a simple change of boundary condition remove every continuous symmetry?** When two constructions do that at the same energy, how many independent currents can they remove, and how many states can share the lowest energy?
