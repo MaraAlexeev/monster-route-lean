@@ -1,5 +1,7 @@
 # Why would physics select the Monster?
 
+**[12 December · Two ways to reach Moonshine](CircleAndMonster.md)** A [lower bound on the energy of wrapped strings](Notes/WindingGap.md) determines both endpoints in a class of free string models. [An explicit rotation](Notes/TwoDescriptions.md) explains how a symmetry can mix states inherited from the lattice with states added in the construction.
+
 **12 December 2026 · Research report for human review.** AI-generated classical arguments and numerical checks. [Earlier optimization](Notes/FirstTwist.md) · [Physical assumptions](Notes/PhysicalControls.md) · [Thermal proof](Notes/ThermalSign.md) · [One-current test](Notes/OneCurrentProbe.md)
 
 **The shortest explanation uses a familiar limit from string theory.** In a two-dimensional heterotic string model, quantum consistency fixes the central charge of the internal bosonic theory at 24. Suppose the original system has continuous symmetries and a single reversal removes them all. Every current must change sign. The bracket of two currents would keep its sign and survive, so all those brackets must vanish.

@@ -1,5 +1,7 @@
 # Why should the Monster arise?
 
+**[12 December · Two ways to reach Moonshine](CircleAndMonster.md)** A [lower bound on the energy of wrapped strings](Notes/WindingGap.md) determines both endpoints in a class of free string models. [An explicit rotation](Notes/TwoDescriptions.md) explains how a symmetry can mix states inherited from the lattice with states added in the construction.
+
 **[12 December · Why would physics select the Monster?](PhysicalSelection.md)** A critical string calculation explains the size of the system. [A thermal measurement](Notes/ThermalSign.md) recovers the ranking, with an explicit reversal under a change of conditions. [A one-current test](Notes/OneCurrentProbe.md) distinguishes the coupled example. [What remains unexplained](PhysicalSelection.md#what-remains-unexplained)
 
 **[12 December · The first current-free twist](ThreeIsingSigns.md)** The [short proof](Notes/FirstTwist.md) starts with a single involution. At the least twisted energy we find a maximum of 24 currents. At both limits, a count above 2,048 ground states forces the Leech construction up to an independent factor. A [coupled example](Notes/TwistedGroundCount.md) reaches 2,048. [Icosahedral tests](Notes/IcosahedronTest.md) · [Next research plan](ThreeIsingSigns.md#next-research-plan)
