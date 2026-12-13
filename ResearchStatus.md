@@ -2,11 +2,19 @@
 
 **Research handoff for people and agents · 12 December 2026**
 
-Covers work through [d432a66](https://github.com/MaraAlexeev/monster-route-lean/commit/d432a66a77d6610c13127cad7a00d9ff8cc15d91). [Current source ZIP](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip) · [Classical index](Classical/README.md) · [Technical notes](Classical/Notes/README.md)
+[Mathematics and physics survey](Classical/ResearchConnections.md) · [Current source ZIP](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip) · [Classical index](Classical/README.md) · [Technical notes](Classical/Notes/README.md)
 
 **What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
 
 If you have time for one page, read [Two ways to reach Moonshine](Classical/CircleAndMonster.md). It explains how an elementary phase change in one construction mixes two kinds of states in another. The unresolved physical question is **why a system should favor the proposed energy gap**.
+
+## New questions from the literature
+
+The [survey](Classical/ResearchConnections.md) groups thirteen questions by what a positive answer would explain. Four calculations need review.
+
+* **Multiplication.** [One rotation](Classical/Notes/OneRotation.md) gives a proposed formula for the Potts energy vector from the fixed subspace in the currentless case. It assumes a positive real form and a type-zero order-three action. The unrestricted optimization over subspaces has a saddle at the target. Test the equations on closed subalgebras before trying to prove one exists.
+* **Physics.** [Neutral free strings](Classical/Notes/NeutralCount.md) give a sharp comparison of twists within a family already leading to Moonshine. Derive the physical status of the two charge projections. [Five Mathieu examples](Classical/Notes/MathieuCount.md) exclude a selection rule using absence of sign cancellations alone. The example at 23 also limits the K3 interpretation.
+* **Geometry.** [Genus 20](Classical/Notes/Genus20Test.md) gives conditional lower bounds on separating vanishing orders if agreement through genus 19 holds. The exceptional case at the middle split only guarantees 21. Test its leading coefficient under a second degeneration.
 
 ## First choose the question
 
@@ -30,16 +38,17 @@ If you have time for one page, read [Two ways to reach Moonshine](Classical/Circ
 
 ## How to pick up the work
 
-The December 9 handoff ZIP is historical. Its task list predates the later results. Check for changes since this guide, then search by the hypothesis you plan to use. For example, from the repository root run
+The December 9 handoff ZIP is historical. Its task list predates the later results. To include the survey and subsequent work, check for changes since the [earlier handoff](https://github.com/MaraAlexeev/monster-route-lean/commit/5e606adb7ca3e5775bb9d743a10ce73ddbfe62ac), then search by the hypothesis you plan to use. For example, from the repository root run
 
 ~~~sh
-git log --oneline d432a66..HEAD -- Classical CarpiCodogni
+git log --oneline 5e606ad..HEAD -- Classical CarpiCodogni
 git grep -inE 'winding|crossing|Casimir' -- 'Classical/*.md'
 ~~~
 
 For a quick check of the published arithmetic and counterexamples, run these with Python 3.9 or later and assertions enabled.
 
 ~~~sh
+python3 -B Classical/Notes/literature_checks.py
 python3 -B Classical/Notes/shifted_circle.py
 python3 -B Classical/Notes/check_third_trace.py
 python3 -B Classical/Notes/check_pencils.py

@@ -2,6 +2,8 @@
 
 **[Continuing the research](../ResearchStatus.md)** · What is already covered, which approaches failed, and where the next argument is needed.
 
+**[12 December · Thirteen questions from mathematics and physics](ResearchConnections.md)** The literature survey includes a proposed [Potts reconstruction](Notes/OneRotation.md), a [genus-20 test](Notes/Genus20Test.md), [neutral strings](Notes/NeutralCount.md) and a link to [Mathieu moonshine](Notes/MathieuCount.md).
+
 **[12 December · Two ways to reach Moonshine](CircleAndMonster.md)** A [lower bound on the energy of wrapped strings](Notes/WindingGap.md) determines both endpoints in a class of free string models. [An explicit rotation](Notes/TwoDescriptions.md) explains how a symmetry can mix states inherited from the lattice with states added in the construction.
 
 **[12 December · Why would physics select the Monster?](PhysicalSelection.md)** A critical string calculation explains the size of the system. [A thermal measurement](Notes/ThermalSign.md) recovers the ranking, with an explicit reversal under a change of conditions. [A one-current test](Notes/OneCurrentProbe.md) distinguishes the coupled example. [What remains unexplained](PhysicalSelection.md#what-remains-unexplained)

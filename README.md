@@ -10,7 +10,7 @@ Three copies are necessary. Two steps suffice. Every two-step solution from thre
 
 The key is to find the last step at which the weight-one currents disappear. The [proof overview](Illustrated/Paper.md#abstract) explains why this determines the endpoint.
 
-**Continuing this research?** [Start with the research handoff](ResearchStatus.md) for results, counterexamples and the first open step in each approach. The [circle and symmetry argument](Classical/CircleAndMonster.md) is a separate classical proposal for review.
+**Continuing this research?** [Start with the research handoff](ResearchStatus.md) for results, counterexamples and the first open step in each approach. The [mathematics and physics survey](Classical/ResearchConnections.md) gives thirteen research questions, with sources and tests. The [circle and symmetry argument](Classical/CircleAndMonster.md) is a separate classical proposal for review.
 
 ## Read the mathematics
 
