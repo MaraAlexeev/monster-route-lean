@@ -1,5 +1,7 @@
 # One missing direction forces 96,256
 
+[The new rank gap](SignRank.md) · [Removing stationarity by taking repeated products](ComplexSearch.md) · [Searching for any sign](ThirdSolution.md)
+
 [Overview](../AllSizes.md) · [The bound and the sign](SharpSign.md) · [Exact arithmetic](check_missing.py)
 
 **13 December 2026 · AI-generated classical argument for human review**

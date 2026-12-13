@@ -1,5 +1,7 @@
 # A charge bound for every local maximum
 
+**13 December update.** [A fourth-trace bound and a rational certificate](ChargeTwo.md) exclude the second charge-two spectrum. The earlier tests below explain which constraints it satisfied.
+
 [Research plan §2](../ResearchPlan.md#2-try-to-force-one-axis-without-counting-any) · [Charge-two control](RealDegree.md#3-a-control-for-an-attempted-lower-bound) · [Exact checks](mixed_maximum.py)
 
 **Classical research draft for review.** Let $V$ be a strongly rational holomorphic VOA of CFT type at charge 24 with $V_1=0$ and a compact real form. Assume the invariant form is positive on every real grade, with vacuum norm one. The ordinary character is $j-744$ by holomorphic modularity, the vacuum pole and $V_1=0$. Hence $\dim V_2=196884$. On the unit sphere of the real space $B=V_2$ consider $q(u)=(u_{(1)}u,u)$.

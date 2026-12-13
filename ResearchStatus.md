@@ -8,11 +8,19 @@
 
 If you have time for one page, read [Two ways to reach Moonshine](Classical/CircleAndMonster.md). It explains how an elementary phase change in one construction mixes two kinds of states in another. The unresolved physical question is **why a system should favor the proposed energy gap**.
 
+## A sign must reverse at least 96,256 directions · 13 December
+
+[Research guide](Classical/Discoveries.md) · [Proofs and reproducible tests](Classical/FirstGap.md).
+
+* **Existence remains open.** For the positive primary table with the indicated mixed traces, a [single quadratic equation](Classical/Notes/ThirdSolution.md) has two constant solutions. Every other complex symmetric solution would be a real sign projector. The linearization has no kernel. A one-block example has only the two trivial solutions despite vanishing through 16,406 vertices. It violates the fourth trace.
+* **Proposed gap.** A [nonidentity sign](Classical/Notes/SignRank.md) reverses exactly 96,256 dimensions and is Ising, or reverses 97,328 to 98,491 with [mean square length below 1/120](Classical/Notes/SignBias.md). At zero mean, integrality leaves 97,740 or 98,304. The [complex search](Classical/Notes/ComplexSearch.md) characterizes Ising inputs without a stationarity assumption. [The second charge-two spectrum](Classical/AxisMoments/ChargeTwo.md) is excluded.
+* **Do not repeat the power search.** New [exchange-field calculations](Classical/FirstGap.md#reading-the-geometric-obstruction) exclude the eight proposed stress-difference identities. The [scalar agreement estimate](Classical/Notes/Delay.md) has no specified primary at the output. The all-genus one-point question remains open.
+
 ## When a single round of products misses a direction · 13 December
 
 **[Guide and checks](Classical/AllSizes.md).** In a positive primary table with the stated mixed traces, take a unit stationary direction, remove one eigenspace of its multiplication operator and span all products of the remaining vectors. The [proposed dichotomy](Classical/Notes/OneMissing.md) gives either the entire space or exactly 100,627 dimensions. In the second case the [sharp bound and sign argument](Classical/Notes/SharpSign.md) forces an Ising sign, so outputs with one free end lie in that same proper space at every size. The subalgebra search with a scalar action on the complement is equivalent to attaining this bound. Existence is still open.
 
-**Separate question for algebraic geometry.** The [hyperelliptic argument](Classical/Notes/Hyperelliptic.md) proposes vanishing through normal order 17 in every genus. One stress difference identity with exponent between two and nine would suffice for complete vanishing. The [weight-six test](Classical/Notes/OddSix.md) excludes eight specific candidates. The [discriminant correction](Classical/Notes/TripleCollision.md) invalidates one stronger estimate.
+**Separate question for algebraic geometry.** The [hyperelliptic argument](Classical/Notes/Hyperelliptic.md) proposes vanishing through normal order 17 in every genus. One stress difference identity with exponent between two and nine would suffice for complete vanishing. The [weight-six test](Classical/Notes/OddSix.md) led to the later exclusion above. The [discriminant correction](Classical/Notes/TripleCollision.md) invalidates one stronger estimate.
 
 **Controls.** [Two iterations](Classical/Notes/Saturation.md) detect exact orthogonal symmetries up to sign under the mixed traces. A [pair of positive tables](Classical/Notes/CyclicPair.md) agreeing through 2,236 junctions demonstrates the limitations of the first two traces. They fail the fourth. The [reference calculation](Classical/AxisMoments/Closure.md) leaves two span tests and ten-index transfer open. These are classical proposals for review.
 

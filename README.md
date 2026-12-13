@@ -2,7 +2,7 @@
 
 *In memory of John Horton Conway.*
 
-**[Read the interactive paper](https://maraalexeev.github.io/monster-route-lean/)** · [GitHub edition](Illustrated/Paper.md) · [Works cited](Illustrated/Paper.md#works-cited) · [Download the interactive edition](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Download the Lean proof (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/releases/download/lean-proof-v1/monster-lean-proof-v1.zip)
+**[Read the interactive paper](https://maraalexeev.github.io/monster-route-lean/)** · **[Research guide](https://maraalexeev.github.io/monster-route-lean/research.html)** · [GitHub edition](Illustrated/Paper.md) · [Works cited](Illustrated/Paper.md#works-cited) · [Download the interactive edition](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Download the Lean proof (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/releases/download/lean-proof-v1/monster-lean-proof-v1.zip)
 
 Start with copies of the $E_8$ lattice theory. Allow cyclic orbifolds satisfying the conditions in the paper. How few copies and how few steps does it take to reach a theory with only finitely many symmetries?
 
@@ -13,6 +13,8 @@ The key is to find the last step at which the weight-one currents disappear. The
 **Continuing this research?** [Start with the research handoff](ResearchStatus.md) for results, counterexamples and the first open step in each approach. The [mathematics and physics survey](Classical/ResearchConnections.md) gives thirteen research questions, with sources and tests. The [circle and symmetry argument](Classical/CircleAndMonster.md) is a separate classical proposal for review.
 
 ## Read the mathematics
+
+* **[Why should the Monster exist?](https://maraalexeev.github.io/monster-route-lean/research.html)** A guided tour of the strongest arguments, counterexamples and open questions. [GitHub reading copy](Classical/Discoveries.md) · [How large a sign must be](Classical/FirstGap.md)
 
 * **[One missing direction forces 96,256](Classical/AllSizes.md)** A proposed calculation explains when removing one eigenspace forces a sign symmetry. Whether such a choice must exist remains open.
 

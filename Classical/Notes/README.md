@@ -1,5 +1,9 @@
 # Technical notes and independent checks
 
+**[Research guide](../Discoveries.md) · [Rank gap](SignRank.md) · [Fifth trace](SignBias.md) · [One quadratic equation](ThirdSolution.md) · [Complex search](ComplexSearch.md) · [Charge two](../AxisMoments/ChargeTwo.md)**
+
+[All eight power obstructions](../FirstGap.md#reading-the-geometric-obstruction) · [Exchange fields](LowPowers.md) · [Scalar comparison](Delay.md) · [The last coefficient](SixthOrder.md)
+
 [Research handoff](../../ResearchStatus.md) · [Classical index](../README.md) · [Short guide for human review](../ForReview.md) · [Carpi–Codogni manuscript](../../CarpiCodogni/README.md)
 
 These are selected working arguments by AI agents, including disagreements, corrections and competing approaches. “Independent” means a separate model pass. It does not imply verification by a mathematician. The opening handoff gives the current assessment where earlier notes differ. A strengthening proposed inside a review still needs its own check. References called “additional notebook” name supplementary local files outside this selection. The main arguments and the reports most relevant to them are included here.

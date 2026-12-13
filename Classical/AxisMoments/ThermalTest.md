@@ -1,5 +1,7 @@
 # The charge-two candidate forces high energies in grade three
 
+**13 December update.** [A fourth-trace bound and a rational certificate](ChargeTwo.md) exclude the second charge-two spectrum. The earlier tests below explain which constraints it satisfied.
+
 [Charge bound and candidate](MixedMaximum.md) · [Exact certificates](thermal_test.py)
 
 **Classical research note for review.** Assume the compact holomorphic charge-24 setup of [MixedMaximum](MixedMaximum.md), with $V_1=0$. Consider its surviving charge-two spectrum for $e$, with complementary vector $f=\omega-e$. The transverse multiplicities at $h=i/9$, $0\le i\le8$, are

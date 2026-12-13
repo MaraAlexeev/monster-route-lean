@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 306" width="696" height="306" role="img" aria-labelledby="label desc">
+<title id="label">One orbit of a phase of order three</title>
+<desc id="desc">The points s, xs and x squared s form an equilateral triangle. The horizontal reflection interchanges the last two points. Each rotated state has nonzero vertical component.</desc>
+<rect x=".5" y=".5" width="695" height="305" rx="9" fill="#f2f4ed" stroke="#ccd6cc"/>
+<g stroke="#a4b5b0" fill="none">
+<circle cx="168" cy="153" r="114"/>
+<path d="M24 153H317M168 20V286"/>
+<path d="M282 153L111 54.2731V251.7269Z" fill="#0b6066" fill-opacity=".06" stroke-dasharray="4 5"/>
+<path d="M168 153L111 251.7269" stroke-width="2"/>
+<path d="M168 153H282" stroke="#075e63" stroke-width="3"/>
+<path d="M168 153L111 54.2731" stroke="#983b20" stroke-width="3"/>
+<path d="M206 153A38 38 0 0 0 149 120.091" stroke="#983b20" stroke-width="1.6"/>
+<path d="M156 113L149 120.091L159 121" fill="#983b20" stroke="none"/>
+</g>
+<g fill="#162f40" font-family="Georgia,serif" font-size="25" font-style="italic">
+<circle cx="282" cy="153" r="6" fill="#075e63"/><text x="290" y="143">s</text>
+<circle cx="111" cy="54.2731" r="6" fill="#983b20"/><text x="73" y="51" fill="#983b20">xs</text>
+<circle cx="111" cy="251.7269" r="5" fill="#526574"/><text x="60" y="265">x²s</text>
+<text x="178" y="31">t</text>
+<text x="189" y="109" font-style="normal" font-size="20" fill="#983b20">120°</text>
+</g>
+<path d="M341 28V278" stroke="#bdccc7"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#162f40">
+<text x="369" y="67" font-size="16" font-weight="600" letter-spacing="2" fill="#913c21">TWO DESCRIPTIONS</text>
+<text x="369" y="114" font-size="23" font-family="Georgia,serif">Inversion</text>
+<text x="369" y="146" font-size="20">Fix s and negate t.</text>
+<text x="369" y="199" font-size="23" font-family="Georgia,serif">Order-three phase</text>
+<text x="369" y="231" font-size="20">Rotate s through 120°.</text>
+<text x="369" y="260" font-size="20">Both components occur.</text>
+</g></svg>

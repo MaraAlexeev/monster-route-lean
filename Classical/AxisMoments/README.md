@@ -1,5 +1,7 @@
 # Can multiplication force an Ising axis?
 
+**[The rank gap](../FirstGap.md)** · [The quadratic equation](../Notes/ThirdSolution.md) · [The charge-two exclusion](ChargeTwo.md)
+
 **[Recovering the 24 positions from commutation](RecoverCoordinates.md)**. Starting with a specified sign group, one can erase the coordinates, group products and names of the elements. The commuting relation still determines the Golay geometry. A [32-position test](ThirtyTwoControl.md) shows what can go wrong with the first step.
 
 **[A sharp bound and a tetrahedral symmetry](FirstCoordinateSearch.md)**. The bound is universal under positivity and vanishing weight one. Equality produces the starting coordinate. Whether equality must occur is open. The [exchange proof](FrameSymmetries.md) and the [sign obstruction](FrameSpaces.md) describe what follows if it does.

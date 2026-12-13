@@ -56,7 +56,7 @@ figure img{width:100%;height:auto;display:block}
 }
 @media(max-width:520px){
  header{font-size:.82rem;padding:.85rem 0}
- header a:first-child{font-size:1.12rem}
+ header a:first-child{font-size:1.12rem;flex-basis:100%}
  .kicker{font-size:.67rem;letter-spacing:.07em}
  .formula{padding:.85rem .35rem;font-size:.93em}
  pre{font-size:.76rem;padding:.85rem .48rem}
@@ -75,4 +75,11 @@ figure img{width:100%;height:auto;display:block}
  p{orphans:3;widows:3}
  .formula,pre{break-inside:avoid}
  figure{max-width:29rem}
+}
+
+.zoom{display:none}
+@media screen and (max-width:780px){
+ .figure-frame{overflow:auto}
+ .figure-frame.wide img{width:max(45rem,140%);max-width:none}
+ .zoom{display:block;background:none;border:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font:600 .85rem var(--sans);padding:.65rem 0;cursor:pointer}
 }

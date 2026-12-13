@@ -49,7 +49,7 @@ The proposed calculation makes the weight-two primary one-point function and its
 
 The [next test](Notes/Hyperelliptic.md#6-a-collision-criterion) uses the difference $A$ of the stress tensors on two copies. A single identity expressing a power $A^s$ for some $2\le s\le9$ using fewer copies of $A$ and the allowed paired insertions would suffice. The first possible nonzero derivative would have to have order at least $4g+6$. The identity would bound that order by $4g-4$. This contradiction would apply in every genus. The exponent is bounded, while the search for an expression is unrestricted.
 
-**What failed.** The most direct weight-four calculation recovers the square of the sum of the stress tensors. At weight six [eight natural candidates](Notes/OddSix.md) span only seven dimensions in a projection, and adding the desired cube raises the rank to eight. Other expressions are still possible. A [proposed stronger geometric bound](Notes/TripleCollision.md) also failed because the discriminant already contains the required zeros.
+**What failed.** The most direct weight-four calculation recovers the square of the sum of the stress tensors. At weight six [eight natural candidates](Notes/OddSix.md) span only seven dimensions in a projection, and adding the desired cube raises the rank to eight. The [later argument](FirstGap.md#reading-the-geometric-obstruction) now excludes all eight powers. A [proposed stronger geometric bound](Notes/TripleCollision.md) also failed because the discriminant already contains the required zeros.
 
 ## What the independent checks changed
 
@@ -59,9 +59,7 @@ The [next test](Notes/Hyperelliptic.md#6-a-collision-criterion) uses the differe
 
 ## What to try next
 
-The geometric test could avoid assuming an extremum or a symmetry. First determine whether projecting **all** allowed weight-six expressions gives anything beyond the seven dimensions in the calculation above. A proof of the same bound for the entire span would rule out the cubic relation. An eighth independent image would justify testing the full states. Repeatedly adding descendants already in the seven-dimensional span gives no further information.
-
-On the algebra side, a useful advance would be an independent reason that some deletion in step 2 must prevent spanning. Specifying the numerical eigenvalue in advance risks assuming the equality the test was meant to explain.
+The [next investigation](FirstGap.md) gives a single quadratic equation for an arbitrary sign. Can its affine coordinate ring have dimension only two? On the geometric side [the scalar calculation](Notes/Delay.md) illustrates the difference between a partition function and a specified primary insertion.
 
 ## Reproduce the checks
 

@@ -1,5 +1,7 @@
 # A weight-six test of the hyperelliptic criterion
 
+**Follow-up.** The [exchange-field argument](LowPowers.md) now bounds the entire odd space at weight six by the same seven dimensions.
+
 [Overview](../AllSizes.md) · [Exact calculation](check_odd_six.py)
 
 **13 December 2026 · Proposed classical argument for human review**

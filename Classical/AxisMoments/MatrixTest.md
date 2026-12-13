@@ -1,5 +1,7 @@
 # A direction forced by the multiplication
 
+**13 December update.** [A fourth-trace bound and a rational certificate](ChargeTwo.md) exclude the second charge-two spectrum. The earlier tests below explain which constraints it satisfied.
+
 [Physics tests](../PhysicsTests.md) · [The original tables](MixedMaximum.md) · [Rational checks](matrix_test.py)
 
 **Proposed classical result.** Suppose the second charge-two spectrum in [MixedMaximum](MixedMaximum.md) occurs. Then the multiplication and the energy operator together determine a nonzero vector perpendicular to both stress tensors. Every symmetry fixing the chosen energy fixes this vector.

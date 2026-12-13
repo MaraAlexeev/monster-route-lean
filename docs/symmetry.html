@@ -62,7 +62,7 @@ figure img{width:100%;height:auto;display:block}
 }
 @media(max-width:520px){
  header{font-size:.82rem;padding:.85rem 0}
- header a:first-child{font-size:1.12rem}
+ header a:first-child{font-size:1.12rem;flex-basis:100%}
  .kicker{font-size:.67rem;letter-spacing:.07em}
  .formula{padding:.85rem .35rem;font-size:.93em}
  pre{font-size:.76rem;padding:.85rem .48rem}
@@ -82,14 +82,21 @@ figure img{width:100%;height:auto;display:block}
  .formula,pre{break-inside:avoid}
  figure{max-width:29rem}
 }
+
+.zoom{display:none}
+@media screen and (max-width:780px){
+ .figure-frame{overflow:auto}
+ .figure-frame.wide img{width:max(45rem,140%);max-width:none}
+ .zoom{display:block;background:none;border:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font:600 .85rem var(--sans);padding:.65rem 0;cursor:pointer}
+}
 </style></head>
 <body id="top"><a class="skip" href="#summary">Jump to summary</a>
 <header><a href="https://maraalexeev.github.io/monster-route-lean/">The route to the Monster</a>
-<a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/FirstSymmetry.md">GitHub reading copy ↗</a></header>
+<a href="research.html">Research guide</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/FirstSymmetry.md">GitHub reading copy ↗</a></header>
 <div class="grid">
 <aside><nav aria-label="Sections"><details open id="toc"><summary>In this guide</summary>
 <a href="#summary">Summary</a><ol><li><a href="#the-question-in-precise-terms">The question in precise terms</a></li><li><a href="#why-dimension-matters">Why dimension matters</a></li><li><a href="#one-stationary-point">One stationary point</a></li><li><a href="#why-there-are-306936-lines">Why there are 306,936 lines</a></li><li><a href="#from-lines-to-symmetries">From lines to symmetries</a></li><li><a href="#other-ways-to-find-the-first-direction">Other ways to find the first direction</a></li><li><a href="#what-the-failed-tests-tell-us">What the failed tests tell us</a></li><li><a href="#other-perspectives-on-the-same-question">Other perspectives on the same question</a></li><li><a href="#questions-for-reviewers">Questions for reviewers</a></li><li><a href="#reproduce-the-checks">Reproduce the checks</a></li></ol></details>
-<a class="index" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/AxisMoments/README.md">Mathematical notes ↗</a></nav></aside>
+<a class="index" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/README.md">Mathematical notes ↗</a></nav></aside>
 <main id="summary">
 <div class="kicker">Classical research for review · 12 December 2026</div>
 <h1>Where could the first symmetry come from?</h1>
@@ -226,6 +233,27 @@ python3 -B flat_directions.py</code></pre>
 </main></div>
 <footer><a href="#top">Back to the beginning ↑</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub repository</a></footer>
 <script>
+document.querySelectorAll('main figure').forEach(figure => {
+  const image=figure.querySelector('img');
+  if(!image) return;
+  const frame=document.createElement('div');
+  frame.className='figure-frame';
+  image.replaceWith(frame);
+  frame.append(image);
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='zoom';
+  toggle.setAttribute('aria-pressed','false');
+  toggle.textContent='Enlarge figure';
+  toggle.onclick=()=>{
+    const wide=frame.classList.toggle('wide');
+    toggle.setAttribute('aria-pressed',String(wide));
+    toggle.textContent=wide ? 'Fit to page' : 'Enlarge figure';
+    if(wide) frame.tabIndex=0;
+    else frame.removeAttribute('tabindex');
+  };
+  figure.append(toggle);
+});
 const menu=document.getElementById('toc');
 const small=matchMedia('(max-width: 920px)');
 if (small.matches) menu.open=false;

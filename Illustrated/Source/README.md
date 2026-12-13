@@ -30,3 +30,5 @@ The proof release is a fixed snapshot. Editing the paper does not change its Lea
 ## Classical research guide
 
 Edit [FirstSymmetry.md](../../Classical/FirstSymmetry.md) for both the repository and [GitHub Pages](https://maraalexeev.github.io/monster-route-lean/symmetry.html). Run `python3 Illustrated/Source/symmetry.py` from the repository root to regenerate `docs/symmetry.html`. The builder uses Pandoc, embeds the graph and the stylesheet, renders formulas as MathML and checks relative links and section references. The guide is separate from the illustrated route theorem.
+
+The [research guide](../../Classical/Discoveries.md) has its own [Pages link](https://maraalexeev.github.io/monster-route-lean/research.html). Use `python3 -B Illustrated/Source/symmetry.py --research` to regenerate `docs/research.html` after editing that file or its figures. The default invocation continues to build the separate first-symmetry guide.

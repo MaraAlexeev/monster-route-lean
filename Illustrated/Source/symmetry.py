@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Build the standalone classical review guide from its GitHub reading copy."""
+"""Build the two classical guides from their GitHub reading copies."""
 import base64
 import html
 import platform
@@ -7,14 +7,16 @@ import re
 import shutil
 import subprocess
 import tempfile
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit, urljoin
 from xml.etree import ElementTree
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SOURCE = ROOT / 'Classical/FirstSymmetry.md'
-DEST = ROOT / 'docs/symmetry.html'
+RESEARCH = sys.argv[1:] == ['--research']
+SOURCE = ROOT / 'Classical' / ('Discoveries.md' if RESEARCH else 'FirstSymmetry.md')
+DEST = ROOT / 'docs' / ('research.html' if RESEARCH else 'symmetry.html')
 REPO = 'https://github.com/MaraAlexeev/monster-route-lean'
 BASE = REPO + '/blob/main/Classical/'
 
@@ -39,8 +41,10 @@ def embed(m):
     path = m[2]
     target(path)
     assert path.endswith('.svg')
-    data = base64.b64encode((SOURCE.parent / path).read_bytes()).decode()
-    return f'<figure><img alt="{html.escape(m[1])}" src="data:image/svg+xml;base64,{data}" width="696" height="306"></figure>'
+    svg = (SOURCE.parent / path).read_bytes()
+    w,h = ElementTree.fromstring(svg).get('viewBox').split()[-2:]
+    data = base64.b64encode(svg).decode()
+    return f'<figure><img alt="{html.escape(m[1])}" src="data:image/svg+xml;base64,{data}" width="{w}" height="{h}"></figure>'
 
 def convert(md):
     arch = {'arm64': 'aarch64'}.get(platform.machine(), platform.machine())
@@ -82,6 +86,8 @@ def build():
     contents = ''.join(f'<li><a href="#{key}">{title}</a></li>' for key, title in headings)
     intro, rest = body.split('<h2 ', 1)
     style = (HERE / 'symmetry.css').read_text(encoding='utf-8')
+    journal = 'Research guide' if RESEARCH else 'Classical research for review'
+    sibling = ('symmetry.html','The first symmetry') if RESEARCH else ('research.html','Research guide')
     page = f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -91,19 +97,40 @@ def build():
 <style>{style}</style></head>
 <body id="top"><a class="skip" href="#summary">Jump to summary</a>
 <header><a href="https://maraalexeev.github.io/monster-route-lean/">The route to the Monster</a>
-<a href="{BASE}FirstSymmetry.md">GitHub reading copy ↗</a></header>
+<a href="{sibling[0]}">{sibling[1]}</a><a href="{BASE}{SOURCE.name}">GitHub reading copy ↗</a></header>
 <div class="grid">
 <aside><nav aria-label="Sections"><details open id="toc"><summary>In this guide</summary>
 <a href="#summary">Summary</a><ol>{contents}</ol></details>
-<a class="index" href="{BASE}AxisMoments/README.md">Mathematical notes ↗</a></nav></aside>
+<a class="index" href="{BASE}README.md">Mathematical notes ↗</a></nav></aside>
 <main id="summary">
-<div class="kicker">Classical research for review · {date}</div>
+<div class="kicker">{journal} · {date}</div>
 <h1>{title}</h1>
 <section aria-label="Summary">{intro}</section>
 <h2 {rest}
 </main></div>
 <footer><a href="#top">Back to the beginning ↑</a><a href="{REPO}">GitHub repository</a></footer>
 <script>
+document.querySelectorAll('main figure').forEach(figure => {{
+  const image=figure.querySelector('img');
+  if(!image) return;
+  const frame=document.createElement('div');
+  frame.className='figure-frame';
+  image.replaceWith(frame);
+  frame.append(image);
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='zoom';
+  toggle.setAttribute('aria-pressed','false');
+  toggle.textContent='Enlarge figure';
+  toggle.onclick=()=>{{
+    const wide=frame.classList.toggle('wide');
+    toggle.setAttribute('aria-pressed',String(wide));
+    toggle.textContent=wide ? 'Fit to page' : 'Enlarge figure';
+    if(wide) frame.tabIndex=0;
+    else frame.removeAttribute('tabindex');
+  }};
+  figure.append(toggle);
+}});
 const menu=document.getElementById('toc');
 const small=matchMedia('(max-width: 920px)');
 if (small.matches) menu.open=false;

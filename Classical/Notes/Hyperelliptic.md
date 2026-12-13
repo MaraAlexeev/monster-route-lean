@@ -4,7 +4,7 @@
 
 **13 December 2026 · Proposed classical argument for human review**
 
-**Scope.** No positivity is needed. The strongest conditional result is [§6](#6-a-collision-criterion), which reduces all genera to a search for one algebraic identity. Existence of such an identity is open here.
+**Scope.** No positivity is needed. The strongest conditional result is [§6](#6-a-collision-criterion), which reduces all genera to a search for one algebraic identity. [Subsequent calculations](../FirstGap.md#reading-the-geometric-obstruction) rule out the entire proposed range of powers. The underlying vanishing question remains open.
 
 Let $V$ be strongly rational and holomorphic of CFT type, with central charge 24 and $V_1=0$. For a weight-two primary $u$ write $F_g(u)$ for its one-point evaluation on a pointed genus-$g$ curve. Use the unnormalized section of class $12\lambda+2\psi$, as in [OneMark §1](OneMark.md). The mark is unrestricted. Let $I_g$ be the ideal of the inverse image of the smooth hyperelliptic locus under forgetting that mark.
 
