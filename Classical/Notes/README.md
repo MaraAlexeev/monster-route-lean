@@ -1,8 +1,12 @@
 # Technical notes and independent checks
 
-[Research handoff](../README.md) · [Short guide for human review](../ForReview.md) · [Carpi–Codogni manuscript](../../CarpiCodogni/README.md)
+[Research handoff](../../ResearchStatus.md) · [Classical index](../README.md) · [Short guide for human review](../ForReview.md) · [Carpi–Codogni manuscript](../../CarpiCodogni/README.md)
 
 These are selected working arguments by AI agents, including disagreements, corrections and competing approaches. “Independent” means a separate model pass. It does not imply verification by a mathematician. The opening handoff gives the current assessment where earlier notes differ. A strengthening proposed inside a review still needs its own check. References called “additional notebook” name supplementary local files outside this selection. The main arguments and the reports most relevant to them are included here.
+
+## Circle and symmetry · 12 December
+
+[Overview](../CircleAndMonster.md) · [Energy gap and all-order identity](WindingGap.md) · [Mixing symmetry and simplicity](TwoDescriptions.md) · [Arithmetic checks](shifted_circle.py)
 
 ## Geometry and symmetry · 11 December
 

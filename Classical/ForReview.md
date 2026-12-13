@@ -1,6 +1,6 @@
 # Why does the Monster exist?
 
-**[Read the current guide to the investigation](FirstSymmetry.md)** · [GitHub Pages edition](https://maraalexeev.github.io/monster-route-lean/symmetry.html)
+**[Research handoff](../ResearchStatus.md)** · [Guide to the first symmetry](FirstSymmetry.md) · [GitHub Pages edition](https://maraalexeev.github.io/monster-route-lean/symmetry.html)
 
 Why should a theory with the same basic energy constraints as Moonshine have any symmetry at all? [Two rank bounds](AxisMoments/RankIdentity.md) leave only finitely many multiplication tables up to changes of coordinates. [A single stationary point of either of two charges](AxisMoments/TwoCharges.md) would suffice to identify Moonshine. We have yet to prove that such a point exists.
 

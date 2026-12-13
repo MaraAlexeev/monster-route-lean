@@ -1,5 +1,7 @@
 # Why does the Monster exist?
 
+**[Continuing the research](../ResearchStatus.md)** · What is already covered, which approaches failed, and where the next argument is needed.
+
 **[12 December · Two ways to reach Moonshine](CircleAndMonster.md)** A [lower bound on the energy of wrapped strings](Notes/WindingGap.md) determines both endpoints in a class of free string models. [An explicit rotation](Notes/TwoDescriptions.md) explains how a symmetry can mix states inherited from the lattice with states added in the construction.
 
 **[12 December · Why would physics select the Monster?](PhysicalSelection.md)** A critical string calculation explains the size of the system. [A thermal measurement](Notes/ThermalSign.md) recovers the ranking, with an explicit reversal under a change of conditions. [A one-current test](Notes/OneCurrentProbe.md) distinguishes the coupled example. [What remains unexplained](PhysicalSelection.md#what-remains-unexplained)
@@ -24,9 +26,9 @@
 
 The [genus-19 argument](Notes/Genus19Proof.md), [six-mark calculation](Notes/MarkedPencil.md) and three scripts are in the [current repository archive](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip). The dated handoff below preserves the earlier stage of the investigation.
 
-**Research handoff · 9 December 2026 · Classical mathematics**
+**Historical handoff · 9 December 2026**
 
-**[Download the research handoff (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/Classical/ResearchHandoff.zip)** and open `START-HERE.md`. It includes the arguments, counterexamples, review notes and open questions.
+The [December 9 ZIP](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/Classical/ResearchHandoff.zip) and the questions below record that stage of the work. For the later results use [the research handoff](../ResearchStatus.md) or [download current sources (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip).
 
 [One minute for a human reviewer](ForReview.md) · [The first return](Notes/HairFirstReturn.md) · [Background and earlier attempts](Background.md) · [Technical index](Notes/README.md)
 
@@ -88,7 +90,7 @@ Three proposed routes are worth keeping distinct.
 
 ## Evidence and working instructions
 
-The December 9 handoff records the earlier working hypotheses. See the [current plan](ResearchPlan.md) for priorities and corrections. Independent reviews here are separate AI calculations, sometimes of earlier drafts. They do not establish priority or human acceptance. Read the hypotheses of recent preprints in the cited versions. The [earlier route theorem](../Question.md) has a [Lean record](../QuietChecks/monster-verification.txt) for specified cyclic paths. None of the new claims above gains formal verification from that result.
+See the [research handoff](../ResearchStatus.md) for the status of earlier questions and the [research plan](ResearchPlan.md) for specific tests. Independent reviews here are separate AI calculations, sometimes of earlier drafts. They do not establish priority or human acceptance. Read the hypotheses of recent preprints in the cited versions. The [earlier route theorem](../Question.md) has a [Lean record](../QuietChecks/monster-verification.txt) for specified cyclic paths. None of the new claims above gains formal verification from that result.
 
 Work on paper first. Give independent critics specific ways the argument could fail and common controls. Ask for the first unjustified implication. Have a fresh reader rederive a surviving key step from its statement. Record counterexamples and narrowed claims. When repeated reviews add no evidence, isolate a precise question for a human. Prefer a shorter explanation over another equivalent criterion.
 

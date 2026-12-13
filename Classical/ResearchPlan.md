@@ -1,5 +1,7 @@
 # Why should the Monster arise?
 
+**[Research status and counterexamples](../ResearchStatus.md)** · This plan retains earlier questions. Check the later arguments before starting one.
+
 **[12 December · Two ways to reach Moonshine](CircleAndMonster.md)** A [lower bound on the energy of wrapped strings](Notes/WindingGap.md) determines both endpoints in a class of free string models. [An explicit rotation](Notes/TwoDescriptions.md) explains how a symmetry can mix states inherited from the lattice with states added in the construction.
 
 **[12 December · Why would physics select the Monster?](PhysicalSelection.md)** A critical string calculation explains the size of the system. [A thermal measurement](Notes/ThermalSign.md) recovers the ranking, with an explicit reversal under a change of conditions. [A one-current test](Notes/OneCurrentProbe.md) distinguishes the coupled example. [What remains unexplained](PhysicalSelection.md#what-remains-unexplained)
@@ -40,6 +42,8 @@ If a perpendicular pair exists, [Abe, Lam and Yamada, Theorem A.1](https://arxiv
 
 ## 1. Find the first place the axis calculation can fail
 
+**Follow-up.** See the [test on one quartic summand](AxisMoments/CancellationAudit.md) and [the obstruction through nine vertices](AxisMoments/Ninth.md) before attempting the moment calculations below.
+
 **Question.** Can the squared length of every vector perpendicular to the energy direction be recovered from its projections onto actual axes? Allow both positive and negative coefficients. With $x_a=a-\omega/48$, we want one list of real numbers $c_a$ such that
 
 ```math
@@ -69,6 +73,8 @@ A different argument could make the rank calculations unnecessary. For a unit ve
 A proof of one axis would be a substantial result even if the second step failed. Keep a separate record of what the first axis forces.
 
 ## 3. Explain one extra symmetry with as few assumptions as possible
+
+**Follow-up.** The [third-trace argument](Notes/ThirdTrace.md) addresses the product question below once the grading and common actions are given. [Two descriptions of Moonshine](Notes/TwoDescriptions.md) give a different construction of a mixing symmetry. Deriving the starting structure remains open.
 
 In the known construction the first excited level splits into a common part of dimension 49,428 and three parts of dimension 49,152 each. A rotation cycles the three parts. For each allowed pair of parts the product is unique up to a scalar. Associativity of the **vertex operators** relates these scalars and allows simultaneous normalization. The weight-two product on its own is generally nonassociative.
 

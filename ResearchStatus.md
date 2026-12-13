@@ -1,0 +1,50 @@
+# Continuing the Monster investigation
+
+**Research handoff for people and agents · 12 December 2026**
+
+Covers work through [d432a66](https://github.com/MaraAlexeev/monster-route-lean/commit/d432a66a77d6610c13127cad7a00d9ff8cc15d91). [Current source ZIP](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip) · [Classical index](Classical/README.md) · [Technical notes](Classical/Notes/README.md)
+
+**What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
+
+If you have time for one page, read [Two ways to reach Moonshine](Classical/CircleAndMonster.md). It explains how an elementary phase change in one construction mixes two kinds of states in another. The unresolved physical question is **why a system should favor the proposed energy gap**.
+
+## First choose the question
+
+| Starting point | What you can reuse | What still needs work |
+|---|---|---|
+| A specified path from copies of the $E_8$ lattice theory | **Lean checked.** Three copies and two steps suffice and are minimal. At three copies every successful path ends at Moonshine. [Statement](Question.md) · [Exact declarations and reports](QuietChecks/monster-verification.txt) | A [clean independent replay](QuietChecks/Replay.md) remains unconfirmed. The theorem concerns the specified paths. It leaves general Moonshine uniqueness open. |
+| The known Moonshine theory | **Classical construction.** [Triality](Classical/Notes/ThreePieces.md) and [two descriptions](Classical/Notes/TwoDescriptions.md) explain mixing. The second note proposes a short simplicity argument using the known inversion centralizer. | Check the [commutator of the lifts](Classical/Notes/TwoDescriptions.md#why-commuting-characters-have-noncommuting-lifts) and the dependence on existing group theorems. To go further, derive a starting symmetry without assuming either description. |
+| A free shifted-circle model | **Proposed equivalence.** Under the [precise hypotheses](Classical/Notes/WindingGap.md#the-spectrum-being-tested), a uniform energy gap for all nonzero-winding single-string BPS modes selects Leech at the large end and Moonshine at the small end. The sharp gap is $\sqrt{2/n}$ for twist order $n$. | Explain the preferred direction using independent physics. Track the [compensating strings](Classical/Notes/PhysicalControls.md#the-extra-check-that-changes-the-interpretation) and test whether the gap survives. Ordinary T-duality alone cannot require it. |
+| An arbitrary candidate at central charge 24 with no weight-one states | **Conditional criteria.** The proposed [critical-point test](Classical/AxisMoments/TwoCharges.md) uses a positive real form and a stationary point of charge $4/5$ or $6/7$. Other routes use [three commuting involutions](Classical/Notes/Three-involutions.md) or [order-three symmetries](Classical/Notes/DefectTest.md). Read each set of hypotheses separately. | Prove existence of a sufficient configuration or find a counterexample. Another recognition theorem starting from the same configuration would leave this question open. |
+
+**Evidence.** The newer classical notes are AI-generated arguments for human review. An independent AI check, a successful arithmetic test and a Lean theorem answer different questions. The route verification does not cover the later classical claims. No priority claim is intended.
+
+## Before repeating a calculation
+
+* **Circle and modular forms.** The [all-order identity](Classical/Notes/WindingGap.md#the-identity-at-arbitrary-order) extends the [prime calculation](PaperProof.md#6-prime-moves-between-quiet-theories). At composite order the phase sum cancels off-axis weight-one terms. It counts actual crossing charges, not every polar coefficient. [Matching the remaining state counts](Classical/Notes/WindingGap.md#why-matching-state-counts-would-not-have-worked) still fails to match Lie brackets.
+* **Multiplication.** Given the grading, metric, common algebra and its actions, the [third-trace argument](Classical/Notes/ThirdTrace.md) proposes recovery of the mixed products up to a common sign. This sharpens the [fourth-trace result](Classical/Notes/MixedRigidity.md). Two traces fail. [Invertible pairings alone](Classical/Notes/PairingControl.md) also fail. The unknown is how to obtain the initial decomposition.
+* **Ising axes and coordinates.** [The square-zero bound](Classical/AxisMoments/SquareZeroBound.md) leaves attainment open. [Stable polynomial ranks](Classical/AxisMoments/RankTest.md) can hide 29 solutions versus one. [Nine multiplication vertices](Classical/AxisMoments/Ninth.md) fail for the full ninth moment. A genuine existence argument must explain why formal averages come from actual axes.
+* **Geometry.** Start with [genus 18](Classical/Notes/Genus18.md) and the [genus-19 proposal](Classical/Notes/Genus19Proof.md), which would settle the [seven earlier tests](Classical/Notes/SevenTests.md) together. Check the [six marked points](Classical/Notes/MarkedPencil.md) and [generality of the curves](Classical/AxisMoments/Genus19Review.md) before recomputing those tests. Agreement through genus 19 does not by itself give uniqueness or irreducibility.
+* **Alternative physical principles.** The [involution argument](Classical/Notes/FirstTwist.md) assumes a current-removing involution. At its first two optima the threshold is strictly above 2,048 twisted ground states. A [coupled example](Classical/Notes/TwistedGroundCount.md) attains 2,048. [Changing the thermal comparison](Classical/Notes/ThermalSign.md#an-adversarial-calculation) can reverse the ranking. A [stronger no-hair rule](Classical/Notes/HairSixth.md) fails even in Moonshine.
+* **Partition functions.** The [Carpi–Codogni draft](CarpiCodogni/README.md) concerns the partition function subalgebra and invariant states. Its all-weight claim requires human review. It is distinct from comparing two theories at finitely many genera.
+
+## How to pick up the work
+
+The December 9 handoff ZIP is historical. Its task list predates the later results. Check for changes since this guide, then search by the hypothesis you plan to use. For example, from the repository root run
+
+~~~sh
+git log --oneline d432a66..HEAD -- Classical CarpiCodogni
+git grep -inE 'winding|crossing|Casimir' -- 'Classical/*.md'
+~~~
+
+For a quick check of the published arithmetic and counterexamples, run these with Python 3.9 or later and assertions enabled.
+
+~~~sh
+python3 -B Classical/Notes/shifted_circle.py
+python3 -B Classical/Notes/check_third_trace.py
+python3 -B Classical/Notes/check_pencils.py
+python3 -B Classical/Notes/check_genus19.py
+python3 -B Classical/AxisMoments/rank_test.py
+~~~
+
+**A useful contribution names the first missing implication.** Cite the closest earlier argument, specify which assumption you remove or which step you are independently checking, and test the nearest counterexample. If an approach fails, record exactly what it rules out. When a result changes, link the new argument from the old question and update this guide so another reader can see what changed.

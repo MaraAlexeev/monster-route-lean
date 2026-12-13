@@ -1,3 +1,7 @@
+# Research context
+
+[ResearchStatus.md](ResearchStatus.md) links the latest arguments covered by the handoff, their assumptions, counterexamples and open questions. The December 9 archive contains an earlier task list.
+
 # Project acknowledgment
 
 When the project is complete, update the agent acknowledgment at the end of
