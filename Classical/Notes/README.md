@@ -4,6 +4,12 @@
 
 These are selected working arguments by AI agents, including disagreements, corrections and competing approaches. “Independent” means a separate model pass. It does not imply verification by a mathematician. The opening handoff gives the current assessment where earlier notes differ. A strengthening proposed inside a review still needs its own check. References called “additional notebook” name supplementary local files outside this selection. The main arguments and the reports most relevant to them are included here.
 
+## Multiplication with one free end · 13 December
+
+[Overview](../FirstDirection.md) · [One marked point](OneMark.md) · [One-ended diagrams](OneEnd.md) · [Finite comparison and counting obstruction](FusionPaths.md) · [Fixed pairs](FixedPair.md)
+
+[Degree tests](check_one_mark.py) · [Graph cuts](check_one_cut.py) · [Ordered ranks](../AxisMoments/one_end_ranks.py) · [Eight-index rank](../AxisMoments/tree_eight.py) · [Character calculation](../AxisMoments/fusion_depth.py) · [Fixed-space tests](check_fixed_pair.py) · [Reference data and commands](OneEnd.md#reproduction)
+
 ## Arithmetic tensor geometry · 13 December
 
 [First symmetry](../FiniteSymmetry.md) · [Two-vector proof](TwoVectors.md) · [Finite counts and signs](PairCount.md) · [Asymmetry at 19](Asymmetric19.md) · [Fixed space at 59](FixedQuotient.md) · [Arithmetic](check_two_vectors.py) · [Graph](check_asymmetric19.py) · [Independent cyclic certificates](check_cyclic19.c)

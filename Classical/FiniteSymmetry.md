@@ -36,6 +36,8 @@ In known Moonshine, reducing modulo 59 gives a concrete target. An order-59 symm
 
 ## What to try next
 
+**Follow-up.** [Two fixed vectors](Notes/FixedPair.md) sometimes suffice to recover the proposed space. We give a test and examples showing why the other products still matter. A [separate approach](FirstDirection.md) asks which vectors can be constructed without choosing a pair.
+
 **Can the full multiplication laws pick out such a subspace and force the action on the rest of the table?** A concrete first calculation is to determine all matrices commuting with multiplication by its vectors in a known example. The powers of the symmetry already give 59 independent matrices. We reduced the question of whether these are all of them to [two linear systems](Notes/FixedQuotient.md#5-two-linear-systems-for-the-known-example) on 3,337 by 3,337 matrices. If they are, the commutative test applies, and each possible first coefficient determines at most one symmetry. We checked the reduction on 48 small matrix families. The full calculation remains open.
 
 An argument starting from an unknown theory must justify reduction at 59 or use another prime. It must also derive the subspace without assuming the group or its irreducibility. The example from the known group supplies a test case for either step.

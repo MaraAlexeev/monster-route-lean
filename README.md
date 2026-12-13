@@ -14,6 +14,8 @@ The key is to find the last step at which the weight-one currents disappear. The
 
 ## Read the mathematics
 
+* **[Can multiplication single out a vector?](Classical/FirstDirection.md)** A proposed geometric argument rules out every construction with one free end through 35 junctions. The reason to look at all sizes is that their outputs span exactly the vectors fixed by every symmetry in a positive real table.
+
 * **[Can two vectors reveal the first symmetry?](Classical/FiniteSymmetry.md)** A proposed proof that two vectors generate the primary multiplication table. A counterexample in the full 196,883 dimensions shows why generation and three trace identities still allow a trivial symmetry group modulo 19.
 
 * **[Can arithmetic tensor geometry force a first symmetry?](Classical/TensorGeometry.md)** Two proposed routes from approximate symmetries to exact ones, and a finite test in Moonshine that produced 56 plausible vectors. The full spectrum ruled out all 56 for the proposed order-three construction.

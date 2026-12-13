@@ -8,9 +8,18 @@
 
 If you have time for one page, read [Two ways to reach Moonshine](Classical/CircleAndMonster.md). It explains how an elementary phase change in one construction mixes two kinds of states in another. The unresolved physical question is **why a system should favor the proposed energy gap**.
 
+## The first symmetry and one marked point · 13 December
+
+**[Can multiplication single out a vector?](Classical/FirstDirection.md)** Over a positive real metric a nonidentity orthogonal symmetry exists exactly when the vectors obtained by contracting copies of the multiplication tensor with one free end fail to span the primary space. This uses [Regts's theorem](Classical/Notes/OneEnd.md#1-an-exact-test-for-the-first-symmetry). Finite vanishing alone leaves the question open.
+
+* **Geometry.** The [pointed vanishing proposal](Classical/Notes/OneMark.md) through genus 18 would kill all one-ended diagrams through 35 vertices in the stated vertex algebra setting. Review the [genus-15 collision calculation](Classical/Notes/OneMark.md#5-the-collision-that-must-vanish-to-fourth-order) first. The unmarked genus-19 result does not settle genus 19 with an insertion.
+* **Algebra.** With positivity and closed agreement through 24 vertices, [six exposed indices](Classical/Notes/OneEnd.md#3-a-result-for-arbitrarily-large-diagrams) suffice for a class of diagrams of unlimited size. A graph on 25 vertices obstructs this assembly. Agreement through 36 and a [rank-424 calculation](Classical/Notes/OneEnd.md#5-the-eight-index-computation) cover every diagram through 25. These statements treat the closed comparisons as assumptions.
+* **Avoid repeating a failed approach.** The [representation count](Classical/Notes/FusionPaths.md#a-counting-obstruction) rules out spanning all 15- or 16-index invariants at cost 18. A smaller goal is to construct the individual transition maps in that note from multiplication and verify their traces.
+* **Arithmetic.** [Two fixed vectors](Classical/Notes/FixedPair.md) can recover a proposed 3,337-dimensional fixed space at 59 under a cyclicity condition. Existence in Moonshine is untested. Even knowing all products with a fixed input can miss the loss of every nontrivial symmetry fixing the pair, as two small examples demonstrate.
+
 ## Arithmetic tensor geometry · 13 December
 
-**[Latest results on the first symmetry](Classical/FiniteSymmetry.md)** · [Two generators](Classical/Notes/TwoVectors.md) suffice for the positive real primary table under the first four mixed traces. For each algebraic model with a positive real realization this survives away from finitely many primes, allowing finite extensions. [Count the pairs](Classical/Notes/PairCount.md) with the same record, including the input pairings. A second pair gives a symmetry. Existence remains open.
+**[Two vectors and the first symmetry](Classical/FiniteSymmetry.md)** · [Two generators](Classical/Notes/TwoVectors.md) suffice for the positive real primary table under the first four mixed traces. For each algebraic model with a positive real realization this survives away from finitely many primes, allowing finite extensions. [Count the pairs](Classical/Notes/PairCount.md) with the same record, including the input pairings. A second pair gives a symmetry. Existence remains open.
 
 * **What failed.** The [asymmetric table at 19](Classical/Notes/Asymmetric19.md) satisfies the first three identities and even the two-vector spanning property over an extension, yet has trivial geometric stabilizer. It violates the fourth identity. Do not rely solely on generation plus three traces.
 * **Next calculation.** For the known order-59 action, [two linear systems](Classical/Notes/FixedQuotient.md#5-two-linear-systems-for-the-known-example) on the 3,337-dimensional blocks test whether the commuting matrices are exactly the polynomials in that action. Even success would leave the task of deriving the fixed space and symmetry from independent hypotheses.
