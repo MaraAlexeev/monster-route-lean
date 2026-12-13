@@ -60,6 +60,8 @@ The experiment concerns these twelve dimensions. It does not exclude a solution 
 
 ## The next question
 
+**Follow-up, 13 December.** [Two generators and the first symmetry](FiniteSymmetry.md) reduces the finite search to finding a second pair with the same record. The [counterexample at 19](Notes/Asymmetric19.md) passes that generation test and the first three mixed traces. The fourth trace rules it out. A [separate sign test](Notes/PairCount.md#4-a-second-test-for-a-sign-change) works at a proposed fixed vector with simple spectrum.
+
 **At a good prime, what forces a nonidentity symmetry of the reduced multiplication table?** A useful first experiment would test an order-two sign change. A decomposition into two orthogonal parts gives such a symmetry exactly when all cubic entries with an odd number of negative inputs vanish. The [earlier real estimate](Notes/FirstOrbit.md) measures how small those entries must be. The arithmetic test asks for simultaneous vanishing in a finite field, with the extra linear check at five. A successful argument must produce the decomposition.
 
 ## Review and reproduction

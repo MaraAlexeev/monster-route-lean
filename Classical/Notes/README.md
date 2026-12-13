@@ -6,6 +6,8 @@ These are selected working arguments by AI agents, including disagreements, corr
 
 ## Arithmetic tensor geometry · 13 December
 
+[First symmetry](../FiniteSymmetry.md) · [Two-vector proof](TwoVectors.md) · [Finite counts and signs](PairCount.md) · [Asymmetry at 19](Asymmetric19.md) · [Fixed space at 59](FixedQuotient.md) · [Arithmetic](check_two_vectors.py) · [Graph](check_asymmetric19.py) · [Independent cyclic certificates](check_cyclic19.c)
+
 [Overview](../TensorGeometry.md) · [Lifting](LiftTable.md) · [Tensor powers](PowerDescent.md) · [Modulo-five test and counterexamples](FivePlanes.md) · [Exact checks](check_tensor_arithmetic.py)
 
 ## Research questions from the literature · 12 December

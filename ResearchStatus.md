@@ -10,6 +10,11 @@ If you have time for one page, read [Two ways to reach Moonshine](Classical/Circ
 
 ## Arithmetic tensor geometry · 13 December
 
+**[Latest results on the first symmetry](Classical/FiniteSymmetry.md)** · [Two generators](Classical/Notes/TwoVectors.md) suffice for the positive real primary table under the first four mixed traces. For each algebraic model with a positive real realization this survives away from finitely many primes, allowing finite extensions. [Count the pairs](Classical/Notes/PairCount.md) with the same record, including the input pairings. A second pair gives a symmetry. Existence remains open.
+
+* **What failed.** The [asymmetric table at 19](Classical/Notes/Asymmetric19.md) satisfies the first three identities and even the two-vector spanning property over an extension, yet has trivial geometric stabilizer. It violates the fourth identity. Do not rely solely on generation plus three traces.
+* **Next calculation.** For the known order-59 action, [two linear systems](Classical/Notes/FixedQuotient.md#5-two-linear-systems-for-the-known-example) on the 3,337-dimensional blocks test whether the commuting matrices are exactly the polynomials in that action. Even success would leave the task of deriving the fixed space and symmetry from independent hypotheses.
+
 [What worked and what failed](Classical/TensorGeometry.md) · These proposals do not yet force a nonidentity symmetry.
 
 * **Full table.** [Lifting](Classical/Notes/LiftTable.md) starts with exact integral solutions of the trace equations and perfect metric. At a good unramified prime of residue characteristic at least 17, one isometric equivalence of the reductions suffices. At five, find a symmetry nontrivial modulo five and solve the displayed linear system modulo 25. The existence of a suitable table at five is open for unknown candidates.

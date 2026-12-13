@@ -2,6 +2,8 @@
 
 **[Continuing the research](../ResearchStatus.md)** · What is already covered, which approaches failed, and where the next argument is needed.
 
+**[13 December · Two generators and the first symmetry](FiniteSymmetry.md)** [Generation from four traces](Notes/TwoVectors.md) · [Counting symmetries](Notes/PairCount.md) · [Asymmetric table modulo 19](Notes/Asymmetric19.md) · [A subspace at 59](Notes/FixedQuotient.md)
+
 **[13 December · Can arithmetic tensor geometry force a first symmetry?](TensorGeometry.md)** [Lifting a symmetry modulo 25](Notes/LiftTable.md) · [Many copies to one](Notes/PowerDescent.md) · [A failed vector test in Moonshine](Notes/FivePlanes.md)
 
 **[12 December · Thirteen questions from mathematics and physics](ResearchConnections.md)** The literature survey includes a proposed [Potts reconstruction](Notes/OneRotation.md), a [genus-20 test](Notes/Genus20Test.md), [neutral strings](Notes/NeutralCount.md) and a link to [Mathieu moonshine](Notes/MathieuCount.md).

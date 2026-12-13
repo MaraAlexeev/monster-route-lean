@@ -2,6 +2,8 @@
 
 **[Research status and counterexamples](../ResearchStatus.md)** · This plan retains earlier questions. Check the later arguments before starting one.
 
+**[13 December · Finite symmetries](FiniteSymmetry.md)** The first four traces give [two generators](Notes/TwoVectors.md) under positivity. The [example at 19](Notes/Asymmetric19.md) rules out using only generation and three reduced traces. Next, test the [commutant of fixed multiplications at 59](Notes/FixedQuotient.md#5-two-linear-systems-for-the-known-example) using the first two layers of a known action. Separate that calculation from the missing construction without an assumed action.
+
 **[13 December · Can arithmetic tensor geometry force a first symmetry?](TensorGeometry.md)** [Lifting a symmetry modulo 25](Notes/LiftTable.md) · [Many copies to one](Notes/PowerDescent.md) · [A failed vector test in Moonshine](Notes/FivePlanes.md)
 
 **[12 December · Thirteen questions from mathematics and physics](ResearchConnections.md)** The literature survey includes a proposed [Potts reconstruction](Notes/OneRotation.md), a [genus-20 test](Notes/Genus20Test.md), [neutral strings](Notes/NeutralCount.md) and a link to [Mathieu moonshine](Notes/MathieuCount.md).
