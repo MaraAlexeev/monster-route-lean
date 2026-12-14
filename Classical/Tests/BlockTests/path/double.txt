@@ -1,0 +1,2 @@
+Cyclic fifth-trace expansion agrees on 32 small block pairs, including radial blocks.
+All 15 block sums and all radial entries agree on the exact array.

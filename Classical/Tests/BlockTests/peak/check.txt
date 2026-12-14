@@ -1,0 +1,7 @@
+degree 6 squared norm 0 cost at most 12
+Three strict scalar margins 148/11 26114958338387/1132462080000000 1323052909257623/70778880000
+Certified 0 4/15 positive Bernstein segments 80
+Certified 4/15 3/5 negative Bernstein segments 110
+Certified 3/5 471/500 positive Bernstein segments 80
+Certified 471/500 1 high Bernstein segments 70
+All inequalities passed

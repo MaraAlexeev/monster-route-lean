@@ -1,0 +1,6 @@
+Four simple, distinct finite branch values, none at the probe fiber.
+Probe produces Q=P H/D^5. All four ramification zeros are simple.
+The interpolation numerator has zero quadratic coefficient. Sheet sum = 0.
+At z=0 the sheet responses are -1, 1/2, 1/2.
+Weight 3/2, stress coefficient 1/16, odd-state square 12, bra coefficient -24.
+Ward rank count checked for genera 5 through 1000 under the stated bundle dimensions.

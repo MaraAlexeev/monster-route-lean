@@ -1,0 +1,4 @@
+Coxeter number 30 dimension/rank 31
+Coxeter number 12 dimension/rank 13
+Common-fiber coefficient cancels. Unrestricted coefficient 234/31
+Genus-five signed restriction coefficient 234/961

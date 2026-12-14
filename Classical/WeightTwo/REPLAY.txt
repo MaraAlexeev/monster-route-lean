@@ -1,0 +1,10 @@
+Run from the root of the extracted folder with Python 3.9 or later.
+
+    python3 -B Classical/WeightTwo/double-top/replay.py
+
+No external packages are needed. The replay uses a temporary directory.
+Compare the output with Classical/WeightTwo/double-top/Verification.txt.
+The checks cover the stated calculations. The mathematics needs separate review.
+
+Read the arguments at https://maraalexeev.github.io/monster-route-lean/weight-two.html
+See the sources at https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/WeightTwo

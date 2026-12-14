@@ -10,6 +10,8 @@ Three copies are necessary. Two steps suffice. Every two-step solution from thre
 
 The key is to find the last step at which the weight-one currents disappear. The [proof overview](Illustrated/Paper.md#abstract) explains why this determines the endpoint.
 
+**[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html)** A shortest line in the Leech lattice supplies two states of the same energy. Together they determine Moonshine. Can one force this coincidence without starting from a lattice? The new classical chapter includes the [genus-14 calculation](Classical/WeightTwo/README.md) and [earlier tests that fell short](Classical/Tests/README.md). The general question remains open.
+
 **Continuing this research?** [Start with the research handoff](ResearchStatus.md) for results, counterexamples and the first open step in each approach. The [mathematics and physics survey](Classical/ResearchConnections.md) gives thirteen research questions, with sources and tests. The [circle and symmetry argument](Classical/CircleAndMonster.md) is a separate classical proposal for review.
 
 ## Read the mathematics

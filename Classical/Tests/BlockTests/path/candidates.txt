@@ -1,0 +1,21 @@
+Scalar moments 0 to 5, adjusted seventh and strict transverse Hessian verified
+Both K bounds verified on all 15 projectors with transverse square sums zero
+All 84 mixed equations verified. Every one of the 560 unordered masses exceeds 0
+All 70 additional sixth-, seventh- and eighth-order equations verified
+Block-averaged Norton and mean square tests verified
+example1 1/10 1 path -5 []
+example1 1/10 1 sym 1 []
+example1 23/30 -1 path -5 [13]
+Common polynomial upper bound -1.3513737736701898
+example1 23/30 -1 sym 1 []
+Scalar moments 0 to 5, adjusted seventh and strict transverse Hessian verified
+Both K bounds verified on all 15 projectors with transverse square sums zero
+All 84 mixed equations verified. Every one of the 560 unordered masses exceeds 0
+All 70 additional sixth-, seventh- and eighth-order equations verified
+Block-averaged Norton and mean square tests verified
+example2 1/10 1 path -8 []
+example2 1/10 1 sym 1 []
+example2 23/30 -1 path -7 []
+Common polynomial upper bound -0.12774642049296597
+example2 23/30 -1 sym 1 []
+Loss for convex mixtures 0.04740014916411438

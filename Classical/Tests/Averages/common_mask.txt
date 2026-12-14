@@ -1,0 +1,21 @@
+Scalar moments 0 to 5, adjusted seventh and strict transverse Hessian verified
+Both K bounds verified on all 15 projectors with transverse square sums zero
+All 84 mixed equations verified. Every one of the 560 unordered masses exceeds 0
+All 70 additional sixth-, seventh- and eighth-order equations verified
+Block-averaged Norton and mean square tests verified
+All 560 Gaussian comparison bounds and the strict margin verified
+Uniform mean-square bound verified for every projector of rank at least 268
+--global floor(L0), floor(cap), floor(upper bound) -242353479 57376545 -184976933
+Single-block total < 26440, weighted total > 5927, allowed < 3761
+Scalar moments 0 to 5, adjusted seventh and strict transverse Hessian verified
+Both K bounds verified on all 15 projectors with transverse square sums zero
+All 84 mixed equations verified. Every one of the 560 unordered masses exceeds 257
+All 70 additional sixth-, seventh- and eighth-order equations verified
+Block-averaged Norton and mean square tests verified
+default floor(L0), floor(cap), floor(upper bound) -387464714 294500911 -92963802
+Scalar moments 0 to 5, adjusted seventh and strict transverse Hessian verified
+Both K bounds verified on all 15 projectors with transverse square sums zero
+All 84 mixed equations verified. Every one of the 560 unordered masses exceeds 545
+Block-averaged Norton and mean square tests verified
+--base floor(L0), floor(cap), floor(upper bound) -2697095828 294500911 -2402594916
+The same affine bound excludes their full convex hull.

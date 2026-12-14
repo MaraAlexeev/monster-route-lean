@@ -1,0 +1,27 @@
+Scalar moments 0 to 5, adjusted seventh and strict transverse Hessian verified
+Both K bounds verified on all 15 projectors with transverse square sums zero
+All 84 mixed equations verified. Every one of the 560 unordered masses exceeds 0
+All 70 additional sixth-, seventh- and eighth-order equations verified
+Block-averaged Norton and mean square tests verified
+All 560 Gaussian comparison bounds and the strict margin verified
+Uniform mean-square bound verified for every projector of rank at least 268
+Control lower q = 0 pivots -2 nulls [0, 1, 2, 3]
+Control lower q = 1 pivots -1 nulls [0, 1, 2, 3]
+Control lower q = -1 pivots -7 nulls [0, 1, 2, 3]
+Control upper q = 0 pivots 1 nulls [0, 1]
+Control upper q = 1 pivots 1 nulls [0, 1]
+Control upper q = -1 pivots 1 nulls [0, 1]
+Third block U, H 13770155241463636769/520826530290000 463105801225659462526760121437/78123979543500000000000000
+Zero transverse sum = -3353982077515571638656521254849/6510331628625000000000000 square sum cap = 1840158280822838681653/98609823068240000 upper bound = -124272933877692442917333634094279/462233545632375000000000000
+Six-level saddle lower q = 0 pivots 1 nulls [0, 1, 2, 3]
+Six-level saddle lower q = 1 pivots 1 nulls [0, 1, 2, 3]
+Six-level saddle lower q = -1 pivots 1 nulls [0, 1, 2, 3]
+Six-level saddle upper q = 0 pivots 1 nulls [0, 1]
+Six-level saddle upper q = 1 pivots 1 nulls [0, 1]
+Six-level saddle upper q = -1 pivots 1 nulls [0, 1]
+Ising lower q = 0 pivots 1 nulls [0, 1, 2, 3, 4, 5]
+Ising lower q = 1 pivots 1 nulls [0, 1, 2, 3, 4, 5]
+Ising lower q = -1 pivots 1 nulls [0, 1, 2, 3, 4, 5]
+Ising upper q = 0 pivots 1 nulls [0, 1]
+Ising upper q = 1 pivots 1 nulls [0, 1]
+Ising upper q = -1 pivots 1 nulls [0, 1]

@@ -1,0 +1,32 @@
+1 tests 1 rank 1
+2 tests 2 rank 2
+3 tests 3 rank 3
+4 tests 4 rank 4
+5 tests 6 rank 6
+6 tests 9 rank 8
+7 tests 13 rank 11
+8 tests 18 rank 15
+9 tests 24 rank 20
+10 tests 32 rank 27
+11 tests 42 rank 35
+12 tests 55 rank 45
+13 tests 71 rank 57
+14 tests 91 rank 70
+detector support 70
+signed control support 58
+d + p7 gives 71 distinct values including the zero current space.
+Four-lattice cube: 12819456 11321856 1043861760 883872000    signed value 1207664640/31
+All 4900 entries agree. Nonzero exact rational determinant.
+Unscaled determinant mod 1000000007 = 742906609
+Unscaled determinant mod 1000000009 = 211988659
+Unscaled determinant mod 1000003 = 715610
+The linear detector returns exactly 1 in each of the 70 cases.
+The normalized signed control kills all 71 nonconstant tests through cost 13.
+d^14 detects this control. All certificate checks passed.
+Rank 24 antipodal pairs 98280 sector dimension 196884
+  lower polynomial sum 2880 constant background 4039168
+  highest oscillator multiplicity 1
+Rank 48 antipodal pairs 26208000 sector dimension 42987520
+  lower polynomial sum 1088640 constant background 665321796864
+  highest oscillator multiplicity 1
+  projected background 342625614336

@@ -1,0 +1,70 @@
+python3 -B ../free-points/verify.py
+d + p7 gives 71 distinct values including the zero current space.
+Four-lattice cube: 12819456 11321856 1043861760 883872000    signed value 1207664640/31
+All 4900 entries agree. Nonzero exact rational determinant.
+Unscaled determinant mod 1000000007 = 742906609
+Unscaled determinant mod 1000000009 = 211988659
+Unscaled determinant mod 1000003 = 715610
+The linear detector returns exactly 1 in each of the 70 cases.
+The normalized signed control kills all 71 nonconstant tests through cost 13.
+d^14 detects this control. All certificate checks passed.
+python3 -B ../free-points/shell.py
+Rank 24 antipodal pairs 98280 sector dimension 196884
+  lower polynomial sum 2880 constant background 4039168
+  highest oscillator multiplicity 1
+Rank 48 antipodal pairs 26208000 sector dimension 42987520
+  lower polynomial sum 1088640 constant background 665321796864
+  highest oscillator multiplicity 1
+  projected background 342625614336
+python3 -B genus_weyl.py ../free-points
+43 simple types. d+p7 separates all 71.
+Cube: 12819456 11321856 1043861760 883872000 signed: 1207664640/31
+Ranks over Q 1 2 3 4 6 8 11 15 20 27 35 45 57 70
+Ranks modulo 65537 1 2 3 4 6 8 11 15 20 27 35 45 57 70
+Ranks modulo 1000000007 1 2 3 4 6 8 11 15 20 27 35 45 57 70
+All 70 labels, dimensions, types, multiplicities and levels agree.
+Selected rank, determinant modulo 65537 (70, 60474)
+Selected rank, determinant modulo 1000000007 (70, 742906609)
+4900 entries, detector and signed control verified exactly.
+python3 -B check_word.py
+Exact rational determinant nonzero on 71 columns.
+Genus 14 selected minor 65537 46300
+Genus 14 selected minor 1000000007 776340561
+python3 -B check_anchor.py --compare
+13 handles, rows and rank (123, 56)
+14 handles, rows and rank (156, 71)
+Independent rows (1-based) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 108, 112, 115, 117, 118, 141, 142, 143, 144, 145, 148, 149, 150, 151, 154, 155, 156]
+Genus 14 selected minor 1000000007 (71, 776340561)
+Genus 14 selected minor 65537 (71, 46300)
+All 11076 entries match the independent eigenvalue calculation.
+python3 -B anchor_adams.py
+All 5041 entries agree.
+Modulus and determinant: 65537 46300
+Modulus and determinant: 1000000007 776340561
+Modulus and determinant: 1000003 709138
+python3 -B check_global.py
+G = 2952000 N = 2951969 log margin > 85.09939 test > 100000000000000000000
+G = 3100000 N = 3099969 log margin > 41.433575 test > 1000
+Current dimensions: [24, 36, 48, 60, 72, 84, 96, 108, 120, 132, 144, 156, 168, 192, 216, 240, 264, 288, 300, 312, 336, 360, 384, 408, 456, 552, 624, 744, 1128]
+Passed
+python3 -B check_local.py
+4 4 890379/15441920 0.05765986354028515
+5 13 899662675/14770077696 0.06091116739647515
+6 6 122705875/1839382528 0.06671036238091307
+8 0 137207/1782528 0.07697326493609076
+13 13 465493473/4768694272 0.0976144509269979
+32 256 833/6192 0.13452842377260982
+4 32 154007/2895360 0.05319096761715296
+Passed
+python3 -B check_rank25.py
+genus 24 active rank mod 1000000007 64
+genus 25 active rank mod 1000000007 70
+selected active minor mod 1000000007 365535384
+python3 -B check_open.py
+12 96 (34, 699312322)
+13 123 (43, 746266612)
+14 156 (54, 338898730)
+15 194 (67, 923598439)
+16 238 (71, 524451003)
+17 288 (71, 414342432)
+Verified word14.csv byte for byte in an isolated copy.

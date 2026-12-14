@@ -8,6 +8,16 @@
 
 If you have time for one page, read [Two ways to reach Moonshine](Classical/CircleAndMonster.md). It explains how an elementary phase change in one construction mixes two kinds of states in another. The unresolved physical question is **why a system should favor the proposed energy gap**.
 
+## Two states of energy two · 13 December
+
+[Read the chapter](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Proofs, reviews and reproduction](Classical/WeightTwo/README.md) · [Earlier approaches](Classical/Tests/README.md)
+
+In a unitary strongly rational holomorphic VOA of CFT type with $c=24$ and $V_1=0$, look for a real Virasoro vector of charge one whose energy-two space in $V_2$ has dimension at least two. [Two states suffice](Classical/WeightTwo/double-top/Preliminaries.md). The exchange operator for two copies singles out $V_2$ but leaves this multiplicity open.
+
+* **Algebra.** Can the commuting actions in the [weight-five proof](Classical/WeightTwo/double-top/WeightFiveReferee.md) force a repetition at the endpoint? The proof only gives interior multiplicity when one side has a weight-three primary. Address the case where both spaces of such primaries vanish.
+* **Geometry.** The [genus-14 calculation](Classical/WeightTwo/double-top/Anchor.md) proves independence for 71 examples using weight two alone. A 72nd example is still possible. The [global argument](Classical/WeightTwo/double-top/Global.md) proposes a sufficient upper bound at a much larger genus. Try to bound the specific integral there before attempting the entire span.
+* **Controls.** Use the [five-dimensional equality case](Classical/WeightTwo/double-top/Local.md), the [430-parameter family passing the averaged tests](Classical/Tests/BlockTests/array/Family.md) and the [three-sheet example with extra insertions](Classical/Tests/ThreeSheets/collision/Example.md) to test a new claim.
+
 ## A sign must reverse at least 96,256 directions · 13 December
 
 [Research guide](Classical/Discoveries.md) · [Proofs and reproducible tests](Classical/FirstGap.md).

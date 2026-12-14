@@ -1,0 +1,3 @@
+Moments through degree 3 vanish. Fourth moment 8/16875
+Two-slot tests through total degree 7 vanish. First (4,4) coefficient 64/284765625
+All fourteen levels. Two-slot tests through total degree 25 vanish. Degree (13,13) coefficient 1050674200576/102631380558013916015625

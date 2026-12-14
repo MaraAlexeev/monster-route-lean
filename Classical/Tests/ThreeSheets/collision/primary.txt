@@ -1,0 +1,6 @@
+Third fiber derivatives [Fraction(1, 6), Fraction(-1, 15), Fraction(1, 6)]
+Three extra pair weights [Fraction(114193, 1225), Fraction(8401, 49), Fraction(19153, 1225)]
+Residues after symmetrizing {-1: Fraction(4803381, 31360), 0: Fraction(-1451439, 3136), 1: Fraction(1387287, 4480)}
+Numerator of the residue sum, linear then constant 1226907/7840 1451439/3136
+All 216 assignments have zero initial amplitude. Direct Ward residues agree at all nine marks.
+The extra linear factor is proportional to 306 t + 905. No critical point is its zero.

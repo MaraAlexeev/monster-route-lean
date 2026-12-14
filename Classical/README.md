@@ -2,6 +2,8 @@
 
 **[Research guide · Why should the Monster exist?](https://maraalexeev.github.io/monster-route-lean/research.html)** · [GitHub reading copy](Discoveries.md) · [The rank gap and the third solution](FirstGap.md)
 
+**[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html)** · [Two states on a shortest line](WeightTwo/README.md) · [Genus 14](WeightTwo/double-top/Anchor.md) · [Checks and counterexamples](Tests/README.md)
+
 **[Continuing the research](../ResearchStatus.md)** · What is already covered, which approaches failed, and where the next argument is needed.
 
 **[13 December · One missing direction forces 96,256](AllSizes.md)** [Short proof](Notes/OneMissing.md) · [The sign rule](Notes/SharpSign.md) · [All genera](Notes/Hyperelliptic.md) · [Counterexamples](Notes/CyclicPair.md)

@@ -1,0 +1,25 @@
+Free eigenvalue: -1
+Scalar moments 0 to 5, adjusted seventh and strict transverse Hessian verified
+Both K bounds verified on all 15 projectors with transverse square sums zero
+All 84 mixed equations verified. Every one of the 560 unordered masses exceeds 0
+All 70 additional sixth-, seventh- and eighth-order equations verified
+Block-averaged Norton and mean square tests verified
+All 560 Gaussian comparison bounds and the strict margin verified
+Uniform mean-square bound verified for every projector of rank at least 268
+Weights p+qr 1/10 1
+skew lower PSD, rank 10 kernel degrees 0 through 3
+symmetric lower PSD, rank 12 kernel degrees 0 through 1
+skew upper PSD, rank 12 kernel degrees 0 through 1
+symmetric upper PSD, rank 12 kernel degrees 0 through 1
+path PSD, rank 10 kernel degrees 0 through 3
+Weights p+qr 23/30 -1
+skew lower PSD, rank 10 kernel degrees 0 through 3
+symmetric lower PSD, rank 12 kernel degrees 0 through 1
+skew upper PSD, rank 12 kernel degrees 0 through 1
+symmetric upper PSD, rank 12 kernel degrees 0 through 1
+path PSD, rank 10 kernel degrees 0 through 3
+All expected results and low-degree identities verified.
+All 1,125 signed contraction equalities passed, including radial terms.
+All outer Gram and partial trace tests passed.
+All R sums and 240 inner R ± S tests passed.
+Verified room for the positive diagonal realization.

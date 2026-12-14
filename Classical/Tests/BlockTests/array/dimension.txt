@@ -1,0 +1,3 @@
+154 rows, rank 130 dimension 430
+fix through degree 0 rank 185 dimension 375
+fix through degree 1 rank 230 dimension 330

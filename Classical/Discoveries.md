@@ -2,15 +2,35 @@
 
 **13 December 2026 · Research guide**
 
-[Read on GitHub Pages](https://maraalexeev.github.io/monster-route-lean/research.html) · [Illustrated proof](https://maraalexeev.github.io/monster-route-lean/) · [Research index](README.md)
+[Read on GitHub Pages](https://maraalexeev.github.io/monster-route-lean/research.html) · [Illustrated proof](https://maraalexeev.github.io/monster-route-lean/) · [Two states at weight two](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Research index](README.md)
 
 The Monster is the full automorphism group of the Moonshine vertex operator algebra. In one construction of Moonshine, a symmetry mixes states inherited from a lattice with states added later. In a second construction, the same transformation just multiplies two vectors by cube roots of unity. The change of basis explains the 120° rotation. The second construction explains why the rotation preserves every product.
 
 There are two questions here. **Where do the extra symmetries of Moonshine come from?** We can exhibit one explicitly. **What would force a theory to have such symmetries in the first place?** We can answer that for a specified family of constructions. For an arbitrary candidate, even the first nonidentity symmetry is an open step in this investigation.
 
-[The rotation](#a-rotation-in-two-coordinates) · [The rank gap](#how-big-must-a-sign-change-be) · [The open equation](#can-multiplication-force-the-first-sign) · [Geometry](#what-a-surface-can-detect) · [Physics](#what-physics-can-select)
+[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [The rotation](#a-rotation-in-two-coordinates) · [The rank gap](#how-big-must-a-sign-change-be) · [The open equation](#can-multiplication-force-the-first-sign) · [Geometry](#what-a-surface-can-detect) · [Physics](#what-physics-can-select)
 
 The route theorem has a Lean verification for its precise formal statement. The later classical arguments are AI-generated proposals for human review. The links below lead to proofs, tests and counterexamples.
+
+## Why weight two matters
+
+In the Leech lattice, the shortest vectors have squared length four. Fix one such line. In the inversion orbifold there are two independent ways to put energy two on it. The oscillator contributes two units. The symmetric combination of opposite momenta has energy $4/2=2$. These two states give perpendicular Ising vectors, which [characterize Moonshine](https://arxiv.org/pdf/1705.09022#page=10).
+
+Can one force this coincidence without assuming a lattice? Take a simple unitary strongly rational holomorphic vertex operator algebra $V$ of CFT type with $c=24$ and $V_1=0$. In the real weight-two algebra, with $xy=x_{(1)}y$, the question becomes
+
+$$
+e^2=2e,\quad (e,e)=\tfrac12,\quad \dim\,\ker(L_e-2I)\ge2,\qquad L_e x=ex.
+$$
+
+The first eigenvector is $e$ itself. The [two-state argument](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries) takes a second eigenvector, adds and subtracts it from $e$ with the right normalization, and gets two orthogonal unit vectors whose **average cubic value is four**. Four is an upper bound. Both must attain it.
+
+There is an independent reason to focus on this space. Exchange two copies of $V$. The twisted vacuum has weight $24/16=3/2$. Its Ramond zero mode squares to $n-2$ at total energy $n$. Above two it pairs the antisymmetric part of the two copies with $V_{2n-3}$. At two it leaves all 196,884 weight-two states unpaired. [Try the four energies](https://maraalexeev.github.io/monster-route-lean/weight-two.html#exchange) or [check the operator calculation](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Pairing).
+
+**What is missing?** The exchange argument selects the space. It leaves open whether the required pair occurs inside it. A [weight-five identity](https://maraalexeev.github.io/monster-route-lean/weight-two.html#WeightFiveReferee) forces repeated energies under an extra condition, but the repetitions it gives are strictly inside the interval from zero to two. A [local inequality](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Local) gives a sufficient condition, and a small algebra shows precisely why the inequality has to be strict.
+
+**What does genus 14 settle?** Sew 14 handles and restrict each to weight two. Keep all 28 marked positions free. The resulting rational functions are [independent on the 71 standard examples](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Anchor). Independence gives a lower bound. A [separate argument](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Bridge) says that at genus 2,952,000 any counterexample to uniqueness would supply a 72nd independent function. An upper bound excluding it is still missing.
+
+[Full chapter and reviews](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Reproduce the calculations](WeightTwo/README.md) · [Earlier attempts and counterexamples](Tests/README.md)
 
 ## A rotation in two coordinates
 
