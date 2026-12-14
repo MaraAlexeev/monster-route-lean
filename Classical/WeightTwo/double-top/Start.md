@@ -1,5 +1,9 @@
 # Why weight two?
 
+> **TLDR for experts**
+>
+> For a unitary strongly rational holomorphic VOA with $c=24$ and $V_1=0$, seek a real charge-one Virasoro vector $e$ for which $e_{(1)}$ has eigenvalue two with multiplicity at least two on $V_2$. A [second eigenvector](Preliminaries.md) would yield two orthogonal Ising vectors and hence Moonshine. Existence is open. The [genus-14 calculation](Anchor.md) gives 71 independent weight-two sewing functions. A [separate reduction](Bridge.md) would settle uniqueness given an upper bound of 71 at genus 2,952,000.
+
 In the Leech lattice construction of Moonshine, choose a shortest vector. Its squared length is four. There are **two independent states of energy two along its line**. One comes from two oscillator excitations. The other is the symmetric combination of opposite momenta, each with energy equal to half the squared length. Both survive inversion.
 
 Why does this matter? Adding and subtracting the two states, with the right normalization, gives two perpendicular Ising vectors. By [Abe, Lam and Yamada, Theorem A.1](https://arxiv.org/pdf/1705.09022#page=10), that pair already determines Moonshine. Its full symmetry group is the Monster.

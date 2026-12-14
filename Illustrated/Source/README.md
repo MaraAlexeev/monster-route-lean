@@ -2,6 +2,8 @@
 
 Edit [article.md](article.md) for the text and mathematics. This is the common source of the [GitHub reading copy](../Paper.md) and the interactive edition. The [short paper](../../PaperProof.md) and [mathematical companion](../../Companion.md) serve different purposes and are edited separately.
 
+The [repository README](../../README.md) supplies the TLDR for both editions of the paper. Edit the text between the heading and the end marker there. Links to sections of the GitHub paper become internal links in both editions.
+
 From the repository root, with Python 3 and Pandoc installed, run
 
 ```sh

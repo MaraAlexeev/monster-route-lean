@@ -41,10 +41,15 @@ assert not missing_refs, ('Missing references', sorted(missing_refs))
 assert all(line.strip() != '$' for line in md.splitlines()), 'A display needs two dollar signs on each delimiter line'
 arch={'arm64':'aarch64'}.get(platform.machine(),platform.machine())
 pandoc=shutil.which('pandoc') or f'/Applications/quarto/bin/tools/{arch}/pandoc'
+# Keep the TLDR identical on GitHub and in both editions of the paper.
+readme=(project/'README.md').read_text()
+summary, end, _=readme.split('## TLDR for experts\n\n',1)[1].partition('<!-- end expert summary -->')
+assert end and summary.strip(), 'Missing README expert summary or end marker'
+summary=summary.strip().replace('](Illustrated/Paper.md#','](#')
 # Use regular files throughout. The Quarto wrapper can truncate streamed output.
 with tempfile.TemporaryDirectory() as tmp:
     src=Path(tmp)/'article.md'
-    src.write_text(md)
+    src.write_text(summary+'\n\n<!-- END TLDR -->\n\n'+md)
     def convert(fmt,*opts):
         dest=Path(tmp)/('out.'+fmt)
         subprocess.run([pandoc,str(src),'-f','markdown+raw_html','-t',fmt,*opts,'--fail-if-warnings','-o',str(dest)],check=True)
@@ -64,6 +69,8 @@ for eq in re.findall(r'<math\b.*?</math>',body,flags=re.S):
     root=ElementTree.fromstring(eq)
     actual.append(root.find('.//{*}annotation').text)
 assert expected==actual,('Source and rendered equations differ',len(expected),len(actual))
+intro,body=body.split('<!-- END TLDR -->')
+body=body.lstrip()
 body=re.sub(r'<math display="block".*?</math>',lambda m:'<span class="math display">'+m[0]+'</span>',body,flags=re.S)
 heads=re.findall(r'<h2 id="([^"]+)">(.*?)</h2>',body,re.S)
 requested_headings=re.findall(r'^#{2,3}\s+.+?\s+\{#([^}]+)\}\s*$',md,re.M)
@@ -104,7 +111,7 @@ body=re.sub(r'<p>(<strong>(?:Theorem|Proposition|Question|Lemma|Corollary)\b)',r
 data=dict(rings=diagram(),marks=MARKS)
 art=base64.b64encode(Path('figures/roots.svg').read_bytes()).decode()
 orbits=''.join(f'<option value="{i}">Orbit {i+1}</option>' for i in range(8))
-label='Illustrated proof · 10 December 2026'
+label='Illustrated proof · 13 December 2026'
 page=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
@@ -113,9 +120,13 @@ page=f'''<!doctype html>
 <div class="wrap"><div class="top"><span>{label}</span><nav><a href="#contents">Contents</a> · <a href="#illustrations">Figures</a></nav></div>
 <header class="mast"><div><div class="kicker">Lattices &amp; finite groups</div>
 <h1>The route to<br>the <em>Monster</em></h1>
-<p class="deck">How much symmetry can remain when the last continuous motion disappears?</p>
-<p class="dedication">In memory of John Horton Conway.</p><a class="start-here" href="#what-is-the-monster">What is the Monster?</a> &nbsp; · &nbsp; <a class="start-here" href="#statements">The theorems</a>
-<p class="start-here"><a href="https://maraalexeev.github.io/monster-route-lean/research.html">Research guide · Why should the Monster exist?</a><br><a href="https://maraalexeev.github.io/monster-route-lean/weight-two.html">Why weight two? A test for Moonshine</a><br><a href="https://maraalexeev.github.io/monster-route-lean/symmetry.html">Where could the first symmetry come from?</a></p></div>
+<p class="dedication">In memory of John Horton Conway.</p>
+<section class="expert" id="tldr" aria-labelledby="tldr-title"><h2 id="tldr-title">TLDR for experts</h2>
+{intro.strip()}</section>
+<nav class="start-here" aria-label="More ways to read"><a href="#what-is-the-monster">What is the Monster?</a>
+<a href="https://maraalexeev.github.io/monster-route-lean/research.html">Research guide</a>
+<a href="https://maraalexeev.github.io/monster-route-lean/weight-two.html">Why weight two?</a>
+<a href="https://maraalexeev.github.io/monster-route-lean/symmetry.html">The first symmetry</a></nav></div>
 <figure class="cover"><div class="root-art"><img src="data:image/svg+xml;base64,{art}" width="480" height="480" alt="All 240 roots of one E eight system projected onto a Coxeter plane. The roots form eight rings of thirty points."><svg viewBox="0 0 480 480" aria-hidden="true" id="orbit-overlay"></svg></div>
 <figcaption><span id="orbit-note" aria-live="polite">All 240 roots · eight orbits of length 30</span>
 <div class="controls js"><label>Coxeter orbit <select id="orbit"><option value="-1">All roots</option>{orbits}</select></label></div>
@@ -145,5 +156,5 @@ assert c.math == len(expected) > 0
 for dest in [project/'docs/index.html', HERE.parent/'The-Route-to-the-Monster.html']:
     dest.write_text(page, encoding='utf-8')
 from github_paper import render
-render(md, heads, used, repo, len(expected))
+render(md, heads, used, repo, len(expected), summary)
 print(len(heads), 'sections,', c.math, 'equations,', len(used), 'figures')

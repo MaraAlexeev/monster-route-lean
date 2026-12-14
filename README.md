@@ -4,13 +4,17 @@
 
 **[Read the interactive paper](https://maraalexeev.github.io/monster-route-lean/)** · **[Research guide](https://maraalexeev.github.io/monster-route-lean/research.html)** · [GitHub edition](Illustrated/Paper.md) · [Works cited](Illustrated/Paper.md#works-cited) · [Download the interactive edition](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Download the Lean proof (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/releases/download/lean-proof-v1/monster-lean-proof-v1.zip)
 
-Start with copies of the $E_8$ lattice theory. Allow cyclic orbifolds satisfying the conditions in the paper. How few copies and how few steps does it take to reach a theory with only finitely many symmetries?
+## TLDR for experts
 
-Three copies are necessary. Two steps suffice. Every two-step solution from three copies passes through the Leech lattice. The least possible orders are 30 and 2. Even if we allow arbitrarily many steps from three copies, **every successful path ends at Moonshine**, up to isomorphism. Its full symmetry group is the Monster.
+**[Route theorem](Illustrated/Paper.md#statements).** Start with copies of $V_{E_8}$ and take [cyclic orbifolds](Illustrated/Paper.md#rule). A finite automorphism group requires at least three copies. From three, the only such endpoint is Moonshine $V^\natural$, whose full group is the Monster. The shortest route goes through the Leech lattice VOA, with optimal orders 30 and 2. [Lean verification](Illustrated/Paper.md#verification)
 
-The key is to find the last step at which the weight-one currents disappear. The [proof overview](Illustrated/Paper.md#abstract) explains why this determines the endpoint.
+**[Proof idea](Illustrated/Paper.md#abstract).** Subdivide into prime steps. Every finite-order automorphism of a nonzero semisimple Lie algebra fixes a nonzero vector. Hence only Leech can lose the last weight-one currents. That step gives Moonshine, and every later step preserves its isomorphism class.
 
-**[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html)** A shortest line in the Leech lattice supplies two states of the same energy. Together they determine Moonshine. Can one force this coincidence without starting from a lattice? The new classical chapter includes the [genus-14 calculation](Classical/WeightTwo/README.md) and [earlier tests that fell short](Classical/Tests/README.md). The general question remains open.
+**[Open beyond this family](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries).** Must every unitary strongly rational holomorphic VOA with $c=24$ and $V_1=0$ be Moonshine? Two orthogonal Ising vectors would suffice.
+
+<!-- end expert summary -->
+
+**[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html)** A shortest line in the Leech lattice supplies two states of the same energy. Together they determine Moonshine. The [genus-14 calculation](Classical/WeightTwo/README.md) separates the 71 standard examples. Whether these exhaust the possibilities remains open. [Earlier tests and counterexamples](Classical/Tests/README.md)
 
 **Continuing this research?** [Start with the research handoff](ResearchStatus.md) for results, counterexamples and the first open step in each approach. The [mathematics and physics survey](Classical/ResearchConnections.md) gives thirteen research questions, with sources and tests. The [circle and symmetry argument](Classical/CircleAndMonster.md) is a separate classical proposal for review.
 

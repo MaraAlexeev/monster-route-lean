@@ -4,6 +4,14 @@
 
 [Read the interactive edition](https://maraalexeev.github.io/monster-route-lean/) · [Download the HTML](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Works cited](#works-cited) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
 
+## TLDR for experts
+
+**[Route theorem](#statements).** Start with copies of $`V_{E_8}`$ and take [cyclic orbifolds](#rule). A finite automorphism group requires at least three copies. From three, the only such endpoint is Moonshine $`V^\natural`$, whose full group is the Monster. The shortest route goes through the Leech lattice VOA, with optimal orders 30 and 2. [Lean verification](#verification)
+
+**[Proof idea](#abstract).** Subdivide into prime steps. Every finite-order automorphism of a nonzero semisimple Lie algebra fixes a nonzero vector. Hence only Leech can lose the last weight-one currents. That step gives Moonshine, and every later step preserves its isomorphism class.
+
+**[Open beyond this family](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries).** Must every unitary strongly rational holomorphic VOA with $`c=24`$ and $`V_1=0`$ be Moonshine? Two orthogonal Ising vectors would suffice.
+
 <details>
 <summary>Contents</summary>
 

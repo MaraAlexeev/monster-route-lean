@@ -89,6 +89,13 @@ figure img{width:100%;height:auto;display:block}
  .figure-frame.wide img{width:max(45rem,140%);max-width:none}
  .zoom{display:block;background:none;border:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font:600 .85rem var(--sans);padding:.65rem 0;cursor:pointer}
 }
+/* Expert summaries on the research guide and the weight-two chapter. */
+section[aria-label="Summary"]>blockquote:first-child,#Start>blockquote:first-of-type{
+ margin:0 0 1.6rem;border-block:1px solid var(--rule);padding:.85rem 0 1rem;font-size:.97em;line-height:1.5
+}
+blockquote>p:first-child:has(>strong:only-child){font:600 .76rem/1.45 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+blockquote>p:first-child:has(>strong:only-child) strong{color:inherit}
+blockquote>p:last-child{margin:.5rem 0 0}
 </style></head>
 <body id="top"><a class="skip" href="#summary">Jump to summary</a>
 <header><a href="https://maraalexeev.github.io/monster-route-lean/">The route to the Monster</a>
@@ -100,7 +107,11 @@ figure img{width:100%;height:auto;display:block}
 <main id="summary">
 <div class="kicker">Research guide · 13 December 2026</div>
 <h1>Why should the Monster exist?</h1>
-<section aria-label="Summary"><p>The Monster is the full automorphism group of the Moonshine vertex operator algebra. In one construction of Moonshine, a symmetry mixes states inherited from a lattice with states added later. In a second construction, the same transformation just multiplies two vectors by cube roots of unity. The change of basis explains the 120° rotation. The second construction explains why the rotation preserves every product.</p>
+<section aria-label="Summary"><blockquote>
+<p><strong>TLDR for experts</strong></p>
+<p>The <a href="https://maraalexeev.github.io/monster-route-lean/#statements">route theorem</a> forces Moonshine at every finite-symmetry endpoint reachable from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>V</mi><msub><mi>E</mi><mn>8</mn></msub><mrow><mi>⊗</mi><mn>3</mn></mrow></msubsup><annotation encoding="application/x-tex">V_{E_8}^{\otimes 3}</annotation></semantics></math> by the specified cyclic orbifolds. The open question is whether <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">c=24</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V_1=0</annotation></semantics></math> already force Moonshine among unitary strongly rational holomorphic VOAs. The <a href="https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries">two-state test</a> would suffice. The <a href="https://maraalexeev.github.io/monster-route-lean/weight-two.html#Anchor">genus-14 calculation</a> separates the 71 standard examples and leaves completeness open.</p>
+</blockquote>
+<p>The Monster is the full automorphism group of the Moonshine vertex operator algebra. In one construction of Moonshine, a symmetry mixes states inherited from a lattice with states added later. In a second construction, the same transformation just multiplies two vectors by cube roots of unity. The change of basis explains the 120° rotation. The second construction explains why the rotation preserves every product.</p>
 <p>There are two questions here. <strong>Where do the extra symmetries of Moonshine come from?</strong> We can exhibit one explicitly. <strong>What would force a theory to have such symmetries in the first place?</strong> We can answer that for a specified family of constructions. For an arbitrary candidate, even the first nonidentity symmetry is an open step in this investigation.</p>
 <p><a href="https://maraalexeev.github.io/monster-route-lean/weight-two.html">Why weight two?</a> · <a href="#a-rotation-in-two-coordinates">The rotation</a> · <a href="#how-big-must-a-sign-change-be">The rank gap</a> · <a href="#can-multiplication-force-the-first-sign">The open equation</a> · <a href="#what-a-surface-can-detect">Geometry</a> · <a href="#what-physics-can-select">Physics</a></p>
 <p>The route theorem has a Lean verification for its precise formal statement. The later classical arguments are AI-generated proposals for human review. The links below lead to proofs, tests and counterexamples.</p>

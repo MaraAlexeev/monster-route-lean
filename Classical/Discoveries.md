@@ -4,6 +4,10 @@
 
 [Read on GitHub Pages](https://maraalexeev.github.io/monster-route-lean/research.html) · [Illustrated proof](https://maraalexeev.github.io/monster-route-lean/) · [Two states at weight two](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Research index](README.md)
 
+> **TLDR for experts**
+>
+> The [route theorem](https://maraalexeev.github.io/monster-route-lean/#statements) forces Moonshine at every finite-symmetry endpoint reachable from $V_{E_8}^{\otimes 3}$ by the specified cyclic orbifolds. The open question is whether $c=24$ and $V_1=0$ already force Moonshine among unitary strongly rational holomorphic VOAs. The [two-state test](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries) would suffice. The [genus-14 calculation](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Anchor) separates the 71 standard examples and leaves completeness open.
+
 The Monster is the full automorphism group of the Moonshine vertex operator algebra. In one construction of Moonshine, a symmetry mixes states inherited from a lattice with states added later. In a second construction, the same transformation just multiplies two vectors by cube roots of unity. The change of basis explains the 120° rotation. The second construction explains why the rotation preserves every product.
 
 There are two questions here. **Where do the extra symmetries of Moonshine come from?** We can exhibit one explicitly. **What would force a theory to have such symmetries in the first place?** We can answer that for a specified family of constructions. For an arbitrary candidate, even the first nonidentity symmetry is an open step in this investigation.

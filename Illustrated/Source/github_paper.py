@@ -11,7 +11,7 @@ ALT = {
     'involutions': 'Adding 24 to the current dimension gives 768, 384, 192, 96, 48, 24. Each of the five involutions halves this number.',
 }
 
-def render(md, heads, used, repo, count):
+def render(md, heads, used, repo, count, summary):
     live = 'https://maraalexeev.github.io/monster-route-lean/'
     toc = '\n'.join(f'- [{title}](#{key})' for key,title in heads)
     header = f"""# The route to the Monster
@@ -19,6 +19,10 @@ def render(md, heads, used, repo, count):
 *In memory of John Horton Conway.*
 
 [Read the interactive edition]({live}) · [Download the HTML]({repo}/raw/refs/heads/main/docs/index.html) · [Works cited](#works-cited) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
+
+## TLDR for experts
+
+{summary}
 
 <details>
 <summary>Contents</summary>
@@ -39,8 +43,9 @@ def render(md, heads, used, repo, count):
         inline = inline.replace('<',r'\lt ').replace('>',r'\gt ')
         assert tick not in inline
         return '$'+tick+inline+tick+'$'
+    header, nh = re.subn(r'\$([^$]+?)\$', lambda m: '$'+tick+m[1]+tick+'$', header)
     md, n = re.subn(r'(?ms)^\$\$(.*?)^\$\$$|\$([^\$]+?)\$', math, md)
-    assert n == count, (n, count)
+    assert n + nh == count, (n, nh, count)
     md = re.sub(r'(?m)^(#{2,3} .+?) \{#([\w-]+)\}$',
                 lambda m: '<a name="'+m[2]+'"></a>\n\n'+m[1], md)
     for name in used:

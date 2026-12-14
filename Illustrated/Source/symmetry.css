@@ -83,3 +83,10 @@ figure img{width:100%;height:auto;display:block}
  .figure-frame.wide img{width:max(45rem,140%);max-width:none}
  .zoom{display:block;background:none;border:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font:600 .85rem var(--sans);padding:.65rem 0;cursor:pointer}
 }
+/* Expert summaries on the research guide and the weight-two chapter. */
+section[aria-label="Summary"]>blockquote:first-child,#Start>blockquote:first-of-type{
+ margin:0 0 1.6rem;border-block:1px solid var(--rule);padding:.85rem 0 1rem;font-size:.97em;line-height:1.5
+}
+blockquote>p:first-child:has(>strong:only-child){font:600 .76rem/1.45 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+blockquote>p:first-child:has(>strong:only-child) strong{color:inherit}
+blockquote>p:last-child{margin:.5rem 0 0}

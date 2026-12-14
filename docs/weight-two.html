@@ -88,6 +88,13 @@ figure img{width:100%;height:auto;display:block}
  .figure-frame.wide img{width:max(45rem,140%);max-width:none}
  .zoom{display:block;background:none;border:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font:600 .85rem var(--sans);padding:.65rem 0;cursor:pointer}
 }
+/* Expert summaries on the research guide and the weight-two chapter. */
+section[aria-label="Summary"]>blockquote:first-child,#Start>blockquote:first-of-type{
+ margin:0 0 1.6rem;border-block:1px solid var(--rule);padding:.85rem 0 1rem;font-size:.97em;line-height:1.5
+}
+blockquote>p:first-child:has(>strong:only-child){font:600 .76rem/1.45 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+blockquote>p:first-child:has(>strong:only-child) strong{color:inherit}
+blockquote>p:last-child{margin:.5rem 0 0}
 /* SPDX-License-Identifier: Apache-2.0 */
 article{min-width:0;overflow-wrap:anywhere;scroll-margin-top:1em}
 article+article{border-top:1px solid var(--ink);padding-top:2.4rem;margin-top:2.6rem}
@@ -146,6 +153,10 @@ button:hover{border-color:var(--ink)}
 <li><a href="#Higher">Detecting shortest lines</a></li>
 <li><a href="#Code">Reproduce the checks</a></li>
 </ol></details><a class="index" href="https://maraalexeev.github.io/monster-route-lean/weight-two-checks.zip">Download the checks ↓</a></nav></aside><main><article id="Start"><div class="kicker">Classical research for review · 13 December 2026</div><h1 id="Start-why-weight-two">Why weight two?</h1>
+<blockquote>
+<p><strong>TLDR for experts</strong></p>
+<p>For a unitary strongly rational holomorphic VOA with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">c=24</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">V_1=0</annotation></semantics></math>, seek a real charge-one Virasoro vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> for which <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msub><annotation encoding="application/x-tex">e_{(1)}</annotation></semantics></math> has eigenvalue two with multiplicity at least two on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>. A <a href="#Preliminaries">second eigenvector</a> would yield two orthogonal Ising vectors and hence Moonshine. Existence is open. The <a href="#Anchor">genus-14 calculation</a> gives 71 independent weight-two sewing functions. A <a href="#Bridge">separate reduction</a> would settle uniqueness given an upper bound of 71 at genus 2,952,000.</p>
+</blockquote>
 <p>In the Leech lattice construction of Moonshine, choose a shortest vector. Its squared length is four. There are <strong>two independent states of energy two along its line</strong>. One comes from two oscillator excitations. The other is the symmetric combination of opposite momenta, each with energy equal to half the squared length. Both survive inversion.</p>
 <p>Why does this matter? Adding and subtracting the two states, with the right normalization, gives two perpendicular Ising vectors. By <a href="https://arxiv.org/pdf/1705.09022#page=10">Abe, Lam and Yamada, Theorem A.1</a>, that pair already determines Moonshine. Its full symmetry group is the Monster.</p>
 <p><strong>Can we force the same coincidence without assuming a lattice?</strong> This is open. There is a short reason to look at weight two, and a precise way to say what is missing.</p>
