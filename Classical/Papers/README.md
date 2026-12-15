@@ -1,8 +1,14 @@
-# The first symmetry and the genus-twenty test
+# The Monster, Moonshine and the first symmetry
 
 **15 December 2026 · AI-generated classical research papers for independent review**
 
-**[Why consistency through weight five cannot distinguish Moonshine](ThroughFive.md)** is the latest result. A proposed universal calculation shows that every positive solution of the four trace laws passes the recursion through five. The first untested step is weight six. [What is actually checked](Recursion.md) · [The crucial mixed identity](../Calculations/Extremal/Cross156.md)
+## What can we explain directly about the group?
+
+**[Three sign changes and the order of the Monster](Crayon.md)** gives the short simplicity argument and explains the orbit computation starting with the established matrix construction. [Replay both counts](../Calculations/Finite/README.md)
+
+**[Thirteen points and fifteen primes](TwoMoves.md)** gives an arithmetic expression for the full order and a finite experiment with two generators. One change of marking breaks the proposed interpretation. [The marked curve and a smaller group](../Calculations/Finite/Incidence.md)
+
+**[What can weight six distinguish?](ThroughSix.md)** The proposed comparison covers the full sixth Gram matrix and extends the consistency tests through eight. [The first five grades](ThroughFive.md) · [Which identities are tested?](Recursion.md)
 
 ## A sharp bound before assuming any symmetry
 

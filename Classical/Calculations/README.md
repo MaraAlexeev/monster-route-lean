@@ -4,6 +4,8 @@
 
 Start with the papers for the current statements. The supporting notes include weaker interim bounds, adversarial tests, corrections and open questions. A pass in an audit refers to an independent AI calculation under its stated inputs. None of these drafts has a recorded human referee verdict. The Lean verification concerns a different theorem.
 
+**[Finite group computations](Finite/README.md)** · [Two orbit counts](Finite/Action.md) · [The elliptic calculation](Finite/Primes.md) · [Which prime tests recover the marking?](Finite/Incidence.md)
+
 **[Dimension before symmetry](Extremal/README.md)** · [Sharp bound](../Papers/Capacity.md) · [Character and design](Extremal/Equality.md) · [Finite version](Extremal/Cubic.md) · [Changing signs](Extremal/OddProducts.md) · [Relations among commutators](Extremal/Relations.md) · [Physical constraints](Extremal/Commuting.md)
 
 ## Reading paths

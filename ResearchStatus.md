@@ -6,6 +6,12 @@
 
 **What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
 
+## Can the finite action itself be specified simply?
+
+[Three sign changes](Classical/Papers/Crayon.md) explains the inversion argument for simplicity. [The group check](Classical/Calculations/Finite/Action.md) recovers the two orbit counts using the existing matrix construction. [Thirteen points](Classical/Papers/TwoMoves.md) gives a separate arithmetic recipe for every prime exponent and a marked point-line experiment. No construction of the Monster directly from a curve is established.
+
+**Next task.** Give a short independent rule for the actions of the Singer cycle and triality. Start with the binary Golay code or a smaller incidence geometry. The rule must specify transformations, not only labels. Require a check of the product, the local centralizer and the two orbit counts. The triple word test depends on the choice of incident pair. Changing the line gives four exponents instead of three. Avoid re-running the search for a short generating pair unless it reduces these dependencies.
+
 ## Can two geometries pass the full tests? · 15 December
 
 [Reconstruction](Classical/Papers/Recursion.md) gives at most one positive extension per fixed metric table and reduces existence to successive finite linear algebra tests. The Gram calculation and the identity at indices $(0,-2)$ force the rest of the commutators. [Positivity](Classical/Papers/Positivity.md) shows why the signs need only be checked through grade six. No explicit last grade is known for the other tests.
@@ -14,7 +20,9 @@
 
 **What is automatic?** The [calculation through weight five](Classical/Papers/ThroughFive.md) transfers the Gram and zero-mode tests from Moonshine to any positive solution of the four laws. It is a classical proposal. [The mixed pair identity](Classical/Calculations/Extremal/Cross156.md) holds between the two different skew blocks. The same substitution on the large block alone fails. [Independent grade-four calculation](Classical/Calculations/Extremal/FourthTest.md) · [Exact checks](Classical/Calculations/Extremal/README.md)
 
-**Next test.** At peak weight six, the adjacent identity at $(1,-1)$ acts on the weight-five space. Its shifted commutator involves two zero modes, each allowed to use the exceptional block on $N$. First check whether the degree-three parts of those blocks cancel in the skew product or reduce against the known projections. Then test the Gram matrix against the proposed span. A graph exceeding twelve vertices does not by itself give a new obstruction.
+**Beyond weight five.** The [comparison for three tensor factors](Classical/Papers/ThroughSix.md) proposes that all four-law tables pass the recursion through eight. The Gram matrix at six, including two successive exceptional blocks, is copied in full. The restriction at seven suffices because the smaller span is already known. At eight no sign claim is made.
+
+**Next test.** The first unresolved reconstruction step is weight nine. To repeat the argument one needs $V_8=TV_7+B[-3]V_5$. The smaller span with mode $-2$ at weight eight does not imply this. Find a direct proof or isolate an obstruction before expanding the much larger space of four-factor maps.
 
 ## Does attaining the bound force the Monster? · 15 December
 

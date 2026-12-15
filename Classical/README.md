@@ -2,7 +2,7 @@
 
 **[Why 196,883?](Papers/Capacity.md)** A common vacuum component gives a sharp dimension bound. Equality gives the four trace laws and [a direct route to holomorphicity](Papers/FourModes.md). The [geometry of squares](Papers/Quadrics.md) recovers the original product. [Equality, counterexamples to weaker tests and open questions](Calculations/Extremal/README.md)
 
-**[Twenty research papers for specialist review](Papers/README.md)** · [Supporting proofs and counterexamples](Calculations/README.md) · [Read on Pages](https://maraalexeev.github.io/monster-route-lean/papers.html)
+**[Twenty-three research papers for specialist review](Papers/README.md)** · [Supporting proofs and counterexamples](Calculations/README.md) · [Read on Pages](https://maraalexeev.github.io/monster-route-lean/papers.html)
 
 **[Research guide · Why should the Monster exist?](https://maraalexeev.github.io/monster-route-lean/research.html)** · [GitHub reading copy](Discoveries.md) · [The rank gap and the third solution](FirstGap.md)
 

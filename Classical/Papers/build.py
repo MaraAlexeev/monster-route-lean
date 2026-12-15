@@ -35,6 +35,9 @@ chapters = [
     ("Jacobi","jacobi","The cubic Jacobi relations","Geometry of multiplication"),
     ("Separation","separation","How far apart?","Geometry of multiplication"),
     ("ThroughFive","through-five","Consistency through weight five","Vertex algebras"),
+    ("ThroughSix","through-six","Consistency through eight","Vertex algebras"),
+    ("Crayon","crayon","Three sign changes","Finite groups"),
+    ("TwoMoves","thirteen","Thirteen points and fifteen primes","Finite groups"),
 ]
 files = {x[0]+'.md': x[1]+'.html' for x in chapters}
 def link(m):

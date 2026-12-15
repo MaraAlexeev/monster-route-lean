@@ -10,9 +10,13 @@
 >
 > Start with three copies of $V_{E_8}$ and take any sequence of [allowed cyclic orbifolds](https://maraalexeev.github.io/monster-route-lean/#rule). If the final symmetry group is finite, the endpoint is Moonshine and its group is the Monster.
 >
-> **[Twenty classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
+> **[Twenty-three classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
 >
-> **[Why weight five cannot distinguish Moonshine](https://maraalexeev.github.io/monster-route-lean/through-five.html).** Every positive table satisfying the four trace identities passes the proposed consistency tests through weight five. The first untested step is weight six. Whether a different table passes at every weight remains open.
+> **[Three sign changes and the order of the Monster](https://maraalexeev.github.io/monster-route-lean/crayon.html).** How does adding one symmetry help make the group simple? Starting with the established matrix action, two small certificates recover the orbit counts for the order. [Check the calculation](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Finite/README.md)
+>
+> **[Thirteen points and fifteen primes](https://maraalexeev.github.io/monster-route-lean/thirteen.html).** A marked elliptic curve labels the projective plane used for two explicit generators. A separate arithmetic recipe reproduces the entire order. Deriving the operations on the large space from the plane remains open.
+>
+> **[What can weight six distinguish?](https://maraalexeev.github.io/monster-route-lean/through-six.html)** The proposed comparison shows that every positive solution of the four ordered trace laws passes the reconstruction tests through weight eight. Uniqueness of the input geometry remains open.
 >
 > **[Why 196,883?](https://maraalexeev.github.io/monster-route-lean/capacity.html)** In a positive real vertex operator algebra of central charge 24 with no weight-one states, we propose a sharp bound of 196,883 primary states of weight two. Equality gives all four ordered trace laws. [Four Casimirs](https://maraalexeev.github.io/monster-route-lean/four-casimirs.html) derives holomorphicity directly at equality. The remaining question is Moonshine uniqueness in this positive class.
 >

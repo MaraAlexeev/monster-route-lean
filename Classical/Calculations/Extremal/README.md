@@ -6,6 +6,18 @@
 
 ## Can there be a second geometry?
 
+**[Through weight eight](../../Papers/ThroughSix.md).** The comparison for three tensor factors includes the entire weight-six matrix. It uses the [through-sixteen contraction proof](Through16.md), [automatic zero modes](Automatic.md), [pairing calculation](SmallSpan.md) and [triangle of commutator differences](Triangle.md). The next unresolved step in the reconstruction is weight nine.
+
+Run the following here with assertions enabled. The rank computation additionally needs the external character table described in [the reproduction guide](../../AxisMoments/README.md#reproducing-the-calculations). Run its command in Classical/AxisMoments with the table in that directory.
+
+    python3 -B coverage.py
+    python3 -B check_words.py
+    python3 -B triangle.py
+    cd ../../AxisMoments
+    python3 -B ../Calculations/Extremal/three_slots.py
+
+In six free indices the layered selection has rank 195 modulo 1,000,003. Adding the four-vertex stars raises the rank to 196, matching the reference character bound. Finite word checks complement the written arguments about arbitrary grades.
+
 **[Tests through weight five](../../Papers/ThroughFive.md).** We propose that these are automatic from the four trace identities. [An independent fourth-grade calculation](FourthTest.md) checks symmetry directly. [A mixed identity in grade five](Cross156.md) removes an apparent need for larger contractions. The same identity fails on the diagonal pair of subspaces.
 
 1. [Reconstruction](../../Papers/Recursion.md) gives a recursive test with one remaining type of commutator. [The independent weight-three trace](ThirdTrace.md) checks its initial action. [Propagation](../../Papers/Positivity.md) removes the high-weight positivity tests. The test for consistency still runs over every grade.

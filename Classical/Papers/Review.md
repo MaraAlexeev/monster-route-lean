@@ -6,7 +6,10 @@ These are AI-generated proposals. Three independent AI readings examined mathema
 
 ## Testing another geometry
 
-* In [Consistency through five](ThroughFive.md), audit the number of copies of the cubic in each projected mode block. Check that the mixed identity with coefficient 156 is used only on $N\times U$. It is false on $N\times N$. In particular, a check with two zero modes acting on weight five may need weight six.
+* For [Three sign changes](Crayon.md), verify the lifting argument modulo 127 and the count with **both** directions of triality. The frame stabilizer can exchange the two directions. Check that the partner upper bound applies to the full stabilizer and that the ten starting pairs and twelve words attain it.
+* For [Thirteen points](TwoMoves.md), separate the arithmetic equality from group existence. Check the cutoff for the reduced forms and the dependence on the marked incident pair. The two word tests use the same matrix software.
+* For [Consistency through eight](ThroughSix.md), try to find a regrouping with more than three factors on one side or a use of a zero mode before it exists. In particular, distinguish the full sixth matrix from the restriction at seven, where spanning has already been proved.
+* In [Consistency through five](ThroughFive.md), audit the number of copies of the cubic in each projected mode block. Check that the mixed identity with coefficient 156 is used only on $N\times U$. It is false on $N\times N$. The sixth-grade argument needs a different comparison.
 
 * [Testing the product](Recursion.md) uses all raising modes in the Gram calculation, then a smaller spanning family for the zero modes. Check the two inductions in §5. Commuting an operator with translation can leave the output weight unchanged in one term. The second induction is essential. The [independent grade-three calculation](../Calculations/Extremal/ThirdTrace.md) offers another check of the initial conditions.
 * In [Positivity](Positivity.md), check the singular Gram system at charge one half and the induction on descendants even if the original form is degenerate. The starting real form is a hypothesis.

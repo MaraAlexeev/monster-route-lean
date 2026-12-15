@@ -205,4 +205,4 @@ A [direct calculation at grade four](../Calculations/Extremal/FourthTest.md) giv
 
 The result removes a possible shortcut to uniqueness. If a competing table satisfies the four laws, recomputing the tests above cannot exclude it.
 
-The next untested Gram matrix is the one at weight six. For example the mixed commutator with $m=n=1$ on weight five uses a commutator of two zero modes **on weight five itself**. One can no longer invoke the argument excluding two successive uses of the exceptional block. A useful next calculation is to isolate the remaining contractions there and determine whether any of them can vary among four-law tables. Failure of a vertex count alone would prove nothing about their values.
+The [next paper](ThroughSix.md) treats two successive exceptional blocks by copying a whole space of operators. It extends the comparison to the sixth Gram matrix and the recursion through weight eight.
