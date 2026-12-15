@@ -8,7 +8,13 @@ These are AI-generated proposals. Three independent AI readings examined mathema
 
 Start with [the common vacuum coordinate](Capacity.md). Can you independently derive the signs in (4) and the vacuum Gram coefficient in §3? Next check that the trace contractions use ordered tensors throughout §4. The finite-dimensional conclusion distinguishes the two cyclic orders in the fourth trace.
 
-The [equality addendum](../Calculations/Extremal/Equality.md) is separate. Check the hypotheses of Tuite and Van’s equation and derive the indicial polynomial directly. The module argument stops at grading-restricted generalized modules. An earlier proof of the same inequality under these hypotheses would be especially useful. No priority claim is made.
+The [equality addendum](../Calculations/Extremal/Equality.md) is separate. Check the hypotheses of Tuite and Van’s equation and derive the indicial polynomial directly. That particular module argument stops at grading-restricted generalized modules. The separate proof below removes the restriction. An earlier proof of the same inequality under these hypotheses would be especially useful. No priority claim is made.
+
+## From equality to symmetry
+
+* In [Four Casimirs](FourModes.md), check cancellation of the four rows and the use of a primary **on the left**. The vector being tested need not itself be primary. Audit the argument on admissible modules independently of the character calculation.
+* In [the projective reconstruction](Quadrics.md), try to recover the scalar line without a marked metric. Check transposition in the contracted projector, the two mixed blocks, and the difference between an induced projective map and an isomorphism of the entire quotient. The perturbations of §7 are a control for balance alone.
+* [The calculation at weight twelve](../Calculations/Extremal/Higher.md) distinguishes an actual operator on primaries from a compression. Check the transition at weight seven.
 
 ## For algebraic geometers
 

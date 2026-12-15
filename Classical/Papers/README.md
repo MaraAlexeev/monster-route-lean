@@ -6,6 +6,10 @@
 
 **[Why 196,883?](Capacity.md)** For a positive real vertex operator algebra of central charge 24 with no weight-one states, each weight-two primary basis element contributes the same amount to a unit vector. This gives a proposed upper bound of 196,883. At equality the four trace laws used in the papers below follow, with no group assumption. [Character and design at equality](../Calculations/Extremal/Equality.md) · [Three approaches and their limits](../Calculations/Extremal/README.md)
 
+**[Four Casimirs and the equality case](FourModes.md)** derives a finite quotient supported through weight four and proves that every weak module splits into copies of the original algebra. It uses no assumption about the character. [Higher weights](../Calculations/Extremal/Higher.md) explains why the first spectral split at weight six does not supply an automorphism.
+
+**[The Monster as the symmetry group of a projected Veronese variety](Quadrics.md)** gives two ways to recover the original product. One keeps only ordinary multiplication in the finite quotient. The other keeps only a two-step bracket. The last section constructs nearby geometric examples with no symmetries and explains what distinguishes the open problem.
+
 ## The first symmetry
 
 Why should a multiplication law have any sign symmetry at all? One way to find out is to divide the total energy into two commuting parts. A state of total energy two then has a pair of energies $(h,2-h)$. Count the different values of $h$ strictly between zero and two.

@@ -4,6 +4,16 @@
 
 **Start with [the dimension bound](../../Papers/Capacity.md)** · [Rendered paper](https://maraalexeev.github.io/monster-route-lean/capacity.html) · [Consequences at equality](Equality.md)
 
+## Does equality force the Monster?
+
+[Four Casimirs](../../Papers/FourModes.md) proves a stronger spanning statement in our setting than the known cutoff in [Miyamoto, Theorem 1](https://arxiv.org/pdf/2312.02427#page=2), and derives regularity and holomorphicity. The conjecture that all positive equality cases give Moonshine is equivalent to the corresponding positive version of the classical uniqueness problem.
+
+[The projective reconstruction](../../Papers/Quadrics.md) gives two independent finite comparisons. One keeps the ungraded commutative algebra and the other only a two-step Lie quotient. The first places the problem in projective geometry. Ordinary balance and the embedding dimensions alone allow asymmetric examples arbitrarily nearby. We do not know whether any such example satisfies the full vertex algebra relations.
+
+[Higher weights](Higher.md) tests the weight-twelve remainder. The first nonscalar action on primaries is at weight six. Its two eigenvalues differ by exactly four. The associated subspace already comes from pairs and its sign cannot move the generating space as required.
+
+Independent AI reviewers recomputed the polynomial elimination, checked the distinction between primaries and their descendants, audited the two matrix contractions and challenged the perturbation argument. Review corrected a low-weight index in the written proof and clarified which part of a quotient isomorphism is intrinsic. These claims still need human review.
+
 A list of possible energies for multiplication by one vector says little about whether a single algebra can realize that list in every direction. We set three tests that require simultaneous information about many products.
 
 ## 1. Try to change the algebra
@@ -29,14 +39,14 @@ A list of possible energies for multiplication by one vector says little about w
 ## What would change the conclusion?
 
 * Produce a second positive four-law table and distinguish it by an invariant, or derive a nontrivial stabilizer from the actual cubic. A balanced projection alone is too weak.
-* The [weight-twelve remainder](Equality.md) acts as a scalar on every weight-two primary. The same argument rules out all primary projections of the summed diagonal pairs as a way of separating directions there. Test the action on higher primaries, starting at weight three.
+* The [weight-twelve remainder](Equality.md) acts as a scalar on every weight-two primary. The same argument rules out all primary projections of the summed diagonal pairs as a way of separating directions there. The [calculation through weight seven](Higher.md) now rules out the obvious spectral signs. A useful next target is a constraint on the relative placement of the symmetric and alternating pair spaces that fails for the perturbations of §7 of the projective paper.
 * Identify an independent condition that excludes a strict inequality in (3). Maximizing the dimension by assumption cannot explain why a physical theory should do so.
 
 ## Checks and scope
 
 Separate AI reviews reconstructed the low-weight Gram calculation, tested the ordered contractions and challenged the proposed controls. Review corrected a reversed pair of indices in the complex change of basis, strengthened the finite sign tests and improved the small-charge inequality. The addendum uses an external character equation. The sign and commutator results use the linked earlier project arguments. These classical arguments and computations have no human referee verdict or Lean verification.
 
-From this directory run the following with Python 3 and assertions enabled. The last two checks use SymPy. The weight-five calculation uses graph routines one directory above.
+From this directory run the following with Python 3 and assertions enabled. The last three checks use SymPy. The weight-five calculation uses graph routines one directory above.
 
 ~~~sh
 python3 -B capacity.py
@@ -44,6 +54,9 @@ python3 -B equality.py
 python3 -B verify.py
 python3 -B relations.py
 python3 -B grade5.py
+python3 -B higher.py
+python3 -B quadrics.py
+python3 -B four_modes.py
 python3 -B charge.py
 python3 -B cubic.py
 ~~~

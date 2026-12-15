@@ -10,9 +10,11 @@
 
 Start with three copies of $V_{E_8}$ and take any sequence of [allowed cyclic orbifolds](Illustrated/Paper.md#rule). If the final symmetry group is finite, the endpoint is Moonshine and its group is the Monster.
 
-**[Thirteen classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
+**[Fifteen classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
 
-**[Why 196,883?](https://maraalexeev.github.io/monster-route-lean/capacity.html)** In a positive real vertex operator algebra at central charge 24 with no weight-one states, we propose a sharp upper bound of 196,883 weight-two primaries. Equality forces all four ordered trace laws. [At equality](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Extremal/Equality.md) the character is also forced. The first symmetry remains open. [Tests and failed approaches](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Extremal/README.md)
+**[Why 196,883?](https://maraalexeev.github.io/monster-route-lean/capacity.html)** In a positive real vertex operator algebra of central charge 24 with no weight-one states, we propose a sharp bound of 196,883 primary states of weight two. Equality gives all four ordered trace laws. [Four Casimirs](https://maraalexeev.github.io/monster-route-lean/four-casimirs.html) derives holomorphicity directly at equality. The remaining question is Moonshine uniqueness in this positive class.
+
+**[The Monster as a projective symmetry group](https://maraalexeev.github.io/monster-route-lean/quadrics.html).** Map each weight-two direction to its square in a finite quotient. The proposed reconstruction recovers the original product from the embedded image. Moonshine gives the Monster. Must every equality case give the same image up to projective equivalence? [Checks and failed approaches](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Extremal/README.md)
 
 **[A global maximum cannot have exactly three interior energies](https://maraalexeev.github.io/monster-route-lean/three-energies.html).** Under the four trace laws, three levels at a maximum would force the Potts spectrum. [Its products give a larger value](https://maraalexeev.github.io/monster-route-lean/potts.html), a perpendicular pair of axes and three independent commuting rotations of order three. The remaining case has four or more levels. These are classical proof proposals for review.
 

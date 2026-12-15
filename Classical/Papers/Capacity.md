@@ -257,4 +257,6 @@ The Moonshine example realizes equality and its trace laws are classical. See [M
 
 A common character and four common trace laws still allow the logical possibility of different products. The [two-energy argument](TwoEnergies.md) would give an involution if some decomposition has exactly two interior energies. Whether equality forces such a decomposition remains open. For the other approaches and the tests that failed, see the [research notes](../Calculations/Extremal/README.md).
 
+**Follow-up.** [Four Casimirs](FourModes.md) derives regularity and holomorphicity directly at equality. [The projective construction](Quadrics.md) recovers the weight-two algebra from the geometry of squares in the resulting finite quotient.
+
 [Licenses and reuse](../../LICENSING.md)
