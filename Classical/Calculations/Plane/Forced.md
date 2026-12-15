@@ -4,6 +4,8 @@
 
 The most complicated-looking part of [the second move](FromFlag.md) consists of 759 identical matrices of size 64. We give conditions under which **none of their entries need be specified**. The key observation is that converting sign changes to translations prescribes all ratios of entries along each row. A nonincidence relation prescribes the ratios between rows.
 
+[The subsequent line argument](LineRigidity.md) removes the signed compatibility hypothesis up to simultaneous conjugacy. It adds line commutation and retains the fixed diagonal and specified singleton cycles.
+
 ## Precise scope
 
 Keep the code, the Pauli action $\widehat Q$, the short labels and the ternary space of [FromFlag.md](FromFlag.md). For each flag row $e$ let $t_e=\widehat{T_e}$ be the lift of the bit flip. Let $K$ denote the group of compatible triples from [Frames.md](Frames.md). An element acts on symmetric matrices by an orthogonal coordinate map, on signed short symbols by the induced Pauli automorphism and on the tensor by the corresponding spin and coordinate maps. This is a definition using the labels, independent of triality.

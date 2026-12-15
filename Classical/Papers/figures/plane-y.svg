@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 535" role="img" aria-labelledby="yt yd">
+<title id="yt">Conway’s Y in the plane of order three</title>
+<desc id="yd">The central point is P0. The highlighted path starts at P0, then L0, P1 and L12. Three arms each have five steps. Extra nodes complete the 26-node incidence diagram.</desc>
+<rect width="630" height="535" rx="12" fill="#f2f3eb"/>
+<g data-round="2" style="display:none">
+<path d="M315 216 Q442.0 248.9 563 198" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M213 162 Q224.0 445.6 505 485" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M213 162 Q194.0 323.5 175 485" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M58 425 Q237.5 340.3 366 189" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M58 425 Q186.5 406.0 315 387" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M58 425 Q415.5 404.1 570 81" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M58 425 Q70.5 265.8 162 135" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M523 330 Q336.5 219.3 206 46" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M111 108 Q301.5 331.5 563 198" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M111 108 Q158.5 77.0 206 46" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M519 108 Q448.9 389.5 175 485" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M519 108 Q541.0 153.0 563 198" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M315 330 Q245.0 407.5 175 485" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M315 330 Q131.7 237.4 206 46" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M315 444 Q410.0 464.5 505 485" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M315 444 Q439.0 321.0 563 198" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M107 330 Q141.0 407.5 175 485" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M570 425 Q391.4 340.3 264 189" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M570 425 Q558.6 266.1 468 135" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M570 425 Q213.2 403.9 60 81" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M570 425 Q442.5 406.0 315 387" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M75 198 Q195.0 235.5 315 273" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M75 198 Q300.3 346.2 468 135" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M75 198 Q195.0 349.5 315 501" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M75 198 Q118.5 166.5 162 135" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M315 35 Q448.7 243.7 505 485" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M417 162 Q461.0 323.5 505 485" fill="none" stroke="#799597" stroke-width="2.6"/>
+<path d="M417 162 Q311.5 104.0 206 46" fill="none" stroke="#799597" stroke-width="2.6"/>
+</g>
+<g data-round="1" style="display:none">
+<path d="M523 330 Q373.4 296.4 264 189" fill="none" stroke="#a36a11" stroke-width="2.6"/>
+<path d="M523 330 Q419.0 415.5 315 501" fill="none" stroke="#a36a11" stroke-width="2.6"/>
+<path d="M523 330 Q546.5 205.5 570 81" fill="none" stroke="#a36a11" stroke-width="2.6"/>
+<path d="M107 330 Q256.6 296.4 366 189" fill="none" stroke="#a36a11" stroke-width="2.6"/>
+<path d="M107 330 Q83.5 205.5 60 81" fill="none" stroke="#a36a11" stroke-width="2.6"/>
+<path d="M107 330 Q211.0 415.5 315 501" fill="none" stroke="#a36a11" stroke-width="2.6"/>
+<path d="M315 35 Q273.0 154.0 315 273" fill="none" stroke="#a36a11" stroke-width="2.6"/>
+<path d="M315 35 Q187.5 58.0 60 81" fill="none" stroke="#a36a11" stroke-width="2.6"/>
+<path d="M315 35 Q442.5 58.0 570 81" fill="none" stroke="#a36a11" stroke-width="2.6"/>
+</g>
+<g data-round="0">
+<path d="M315 216 Q289.5 202.5 264 189" fill="none" stroke="#b74516" stroke-width="6"/>
+<path d="M315 216 Q340.5 202.5 366 189" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M315 216 Q315.0 244.5 315 273" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M213 162 Q238.5 175.5 264 189" fill="none" stroke="#b74516" stroke-width="6"/>
+<path d="M213 162 Q187.5 148.5 162 135" fill="none" stroke="#b74516" stroke-width="6"/>
+<path d="M111 108 Q85.5 94.5 60 81" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M111 108 Q136.5 121.5 162 135" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M519 108 Q493.5 121.5 468 135" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M519 108 Q544.5 94.5 570 81" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M315 330 Q315.0 301.5 315 273" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M315 330 Q315.0 358.5 315 387" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M315 444 Q315.0 472.5 315 501" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M315 444 Q315.0 415.5 315 387" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M417 162 Q391.5 175.5 366 189" fill="none" stroke="#0b5553" stroke-width="4"/>
+<path d="M417 162 Q442.5 148.5 468 135" fill="none" stroke="#0b5553" stroke-width="4"/>
+</g>
+<g data-round="0" font-family="system-ui,sans-serif" font-size="19" font-weight="610" text-anchor="middle">
+<circle cx="315" cy="216" r="23" fill="#a53b12"/>
+<text x="315" y="222" fill="white">P0</text>
+<rect x="242" y="169" width="44" height="40" rx="6" fill="#fffefa" stroke="#a53b12" stroke-width="2.6"/>
+<text x="264" y="195" fill="#a53b12">L0</text>
+<circle cx="213" cy="162" r="23" fill="#a53b12"/>
+<text x="213" y="168" fill="white">P1</text>
+<rect x="140" y="115" width="44" height="40" rx="6" fill="#fffefa" stroke="#a53b12" stroke-width="2.6"/>
+<text x="162" y="141" fill="#a53b12">L12</text>
+<circle cx="111" cy="108" r="23" fill="#065e5b"/>
+<text x="111" y="114" fill="white">P4</text>
+<rect x="38" y="61" width="44" height="40" rx="6" fill="#fffefa" stroke="#065e5b" stroke-width="2.6"/>
+<text x="60" y="87" fill="#065e5b">L5</text>
+<rect x="344" y="169" width="44" height="40" rx="6" fill="#fffefa" stroke="#065e5b" stroke-width="2.6"/>
+<text x="366" y="195" fill="#065e5b">L1</text>
+<circle cx="417" cy="162" r="23" fill="#065e5b"/>
+<text x="417" y="168" fill="white">P12</text>
+<rect x="446" y="115" width="44" height="40" rx="6" fill="#fffefa" stroke="#065e5b" stroke-width="2.6"/>
+<text x="468" y="141" fill="#065e5b">L4</text>
+<circle cx="519" cy="108" r="23" fill="#065e5b"/>
+<text x="519" y="114" fill="white">P5</text>
+<rect x="548" y="61" width="44" height="40" rx="6" fill="#fffefa" stroke="#065e5b" stroke-width="2.6"/>
+<text x="570" y="87" fill="#065e5b">L11</text>
+<rect x="293" y="253" width="44" height="40" rx="6" fill="#fffefa" stroke="#065e5b" stroke-width="2.6"/>
+<text x="315" y="279" fill="#065e5b">L3</text>
+<circle cx="315" cy="330" r="23" fill="#065e5b"/>
+<text x="315" y="336" fill="white">P6</text>
+<rect x="293" y="367" width="44" height="40" rx="6" fill="#fffefa" stroke="#065e5b" stroke-width="2.6"/>
+<text x="315" y="393" fill="#065e5b">L7</text>
+<circle cx="315" cy="444" r="23" fill="#065e5b"/>
+<text x="315" y="450" fill="white">P7</text>
+<rect x="293" y="481" width="44" height="40" rx="6" fill="#fffefa" stroke="#065e5b" stroke-width="2.6"/>
+<text x="315" y="507" fill="#065e5b">L6</text>
+</g>
+<g data-round="1" style="display:none" font-family="system-ui,sans-serif" font-size="19" font-weight="610" text-anchor="middle">
+<circle cx="315" cy="35" r="23" fill="#925e0c"/>
+<text x="315" y="41" fill="white">P11</text>
+<circle cx="107" cy="330" r="23" fill="#925e0c"/>
+<text x="107" y="336" fill="white">P8</text>
+<circle cx="523" cy="330" r="23" fill="#925e0c"/>
+<text x="523" y="336" fill="white">P3</text>
+</g>
+<g data-round="2" style="display:none" font-family="system-ui,sans-serif" font-size="19" font-weight="610" text-anchor="middle">
+<circle cx="58" cy="425" r="23" fill="#476974"/>
+<text x="58" y="431" fill="white">P2</text>
+<circle cx="570" cy="425" r="23" fill="#476974"/>
+<text x="570" y="431" fill="white">P9</text>
+<circle cx="75" cy="198" r="23" fill="#476974"/>
+<text x="75" y="204" fill="white">P10</text>
+<rect x="483" y="465" width="44" height="40" rx="6" fill="#fffefa" stroke="#476974" stroke-width="2.6"/>
+<text x="505" y="491" fill="#476974">L2</text>
+<rect x="153" y="465" width="44" height="40" rx="6" fill="#fffefa" stroke="#476974" stroke-width="2.6"/>
+<text x="175" y="491" fill="#476974">L8</text>
+<rect x="541" y="178" width="44" height="40" rx="6" fill="#fffefa" stroke="#476974" stroke-width="2.6"/>
+<text x="563" y="204" fill="#476974">L9</text>
+<rect x="184" y="26" width="44" height="40" rx="6" fill="#fffefa" stroke="#476974" stroke-width="2.6"/>
+<text x="206" y="52" fill="#476974">L10</text>
+</g>
+</svg>

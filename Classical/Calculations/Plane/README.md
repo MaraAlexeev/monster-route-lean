@@ -4,6 +4,28 @@
 
 AI-generated research calculations for independent review, 15 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
+## The Coxeter group and the two moves
+
+[The labelled Y](YDiagram.md) gives an induced copy of Conway’s 16-node diagram. [The calculation](ymap.py) recovers all 26 nodes in two rounds using the twelve-cycle relations. [When two lines commute](LineRigidity.md) replaces the signed compatibility input by relations on the plane, allowing a common change of basis. These arguments have different hypotheses.
+
+The following checks require no group package. Run them from this directory. The last check takes several minutes.
+
+~~~sh
+python3 -B ymap.py
+python3 -B line_edges.py
+python3 -B cover.py
+python3 -B corners.py
+python3 -B align.py
+python3 -B orbit_signs.py
+python3 -B pair_gram.py
+python3 -B line_check.py
+~~~
+
+* [Two-line conjugation](Partial.md) and [visible entries](Corners.md) recover a large part of each matrix. The coverage test uses equality with a reference solution. The coefficient check independently evaluates 1,848 entries.
+* [Alignment](align.py) checks which entries remain, separates them by their signs and checks the intersections used to align them. [The six free signs](OrbitSigns.md) prove that equality in a fixed basis is impossible to infer from the word relations.
+* [The Gram argument](PairGram.md) extends the change of basis and gives the counterexample when the diagonal hypothesis is removed. [The line verification](line-verification.txt) records the all-coordinate checks.
+* To regenerate the static drawing use **python3 -B ymap.py --draw**. The separate option **--model** tests the spider word in the installed Bimonster implementation and requires mmgroup 1.0.8.
+
 ## Rebuild the matrices without Monster data
 
 From this directory use Python 3.10 or later with NumPy. Leave assertions enabled. No network, group package, precomputed Golay code, group element or order table is needed.

@@ -1,0 +1,13 @@
+Multiplier preserves signed labels, lines, code and point operations.
+Step 1 probes 8468
+Checked 2000
+Checked 4000
+Checked 6000
+Checked 8000
+Step 1 passed on all 196884 coordinates.
+Step 2 probes 8468
+Checked 2000
+Checked 4000
+Checked 6000
+Checked 8000
+Step 2 passed on all 196884 coordinates.

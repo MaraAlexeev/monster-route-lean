@@ -1,0 +1,32 @@
+<section id="plane-y" aria-label="Conway’s diagram in the projective plane">
+<style>
+#plane-y{margin:1.45em auto;max-width:650px}
+#plane-y svg{width:100%;display:block;border-radius:10px}
+#plane-y .ytog:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#plane-y button{color:#155254;background:white;cursor:pointer;font:600 15px/1.45 system-ui,sans-serif;border:1px solid #81a79f;border-radius:6px;min-height:44px;padding:.48rem .87rem}
+#plane-y button[aria-pressed="true"]{background:#006560;color:white;border-color:#006560}
+#plane-y button:focus-visible{outline:3px solid #a53b12;outline-offset:2px}
+#plane-y .ycounts{font:15px/1.52 system-ui,sans-serif;color:#294c5e;margin:.8rem 0}
+@media print{#plane-y{break-inside:avoid;max-width:380px}#plane-y .ytog{display:none}}
+</style>
+<div class="ytog" hidden>
+<button type="button" aria-pressed="true">Conway’s Y</button><button type="button" aria-pressed="false">Add 3 points</button><button type="button" aria-pressed="false">All 26 nodes</button>
+</div>
+@@Y@@
+<div class="ycounts" role="status">16 nodes · 15 edges. The two highlighted products are P₀L₀ and P₁L₁₂.</div>
+<script>
+(()=>{
+const wrap=document.getElementById('plane-y');
+const controls=[...wrap.querySelectorAll('button')];
+const descriptions=['16 nodes · 15 edges. The two highlighted products are P₀L₀ and P₁L₁₂.',
+'19 nodes. Each gold point joins two arm tips and closes a twelve-cycle.',
+'26 nodes · 52 edges. The ten added nodes and all their incidences complete the plane.'];
+wrap.querySelector('.ytog').hidden=false;
+controls.forEach((button,k)=>button.onclick=()=>{
+ for(const el of wrap.querySelectorAll('[data-round]'))el.style.display=Number(el.dataset.round)<=k?'':'none';
+ controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+ wrap.querySelector('.ycounts').textContent=descriptions[k];
+});
+})();
+</script>
+</section>

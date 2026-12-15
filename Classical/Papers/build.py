@@ -66,6 +66,10 @@ def render(i, item):
     source = re.sub(r'^## (\d+)\. (.+)$',lambda m:m[0]+' {#'+m[1]+'-'+re.sub('[^a-z0-9]+','-',m[2].lower()).strip('-')+'}',source,flags=re.M)
     html = subprocess.run([pandoc,'-f','markdown-implicit_figures-raw_tex-smart+tex_math_dollars','-t','html5','--mathml','--wrap=none','--fail-if-warnings'],input=source,text=True,check=True,stdout=subprocess.PIPE).stdout
     html = re.sub(r'href="([^"]+)"',link,html)
+    if key=="Flag":
+        html, number=re.subn(r'<p><img src="figures/plane-y.svg" [^>]*></p>', '<div id="plane-y"></div>',html)
+        assert number==1
+        html=html.replace("https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y","#plane-y")
     html = re.sub(r'src="(figures/[^"]+)"',image,html)
     html = re.sub(r'(<math display="block".*?</math>)',r'<span class="display">\1</span>',html,flags=re.S)
     html = re.sub(r'(<table>.*?</table>)',r'<div class="grid">\1</div>',html,flags=re.S)
@@ -94,6 +98,8 @@ document.querySelector('nav a[aria-current]')?.scrollIntoView({{block:'nearest'}
         src=root/'Classical'/'Calculations'/'Plane'
         marker='<p><a href="https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane">Calculate in the browser</a></p>'
         assert page.count(marker)==1
+        diagram=(src/'diagram.html').read_text().replace('@@Y@@',(here/'figures'/'plane-y.svg').read_text())
+        page=page.replace('<div id="plane-y"></div>',diagram)
         calculator=(src/'calculator.html').read_text().replace('@@MOVES@@',(src/'moves.js').read_text())
         page=page.replace(marker,calculator).replace('https://maraalexeev.github.io/monster-route-lean/rule-card.html','rule-card.html')
     (out/(slug+'.html')).write_text(page)

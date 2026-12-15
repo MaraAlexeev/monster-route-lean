@@ -12,6 +12,8 @@ The second matrix $X$ uses triple cycles and a Fourier transform on the even sub
 
 **What goes into the construction?** It reworks [Norton's points and stars](https://mmgroup.readthedocs.io/en/latest/api.html#mmgroup.bimm.Norton_generators) in a basis attached to the flag. Norton's *Transforming the Monster presentation* appears in the appendix to [Adeel Farooq's thesis](https://qmro.qmul.ac.uk/xmlui/bitstream/handle/123456789/8484/Farooq_A_PhD_final.pdf), especially printed p. 80. The short labels and triality come from [Seysen, §§5–8](https://arxiv.org/pdf/2002.10921#page=14), following Conway. These are substantial design choices. The calculation uses no precomputed Monster word, group table, group-order oracle, Golay code file or lattice isometry. Its executable dependencies are Python and NumPy.
 
+[Where the Y appears](YDiagram.md) · [How two commuting lines restrict the second move](LineRigidity.md)
+
 ## 1. Delete the flag
 
 Write $D=\{0,1,3,9\}$. Point $P_i$ lies on line $L_j$ when $i+j\in D$ modulo 13. Mark $O=P_0$ and $\ell=L_0$. Let $I=\ell\setminus\{O\}$ be the three other points at infinity, and call the nine points outside $\ell$ affine. We use the remaining twelve points followed by the remaining twelve lines as the coordinate set $\mathcal A$. Order each half by its labels $1,\ldots,12$.
