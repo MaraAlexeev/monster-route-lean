@@ -4,6 +4,14 @@
 
 AI-generated research calculations for independent review, 15 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
+## Five switches
+
+[Can five switches detect a moved point? (PDF)](https://maraalexeev.github.io/monster-route-lean/five-switches.pdf) · [Illustrated context](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#five-switches) · [Python verification](five_switches.py)
+
+Run `python3 -B five_switches.py` in this directory with standard Python 3 to reproduce the four rows of the proposal’s table. The starting position counts as undetected. Only the six-coordinate model has exactly one undetected position.
+
+With mmgroup 1.0.8 installed, `python3 -B five_switches.py --bimonster` also checks 126 switches, 882 transitions and 405 product orders in one labelled seven-node diagram. This optional comparison uses the existing Bimonster. The proposed two-move argument on page two still needs independent review.
+
 ## Can geometry explain the extra relations?
 
 **[Can the sixth switch use the same four coordinates?](TriangleDimension.md)** A minimum affine dimension for a triangle forces the fourth power in Soicher’s presentation. The bound is an extra hypothesis. With five coordinates all 468 rings can fail. [Illustrated argument](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-triangle) · [Three triangles suffice locally](TriangleCertificate.md) · [Shorter calculation with two trees](TreeMoves.md) · [Seven mirrors and a failed extension](SevenMirrors.md)

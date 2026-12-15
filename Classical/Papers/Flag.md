@@ -6,7 +6,7 @@ Draw thirteen dots in a circle. Mark dots 0, 1, 3 and 9. Rotate the marks, one s
 
 Choose a point and a line through it. Set both aside. **The twelve remaining points and twelve remaining lines give the 24 coordinates.** A rule for selecting eight at a time gives the binary Golay code. With these coordinates and twelve bits, we can calculate two generators of the Monster.
 
-[Why four coordinates?](#one-triangle) · [Two paths to the same exchange](#two-frames) · [Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
+[Five-switch proposal](#five-switches) · [Why four coordinates?](#one-triangle) · [Two paths to the same exchange](#two-frames) · [Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
 
 ## 1. Try the two moves
 
@@ -96,6 +96,14 @@ Every entry is one modulo three. Removing the common direction makes this operat
 **Back to the two paths.** In the lower drawing the line $AC$ closes three triangles. If four coordinates suffice separately for $ABC$, $CDC'$ and $AB'C'$, a [direct calculation](../Calculations/Plane/TriangleCertificate.md) proves that both paths can make the same exchange. Their intersection has 24 elements. The calculation uses only the three fourth powers and the diagram rules. It still takes a long sequence of steps. For the full plane, [Soicher’s theorem as described by Norton](https://www.academia.edu/171380475/Some_computations_in_the_Monster_group_and_related_topics) lets us start with just **one** triangle.
 
 **Where the choice enters.** We chose to minimize the number of affine coordinates. Allow five and there is a [finite counterexample](../Calculations/Plane/TriangleDimension.md#allow-a-fifth-coordinate-and-the-conclusion-fails) on the whole plane in which the two paths share only the original four operations on every ring. A second [construction with seven mirrors](../Calculations/Plane/SevenMirrors.md) gives the same small triangle group and explains why the mirror picture loses information when extended. What property of the plane could justify identifying a simultaneous change in all six places?
+
+### Can five switches detect a moved point? {#five-switches}
+
+**[Read the two-page proposal (PDF)](https://maraalexeev.github.io/monster-route-lean/five-switches.pdf)** · [Verification code](../Calculations/Plane/five_switches.py) · [How to run it](../Calculations/Plane/README.md#five-switches)
+
+Take a point on the closing side of the [triangle above](#one-triangle), distinct from both endpoints. Its switch commutes with the five switches along the open path. Conjugate it by any word in the six triangle switches.
+
+The proposed rule asks that every changed position have a product of order three with at least one of the five original switches. The draft argues that two particular moves suffice to test this rule and that it gives exactly 81 positions. The counterexamples show why the rule needs an independent geometric justification.
 
 ### Why the spider relation follows {#from-frames-to-spider}
 
