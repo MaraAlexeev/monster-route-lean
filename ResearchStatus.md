@@ -6,6 +6,16 @@
 
 **What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
 
+## Can two geometries pass the full tests? · 15 December
+
+[Reconstruction](Classical/Papers/Recursion.md) gives at most one positive extension per fixed metric table and reduces existence to successive finite linear algebra tests. The Gram calculation and the identity at indices $(0,-2)$ force the rest of the commutators. [Positivity](Classical/Papers/Positivity.md) shows why the signs need only be checked through grade six. No explicit last grade is known for the other tests.
+
+[Jacobi](Classical/Papers/Jacobi.md) identifies all cubic Lie relations and gives an upper bound on first-order motions preserving the kernel dimension. This does not rule out isolated alternatives. [Separation](Classical/Papers/Separation.md) treats distinct solutions. Agreement of all but 650 dimensions of the full systems of quadrics, after any complex change of variables, implies isometry.
+
+**What is automatic?** The [calculation through weight five](Classical/Papers/ThroughFive.md) transfers the Gram and zero-mode tests from Moonshine to any positive solution of the four laws. It is a classical proposal. [The mixed pair identity](Classical/Calculations/Extremal/Cross156.md) holds between the two different skew blocks. The same substitution on the large block alone fails. [Independent grade-four calculation](Classical/Calculations/Extremal/FourthTest.md) · [Exact checks](Classical/Calculations/Extremal/README.md)
+
+**Next test.** At peak weight six, the adjacent identity at $(1,-1)$ acts on the weight-five space. Its shifted commutator involves two zero modes, each allowed to use the exceptional block on $N$. First check whether the degree-three parts of those blocks cancel in the skew product or reduce against the known projections. Then test the Gram matrix against the proposed span. A graph exceeding twelve vertices does not by itself give a new obstruction.
+
 ## Does attaining the bound force the Monster? · 15 December
 
 [Four Casimirs](Classical/Papers/FourModes.md) gives a proposed proof of regularity and holomorphicity directly from equality. In the positive class the problem is equivalent to Moonshine uniqueness. [Projective reconstruction](Classical/Papers/Quadrics.md) recovers the Griess algebra from the ungraded commutative algebra of the finite quotient, or separately from its two-step Lie quotient. Thus equivalence of the embedded images with the Moonshine model suffices. Existence of such an equivalence is open.

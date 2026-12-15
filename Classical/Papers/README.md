@@ -2,6 +2,8 @@
 
 **15 December 2026 · AI-generated classical research papers for independent review**
 
+**[Why consistency through weight five cannot distinguish Moonshine](ThroughFive.md)** is the latest result. A proposed universal calculation shows that every positive solution of the four trace laws passes the recursion through five. The first untested step is weight six. [What is actually checked](Recursion.md) · [The crucial mixed identity](../Calculations/Extremal/Cross156.md)
+
 ## A sharp bound before assuming any symmetry
 
 **[Why 196,883?](Capacity.md)** For a positive real vertex operator algebra of central charge 24 with no weight-one states, each weight-two primary basis element contributes the same amount to a unit vector. This gives a proposed upper bound of 196,883. At equality the four trace laws used in the papers below follow, with no group assumption. [Character and design at equality](../Calculations/Extremal/Equality.md) · [Three approaches and their limits](../Calculations/Extremal/README.md)
@@ -9,6 +11,12 @@
 **[Four Casimirs and the equality case](FourModes.md)** derives a finite quotient supported through weight four and proves that every weak module splits into copies of the original algebra. It uses no assumption about the character. [Higher weights](../Calculations/Extremal/Higher.md) explains why the first spectral split at weight six does not supply an automorphism.
 
 **[The Monster as the symmetry group of a projected Veronese variety](Quadrics.md)** gives two ways to recover the original product. One keeps only ordinary multiplication in the finite quotient. The other keeps only a two-step bracket. The last section constructs nearby geometric examples with no symmetries and explains what distinguishes the open problem.
+
+## Can a second geometry satisfy every identity?
+
+**A fixed table has at most one extension.** The [reconstruction test](Recursion.md) builds the states one weight at a time. A symmetry check on a bilinear form asks whether two descriptions of the same state give the same result. [Positivity from weight two](Positivity.md) explains why the sign of the inner product at high weight follows from one degree-six condition.
+
+**Two restrictions on a competitor.** The [Jacobi argument](Jacobi.md) bounds the dimension of the space of infinitesimal changes in the alternating forms. The [separation estimate](Separation.md) concerns distinct solutions, however far apart. Even after any complex linear change of coordinates, their systems of quadrics must differ by at least 651 dimensions on each side. Neither result proves uniqueness.
 
 ## The first symmetry
 

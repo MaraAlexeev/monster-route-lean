@@ -4,6 +4,28 @@
 
 **Start with [the dimension bound](../../Papers/Capacity.md)** · [Rendered paper](https://maraalexeev.github.io/monster-route-lean/capacity.html) · [Consequences at equality](Equality.md)
 
+## Can there be a second geometry?
+
+**[Tests through weight five](../../Papers/ThroughFive.md).** We propose that these are automatic from the four trace identities. [An independent fourth-grade calculation](FourthTest.md) checks symmetry directly. [A mixed identity in grade five](Cross156.md) removes an apparent need for larger contractions. The same identity fails on the diagonal pair of subspaces.
+
+1. [Reconstruction](../../Papers/Recursion.md) gives a recursive test with one remaining type of commutator. [The independent weight-three trace](ThirdTrace.md) checks its initial action. [Propagation](../../Papers/Positivity.md) removes the high-weight positivity tests. The test for consistency still runs over every grade.
+2. [Jacobi](../../Papers/Jacobi.md) describes all cubic bracket relations and constrains motions of the alternating system. Nearby balanced systems can fail this test.
+3. [Separation](../../Papers/Separation.md) proves that matching all but 650 dimensions of the systems of quadrics suffices. No lower bound on the common dimension is known that would force such a match.
+
+Run the arithmetic checks with Python 3.9 or later from this directory. They have no third-party dependencies.
+
+```sh
+python3 -B fourth.py
+python3 -B cross156.py
+python3 -B adjacent.py
+python3 -B check_positivity.py
+python3 -B check_three_point.py
+python3 -B jacobi.py
+python3 -B separation.py
+```
+
+These scripts check identities and inequalities. They do not run the recursion on a 196,884-dimensional algebra.
+
 ## Does equality force the Monster?
 
 [Four Casimirs](../../Papers/FourModes.md) proves a stronger spanning statement in our setting than the known cutoff in [Miyamoto, Theorem 1](https://arxiv.org/pdf/2312.02427#page=2), and derives regularity and holomorphicity. The conjecture that all positive equality cases give Moonshine is equivalent to the corresponding positive version of the classical uniqueness problem.

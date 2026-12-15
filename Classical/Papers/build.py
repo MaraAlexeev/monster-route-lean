@@ -30,6 +30,11 @@ chapters = [
     ("Capacity","capacity","Why 196,883?","Vertex algebras"),
     ("FourModes","four-casimirs","Four Casimirs","Vertex algebras"),
     ("Quadrics","quadrics","A projective model","Geometry of multiplication"),
+    ("Positivity","positivity","Positivity from weight two","Vertex algebras"),
+    ("Recursion","recursion","Testing a multiplication table","Vertex algebras"),
+    ("Jacobi","jacobi","The cubic Jacobi relations","Geometry of multiplication"),
+    ("Separation","separation","How far apart?","Geometry of multiplication"),
+    ("ThroughFive","through-five","Consistency through weight five","Vertex algebras"),
 ]
 files = {x[0]+'.md': x[1]+'.html' for x in chapters}
 def link(m):

@@ -4,6 +4,15 @@
 
 These are AI-generated proposals. Three independent AI readings examined mathematical failure modes, the implications for the larger question and the clarity of the presentation. The review led to corrections in the normalization of the path estimate, the distinction between two spaces of dimension 1,938, and the treatment of loops and remaining poles in the genus-twenty proof. No human endorsement is implied.
 
+## Testing another geometry
+
+* In [Consistency through five](ThroughFive.md), audit the number of copies of the cubic in each projected mode block. Check that the mixed identity with coefficient 156 is used only on $N\times U$. It is false on $N\times N$. In particular, a check with two zero modes acting on weight five may need weight six.
+
+* [Testing the product](Recursion.md) uses all raising modes in the Gram calculation, then a smaller spanning family for the zero modes. Check the two inductions in §5. Commuting an operator with translation can leave the output weight unchanged in one term. The second induction is essential. The [independent grade-three calculation](../Calculations/Extremal/ThirdTrace.md) offers another check of the initial conditions.
+* In [Positivity](Positivity.md), check the singular Gram system at charge one half and the induction on descendants even if the original form is degenerate. The starting real form is a hypothesis.
+* In [The cubic Lie relations](Jacobi.md), verify the slot permutations in §5 and the calculation of the two moments in §3. The tangent dimension estimate is for the alternating Grassmannian, before division by changes of coordinates.
+* In [Separation](Separation.md), test the cross terms from changes of metric in §4. An earlier estimate counted the off-diagonal column only once. The corrected estimate uses a stronger inequality to pay for both copies. The conclusion asserts existence of an isometry. A given approximate match may fail to extend.
+
 ## The dimension bound
 
 Start with [the common vacuum coordinate](Capacity.md). Can you independently derive the signs in (4) and the vacuum Gram coefficient in §3? Next check that the trace contractions use ordered tensors throughout §4. The finite-dimensional conclusion distinguishes the two cyclic orders in the fourth trace.
