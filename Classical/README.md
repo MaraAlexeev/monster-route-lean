@@ -2,6 +2,8 @@
 
 **[Research guide · Why should the Monster exist?](https://maraalexeev.github.io/monster-route-lean/research.html)** · [GitHub reading copy](Discoveries.md) · [The rank gap and the third solution](FirstGap.md)
 
+**[14 December · Can one direction force 24 coordinates?](https://maraalexeev.github.io/monster-route-lean/one-direction.html)** · [Proofs and checks](OneDirection/README.md) · [The gap above charge one half](OneDirection/Gap.md)
+
 **[14 December · Reconstructing the Griess algebra](https://maraalexeev.github.io/monster-route-lean/reconstruction.html)** · [Proofs and checks](Reconstruction/README.md) · [The three-vector test](Reconstruction/ThreeVectors.md)
 
 **[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html)** · [Two states on a shortest line](WeightTwo/README.md) · [Genus 14](WeightTwo/double-top/Anchor.md) · [Checks and counterexamples](Tests/README.md)

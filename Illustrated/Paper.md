@@ -6,13 +6,19 @@
 
 ## TLDR for experts
 
-**[Route theorem](#statements).** Start with copies of $`V_{E_8}`$ and take [cyclic orbifolds](#rule). A finite automorphism group requires at least three copies. From three, every such endpoint is Moonshine $`V^\natural`$, with full group the Monster. The shortest route passes through the Leech lattice VOA, with optimal orders 30 and 2. [Lean verification and scope](#verification)
+**[The route theorem](#statements) · [Lean verification](#verification)**
 
-**[Proof idea](#abstract).** Subdivide into prime steps. Only Leech can lose the last weight-one currents. That step gives Moonshine, and every later step preserves its isomorphism class.
+Start with three copies of $`V_{E_8}`$ and take any sequence of [allowed cyclic orbifolds](#rule). Ask only that the final symmetry group be finite. The endpoint must be Moonshine, and the group must be the Monster.
 
-**[Can six directions determine the Griess algebra?](https://maraalexeev.github.io/monster-route-lean/reconstruction.html)** A proposed reconstruction starts with the symmetric $`3\times3`$ matrices inside a positive real algebra of dimension 196,884 satisfying four mixed trace laws. It recovers 21 further coordinates, all 98,280 shortest Leech lines and the products up to isometric isomorphism. The open step is [finding three compatible vectors](https://maraalexeev.github.io/monster-route-lean/reconstruction.html#ThreeVectors) that give the initial six dimensions.
+**Four classical proposals for review**
 
-**[Open beyond the route](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries).** Must every unitary strongly rational holomorphic VOA with $`c=24`$ and $`V_1=0`$ be Moonshine? Two orthogonal Ising vectors would suffice. Finding them without assuming a lattice is open.
+**[A 120° rotation](https://maraalexeev.github.io/monster-route-lean/research.html#a-rotation-in-two-coordinates).** A symmetry that mixes lattice and twisted states in one construction acts by cube roots of unity in another.
+
+**[One direction, 24 coordinates](https://maraalexeev.github.io/monster-route-lean/one-direction.html).** Under positivity and four trace laws, one sufficiently steep direction of the cubic would [determine the Griess algebra](https://maraalexeev.github.io/monster-route-lean/reconstruction.html). Must such a direction exist?
+
+**[One missing direction forces 96,256](https://maraalexeev.github.io/monster-route-lean/research.html#one-missing-direction).** Under the same laws, omit one eigenspace of multiplication at a stationary point of the primary cubic. If products of the remaining vectors fail to span, the deficit is exactly 96,256 dimensions. Negating the missing directions preserves multiplication.
+
+**[The Carpi–Codogni conjecture](https://github.com/MaraAlexeev/monster-route-lean/blob/main/CarpiCodogni/README.md).** A proposed proof shows how paired fields generate every Monster-invariant state, in every weight.
 
 <details>
 <summary>Contents</summary>

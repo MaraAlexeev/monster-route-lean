@@ -1,6 +1,7 @@
 # The partition function subalgebra and the Monster
 
-**Private review draft · 9 December 2026**  
+**AI-generated proof proposal for human review · 9 December 2026**
+
 [Read the typeset PDF](Proof.pdf)
 
 Carpi and Codogni [CC, Conjecture 14.4] ask whether the partition function subalgebra of the Moonshine vertex operator algebra is the entire algebra of Monster-invariant states. They prove equality in weights below 24 [CC, Proposition 14.3]. We propose a proof in all weights. The only facts peculiar to Moonshine that we use are its unitarity and the identification of its automorphism group.

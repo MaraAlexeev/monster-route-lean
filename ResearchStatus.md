@@ -6,6 +6,14 @@
 
 **What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
 
+## One direction and 24 coordinates · 14 December
+
+[Read the argument](https://maraalexeev.github.io/monster-route-lean/one-direction.html) · [Assumptions, review targets and checks](Classical/OneDirection/README.md)
+
+For the positive real table and four mixed primary traces, maximize $A(x)=\|x^2-(x^2,x)x\|^2$ over unit vectors. The [proposed lower bound](Classical/OneDirection/Forced.md) is greater than 0.4935. The upper bound is 8. One value at least $8-10^{-9}$ would give [perpendicular peaks](Classical/OneDirection/FirstPair.md), then [all 24 coordinates](Classical/OneDirection/PairRoute.md) directly. The central new dependency is the [gap in stress charges](Classical/OneDirection/Gap.md), using the sign correction and rank arguments. This is a classical proposal for review.
+
+**First open step.** Prove that a direction reaches the sufficient threshold or find another way to obtain the two peaks. The estimate using a band of 10,000 eigenvectors retains terms discarded by the single-eigenvector argument. Demanding a nonzero product component outside every chosen three-dimensional span fails even for perpendicular axes in the reference table. See §§3–5 of the lower bound.
+
 ## From six dimensions to the Griess algebra · 14 December
 
 [Read the reconstruction](https://maraalexeev.github.io/monster-route-lean/reconstruction.html) · [Source, reviews and exact checks](Classical/Reconstruction/README.md) · [Three-vector test](Classical/Reconstruction/ThreeVectors.md) · [Five-level test](Classical/Tests/SmallestBlock/README.md)

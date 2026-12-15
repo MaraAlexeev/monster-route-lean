@@ -1,25 +1,40 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Build the public reading copy. Requires Pandoc 3 with MathML support."""
+"""Build the reconstruction or --one-direction reader with Pandoc 3."""
 from pathlib import Path
 from html import escape
-import os, re, subprocess, shutil, platform
+import argparse, os, re, subprocess, shutil, platform
 
-os.chdir(Path(__file__).resolve().parent)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--one-direction',action='store_true')
+direction=parser.parse_args().one_direction
+folder='OneDirection' if direction else 'Reconstruction'
+title_text='One direction and 24 coordinates' if direction else 'Reconstructing the Griess algebra'
+os.chdir(Path(__file__).resolve().parent.parent / folder)
 arch={'arm64':'aarch64'}.get(platform.machine(),platform.machine())
 pandoc=os.environ.get('PANDOC') or shutil.which('pandoc') or f'/Applications/quarto/bin/tools/{arch}/pandoc'
-chapters=[
-('README','The question','Summary'),
-('ThreeVectors','Three vectors to look for','Starting point'),
-('Foundations','Trace and positivity lemmas','Preliminaries'),
-('SeedReview','From three coordinates','Extension'),
-('Border','Counting ordinary copies','Extension'),
-('Completion','Constructing the missing block','Extension'),
-('Coordinates','The 98,280 lines','Geometry'),
-('Recovery','The products and their signs','Reconstruction'),
-('ThreeReview','Three coordinates','Review'),
-('BorderReview','The extension','Review'),
-('ShellReview','Angles and the lattice','Review'),
-('SignReview','Signs and uniqueness','Review')]
+if direction:
+    chapters=[
+        ('README','The question','Summary'),
+        ('FirstPair','From near to exact','The test'),
+        ('Gap','The gap above one half','Rigidity'),
+        ('PairRoute','Two peaks give 24','Coordinates'),
+        ('Forced','The lower bound','Existence')]
+    groups={'README':'Read first','FirstPair':'What would suffice','Forced':'What the laws force'}
+else:
+    groups={'README':'Read first','SeedReview':'From 3 to 24','Coordinates':'From 24 to the table','ThreeReview':'Independent checks'}
+    chapters=[
+        ('README','The question','Summary'),
+        ('ThreeVectors','Three vectors to look for','Starting point'),
+        ('Foundations','Trace and positivity lemmas','Preliminaries'),
+        ('SeedReview','From three coordinates','Extension'),
+        ('Border','Counting ordinary copies','Extension'),
+        ('Completion','Constructing the missing block','Extension'),
+        ('Coordinates','The 98,280 lines','Geometry'),
+        ('Recovery','The products and their signs','Reconstruction'),
+        ('ThreeReview','Three coordinates','Review'),
+        ('BorderReview','The extension','Review'),
+        ('ShellReview','Angles and the lattice','Review'),
+        ('SignReview','Signs and uniqueness','Review')]
 style='''
 :root{--paper:#fffefb;--ink:#132838;--light:#52636f;--fine:#d8e1dd;--green:#006458;--gold:#a66211}
 *{box-sizing:border-box}
@@ -90,11 +105,17 @@ fig='''<figure aria-label="A symmetric 24 by 24 matrix partitioned into three an
 <p><b style="color:#006458">63 connecting entries.</b> Each ordinary copy supplies three. The lower rectangle is the transpose of the upper one.</p>
 <p><b>231 recovered entries.</b> Multiplying the connecting entries gives the symmetric 21 × 21 block.</p>
 <span class="formula">6 + 63 + 231 = 300</span></figcaption></figure>'''
-nav=['<nav><details open id="toc"><summary>Reconstructing the Griess algebra</summary>']
+if direction:
+    fig='''<figure aria-label="A symmetric matrix of order 24 split after its first coordinate. The off-diagonal block repeats by transposition.">
+<div class="matrix" aria-hidden="true"><div class="cell1">1</div><div class="cell2">23</div><div class="cell2">23</div><div class="cell3">276</div></div>
+<figcaption><h3>Counting independent entries</h3>
+<p>One diagonal entry and 23 neighbors determine the first row and column. Symmetry makes the two green strips identical. The remaining block has 276 independent entries.</p>
+<span class="formula">1 + 23 + 276 = 300</span></figcaption></figure>'''
+nav=[f'<nav><details open id="toc"><summary>{title_text}</summary>']
 body=[]
 for i,(key,title,tag) in enumerate(chapters):
-    if i==0 or (tag!=chapters[i-1][-1] and key in ('SeedReview','Coordinates','ThreeReview')):
-        nav.append('<div class="g">'+{'README':'Read first','SeedReview':'From 3 to 24','Coordinates':'From 24 to the table','ThreeReview':'Independent checks'}[key]+'</div>')
+    if key in groups:
+        nav.append('<div class="g">'+groups[key]+'</div>')
     nav.append(f'<a href="#{key}"><span class="idx">{i:02}</span>{escape(title)}</a>')
     src=Path(key+'.md').read_text()
     tick=chr(96)
@@ -108,12 +129,15 @@ for i,(key,title,tag) in enumerate(chapters):
             anchor='-'+re.sub(r'^#(?:\d+-)?','',anchor)
         return '](#'+file+anchor+')'
     src=re.sub(r'\]\(([A-Za-z]+)\.md(#[a-z0-9-]+)?\)',fix,src)
-    for f in ('checks.py','build_reader.py'):
-        src=src.replace(']('+f+')','](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Reconstruction/'+f+')')
+    for f in Path('.').glob('*.py'):
+        f=f.name
+        src=src.replace(']('+f+')','](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/'+folder+'/'+f+')')
     src=src.replace(r'\tag{',r'\qquad\text{(')
     src=re.sub(r'\\text\{\((\d+)\}',r'\\text{(\1)}',src)
     # Markdown tables use the pipe character for columns.
-    html=subprocess.run([pandoc,'-f','markdown-smart','-t','html5','--mathml','--no-highlight','--fail-if-warnings','--wrap=none'],
+    if direction:
+        src=src.replace(r'\lt ', '<').replace(r'\gt ', '>')
+    html=subprocess.run([pandoc,'-f','markdown-smart','-t','html5','--mathml','--syntax-highlighting=none','--fail-if-warnings','--wrap=none'],
                         text=True,input=src,capture_output=True)
     if html.returncode: raise ValueError(html.stderr)
     fragment=html.stdout
@@ -127,13 +151,14 @@ for i,(key,title,tag) in enumerate(chapters):
     fragment=re.sub(r'<math display="inline".*?</math>',widen,fragment)
     fragment=fragment.replace('<span class="fwrap"><table','<div class="fwrap"><table').replace('</table></span>','</table></div>')
     if key=='README':
-        fragment=fragment.replace('<h2 id="README-what-the-argument-assumes">',fig+'<h2 id="README-what-the-argument-assumes">')
+        slot='<p>Together these entries' if direction else '<h2 id="README-what-the-argument-assumes">'
+        fragment=fragment.replace(slot,fig+slot,1)
         assert fig in fragment
-    label='00   /   Reconstruction' if i==0 else f'{i:02}   /   {tag}'
+    label=('00   /   One direction' if direction else '00   /   Reconstruction') if i==0 else f'{i:02}   /   {tag}'
     extras='<a href="#README">↑ Summary</a>'
     if i<len(chapters)-1: extras+=f'<a href="#{chapters[i+1][0]}">{escape(chapters[i+1][1])} →</a>'
     body.append(f'<article id="{key}"><div class="eyebrow">{label}</div>{fragment}<div class="ending">{extras}</div></article>')
-nav.append('<div class="g">Project</div><a href="https://maraalexeev.github.io/monster-route-lean/research.html">Research guide</a><a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Reconstruction">Proofs and code on GitHub</a></details></nav>')
+nav.append('<div class="g">Project</div><a href="https://maraalexeev.github.io/monster-route-lean/research.html">Research guide</a><a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/'+folder+'">Proofs and code on GitHub</a></details></nav>')
 script='''const toc=document.getElementById('toc'),narrow=matchMedia('(max-width:930px)');
 function resize(){toc.open=!narrow.matches}
 resize();narrow.addEventListener('change',resize);
@@ -141,12 +166,12 @@ toc.addEventListener('click',ev=>{if(narrow.matches&&ev.target.closest('a'))toc.
 const panels=Array.from(document.querySelectorAll('article')),links=Array.from(toc.querySelectorAll('a[href^="#"]'));
 function mark(){let active=0;panels.forEach((v,i)=>{if(v.getBoundingClientRect().top<140)active=i});links.forEach((link,i)=>link.classList.toggle('selected',i===active))}
 addEventListener('scroll',mark,{passive:true});mark()'''
-txt='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Reconstructing the Griess algebra | Research draft</title><style>'+style+'</style></head><body><main>'+''.join(nav)+'<section>'+''.join(body)+'</section></main><script>'+script+'</script></body></html>'
+txt='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>'+title_text+' | Research draft</title><style>'+style+'</style></head><body><main>'+''.join(nav)+'<section>'+''.join(body)+'</section></main><script>'+script+'</script></body></html>'
 ids=re.findall(r' id="(.*?)"',txt)
 assert len(ids)==len(set(ids))
 broken=set(re.findall(r'href="#([^"]+)"',txt))-set(ids)
 assert not broken,broken
 assert not re.search(r'[\w.-]+@[a-zA-Z0-9-]+\.\w+|/Users/|/private/tmp/',txt)
-out=Path('../../docs/reconstruction.html')
+out=Path('../../docs') / ('one-direction.html' if direction else 'reconstruction.html')
 out.write_text(txt,encoding='utf-8')
 print(len(ids),'anchors,',txt.count('<math '),'formulas,',len(chapters),'chapters. All internal links resolve.')

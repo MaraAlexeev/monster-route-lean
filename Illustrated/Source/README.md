@@ -38,3 +38,11 @@ The [research guide](../../Classical/Discoveries.md) has its own [Pages link](ht
 ## Weight-two chapter
 
 The [interactive chapter](https://maraalexeev.github.io/monster-route-lean/weight-two.html) uses the [weight-two notes](../../Classical/WeightTwo/README.md), the shared research stylesheet and a local energy selector. Run `python3 -B Classical/WeightTwo/double-top/render.py` from the repository root with Quarto installed. This regenerates both the standalone HTML and the small arithmetic download. The replay itself requires only Python 3.9 or newer.
+
+## One direction and reconstruction
+
+Run `python3 -B Classical/Reconstruction/build_reader.py --one-direction` for
+[the one-direction chapter](../../Classical/OneDirection/README.md), or omit the
+flag for [the reconstruction](../../Classical/Reconstruction/README.md).
+Both editions use the same navigation and math layout. The command updates
+only the requested HTML file in `docs`. Each chapter lists its arithmetic checks.

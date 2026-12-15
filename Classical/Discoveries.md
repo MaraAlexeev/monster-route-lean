@@ -6,21 +6,25 @@
 
 > **TLDR for experts**
 >
-> **[The route](https://maraalexeev.github.io/monster-route-lean/#statements).** Every finite-symmetry endpoint reachable from $V_{E_8}^{\otimes 3}$ by the specified cyclic orbifolds is Moonshine.
+> **[The route theorem](https://maraalexeev.github.io/monster-route-lean/#statements) · [Lean verification](https://maraalexeev.github.io/monster-route-lean/#verification)**
 >
-> **[Reconstruction](https://maraalexeev.github.io/monster-route-lean/reconstruction.html).** Under the four mixed trace laws and positivity, a proposed proof recovers the Griess algebra from a six-dimensional copy of the symmetric matrices of order three. Can the laws force the [three vectors](https://maraalexeev.github.io/monster-route-lean/reconstruction.html#ThreeVectors) that generate this copy?
+> Start with three copies of $V_{E_8}$ and take any sequence of [allowed cyclic orbifolds](https://maraalexeev.github.io/monster-route-lean/#rule). Ask only that the final symmetry group be finite. The endpoint must be Moonshine, and the group must be the Monster.
 >
-> **[A limit of averaging](#what-the-averages-miss).** Eleven averaged tests allow a table with trivial symmetry. For one five-level spectrum, the individual identities would force a matrix span of codimension at least **82,161**. Whether any table can satisfy them is open.
+> **Four classical proposals for review**
 >
-> **[Uniqueness](#why-weight-two-matters).** The two-state test would settle the $c=24$, $V_1=0$ question for unitary strongly rational holomorphic VOAs. The genus-14 calculation separates the 71 standard examples and leaves completeness open.
+> **[A 120° rotation](#a-rotation-in-two-coordinates).** A symmetry that mixes lattice and twisted states in one construction acts by cube roots of unity in another.
+>
+> **[One direction, 24 coordinates](https://maraalexeev.github.io/monster-route-lean/one-direction.html).** Under positivity and four trace laws, one sufficiently steep direction of the cubic would [determine the Griess algebra](https://maraalexeev.github.io/monster-route-lean/reconstruction.html). Must such a direction exist?
+>
+> **[One missing direction forces 96,256](#one-missing-direction).** Under the same laws, omit one eigenspace of multiplication at a stationary point of the primary cubic. If products of the remaining vectors fail to span, the deficit is exactly 96,256 dimensions. Negating the missing directions preserves multiplication.
+>
+> **[The Carpi–Codogni conjecture](../CarpiCodogni/README.md).** A proposed proof shows how paired fields generate every Monster-invariant state, in every weight.
 
-The Monster is the full automorphism group of the Moonshine vertex operator algebra. In one construction of Moonshine, a symmetry mixes states inherited from a lattice with states added later. In a second construction, the same transformation just multiplies two vectors by cube roots of unity. The change of basis explains the 120° rotation. The second construction explains why the rotation preserves every product.
+The Monster is the full symmetry group of the Moonshine vertex operator algebra. **How little do we have to assume before that group is forced?** The route theorem answers this for a specified family of constructions. The harder question is whether multiplication alone can force even the first nonidentity symmetry.
 
-There are two questions here. **Where do the extra symmetries of Moonshine come from?** We can exhibit one explicitly. **What would force a theory to have such symmetries in the first place?** We can answer that for a specified family of constructions. For an arbitrary candidate, even the first nonidentity symmetry is an open step in this investigation.
+[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Limits of averaging](#what-the-averages-miss) · [The first sign](#can-multiplication-force-the-first-sign) · [Geometry](#what-a-surface-can-detect) · [Physics](#what-physics-can-select)
 
-[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [The rotation](#a-rotation-in-two-coordinates) · [The rank gap](#how-big-must-a-sign-change-be) · [The open equation](#can-multiplication-force-the-first-sign) · [Geometry](#what-a-surface-can-detect) · [Physics](#what-physics-can-select)
-
-The route theorem has a Lean verification for its precise formal statement. The later classical arguments are AI-generated proposals for human review. The links below lead to proofs, tests and counterexamples.
+The formal theorem covers the specified paths. The later classical arguments are AI-generated drafts for human review. Arithmetic checks and counterexamples are linked alongside the proposals.
 
 ## Why weight two matters
 
@@ -41,6 +45,22 @@ There is an independent reason to focus on this space. Exchange two copies of $V
 **What does genus 14 settle?** Sew 14 handles and restrict each to weight two. Keep all 28 marked positions free. The resulting rational functions are [independent on the 71 standard examples](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Anchor). Independence gives a lower bound. A [separate argument](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Bridge) says that at genus 2,952,000 any counterexample to uniqueness would supply a 72nd independent function. An upper bound excluding it is still missing.
 
 [Full chapter and reviews](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Reproduce the calculations](WeightTwo/README.md) · [Earlier attempts and counterexamples](Tests/README.md)
+
+## Can one direction force 24 coordinates?
+
+On the unit sphere, take a vector $x$ and remove from its square the part parallel to $x$. The squared length left over is
+
+$$
+ A(x)=\|x^2-(x^2,x)x\|^2 .
+$$
+
+For a positive real table of dimension 196,884 with the specified unit and [four mixed trace laws](https://maraalexeev.github.io/monster-route-lean/reconstruction.html#Recovery-trace-rules-used), we propose that $A(x)\le8$. **A single value within $10^{-9}$ of 8 would force exact equality somewhere.** The argument uses an explicit gap above charge one half. It would produce two perpendicular peaks of the cubic without assuming a lattice.
+
+Why 24? The pair gives a first diagonal coordinate and 23 directions of rotation. The remaining operators act on these directions by symmetric matrices. There are at most 276 independent entries. The sum of the squared singular values is 552 and each is at most two. Thus all 276 entries are required. Together with the first coordinate and its 23 neighbors this gives $1+23+276=300$, the dimension of the symmetric matrices of order 24.
+
+The [reconstruction](https://maraalexeev.github.io/monster-route-lean/reconstruction.html) would then recover the 98,280 shortest Leech lines and the full multiplication. **Existence remains open.** The proposed lower bound on the maximum is only 0.4935.
+
+[The one-direction test](https://maraalexeev.github.io/monster-route-lean/one-direction.html) · [From near to exact](https://maraalexeev.github.io/monster-route-lean/one-direction.html#FirstPair) · [Proofs and checks](OneDirection/README.md)
 
 ## A rotation in two coordinates
 
@@ -111,6 +131,16 @@ Here is one way to measure the difference. At a maximum, rescale $p$ to $e$ with
 * The individual equations give $\|R_3(v)\|_F^2>12.504\|v\|^2$ for nonzero $v\in E_1$. Thus the 82,161 directions remain independent as matrices of size 8,613. Restricting these matrices to any subspace of codimension 222 still leaves at least 64,585 independent restrictions.
 
 **These missing directions are matrices.** They do not yet give a subspace of states preserved by multiplication. An upper bound below 82,161 for that orthogonal complement would exclude this spectrum alone. The [signed calculation and numerical checks](Tests/SmallestBlock/README.md) give the assumptions and a control where the dimension count alone is misleading.
+
+## One missing direction
+
+In the 196,883-dimensional primary space, let $v$ be a unit stationary point of the cubic. Thus $v*v$ is parallel to $v$, where $*$ denotes the primary product. Omit one eigenspace of multiplication by $v$. Take all products of two retained vectors, allowing the answers to lie anywhere.
+
+Under positivity and the mixed trace laws, the proposed argument gives only two possibilities. The products span the whole primary space, or their span has codimension exactly **96,256**. In the second case the retained vectors form a subalgebra. Multiplying a retained vector by a discarded one gives a discarded vector, and multiplying two discarded vectors gives a retained one. These are precisely the rules that make reversing the omitted space a symmetry.
+
+Can we force the second case for even one choice? That step remains open.
+
+[The test](AllSizes.md) · [Proof and assumptions](Notes/OneMissing.md)
 
 ## How big must a sign change be?
 
@@ -219,7 +249,7 @@ This explains a possible optimization within a family of models. It leaves a phy
 
 ## Where a new argument would matter
 
-For reconstruction, the immediate question is how to find the three compatible vectors that generate the six-dimensional starting algebra. For existence, a separate algebraic target is the third solution of the quadratic equation. The proposed linearization shows that every solution is simple. Thus it would suffice to show that the full affine coordinate ring has dimension greater than two. A calculation in low degrees can overcount, and homogenizing the displayed equations introduces extra zeros at infinity.
+For reconstruction, either find [three compatible vectors](Reconstruction/ThreeVectors.md) that generate the six-dimensional starting algebra or force [one sufficiently steep direction](OneDirection/FirstPair.md) of the cubic. For existence, a separate algebraic target is the third solution of the quadratic equation. The proposed linearization shows that every solution is simple. Thus it would suffice to show that the full affine coordinate ring has dimension greater than two. A calculation in low degrees can overcount, and homogenizing the displayed equations introduces extra zeros at infinity.
 
 For a geometric approach, the first issue is how scalar agreement could force the vanishing of a specified primary insertion. The new comparison would give agreement of certain vacuum functions through 87 stress differences **if** the genus-19 argument holds. A primary at the output changes the problem.
 
