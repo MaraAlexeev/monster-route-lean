@@ -6,7 +6,7 @@ Draw thirteen dots in a circle. Mark dots 0, 1, 3 and 9. Rotate the marks, one s
 
 Choose a point and a line through it. Set both aside. **The twelve remaining points and twelve remaining lines give the 24 coordinates.** A rule for selecting eight at a time gives the binary Golay code. With these coordinates and twelve bits, we can calculate two generators of the Monster.
 
-[Two paths to the same exchange](#two-frames) · [Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
+[Why four coordinates?](#one-triangle) · [Two paths to the same exchange](#two-frames) · [Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
 
 ## 1. Try the two moves
 
@@ -37,7 +37,7 @@ In this drawing that last rule recovers the ten missing nodes in two rounds. The
 
 Both presentations give the **Bimonster**, $(\mathbb M\times\mathbb M)\rtimes C_2$, where the involution interchanges the factors. Even words give the two copies of the Monster together. The calculator uses **one factor of the even subgroup**. An individual point or line is an odd generator. A point followed by a line is even, so this product can be projected to a single Monster. Our $X$ is the projection of $P_0L_0$. [Norton's generators in Seysen's implementation](https://mmgroup.readthedocs.io/en/stable/api.html#mmgroup.bimm.Norton_generators) provide an independent comparison.
 
-The next two arguments concern the presentations. Sections 3–9 ask how much of a concrete matrix action the incidence relations determine before we use either extra relation.
+The next three arguments concern the presentations. Sections 3–9 ask how much of a concrete matrix action the incidence relations determine before we use either extra relation.
 
 ### Two paths to the same exchange {#two-frames}
 
@@ -62,6 +62,40 @@ Here is why this is enough. Analyze each string separately. We can already descr
 The eleven switches form a path on twelve counters. The recovered switch commutes with all nine inner swaps, so it must exchange the two ends. This is exactly the closing rule for a ring. Conversely, once the ring closes this way, both strings can exchange their common end counters. [Full proof, including why four becomes 24](../Calculations/Plane/TwoFrames.md)
 
 **What remains unexplained?** The two-route rule is an extra condition. A finite example respecting every symmetry of the plane fails it on all 468 rings. A second example passes on exactly one. These [counterexamples](../Calculations/Plane/TwoFrames.md#6-two-counterexamples) show why testing a single ring requires a symmetry argument. What could force such an overlap independently of the desired group?
+
+### Can we close a triangle without adding a coordinate? {#one-triangle}
+
+Choose three noncollinear points $A,B,C$. Take the five switches
+
+$$
+ A,\quad AB,\quad B,\quad BC,\quad C .
+$$
+
+They act like the five adjacent swaps of six counters. Add the line $AC$ to close the triangle. How many coordinates do we need to calculate with these six switches?
+
+Allow any field. Each switch may act by a linear transformation followed by a translation. Different operations must give different maps. Only the group of this one triangle needs such a description.
+
+> **Try the smallest possible dimension.** The five switches already require four coordinates. Ask that four still suffice when we add the sixth.
+
+![The path ABC with its closing line AC and an extra point C prime. In the full ring the same line closes three triangles.](figures/three-triangles.svg)
+
+**Why three appears.** Write a number in each of six places. In a convenient model the first five switches permute them. The sixth exchanges the ends and transfers one unit between them. Such transfers preserve the sum, leaving five independent coordinates. The [affine argument](../Calculations/Plane/TriangleDimension.md) shows that in every faithful four-dimensional model the transfers must act by translations, and that the first five switches permute their labels by conjugation.
+
+To fit in four, one more direction has to disappear. Which one? If a change with two unequal entries disappears, swap those entries and subtract. We have lost a transfer between two places. Permutations would then lose every transfer. The only possible direction is therefore **adding the same amount everywhere**.
+
+Adding one in all six places must preserve the sum. That requires $6=0$, leaving arithmetic in characteristic two or three. The extra point $C'$ on $AC$ rules out two. In characteristic two, transferring a unit in each of three disjoint pairs would add one everywhere. The product would be trivial. The commutation and braid rules at $C'$ contradict that equality. The [short proof](../Calculations/Plane/TriangleDimension.md#the-outside-switch-rules-out-two) uses the extra point only to test a relation.
+
+**What happens in characteristic three?** Number the six switches around the triangle from 0 through 5. Play $0,5,2,1,4,3$ four times. Before removing the common direction, the net change is
+
+$$
+ (1,-2,1,-2,1,1).
+$$
+
+Every entry is one modulo three. Removing the common direction makes this operation the identity. That gives precisely the extra relation in [Soicher’s presentation](https://webspace.maths.qmul.ac.uk/l.h.soicher/simonandthemonster.pdf#page=25).
+
+**Back to the two paths.** In the lower drawing the line $AC$ closes three triangles. If four coordinates suffice separately for $ABC$, $CDC'$ and $AB'C'$, a [direct calculation](../Calculations/Plane/TriangleCertificate.md) proves that both paths can make the same exchange. Their intersection has 24 elements. The calculation uses only the three fourth powers and the diagram rules. It still takes a long sequence of steps. For the full plane, [Soicher’s theorem as described by Norton](https://www.academia.edu/171380475/Some_computations_in_the_Monster_group_and_related_topics) lets us start with just **one** triangle.
+
+**Where the choice enters.** We chose to minimize the number of affine coordinates. Allow five and there is a [finite counterexample](../Calculations/Plane/TriangleDimension.md#allow-a-fifth-coordinate-and-the-conclusion-fails) on the whole plane in which the two paths share only the original four operations on every ring. A second [construction with seven mirrors](../Calculations/Plane/SevenMirrors.md) gives the same small triangle group and explains why the mirror picture loses information when extended. What property of the plane could justify identifying a simultaneous change in all six places?
 
 ### Why the spider relation follows {#from-frames-to-spider}
 

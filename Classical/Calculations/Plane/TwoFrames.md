@@ -2,7 +2,7 @@
 
 *Classical proof proposal for independent review · 15 December 2026 · AI-generated*
 
-[Illustrated introduction](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#two-frames) · [Elementary checks](two_frames.py) · [From rings to the spider](RingReflection.md)
+[Illustrated introduction](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#two-frames) · [A sufficient condition on one triangle](TriangleDimension.md) · [Elementary checks](two_frames.py) · [From rings to the spider](RingReflection.md)
 
 **The short question.** Color six consecutive nodes of a twelve-node circuit teal and the other six red. Can the teal generators and the red generators perform even one common operation other than the identity?
 

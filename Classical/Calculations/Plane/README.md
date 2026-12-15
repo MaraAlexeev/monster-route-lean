@@ -6,6 +6,14 @@ AI-generated research calculations for independent review, 15 December 2026. All
 
 ## Can geometry explain the extra relations?
 
+**[Can the sixth switch use the same four coordinates?](TriangleDimension.md)** A minimum affine dimension for a triangle forces the fourth power in Soicher’s presentation. The bound is an extra hypothesis. With five coordinates all 468 rings can fail. [Illustrated argument](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-triangle) · [Three triangles suffice locally](TriangleCertificate.md) · [Shorter calculation with two trees](TreeMoves.md) · [Seven mirrors and a failed extension](SevenMirrors.md)
+
+~~~sh
+python3 -B triangle_check.py
+python3 -B triangle_certificate.py
+python3 -B tree_words.py
+~~~
+
 [Illustrated summary](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#two-frames) · [Two frames and the two-color proof](TwoFrames.md) · [Moving a mark](FrameTransport.md) · [Ring reflections](RingReflection.md) · [The spider and half-turns](SpiderTest.md) · [Six-node consequence](Hexagon.md)
 
 The two-frame test characterizes deflation. The ring reflection argument then derives the half-turn rule, which gives the spider relation for noncollinear tips. The two-frame test is an extra condition on top of incidence. The four scripts below use standard Python with assertions enabled.
