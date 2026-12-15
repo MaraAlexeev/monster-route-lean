@@ -1,12 +1,18 @@
 # Why should the Monster exist?
 
-**13 December 2026 · Research guide**
+**14 December 2026 · Research guide**
 
 [Read on GitHub Pages](https://maraalexeev.github.io/monster-route-lean/research.html) · [Illustrated proof](https://maraalexeev.github.io/monster-route-lean/) · [Two states at weight two](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Research index](README.md)
 
 > **TLDR for experts**
 >
-> The [route theorem](https://maraalexeev.github.io/monster-route-lean/#statements) forces Moonshine at every finite-symmetry endpoint reachable from $V_{E_8}^{\otimes 3}$ by the specified cyclic orbifolds. The open question is whether $c=24$ and $V_1=0$ already force Moonshine among unitary strongly rational holomorphic VOAs. The [two-state test](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries) would suffice. The [genus-14 calculation](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Anchor) separates the 71 standard examples and leaves completeness open.
+> **[The route](https://maraalexeev.github.io/monster-route-lean/#statements).** Every finite-symmetry endpoint reachable from $V_{E_8}^{\otimes 3}$ by the specified cyclic orbifolds is Moonshine.
+>
+> **[Reconstruction](#recovering-a-sign-from-part-of-the-table).** Keep the even Leech subalgebra and erase every product involving its orthogonal complement. The second trace already forces the sign on those 98,304 dimensions. Can we recover the products themselves?
+>
+> **[A limit of averaging](#what-the-averages-miss).** Eleven averaged tests allow a table with trivial symmetry. For one five-level spectrum, the individual identities would force a matrix span of codimension at least **82,161**. Whether any table can satisfy them is open.
+>
+> **[Uniqueness](#why-weight-two-matters).** The two-state test would settle the $c=24$, $V_1=0$ question for unitary strongly rational holomorphic VOAs. The genus-14 calculation separates the 71 standard examples and leaves completeness open.
 
 The Monster is the full automorphism group of the Moonshine vertex operator algebra. In one construction of Moonshine, a symmetry mixes states inherited from a lattice with states added later. In a second construction, the same transformation just multiplies two vectors by cube roots of unity. The change of basis explains the 120° rotation. The second construction explains why the rotation preserves every product.
 
@@ -64,6 +70,43 @@ The proof looks at the last transition at which the weight-one space disappears.
 The starting family matters. A theory with central charge 24 and no weight-one states need not come with a path from three copies of $E_8$. Removing this reachability assumption is a separate problem.
 
 [Read the illustrated proof](https://maraalexeev.github.io/monster-route-lean/) · [Exact question](../Question.md) · [Lean declarations and axioms](../QuietChecks/monster-verification.txt) · [Replay status](../QuietChecks/Replay.md)
+
+## Recovering a sign from part of the table
+
+Suppose we know the metric and the products within the 98,580-dimensional subalgebra inherited from the Leech lattice. Erase every product involving the other 98,304 dimensions. **Must every completion preserve the sign that negates just those 98,304 directions?** Under the second trace identity, yes. One sum of squares decides it.
+
+Take a real commutative algebra of dimension 196,884 with positive invariant inner product, $\omega x=2x$ and $\|\omega\|^2=12$. Let $A$ be a subalgebra of dimension 98,580 containing $\omega$, and put $M=A^\perp$. Write $X,Y,Z$ for the sums of $(uv,w)^2$ over ordered orthonormal basis triples in $AAA,AMM,MMM$ respectively. For $Y$ the first slot belongs to $A$. We count that placement once.
+
+Closure of $A$ gives $(AA,M)=0$. The [second trace identity in Matsuo, Corollary 4.1](https://arxiv.org/pdf/math/0007169#page=16) gives $\operatorname{tr}(L_p^2)=4620$ for each unit $p\perp\omega$. This trace is the sum of squared entries of multiplication by $p$. The unit vector along $\omega$ contributes $196884/3$. Sum first over a basis of $A$, then over a basis of $M$.
+
+$$
+\begin{aligned}
+X+Y &= 4620\cdot98579+196884/3,\\
+2Y+Z &= 4620\cdot98304.
+\end{aligned}
+$$
+
+Eliminating $Y$ gives $Z=2(X-228418368)$. In the known Moonshine construction the sign preserves multiplication, so $Z=0$. Any isometric copy of the same even subalgebra has exactly the same $X$. Hence its completion also has $Z=0$. Positivity forces every coefficient with three inputs in $M$ to vanish. Closure killed the coefficients with one input in $M$. These are exactly the coefficients that would change sign.
+
+**The next question is how to recover the missing action.** Can the traces through order four determine how $A$ acts on $M$, up to orthogonal changes of coordinates preserving the given data? Once that action is known, invariance gives $(mn,a)=(m,an)$ and $mn\in A$, so it determines every remaining product. The [earlier reconstruction](WhatForcesTheProducts.md) starts with a finer decomposition and several actions already specified. A first test is to recover the action of the 300 oscillator quadratics and then test the shortest lattice lines on a single triangle.
+
+**How little can we keep?** If the reconstruction works, discard the products between momentum states. Keep the 300-dimensional algebra of symmetric matrices of order 24 and 98,280 mutually orthogonal lines in its complement. On each line assume that a symmetric matrix $D$ acts by $2u^t D u$ for some unit vector $u$ in 24 dimensions. Leave the directions $u$ unspecified. Must these directions be the shortest lines of the Leech lattice, up to rotation? Can one then recover all products up to a change of basis? The [matrix argument](AxisMoments/MatrixAxes.md) uses additional VOA identities to get Ising vectors from the 300-dimensional algebra. The experiment here would use only the multiplication table and its short traces.
+
+The existence question comes next. What forces even that 300-dimensional algebra to occur in an arbitrary candidate?
+
+[The earlier weight-three count](AxisMoments/WeightThreeCount.md) · [The reference action](Notes/MixedRigidity.md#1-exactly-what-is-supplied) · [Changing a single line](Notes/ThirdTrace.md#5-why-the-second-traces-alone-fail)
+
+## What the averages miss
+
+A sum of squares loses the signs of the individual products. Our proposed counterexample is a real algebra of dimension 196,884. The cubic $(p^2,p)$ has a unique global maximum on unit vectors. The example has integer multiplicities and passes the block averages of the eleven equations in the [five-level test](Tests/SmallestBlock/README.md#input-and-notation). Only the identity preserves multiplication. The example fails the full trace identities on individual vectors. It gives no counterexample to Moonshine uniqueness.
+
+Here is one way to measure the difference. At a maximum, rescale $p$ to $e$ with $e^2=2e$. In one candidate spectrum, multiplication by $e$ on $\{e,\omega\}^\perp$ has a zero block $E_0$ and five positive blocks $E_1,\ldots,E_5$ in increasing order of energy. Write $R_j(v)$ for multiplication by $v$ restricted and projected back to $E_j$.
+
+* For $v\in E_1$, the matrix $R_5(v)$ is symmetric and traceless of size 222. The space of such matrices has dimension 24,752. Since $\dim E_1=106913$, at least **82,161** independent inputs give zero.
+* The proposed trace calculation transfers that zero to a larger block. For each such $v$, the matrix $R_3(v)$ is perpendicular in the trace inner product to the identity, every $R_3(y)$ with $y\in E_0$, and every symmetrized product of two of those matrices.
+* The individual equations give $\|R_3(v)\|_F^2>12.504\|v\|^2$ for nonzero $v\in E_1$. Thus the 82,161 directions remain independent as matrices of size 8,613. Restricting these matrices to any subspace of codimension 222 still leaves at least 64,585 independent restrictions.
+
+**These missing directions are matrices.** They do not yet give a subspace of states preserved by multiplication. An upper bound below 82,161 for that orthogonal complement would exclude this spectrum alone. The [signed calculation and numerical checks](Tests/SmallestBlock/README.md) give the assumptions and a control where the dimension count alone is misleading.
 
 ## How big must a sign change be?
 
@@ -172,7 +215,7 @@ This explains a possible optimization within a family of models. It leaves a phy
 
 ## Where a new argument would matter
 
-The most direct algebraic target is the third solution of the quadratic equation. The proposed linearization shows that every solution is simple. Thus it would suffice to show that the full affine coordinate ring has dimension greater than two. A calculation in low degrees can overcount, and homogenizing the displayed equations introduces extra zeros at infinity.
+For reconstruction, the immediate question is which products one must retain to recover the other ones. For existence, a separate algebraic target is the third solution of the quadratic equation. The proposed linearization shows that every solution is simple. Thus it would suffice to show that the full affine coordinate ring has dimension greater than two. A calculation in low degrees can overcount, and homogenizing the displayed equations introduces extra zeros at infinity.
 
 For a geometric approach, the first issue is how scalar agreement could force the vanishing of a specified primary insertion. The new comparison would give agreement of certain vacuum functions through 87 stress differences **if** the genus-19 argument holds. A primary at the output changes the problem.
 

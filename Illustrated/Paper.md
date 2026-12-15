@@ -6,11 +6,13 @@
 
 ## TLDR for experts
 
-**[Route theorem](#statements).** Start with copies of $`V_{E_8}`$ and take [cyclic orbifolds](#rule). A finite automorphism group requires at least three copies. From three, the only such endpoint is Moonshine $`V^\natural`$, whose full group is the Monster. The shortest route goes through the Leech lattice VOA, with optimal orders 30 and 2. [Lean verification](#verification)
+**[Route theorem](#statements).** Start with copies of $`V_{E_8}`$ and take [cyclic orbifolds](#rule). A finite automorphism group requires at least three copies. From three, every such endpoint is Moonshine $`V^\natural`$, with full group the Monster. The shortest route passes through the Leech lattice VOA, with optimal orders 30 and 2. [Lean verification and scope](#verification)
 
-**[Proof idea](#abstract).** Subdivide into prime steps. Every finite-order automorphism of a nonzero semisimple Lie algebra fixes a nonzero vector. Hence only Leech can lose the last weight-one currents. That step gives Moonshine, and every later step preserves its isomorphism class.
+**[Proof idea](#abstract).** Subdivide into prime steps. Only Leech can lose the last weight-one currents. That step gives Moonshine, and every later step preserves its isomorphism class.
 
-**[Open beyond this family](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries).** Must every unitary strongly rational holomorphic VOA with $`c=24`$ and $`V_1=0`$ be Moonshine? Two orthogonal Ising vectors would suffice.
+**[How much multiplication forces a symmetry?](https://maraalexeev.github.io/monster-route-lean/research.html#recovering-a-sign-from-part-of-the-table)** A classical argument for review recovers a sign reversing 98,304 directions from the even Leech subalgebra and one trace identity. Eleven averaged tests allow trivial symmetry. For [one five-level spectrum](https://maraalexeev.github.io/monster-route-lean/research.html#what-the-averages-miss), the individual identities would force a matrix span to have codimension at least 82,161.
+
+**[Open beyond the route](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries).** Must every unitary strongly rational holomorphic VOA with $`c=24`$ and $`V_1=0`$ be Moonshine? Two orthogonal Ising vectors would suffice. Finding them without assuming a lattice is open.
 
 <details>
 <summary>Contents</summary>

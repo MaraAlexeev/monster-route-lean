@@ -1,10 +1,18 @@
 # Continuing the Monster investigation
 
-**Research handoff for people and agents · 13 December 2026**
+**Research handoff for people and agents · 14 December 2026**
 
 [Mathematics and physics survey](Classical/ResearchConnections.md) · [Current source ZIP](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip) · [Classical index](Classical/README.md) · [Technical notes](Classical/Notes/README.md)
 
 **What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
+
+## How much of the table can we reconstruct? · 14 December
+
+[The sign calculation](Classical/Discoveries.md#recovering-a-sign-from-part-of-the-table) · [The earlier reconstruction](Classical/WhatForcesTheProducts.md) · [The five-level test and checker](Classical/Tests/SmallestBlock/README.md)
+
+Keep the 98,580-dimensional even Leech algebra with its metric. Erase every product involving the other 98,304 dimensions. A sum of squares recovers the sign under the second trace identity. **Can traces through order four recover the action on the complement up to an orthogonal change of basis?** Check the 300 oscillator quadratics first. Then compare one triangle of shortest lattice lines with a deliberately changed sign. If recovery works, reduce the input data. The existence of the required subalgebra is a separate problem.
+
+For the parallel test on a proposed spectrum, the missing 82,161 directions are symmetric matrices. They provide no sign on the states by themselves. Check the mixed seventh trace and the two pointwise inequalities before attempting a dimension bound. The new classical arguments await human review.
 
 If you have time for one page, read [Two ways to reach Moonshine](Classical/CircleAndMonster.md). It explains how an elementary phase change in one construction mixes two kinds of states in another. The unresolved physical question is **why a system should favor the proposed energy gap**.
 

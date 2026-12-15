@@ -111,7 +111,7 @@ body=re.sub(r'<p>(<strong>(?:Theorem|Proposition|Question|Lemma|Corollary)\b)',r
 data=dict(rings=diagram(),marks=MARKS)
 art=base64.b64encode(Path('figures/roots.svg').read_bytes()).decode()
 orbits=''.join(f'<option value="{i}">Orbit {i+1}</option>' for i in range(8))
-label='Illustrated proof · 13 December 2026'
+label='Illustrated proof · 14 December 2026'
 page=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
