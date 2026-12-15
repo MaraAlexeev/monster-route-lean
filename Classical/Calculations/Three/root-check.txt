@@ -1,0 +1,8 @@
+sum conj(L_i) L_i = 9 Pi    2601 terms    scaled squared norm = 0
+U_i symmetric under bacd    196 terms    scaled squared norm = 0
+U_i symmetric under acbd    196 terms    scaled squared norm = 0
+U_i symmetric under abdc    196 terms    scaled squared norm = 0
+L_i H = U_i    784 terms    scaled squared norm = 0
+U_i L_j^dagger symmetric under ajb    9604 terms    scaled squared norm = 0
+U_i L_j^dagger symmetric under baj    9604 terms    scaled squared norm = 0
+All seven sign-flip controls gave positive residuals.

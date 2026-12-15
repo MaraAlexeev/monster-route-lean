@@ -18,6 +18,8 @@ Start with [Two interior energies](TwoEnergies.md). Verify the switch between th
 
 The result would be much stronger with a proof that even one qualifying split exists. An argument using moments should survive the [second charge-two control](../AxisMoments/ChargeTwo.md). An argument using only the constrained Hessian should survive the local charge-four-fifths test. Any proposed contradiction needs to say where global maximality or a further product relation enters.
 
+For the [three-level classification](ThreeEnergies.md), try replacing the resultant calculation with [the four-prime argument](../Calculations/Three/README.md). For [the Potts argument](PottsFromTraces.md), check the rank inference in §3, the four-form in §5 and the transfer from the complex cubic to the entire real algebra in §§6–8. See the [checks and dependencies](../Calculations/Three/Review.md).
+
 ## For mathematical physicists
 
 Check the contribution of the scalar line to the fourth and fifth trace contractions, and the normalization of the primary projections in [the higher-weight paper](PhysicalAction.md). The weight-four conclusion concerns the primary compression. The extra proposed blocks in [the technical check](../Calculations/PhysicalAudit.md) have a separate status.

@@ -10,7 +10,9 @@
 
 Start with three copies of $`V_{E_8}`$ and take any sequence of [allowed cyclic orbifolds](#rule). If the final symmetry group is finite, the endpoint is Moonshine and its group is the Monster.
 
-**[Ten classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
+**[Twelve classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
+
+**[A global maximum cannot have exactly three interior energies](https://maraalexeev.github.io/monster-route-lean/three-energies.html).** Under the four trace laws, three levels at a maximum would force the Potts spectrum. [Its products give a larger value](https://maraalexeev.github.io/monster-route-lean/potts.html), a perpendicular pair of axes and three independent commuting rotations of order three. The remaining case has four or more levels. These are classical proof proposals for review.
 
 **[Two energies and 496 axes](https://maraalexeev.github.io/monster-route-lean/two-energies.html).** Under four mixed trace laws, finding a split with just two shared energy levels is equivalent to finding an Ising axis. One case gives 31 frames of 16 axes. Must such a split exist?
 

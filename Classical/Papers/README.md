@@ -6,11 +6,15 @@ Why should a multiplication law have any sign symmetry at all? One way to find o
 
 **Two such values would suffice.** Under the four mixed trace laws this condition on some division is equivalent to the existence of a charge-half axis. The question is whether the laws force even one such division. Here $M$ is the maximum of $(x^2,x)$ on the unit sphere. A stress satisfies $e^2=2e$. Splits always use two nonzero stresses. The separately [verified route theorem](../../Illustrated/Paper.md#verification) concerns a specified family of constructions.
 
-## Four starting points
+**What changes with three levels?** For any positive local maximum with exactly three interior energies, the [arithmetic calculation](ThreeEnergies.md) gives a single spectrum. The [product calculation](PottsFromTraces.md) then gives a direction with a strictly greater cubic value. A global maximum therefore has two levels or at least four. The [counterexamples to weaker tests](../Calculations/Three/Control.md) show why the distinction between local and global matters.
+
+## Six starting points
 
 | Paper | Main result and limitation |
 |---|---|
 | [Two energies and 496 axes](TwoEnergies.md) | Exactly two interior energies leave two possible spectra. Both give a sign symmetry. In one case, 496 axes form 31 disjoint sets of 16. Existence of the split remains open. |
+| [Three interior energies](ThreeEnergies.md) | With a one-dimensional energy-two space, integrality forces the spectrum at charge $4/5$. A strict dimension bound applies at a maximum with four or more levels. |
+| [From the Potts spectrum to three rotations](PottsFromTraces.md) | The spectrum forces a complex structure on 1,566 real dimensions, at least 4,861,405,836 charge-half axes and three commuting rotations. Whether such a stress must occur remains open. |
 | [A boundary vanishing problem in genus twenty](Genus20.md) | A conditional argument for equality of the full partition sections through genus twenty. Review the ten-branch assertion on K3 surfaces, the covering pencils and the comparison in lower genus. |
 | [The action on higher weights](PhysicalAction.md) | In an existing theory, multiplication at weight two determines the action on weight three and the primary compression at weight four. The calculation specifies which physical data have already entered the algebraic bounds. |
 | [A global bound for the cubic](GlobalMaximum.md) | Two inequalities on the same products improve the upper bound on $8/M^2$ from $5.2$ to $5.178$. The target is $1/2$. |

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 276" width="670" height="276" role="img" aria-labelledby="title desc">
+<title id="title">How a line identifies the two neighboring root rays</title>
+<desc id="desc">Two vectors of length three have inner product one and difference of length four. The absolute inner product with a vector of length four on the difference line is eight at these two roots and at most two at all others.</desc>
+<rect x="1" y="1" width="668" height="274" rx="13" fill="#fbfaf5" stroke="#cad4d1"/>
+<g fill="#162f40" font-family="Arial, Helvetica, sans-serif" font-size="19">
+<text x="146" y="38" text-anchor="middle" font-weight="bold">A pair of roots</text>
+<path d="M46 89 L146 200.803 L246 89" stroke="#006560" fill="#e2efea" stroke-width="2.4"/>
+<path d="M46 89 H246" stroke="#9b4222" stroke-width="3"/>
+<path d="M146 89 V201" stroke="#6f9998" stroke-dasharray="4 3"/>
+<path d="M146 100 H157 V89" fill="none" stroke="#6f9998"/>
+<g fill="#006560"><circle cx="46" cy="89" r="5"/><circle cx="246" cy="89" r="5"/><circle cx="146" cy="200.803" r="4"/></g>
+<g text-anchor="middle"><text x="146" y="79" fill="#9b4222">4</text><text x="79" y="158">3</text><text x="213" y="158">3</text>
+<g font-family="Georgia, serif" font-style="italic" font-size="23"><text x="38" y="75">s</text><text x="254" y="75">r</text></g>
+<text x="146" y="237" font-family="Georgia, serif">⟨r, s⟩ = 1</text></g>
+<path d="M293 27 V249" stroke="#cad4d1"/>
+<text x="475" y="38" text-anchor="middle" font-weight="bold">Absolute pairing with r − s</text>
+<text x="333" y="81">All other rays</text><rect x="335" y="92" width="68" height="17" fill="#006560"/><text x="413" y="107">≤ 2</text>
+<text x="333" y="151">The two endpoints</text><rect x="335" y="163" width="272" height="17" fill="#9b4222"/><text x="616" y="178">8</text>
+<path d="M335 202 H607 M335 202v6 M403 202v6 M471 202v6 M539 202v6 M607 202v6" stroke="#5f7775"/>
+<g text-anchor="middle" font-size="17"><text x="335" y="231">0</text><text x="403" y="231">2</text><text x="471" y="231">4</text><text x="539" y="231">6</text><text x="607" y="231">8</text></g>
+</g></svg>

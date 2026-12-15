@@ -29,6 +29,8 @@ The residual sum $\sum_{0<h<2}M_h hQ_{1/2}(h)^2$ therefore vanishes. The strict 
 
 ## Next test and a control
 
+**Update.** This proposed test is now carried out in [Three interior energies](../Papers/ThreeEnergies.md) and [From the Potts spectrum to three commuting rotations](../Papers/PottsFromTraces.md). The following describes the original question.
+
 Try classifying **exactly three interior energies at a global maximum**. When $k=\dim B_0>1$, removing the two stress lines still leaves four transverse levels. This lies beyond the three-value argument of *The simplest possible split has to be Ising*.
 
 Subtract both endpoints from the moments in *TwoEnergies* §3. The remaining moments are $s_0=196883-k$ and $s_i=\langle h^i\rangle-2^i$ for $1\le i\le5$. For three distinct interior levels the matrix $(s_{i+j})_{0\le i,j\le2}$ is positive definite. Solve for the monic cubic recurrence, predict $s_6,s_7$, then impose the seventh trace relation of *The seventh trace and a lower bound from the table alone*. For each integer $k$ this is a one-variable test in $c$ allowing irrational charges. Check identically vanishing relations separately. Require integral multiplicities and test survivors against the common products in *GlobalMaximum*. Excluding this case would still leave four or more levels.

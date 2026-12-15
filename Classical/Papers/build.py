@@ -25,6 +25,8 @@ chapters = [
     ("SingularSquares","singular-squares","The determinant test","First symmetry"),
     ("CommutatorBound","commutator-bound","A sharp commutator bound","Decomposition"),
     ("Tricritical","tricritical","From tricritical to Ising","Vertex algebras"),
+    ("ThreeEnergies","three-energies","Three interior energies","Spectral arithmetic"),
+    ("PottsFromTraces","potts","From Potts to rotations","First symmetry"),
 ]
 files = {x[0]+'.md': x[1]+'.html' for x in chapters}
 def link(m):

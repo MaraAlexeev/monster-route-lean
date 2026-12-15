@@ -12,6 +12,10 @@
 
 **Start with [Two energies, Corollary 8](Classical/Papers/TwoEnergies.md).** In the four-law setting a split with exactly two interior energies exists if and only if a charge-half axis exists, equivalently $M=4$ for the full cubic maximum. A charge-eight split alone does not suffice. At a maximum the remaining energies are at most one by the Hessian bound. Therefore a two-level split at the maximum must be the charge-half case.
 
+**The three-level case.** [The classification](Classical/Papers/ThreeEnergies.md) and [the construction](Classical/Papers/PottsFromTraces.md) together propose that it suffices to find any stress with one direction of energy two and at most three intermediate levels. Three levels force the Potts spectrum. Its products give a larger cubic value, at least 4,861,405,836 charge-half axes, a perpendicular pair and a group of order 27. The papers include the hypotheses, [independent AI checks](Classical/Calculations/Three/Review.md) and the distinction from the formal route theorem. Human review remains open.
+
+**The next obstruction.** Any counterexample to $M=4$ must have four or more interior levels at every positive local maximum and satisfy the strict bound on the zero-energy multiplicity of §6 of the classification paper. A [worked example](Classical/Calculations/Three/Control.md) satisfies the scalar tests at the maximizing split and fails a mixed trace. To exclude the remaining cases, use constraints on products between different spaces or compare different stationary points. A bound on the spectrum at one local maximum alone would have to accommodate known examples with 98,283 interior energies.
+
 [The global estimate](Classical/Papers/GlobalMaximum.md) gives $8/M^2<5.178$. Any proposed improvement must constrain the same multiplication across rows. The [higher-weight calculation](Classical/Papers/PhysicalAction.md) identifies which data are already present in an existing theory. The [genus-twenty argument](Classical/Papers/Genus20.md) needs a geometric review of the ten-branch input and pencil coverage. It makes no uniqueness claim.
 
 ## One direction and 24 coordinates · 14 December

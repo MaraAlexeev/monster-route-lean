@@ -1,6 +1,6 @@
 # Why does the Monster exist?
 
-**[Ten research papers for specialist review](Papers/README.md)** · [Supporting proofs and counterexamples](Calculations/README.md) · [Read on Pages](https://maraalexeev.github.io/monster-route-lean/papers.html)
+**[Twelve research papers for specialist review](Papers/README.md)** · [Supporting proofs and counterexamples](Calculations/README.md) · [Read on Pages](https://maraalexeev.github.io/monster-route-lean/papers.html)
 
 **[Research guide · Why should the Monster exist?](https://maraalexeev.github.io/monster-route-lean/research.html)** · [GitHub reading copy](Discoveries.md) · [The rank gap and the third solution](FirstGap.md)
 

@@ -9,6 +9,7 @@ Start with the papers for the current statements. The supporting notes include w
 | Subject | Argument | What to check |
 |---|---|---|
 | Two interior energies | [Dimension bounds](TwoEnergies.md), [496 axes](EightAxes.md) | [Integer counts](EndpointReview.md), [mixed products](EightTraceReview.md), [binary geometry](EightGraphReview.md), [signs on the whole table](SignAudit.md) |
+| Three interior energies | [Classification](../Papers/ThreeEnergies.md), [axes and rotations](../Papers/PottsFromTraces.md) | [Arithmetic](Three/README.md), [independent checks](Three/Review.md), [limits of scalar tests](Three/Control.md) |
 | Genus twenty | [The K3 system](Middle.md), [moving net](NodalNet.md), [recursion](FlagRecursion.md), [marked node](TwelveFlags.md), [ten-branch calculations](ElevenFlags.md) | [Flag audit](ElevenFlagsAudit.md), [quartic test](QuarticVerification.md), [two residues](FinalCheck.md), [cycle-free alternative for further review](AlternateBalance.md) |
 | Action on higher grades | [Weight three](PhysicalAction.md), [weight four](FourthAction.md) | [Trace and normalization audit](PhysicalAudit.md). The additional descendant blocks have a different review status. |
 | Global maximum | [Two mixed sixth identities](GlobalSeven.md), [first bound](MaximumGap.md) | [Independent calculation and refinement](SixthAudit.md) |
