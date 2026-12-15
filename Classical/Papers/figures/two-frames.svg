@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="566" viewBox="0 0 660 566" role="img" aria-labelledby="ft fd">
+<title id="ft">Two constructions of an exchange</title>
+<desc id="fd">Lines through O carry C, A, C prime and B, D, B prime. The top diagram shows two routes between A and D. The lower one inserts a square for each connecting line, giving a ring of twelve nodes. Both routes include A and D.</desc>
+<rect width="660" height="566" fill="#f0f4ef" rx="14"/>
+<text x="23" y="34" font-family="system-ui,sans-serif" font-size="23" font-weight="650" text-anchor="start" fill="#153449">1   Draw two routes from A to D</text>
+<polyline points="54,164 629,49" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#789094" stroke-width="2.8"/>
+<polyline points="54,164 629,279" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#789094" stroke-width="2.8"/>
+<polyline points="379,99 224,198 224,130" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#006861" stroke-width="5"/>
+<polyline points="224,130 379,229" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#f0f4ef" stroke-width="15"/>
+<polyline points="224,130 379,229" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#006861" stroke-width="5"/>
+<polyline points="379,99 554,264 554,64" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#ab431e" stroke-width="5"/>
+<polyline points="554,64 379,229" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#f0f4ef" stroke-width="15"/>
+<polyline points="554,64 379,229" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#ab431e" stroke-width="5"/>
+<circle cx="54" cy="164" r="19" fill="#153449"/>
+<text x="54" y="171" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">O</text>
+<circle cx="224" cy="130" r="21" fill="#006861"/>
+<text x="224" y="137" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">C</text>
+<circle cx="224" cy="198" r="21" fill="#006861"/>
+<text x="224" y="205" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">B</text>
+<circle cx="554" cy="64" r="21" fill="#ab431e"/>
+<text x="554" y="71" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">C′</text>
+<circle cx="554" cy="264" r="21" fill="#ab431e"/>
+<text x="554" y="271" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">B′</text>
+<circle cx="379" cy="99" r="21" fill="#153449"/>
+<text x="379" y="106" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">A</text>
+<circle cx="379" cy="229" r="21" fill="#153449"/>
+<text x="379" y="236" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">D</text>
+<polyline points="23,301 637,301" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#bdccc5" stroke-width="1.5"/>
+<text x="23" y="337" font-family="system-ui,sans-serif" font-size="23" font-weight="650" text-anchor="start" fill="#153449">2   Add a square for each join</text>
+<polyline points="53,449 120,405 224,378 330,378 436,378 540,405 607,449" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#006861" stroke-width="4"/>
+<rect x="94" y="384" height="42" width="52" fill="#f9faf7" stroke="#006861" stroke-width="3" rx="5"/>
+<text x="120" y="412" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" fill="#006861">AB</text>
+<circle cx="224" cy="378" r="21" fill="#006861"/>
+<text x="224" y="385" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">B</text>
+<rect x="304" y="357" height="42" width="52" fill="#f9faf7" stroke="#006861" stroke-width="3" rx="5"/>
+<text x="330" y="385" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" fill="#006861">BC</text>
+<circle cx="436" cy="378" r="21" fill="#006861"/>
+<text x="436" y="385" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">C</text>
+<rect x="514" y="384" height="42" width="52" fill="#f9faf7" stroke="#006861" stroke-width="3" rx="5"/>
+<text x="540" y="412" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" fill="#006861">CD</text>
+<polyline points="53,449 120,493 224,520 330,520 436,520 540,493 607,449" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="#ab431e" stroke-width="4"/>
+<rect x="94" y="472" height="42" width="52" fill="#f9faf7" stroke="#ab431e" stroke-width="3" rx="5"/>
+<text x="120" y="500" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" fill="#ab431e">AB′</text>
+<circle cx="224" cy="520" r="21" fill="#ab431e"/>
+<text x="224" y="527" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">B′</text>
+<rect x="304" y="499" height="42" width="52" fill="#f9faf7" stroke="#ab431e" stroke-width="3" rx="5"/>
+<text x="330" y="527" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" fill="#ab431e">B′C′</text>
+<circle cx="436" cy="520" r="21" fill="#ab431e"/>
+<text x="436" y="527" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">C′</text>
+<rect x="514" y="472" height="42" width="52" fill="#f9faf7" stroke="#ab431e" stroke-width="3" rx="5"/>
+<text x="540" y="500" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" fill="#ab431e">C′D</text>
+<circle cx="53" cy="449" r="23" fill="#153449"/>
+<text x="53" y="456" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">A</text>
+<circle cx="607" cy="449" r="23" fill="#153449"/>
+<text x="607" y="456" font-family="system-ui,sans-serif" font-size="21" font-weight="650" text-anchor="middle" fill="white">D</text>
+</svg>

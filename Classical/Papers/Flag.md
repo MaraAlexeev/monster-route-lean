@@ -6,7 +6,7 @@ Draw thirteen dots in a circle. Mark dots 0, 1, 3 and 9. Rotate the marks, one s
 
 Choose a point and a line through it. Set both aside. **The twelve remaining points and twelve remaining lines give the 24 coordinates.** A rule for selecting eight at a time gives the binary Golay code. With these coordinates and twelve bits, we can calculate two generators of the Monster.
 
-[Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
+[Two paths to the same exchange](#two-frames) · [Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
 
 ## 1. Try the two moves
 
@@ -37,7 +37,43 @@ In this drawing that last rule recovers the ten missing nodes in two rounds. The
 
 Both presentations give the **Bimonster**, $(\mathbb M\times\mathbb M)\rtimes C_2$, where the involution interchanges the factors. Even words give the two copies of the Monster together. The calculator uses **one factor of the even subgroup**. An individual point or line is an odd generator. A point followed by a line is even, so this product can be projected to a single Monster. Our $X$ is the projection of $P_0L_0$. [Norton's generators in Seysen's implementation](https://mmgroup.readthedocs.io/en/stable/api.html#mmgroup.bimm.Norton_generators) provide an independent comparison.
 
-The distinction matters for the crayon test. The classical presentation explains the group names. The calculation below asks how much of a concrete matrix action the incidence relations already determine before either extra relation is used.
+The next two arguments concern the presentations. Sections 3–9 ask how much of a concrete matrix action the incidence relations determine before we use either extra relation.
+
+### Two paths to the same exchange {#two-frames}
+
+**What does deflation say in the picture?** Take four points $A,B,C,D$ with no three on a line. Draw the route $A,B,C,D$. The lines $AC$ and $BD$ meet at $O$. Each of these lines has a fourth point, marked $C'$ and $B'$ below. They give a second route $A,B',C',D$.
+
+![Two routes with the same endpoints. In the second drawing, each circle is a point and each square is the line joining its neighbors.](figures/two-frames.svg)
+
+Each route gives seven switches, four points and the three lines joining successive points. Both routes can flip $A$, flip $D$, do both, or do nothing. This already gives four common operations. We assume the switches have not all collapsed to a single involution.
+
+**What if the two routes have even one more operation in common?** Then they have exactly 24. In particular, the very same operation exchanging the switches at $A$ and $D$ can be built along either route. This is equivalent to deflating this ring. The exchange acts on group generators by conjugation. It cannot be a projective symmetry of the drawing, since it fixes the other four points, which determine a projective transformation uniquely.
+
+**The shortest version uses two colors.** Give $A$ to the upper route alone and $D$ to the lower route alone. We now have two disjoint strings of six switches each.
+
+> **The two-color rule.** On each chordless twelve-node ring, require that some operation other than the identity can be made using either color alone.
+
+Here is why this is enough. Analyze each string separately. We can already describe the swaps within one string. The question is whether two sequences, one of each color, give the same element of the group.
+
+1. Draw a counter in each gap between switches. A string of six switches acts as the six adjacent swaps on its seven counters. An operation available on both strings commutes with the four inner switches of the first string, since each of those commutes with every switch of the second.
+2. The four inner swaps permute the five middle counters. The only nonidentity operation on seven counters commuting with all of them exchanges the two ends.
+3. Make this end swap by the second route. Use the last five switches of the first route to bring the far end back beside the first. Conjugating the end swap this way recovers the first switch using only the other eleven.
+
+The eleven switches form a path on twelve counters. The recovered switch commutes with all nine inner swaps, so it must exchange the two ends. This is exactly the closing rule for a ring. Conversely, once the ring closes this way, both strings can exchange their common end counters. [Full proof, including why four becomes 24](../Calculations/Plane/TwoFrames.md)
+
+**What remains unexplained?** The two-route rule is an extra condition. A finite example respecting every symmetry of the plane fails it on all 468 rings. A second example passes on exactly one. These [counterexamples](../Calculations/Plane/TwoFrames.md#6-two-counterexamples) show why testing a single ring requires a symmetry argument. What could force such an overlap independently of the desired group?
+
+### Why the spider relation follows {#from-frames-to-spider}
+
+The connection between the two classical presentations is known. Our [proposed argument](../Calculations/Plane/RingReflection.md) follows it using the geometry of the plane before identifying the group. It has two steps.
+
+**First, construct a half-turn in two ways.** Choose a line at infinity and an origin off that line. In the remaining nine-point plane, the half-turn exchanges the other two points on every line through the origin. There is a construction using points and a dual construction using lines. To show they agree, we use the same end swap along two paths. On a second ring, that swap is part of a reflection. By tracing its action on two nearby paths, we show that the reflection fixes a particular line outside the ring. Factoring the reflection into three reversals gives the missing equality in a six-node diagram. This is where we use deflation.
+
+**Then use a triangle.** Three successive half-turns about the vertices of a triangle give another half-turn. Doing this twice fixes the plane. There is a subtlety. A word that fixes all the labels might still be a nonidentity element in the centre of the group. A [calculation with the three arms](../Calculations/Plane/SpiderTest.md) shows that its order divides both two and three. Thus it is the identity. A reflection calculation translates that identity into the tenth-power spider relation for the Y drawn above.
+
+This gives a route from the two-color rule to the spider. Proving that the group is the Bimonster, including ruling out collapse, still uses the classical identification theorems. The [checks](../Calculations/Plane/README.md) separate the calculations on the plane from the comparison with existing Bimonster software.
+
+[How many positions can a marked ring have?](../Calculations/Plane/FrameTransport.md) · [What a twelve-cycle forces on six nodes](../Calculations/Plane/Hexagon.md) · [Reproduce the checks](../Calculations/Plane/README.md)
 
 ## 3. What the plane supplies
 

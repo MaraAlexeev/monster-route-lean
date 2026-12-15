@@ -45,6 +45,8 @@ L9   P4 L12 P1 L0 P3 L6 P8 L1 P12 L4 P5
 
 These substitutions express all 26 generators in terms of the sixteen. They are not a proof of the presentation theorem. The two isomorphisms with the Bimonster are the classical results cited above.
 
+[Two ways to exchange two points](TwoFrames.md) replaces each twelve-cycle relation by an equivalent question about the operations common to two paths. [Ring reflections](RingReflection.md) and [half-turns](SpiderTest.md) lead directly from this rule to the spider on the displayed Y.
+
 ## What the two matrices represent
 
 The product $x_i=P_i L_{-i}$ is even. The adjacent flags at $i$ and $i+1$ form a four-node path. In the Coxeter group of that path one obtains

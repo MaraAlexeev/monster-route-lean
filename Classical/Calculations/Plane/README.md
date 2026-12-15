@@ -4,6 +4,21 @@
 
 AI-generated research calculations for independent review, 15 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
+## Can geometry explain the extra relations?
+
+[Illustrated summary](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#two-frames) · [Two frames and the two-color proof](TwoFrames.md) · [Moving a mark](FrameTransport.md) · [Ring reflections](RingReflection.md) · [The spider and half-turns](SpiderTest.md) · [Six-node consequence](Hexagon.md)
+
+The two-frame test characterizes deflation. The ring reflection argument then derives the half-turn rule, which gives the spider relation for noncollinear tips. The two-frame test is an extra condition on top of incidence. The four scripts below use standard Python with assertions enabled.
+
+~~~sh
+python3 -B two_frames.py
+python3 -B bridge_check.py
+python3 -B spider_test.py
+python3 -B hexagon.py
+~~~
+
+The optional external check `python3 -B model_turns.py` requires mmgroup 1.0.8. It compares all eight recipes at each of 117 pairs in an existing Bimonster implementation. A match checks the proposed rule in that model. The conditional arguments do not depend on this comparison.
+
 ## The Coxeter group and the two moves
 
 [The labelled Y](YDiagram.md) gives an induced copy of Conway’s 16-node diagram. [The calculation](ymap.py) recovers all 26 nodes in two rounds using the twelve-cycle relations. [When two lines commute](LineRigidity.md) replaces the signed compatibility input by relations on the plane, allowing a common change of basis. These arguments have different hypotheses.
