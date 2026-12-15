@@ -1,5 +1,7 @@
 # Why does the Monster exist?
 
+**[Ten research papers for specialist review](Papers/README.md)** · [Supporting proofs and counterexamples](Calculations/README.md) · [Read on Pages](https://maraalexeev.github.io/monster-route-lean/papers.html)
+
 **[Research guide · Why should the Monster exist?](https://maraalexeev.github.io/monster-route-lean/research.html)** · [GitHub reading copy](Discoveries.md) · [The rank gap and the third solution](FirstGap.md)
 
 **[14 December · Can one direction force 24 coordinates?](https://maraalexeev.github.io/monster-route-lean/one-direction.html)** · [Proofs and checks](OneDirection/README.md) · [The gap above charge one half](OneDirection/Gap.md)

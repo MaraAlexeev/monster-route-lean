@@ -8,17 +8,19 @@
 
 **[The route theorem](#statements) · [Lean verification](#verification)**
 
-Start with three copies of $`V_{E_8}`$ and take any sequence of [allowed cyclic orbifolds](#rule). Ask only that the final symmetry group be finite. The endpoint must be Moonshine, and the group must be the Monster.
+Start with three copies of $`V_{E_8}`$ and take any sequence of [allowed cyclic orbifolds](#rule). If the final symmetry group is finite, the endpoint is Moonshine and its group is the Monster.
 
-**Four classical proposals for review**
+**[Ten classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
 
-**[A 120° rotation](https://maraalexeev.github.io/monster-route-lean/research.html#a-rotation-in-two-coordinates).** A symmetry that mixes lattice and twisted states in one construction acts by cube roots of unity in another.
+**[Two energies and 496 axes](https://maraalexeev.github.io/monster-route-lean/two-energies.html).** Under four mixed trace laws, finding a split with just two shared energy levels is equivalent to finding an Ising axis. One case gives 31 frames of 16 axes. Must such a split exist?
 
-**[One direction, 24 coordinates](https://maraalexeev.github.io/monster-route-lean/one-direction.html).** Under positivity and four trace laws, one sufficiently steep direction of the cubic would [determine the Griess algebra](https://maraalexeev.github.io/monster-route-lean/reconstruction.html). Must such a direction exist?
+**[Genus twenty](https://maraalexeev.github.io/monster-route-lean/genus-20.html).** The proposed vanishing argument reduces the comparison to a ten-branch condition and covering pencils. The K3 surface argument needs expert review.
 
-**[One missing direction forces 96,256](https://maraalexeev.github.io/monster-route-lean/research.html#one-missing-direction).** Under the same laws, omit one eigenspace of multiplication at a stationary point of the primary cubic. If products of the remaining vectors fail to span, the deficit is exactly 96,256 dimensions. Negating the missing directions preserves multiplication.
+**[Higher energy states](https://maraalexeev.github.io/monster-route-lean/primary-actions.html)** · **[A global bound on the cubic](https://maraalexeev.github.io/monster-route-lean/global-maximum.html)** · **[Twenty-four directions](https://maraalexeev.github.io/monster-route-lean/frames.html)**
 
-**[The Carpi–Codogni conjecture](https://github.com/MaraAlexeev/monster-route-lean/blob/main/CarpiCodogni/README.md).** A proposed proof shows how paired fields generate every Monster-invariant state, in every weight.
+[Optimal paths](https://maraalexeev.github.io/monster-route-lean/antipodal.html) · [Commuting operators](https://maraalexeev.github.io/monster-route-lean/commuting.html) · [Singular squares](https://maraalexeev.github.io/monster-route-lean/singular-squares.html) · [Commutator bound](https://maraalexeev.github.io/monster-route-lean/commutator-bound.html) · [Tricritical to Ising](https://maraalexeev.github.io/monster-route-lean/tricritical.html)
+
+**Earlier results** · [120° rotation](https://maraalexeev.github.io/monster-route-lean/research.html#a-rotation-in-two-coordinates) · [Reconstruction](https://maraalexeev.github.io/monster-route-lean/one-direction.html) · [96,256 missing directions](https://maraalexeev.github.io/monster-route-lean/research.html#one-missing-direction) · [Carpi–Codogni](https://github.com/MaraAlexeev/monster-route-lean/blob/main/CarpiCodogni/README.md)
 
 <details>
 <summary>Contents</summary>

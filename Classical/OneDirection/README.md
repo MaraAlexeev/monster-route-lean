@@ -6,7 +6,7 @@
 
 Take a unit vector, square it, then remove the part parallel to the original vector. How large can the remaining part be?
 
-**The upper bound on its squared length is 8.** We propose that one value within a billionth of 8 would suffice to recover the full Griess multiplication. The open problem is to prove such a direction exists. The lower bound we can currently justify for the maximum is only 0.4935.
+**The upper bound on its squared length is 8.** We propose that one value within a billionth of 8 would suffice to recover the full Griess multiplication. The open problem is to prove such a direction exists. The [new path argument](https://maraalexeev.github.io/monster-route-lean/antipodal.html) improves the lower bound from 0.4935 to a strict 0.56.
 
 ## The question
 

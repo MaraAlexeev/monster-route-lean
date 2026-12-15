@@ -1,0 +1,14 @@
+# Independent review of the rank-47 minimum
+
+[Research papers](../Papers/README.md) · [Supporting calculations](README.md) · AI-generated working note for review
+
+**Pass.** [MatrixAudit](MatrixAudit.md) proves a positive, non-strict local minimum on the ordinary primary Grassmannian in the reference algebra, with $2256/23\le D<98.334$. I found no missing stationarity or balance hypothesis. The result concerns the reference matrix embedding and its stated complementary actions. It does not produce that embedding in an unknown algebra or settle the cubic-zero problem.
+
+* With the scalar slot fixed at $A_1=I/\sqrt{12}$, the sum of algebra squares is $4R$. The Gram correction to the quadratic coefficient is $-\sum M_{ij}(z_i,z_j)$. Invariance moves all products of two exterior velocities onto matrix actions, so no unknown exterior products or off-block terms remain. On a twisted copy $L_{4R}=12I+2R$. On a line the last three terms combine to $-4t$ in the stated Frobenius convention.
+* The sign $H=P-P^\Gamma+C/23$ gives $H(I)=-E$. Contracting the two tensors anti-invariant under $\Gamma$ with $I$ gives $-X^2/2$ and $11U_0/2$. Thus the projection subtracts $z^2\|U_0\|^2/6$ from the squared dual norm. The worst bound is at $t=1$. The resulting coefficients exceed $15983/1352400$ on successful lines and $361/200$ on twisted copies.
+* The harmonic correction, both operator norms and the fourth moment pass. For the $(2,1,1)$ graph the contraction is $\sum B_{ab,cd}B_{ac,bd}$ after relabeling, with $B=T^2$ on ordered index pairs. Cauchy gives the claimed bound without requiring this contraction to be positive. The four Wick weights after removing $(4!)^2$ are $3,96,108,432$.
+* The increasing test has the correct inequality direction since $f'\ge0$ and $|g'|\le1$ on the mesh. The tail penalty has the negative sign from $\Delta_S q=-104(q-\mu)$. A single Haar rotation suffices by the union bound. Strict positivity persists in local graph coordinates uniformly over nearby projected planes. The vanishing first derivative on every such plane excludes mixed quadratic terms. Compactness supplies the matrix minimizer.
+
+I reran [matrix_trial.py](matrix_trial.py) and [matrix_audit.py](matrix_audit.py) with assertions enabled. The former certifies an upper bound of approximately $98.33350405408$ for a competitor. Its Gram calculation includes the scalar cross terms, and the integer intermediates fit. Only the competitor bound is needed from this computation. The latter gives $f(a)\approx0.54671694$ and a union bound of approximately $0.86400973$.
+
+**Minor precision edits.** The exact recurrence proves $f(a)>0.5467$. Use that rounded bound if deducing the printed $0.865$ by hand, since $0.546$ alone gives about $0.86514424$. The script already uses the exact fraction. Its twisted-margin assertion could check $9/5$ instead of $1$ to match the text. Neither issue affects the proof.

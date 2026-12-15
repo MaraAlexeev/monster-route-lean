@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 535" width="780" height="535" role="img" aria-labelledby="name desc">
+<title id="name">Ten branches at the cusp</title>
+<desc id="desc">Four rational vertices on a chain are joined to four ordinary groups. The eight branches below have weight two. The outer edges of the chain each have the actual cusp order c prime. Smoothing the seven interior edges produces one rational component with these same ten branches.</desc>
+<rect x="1" y="1" width="778" height="533" rx="12" fill="#fbfaf5" stroke="#cad4d1"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#163643">
+  <text x="35" y="41" font-size="20" font-weight="bold">A</text>
+  <text x="66" y="41" font-size="20" font-weight="bold">Four ordinary groups on a rational chain</text>
+  <path d="M35 274H745" stroke="#c3cecb"/>
+  <text x="35" y="316" font-size="20" font-weight="bold">B</text>
+  <text x="66" y="316" font-size="20" font-weight="bold">After smoothing the seven interior edges</text>
+</g>
+<g fill="none" stroke-linecap="round">
+  <path d="M180 110H600 M180 110V170 M320 110V170 M460 110V170 M600 110V170" stroke="#758e98" stroke-width="3" stroke-dasharray="5 7"/>
+  <path d="M58 110H180 M600 110H722 M58 387H722" stroke="#a34024" stroke-width="4"/>
+  <path d="M180 170L146 216 M390 387L146 468 M180 170L214 216 M390 387L214 468 M320 170L286 216 M390 387L286 468 M320 170L354 216 M390 387L354 468 M460 170L426 216 M390 387L426 468 M460 170L494 216 M390 387L494 468 M600 170L566 216 M390 387L566 468 M600 170L634 216 M390 387L634 468" stroke="#076e72" stroke-width="3"/>
+</g>
+<g font-family="Georgia, serif" font-size="25" font-style="italic" text-anchor="middle" fill="#95381b">
+  <text x="117" y="94">c′</text><text x="663" y="94">c′</text>
+  <text x="117" y="371">c′</text><text x="663" y="371">c′</text>
+</g>
+<g fill="#f6faf9" stroke="#143c50" stroke-width="3">
+  <circle cx="180" cy="110" r="10"/><circle cx="180" cy="170" r="10"/>
+  <circle cx="320" cy="110" r="10"/><circle cx="320" cy="170" r="10"/>
+  <circle cx="460" cy="110" r="10"/><circle cx="460" cy="170" r="10"/>
+  <circle cx="600" cy="110" r="10"/><circle cx="600" cy="170" r="10"/>
+  <circle cx="390" cy="387" r="27"/>
+</g>
+<g text-anchor="middle" font-family="Georgia, serif" fill="#15384a" font-size="23"><text x="390" y="395">P¹</text></g>
+<g text-anchor="middle" font-family="Georgia, serif" fill="#006265" font-size="23">
+  <text x="146" y="245">2</text><text x="146" y="500">2</text>
+  <text x="214" y="245">2</text><text x="214" y="500">2</text>
+  <text x="286" y="245">2</text><text x="286" y="500">2</text>
+  <text x="354" y="245">2</text><text x="354" y="500">2</text>
+  <text x="426" y="245">2</text><text x="426" y="500">2</text>
+  <text x="494" y="245">2</text><text x="494" y="500">2</text>
+  <text x="566" y="245">2</text><text x="566" y="500">2</text>
+  <text x="634" y="245">2</text><text x="634" y="500">2</text>
+</g>
+</svg>

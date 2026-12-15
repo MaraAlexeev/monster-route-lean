@@ -1,6 +1,6 @@
 # Why should the Monster exist?
 
-**14 December 2026 · Research guide**
+**15 December 2026 · Research guide**
 
 [Read on GitHub Pages](https://maraalexeev.github.io/monster-route-lean/research.html) · [Illustrated proof](https://maraalexeev.github.io/monster-route-lean/) · [Two states at weight two](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Research index](README.md)
 
@@ -8,17 +8,19 @@
 >
 > **[The route theorem](https://maraalexeev.github.io/monster-route-lean/#statements) · [Lean verification](https://maraalexeev.github.io/monster-route-lean/#verification)**
 >
-> Start with three copies of $V_{E_8}$ and take any sequence of [allowed cyclic orbifolds](https://maraalexeev.github.io/monster-route-lean/#rule). Ask only that the final symmetry group be finite. The endpoint must be Moonshine, and the group must be the Monster.
+> Start with three copies of $V_{E_8}$ and take any sequence of [allowed cyclic orbifolds](https://maraalexeev.github.io/monster-route-lean/#rule). If the final symmetry group is finite, the endpoint is Moonshine and its group is the Monster.
 >
-> **Four classical proposals for review**
+> **[Ten classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
 >
-> **[A 120° rotation](#a-rotation-in-two-coordinates).** A symmetry that mixes lattice and twisted states in one construction acts by cube roots of unity in another.
+> **[Two energies and 496 axes](https://maraalexeev.github.io/monster-route-lean/two-energies.html).** Under four mixed trace laws, finding a split with just two shared energy levels is equivalent to finding an Ising axis. One case gives 31 frames of 16 axes. Must such a split exist?
 >
-> **[One direction, 24 coordinates](https://maraalexeev.github.io/monster-route-lean/one-direction.html).** Under positivity and four trace laws, one sufficiently steep direction of the cubic would [determine the Griess algebra](https://maraalexeev.github.io/monster-route-lean/reconstruction.html). Must such a direction exist?
+> **[Genus twenty](https://maraalexeev.github.io/monster-route-lean/genus-20.html).** The proposed vanishing argument reduces the comparison to a ten-branch condition and covering pencils. The K3 surface argument needs expert review.
 >
-> **[One missing direction forces 96,256](#one-missing-direction).** Under the same laws, omit one eigenspace of multiplication at a stationary point of the primary cubic. If products of the remaining vectors fail to span, the deficit is exactly 96,256 dimensions. Negating the missing directions preserves multiplication.
+> **[Higher energy states](https://maraalexeev.github.io/monster-route-lean/primary-actions.html)** · **[A global bound on the cubic](https://maraalexeev.github.io/monster-route-lean/global-maximum.html)** · **[Twenty-four directions](https://maraalexeev.github.io/monster-route-lean/frames.html)**
 >
-> **[The Carpi–Codogni conjecture](../CarpiCodogni/README.md).** A proposed proof shows how paired fields generate every Monster-invariant state, in every weight.
+> [Optimal paths](https://maraalexeev.github.io/monster-route-lean/antipodal.html) · [Commuting operators](https://maraalexeev.github.io/monster-route-lean/commuting.html) · [Singular squares](https://maraalexeev.github.io/monster-route-lean/singular-squares.html) · [Commutator bound](https://maraalexeev.github.io/monster-route-lean/commutator-bound.html) · [Tricritical to Ising](https://maraalexeev.github.io/monster-route-lean/tricritical.html)
+>
+> **Earlier results** · [120° rotation](https://maraalexeev.github.io/monster-route-lean/research.html#a-rotation-in-two-coordinates) · [Reconstruction](https://maraalexeev.github.io/monster-route-lean/one-direction.html) · [96,256 missing directions](https://maraalexeev.github.io/monster-route-lean/research.html#one-missing-direction) · [Carpi–Codogni](https://github.com/MaraAlexeev/monster-route-lean/blob/main/CarpiCodogni/README.md)
 
 The Monster is the full symmetry group of the Moonshine vertex operator algebra. **How little do we have to assume before that group is forced?** The route theorem answers this for a specified family of constructions. The harder question is whether multiplication alone can force even the first nonidentity symmetry.
 
@@ -58,7 +60,7 @@ For a positive real table of dimension 196,884 with the specified unit and [four
 
 Why 24? The pair gives a first diagonal coordinate and 23 directions of rotation. The remaining operators act on these directions by symmetric matrices. There are at most 276 independent entries. The sum of the squared singular values is 552 and each is at most two. Thus all 276 entries are required. Together with the first coordinate and its 23 neighbors this gives $1+23+276=300$, the dimension of the symmetric matrices of order 24.
 
-The [reconstruction](https://maraalexeev.github.io/monster-route-lean/reconstruction.html) would then recover the 98,280 shortest Leech lines and the full multiplication. **Existence remains open.** The proposed lower bound on the maximum is only 0.4935.
+The [reconstruction](https://maraalexeev.github.io/monster-route-lean/reconstruction.html) would then recover the 98,280 shortest Leech lines and the full multiplication. **Existence remains open.** The [antipodal argument](https://maraalexeev.github.io/monster-route-lean/antipodal.html) now gives a maximum strictly above 0.56.
 
 [The one-direction test](https://maraalexeev.github.io/monster-route-lean/one-direction.html) · [From near to exact](https://maraalexeev.github.io/monster-route-lean/one-direction.html#FirstPair) · [Proofs and checks](OneDirection/README.md)
 

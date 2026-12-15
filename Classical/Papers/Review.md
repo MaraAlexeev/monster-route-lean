@@ -1,0 +1,27 @@
+# Questions for independent readers
+
+[The papers](README.md) · [Supporting calculations](../Calculations/README.md) · [Rendered articles](https://maraalexeev.github.io/monster-route-lean/papers.html)
+
+These are AI-generated proposals. Three independent AI readings examined mathematical failure modes, the implications for the larger question and the clarity of the presentation. The review led to corrections in the normalization of the path estimate, the distinction between two spaces of dimension 1,938, and the treatment of loops and remaining poles in the genus-twenty proof. No human endorsement is implied.
+
+## For algebraic geometers
+
+Start with [the genus-twenty paper, §§2 and 8](Genus20.md#8-verification-guide). The question is whether an unmarked section of the twelfth power of the Hodge determinant vanishing twice along the irreducible boundary must vanish everywhere.
+
+1. Can the ten-branch exclusion be verified on the ordered smoothing chart for every complementary curve, including loops? The most delicate proposed input is [the calculation at the marked node on a K3 surface](../Calculations/ElevenFlags.md). Check the division by the ramification curve and the lift of the Hessian term. A different proof of this one local assertion would be especially useful.
+2. Do the pencil families dominate with the prescribed fixed marks, and do the normalized covers give precisely the stated cotangent and collision degrees? Check [the quartic calculation](../Calculations/QuarticVerification.md) first.
+3. Under those two assumptions, try to break the passage from ordinary pole orders to stable orders on a tree, the [cycle specialization](../Calculations/CuspAudit.md), or the [two-residue argument](../Calculations/FinalCheck.md). A failure in the cycle specialization could be tested against the [alternate proof proposal](../Calculations/AlternateBalance.md).
+
+## For algebraists and combinatorialists
+
+Start with [Two interior energies](TwoEnergies.md). Verify the switch between the primary and full traces. The order of the four inputs matters. Does the equality proof produce the complete binary addition law on the 496 axes? The 31 sets of 16 depend on the chosen hyperbolic coordinates. The claim concerns a partition, not a canonical labeling.
+
+The result would be much stronger with a proof that even one qualifying split exists. An argument using moments should survive the [second charge-two control](../AxisMoments/ChargeTwo.md). An argument using only the constrained Hessian should survive the local charge-four-fifths test. Any proposed contradiction needs to say where global maximality or a further product relation enters.
+
+## For mathematical physicists
+
+Check the contribution of the scalar line to the fourth and fifth trace contractions, and the normalization of the primary projections in [the higher-weight paper](PhysicalAction.md). The weight-four conclusion concerns the primary compression. The extra proposed blocks in [the technical check](../Calculations/PhysicalAudit.md) have a separate status.
+
+## Scope of the review
+
+[Technical referee report](../Calculations/PaperReferee.md) · [Implications and next tests](../Calculations/ResearchReview.md). The reports refer to the draft at review time. The principal editorial corrections appear in the current papers.

@@ -1,16 +1,24 @@
 # Continuing the Monster investigation
 
-**Research handoff for people and agents · 14 December 2026**
+**Research handoff for people and agents · 15 December 2026**
 
 [Mathematics and physics survey](Classical/ResearchConnections.md) · [Current source ZIP](https://github.com/MaraAlexeev/monster-route-lean/archive/refs/heads/main.zip) · [Classical index](Classical/README.md) · [Technical notes](Classical/Notes/README.md)
 
 **What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
 
+## The first symmetry and the geometry comparison · 15 December
+
+[Research papers](Classical/Papers/README.md) · [Calculations and counterexamples](Classical/Calculations/README.md) · [What to verify](Classical/Papers/Review.md)
+
+**Start with [Two energies, Corollary 8](Classical/Papers/TwoEnergies.md).** In the four-law setting a split with exactly two interior energies exists if and only if a charge-half axis exists, equivalently $M=4$ for the full cubic maximum. A charge-eight split alone does not suffice. At a maximum the remaining energies are at most one by the Hessian bound. Therefore a two-level split at the maximum must be the charge-half case.
+
+[The global estimate](Classical/Papers/GlobalMaximum.md) gives $8/M^2<5.178$. Any proposed improvement must constrain the same multiplication across rows. The [higher-weight calculation](Classical/Papers/PhysicalAction.md) identifies which data are already present in an existing theory. The [genus-twenty argument](Classical/Papers/Genus20.md) needs a geometric review of the ten-branch input and pencil coverage. It makes no uniqueness claim.
+
 ## One direction and 24 coordinates · 14 December
 
 [Read the argument](https://maraalexeev.github.io/monster-route-lean/one-direction.html) · [Assumptions, review targets and checks](Classical/OneDirection/README.md)
 
-For the positive real table and four mixed primary traces, maximize $A(x)=\|x^2-(x^2,x)x\|^2$ over unit vectors. The [proposed lower bound](Classical/OneDirection/Forced.md) is greater than 0.4935. The upper bound is 8. One value at least $8-10^{-9}$ would give [perpendicular peaks](Classical/OneDirection/FirstPair.md), then [all 24 coordinates](Classical/OneDirection/PairRoute.md) directly. The central new dependency is the [gap in stress charges](Classical/OneDirection/Gap.md), using the sign correction and rank arguments. This is a classical proposal for review.
+For the positive real table and four mixed primary traces, maximize $A(x)=\|x^2-(x^2,x)x\|^2$ over unit vectors. The [path estimate](Classical/Papers/Antipodal.md) now gives a maximum strictly above 0.56. The upper bound is 8. One value at least $8-10^{-9}$ would give [perpendicular peaks](Classical/OneDirection/FirstPair.md), then [all 24 coordinates](Classical/OneDirection/PairRoute.md) directly. The central new dependency is the [gap in stress charges](Classical/OneDirection/Gap.md), using the sign correction and rank arguments. This is a classical proposal for review.
 
 **First open step.** Prove that a direction reaches the sufficient threshold or find another way to obtain the two peaks. The estimate using a band of 10,000 eigenvectors retains terms discarded by the single-eigenvector argument. Demanding a nonzero product component outside every chosen three-dimensional span fails even for perpendicular axes in the reference table. See §§3–5 of the lower bound.
 

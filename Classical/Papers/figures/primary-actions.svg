@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 378" role="img" aria-labelledby="caption description">
+  <title id="caption">The two terms in the induced action on a pair of states</title>
+  <desc id="description">Act on each index in turn. Add the results and project to the skew subspace in weight three or to the symmetric subspace in weight four. Each projection has a different multiplier.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#637278"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="376" rx="8" fill="#fbfaf5" stroke="#c7d0cb"/>
+  <g fill="none" stroke="#637278" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M306 43H185V78"/>
+    <path d="M454 43H575V78"/>
+    <path d="M185 148V189H319"/>
+    <path d="M575 148V189H441"/>
+    <path d="M380 217V233H185V256"/>
+    <path d="M380 233H575V256"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="#162f40" font-size="27">
+    <text x="380" y="51" font-style="italic">u ⊗ v</text>
+    <text x="185" y="134"><tspan font-weight="bold" fill="#0b6066">(Xu)</tspan> ⊗ v</text>
+    <text x="575" y="134">u ⊗ <tspan font-weight="bold" fill="#0b6066">(Xv)</tspan></text>
+  </g>
+  <rect x="22" y="263" width="332" height="96" rx="6" fill="#e1eeea"/>
+  <rect x="406" y="263" width="332" height="96" rx="6" fill="#f5e8dd"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#162f40" font-size="18">
+    <text x="185" y="99">Act on the first index</text>
+    <text x="575" y="99">Act on the second index</text>
+    <text x="380" y="196" font-weight="bold">Add</text>
+    <text x="188" y="291" fill="#0b6066" font-weight="bold">Weight 3 · Skew pairs</text>
+    <text x="188" y="320">Project to the commutator span</text>
+    <text x="188" y="344">and multiply by 141/52</text>
+    <text x="572" y="291" fill="#8a3a1d" font-weight="bold">Weight 4 · Symmetric pairs</text>
+    <text x="572" y="320">Project to G</text>
+    <text x="572" y="344">and multiply by 3</text>
+  </g>
+</svg>
