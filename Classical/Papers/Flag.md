@@ -6,7 +6,7 @@ Draw thirteen dots in a circle. Mark dots 0, 1, 3 and 9. Rotate the marks, one s
 
 Choose a point and a line through it. Set both aside. **The twelve remaining points and twelve remaining lines give the 24 coordinates.** A rule for selecting eight at a time gives the binary Golay code. With these coordinates and twelve bits, we can calculate two generators of the Monster.
 
-[Five-switch proposal](#five-switches) · [Why four coordinates?](#one-triangle) · [Two paths to the same exchange](#two-frames) · [Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
+[The cube shortcut](#cube) · [One pair and 81 positions](#one-pair) · [Five-switch proposal](#five-switches) · [Why four coordinates?](#one-triangle) · [Two paths to the same exchange](#two-frames) · [Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
 
 ## 1. Try the two moves
 
@@ -37,7 +37,7 @@ In this drawing that last rule recovers the ten missing nodes in two rounds. The
 
 Both presentations give the **Bimonster**, $(\mathbb M\times\mathbb M)\rtimes C_2$, where the involution interchanges the factors. Even words give the two copies of the Monster together. The calculator uses **one factor of the even subgroup**. An individual point or line is an odd generator. A point followed by a line is even, so this product can be projected to a single Monster. Our $X$ is the projection of $P_0L_0$. [Norton's generators in Seysen's implementation](https://mmgroup.readthedocs.io/en/stable/api.html#mmgroup.bimm.Norton_generators) provide an independent comparison.
 
-The next three arguments concern the presentations. Sections 3–9 ask how much of a concrete matrix action the incidence relations determine before we use either extra relation.
+The rest of this section concerns the presentations. Sections 3–9 ask how much of a concrete matrix action the incidence relations determine before we use either extra relation.
 
 ### Two paths to the same exchange {#two-frames}
 
@@ -104,6 +104,52 @@ Every entry is one modulo three. Removing the common direction makes this operat
 Take a point on the closing side of the [triangle above](#one-triangle), distinct from both endpoints. Its switch commutes with the five switches along the open path. Conjugate it by any word in the six triangle switches.
 
 The proposed rule asks that every changed position have a product of order three with at least one of the five original switches. The draft argues that two particular moves suffice to test this rule and that it gives exactly 81 positions. The counterexamples show why the rule needs an independent geometric justification.
+
+### Can two steps replace three? {#cube}
+
+**Draw one cube.** Call the extra switch $P$ and the closing side $x$. Join $P$ to the position obtained by applying $x$. Draw every image of this edge under the triangle moves. A step follows a drawn edge.
+
+Walk along the five switches in order. Call this operation $g$. Take the closing switch and its images after two and four such walks. These three moves commute. Apply any subset of them to $P$. That gives the eight corners of a cube. Apply all three to reach the opposite corner $Q$.
+
+![The three green edges lead from P to the opposite corner Q. A two-step shortcut through R is shown in gold.](figures/cube-shortcut.svg)
+
+> If there is even one position $R$ joined to both $P$ and $Q$, the five switches detect every moved position.
+
+**Why test this pair?** The switches at $P$ and $Q$ already have product of order three. That suggests a geometric question. Are two switches related so closely by multiplication also close in the drawing? For this one pair, a yes forces the answer for every such pair.
+
+**Why the shortcut matters.** Each step adds one in one of six places and subtracts one in another. The three green steps use all six places. Any two steps leave at least two places untouched. So if the routes end together, two different records of the moves must represent the same position.
+
+The green route gives $(1,-1,1,-1,1,-1)$. The records can differ only by a common shift, since swapping unequal discrepancies and subtracting would erase a transfer. At an untouched place the shift is $1$ or $-1$. Take it to be $1$ by reversing signs if necessary.
+
+Look at the three places marked $-1$. Two steps make only four unit changes, so at least one of those places was changed at most once. The discrepancy there is $-2$, $-1$ or $0$. It has to count as $1$. That leaves counting modulo two or three. Modulo two, a constant shift would identify the opposite corners. The [three commuting moves](../Calculations/Plane/Cube.md#six-places) rule that out.
+
+So we must count modulo three and identify records differing by a common shift. Now a two-step route is easy to draw. Its record is $(0,1,0,1,0,-2)$. Subtract it from the green route and we get exactly the displacement of [Soicher’s fourth power](#one-triangle).
+
+This explains detection. A changed position cannot have six equal entries. Somewhere two neighbors differ, and swapping them detects the move. We still need an independent reason to require the shortcut. Even the choice of cube matters. A [counterexample](../Calculations/Plane/Cube.md#why-the-cube-must-come-from-the-switches) has a shortcut across a different cube and fails detection.
+
+### One pair determines all 81 positions {#one-pair}
+
+Here are two more ways to specify the geometry that makes detection work. Both add a condition to the incidence rules of the plane. Neither mentions the Monster.
+
+**The first rule uses triples.** Make a list. Start with the six triangle switches and the extra switch. Include their images under every sequence of triangle moves. If two positions $u,v$ of the extra switch have product of order three, each changes the other into the same third switch, $uvu=vuv$.
+
+> Require that the third switch already be on the list.
+
+Why might this be natural? Think of the switches as reflections. Two mirrors meeting at 60 degrees determine a third by reflection. We ask whether the triangle already supplies that mirror. In the smallest failed example the list contains 62 switches. Just **one** is missing.
+
+The [triple argument](../Calculations/Plane/CloseTriples.md) first forces arithmetic modulo three. Six entries with sum zero give 243 positions. Adding one to every entry preserves the sum. Should the resulting positions count as different? If so, an ordinary swap fails to commute with 188 switches on the list. Completing triples forces the extra switch to have the same count. But cycling five of the six places groups these switches in fives with at most two exceptions. **188 leaves remainder three.** So the three ways of adding a constant describe one position. This leaves 81. Any changed position has unequal entries somewhere along the path, and the swap between two unequal neighbors detects it.
+
+**The second rule uses six-point lines.** Treat the positions as points. Delete one endpoint of the closing side from the hexagon. The five remaining switches move the extra point through six positions. Call those six a line, and draw all its images under triangle moves. Two distinct points are neighbors if they share a line.
+
+> Find just one pair of non-neighbors with at least seven common neighbors.
+
+The [one-pair proof](../Calculations/Plane/OnePair.md) shows that seven suffice and six do not. Once such a pair exists, **every** pair of non-neighbors has twelve common neighbors. The resulting picture is the [van Lint–Schrijver geometry](https://ir.cwi.nl/pub/9913/9913D.pdf#page=7).
+
+![The common neighbors of zero and (1,1,−1,−1,0,0) occupy two rows before common shifts are identified and all six rows afterwards.](figures/one-pair.svg)
+
+Start at zero. Add one at the row number and subtract one at the column number. A dot means the result is also a neighbor of $(1,1,-1,-1,0,0)$. On the right we can add a constant to that target. This cycles the roles of the three pairs of entries and gives eight more dots.
+
+[From one triangle to the whole plane](../Calculations/Plane/AcrossTriangles.md) explains which other switches must be checked to get the shared exchange. [Four examples](../Calculations/Plane/README.md#five-switches) show what can go wrong.
 
 ### Why the spider relation follows {#from-frames-to-spider}
 

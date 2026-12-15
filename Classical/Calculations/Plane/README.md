@@ -12,6 +12,21 @@ Run `python3 -B five_switches.py` in this directory with standard Python 3 to re
 
 With mmgroup 1.0.8 installed, `python3 -B five_switches.py --bimonster` also checks 126 switches, 882 transitions and 405 product orders in one labelled seven-node diagram. This optional comparison uses the existing Bimonster. The proposed two-move argument on page two still needs independent review.
 
+**[Start with the cube.](Cube.md)** The triangle determines three commuting moves. One two-step route between their opposite corners forces detection. [See the drawing](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#cube). The script checks all 375 choices of three distinct commuting images across the four models, including the specified cube in each. In the six-coordinate model all 120 choices have twelve shortcuts each. The other 255 have none. A cube formed without the commutation condition gives a false positive.
+
+**Two more equivalent geometric tests.** The [triple proof](CloseTriples.md) asks that the third switch already belong to the list made by the triangle. The [one-pair proof](OnePair.md) asks only for one pair of nonadjacent positions with at least seven common neighbors. Both imply the full detection rule for the chosen outside switch. [From the triangle to the whole plane](AcrossTriangles.md) distinguishes fixing one position from killing the fourth power in the ambient group. [Illustrated summary](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-pair).
+
+Run `python3 -B point_lines.py` from this directory. The script uses the reflections above to build the lines as orbits, independently of the proof with six counters. It checks the counts in this table. “New thirds” counts distinct switches missing from the list on triples through the starting position. The last two columns give maxima over nonadjacent pairs. For a pair of points, count the lines through the first that contain a neighbor of the second.
+
+| Model | Positions | Triangle switches | New thirds | Lines reached | Common neighbors |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full plane modulo 2 | 32 | 30 | 1 | 4 | 6 |
+| Full plane modulo 3 | 243 | 45 | 60 | 3 | 6 |
+| Full plane modulo 5 | 3,125 | 75 | 1,220 | 2 | 4 |
+| Seven switches in six coordinates modulo 3 | 81 | 45 | 0 | 6 | 12 |
+
+In the binary example even six common neighbors fail. In the full ternary example, whenever a point off a line sees any of its members, it sees exactly two, yet some pairs of a point and a line have no such contact. In the example modulo five every changed position fails to commute with some path switch, but product order three can fail. The last row is a local realization. Extending such a realization to all 26 generators is a separate question.
+
 ## Can geometry explain the extra relations?
 
 **[Can the sixth switch use the same four coordinates?](TriangleDimension.md)** A minimum affine dimension for a triangle forces the fourth power in Soicher’s presentation. The bound is an extra hypothesis. With five coordinates all 468 rings can fail. [Illustrated argument](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-triangle) · [Three triangles suffice locally](TriangleCertificate.md) · [Shorter calculation with two trees](TreeMoves.md) · [Seven mirrors and a failed extension](SevenMirrors.md)
