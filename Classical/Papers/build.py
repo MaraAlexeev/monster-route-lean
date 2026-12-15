@@ -38,6 +38,7 @@ chapters = [
     ("ThroughSix","through-six","Consistency through eight","Vertex algebras"),
     ("Crayon","crayon","Three sign changes","Finite groups"),
     ("TwoMoves","thirteen","Thirteen points and fifteen primes","Finite groups"),
+    ("Flag","from-the-plane","Two moves from thirteen points","Finite groups"),
 ]
 files = {x[0]+'.md': x[1]+'.html' for x in chapters}
 def link(m):
@@ -89,9 +90,17 @@ def render(i, item):
 <script>if (matchMedia('(max-width: 940px)').matches) for(const d of document.querySelectorAll('nav details')) d.open=false;
 document.querySelector('nav a[aria-current]')?.scrollIntoView({{block:'nearest'}});</script></body></html>
 """
+    if key=="Flag":
+        src=root/'Classical'/'Calculations'/'Plane'
+        marker='<p><a href="https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane">Calculate in the browser</a></p>'
+        assert page.count(marker)==1
+        calculator=(src/'calculator.html').read_text().replace('@@MOVES@@',(src/'moves.js').read_text())
+        page=page.replace(marker,calculator).replace('https://maraalexeev.github.io/monster-route-lean/rule-card.html','rule-card.html')
     (out/(slug+'.html')).write_text(page)
     print(key, html.count('<math '), 'equations')
 
 if __name__ == "__main__":
+    from rule_card import rule_card
+    rule_card(root,out,pandoc)
     for i, item in enumerate(chapters):
         render(i,item)

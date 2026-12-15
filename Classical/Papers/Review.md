@@ -6,6 +6,7 @@ These are AI-generated proposals. Three independent AI readings examined mathema
 
 ## Testing another geometry
 
+* For [Two moves from thirteen points](Flag.md), try to change the star signs while passing the local tests. Try to weaken the [signed compatibility hypothesis](../Calculations/Plane/Forced.md) without admitting the single-symbol counterexample. Audit the common signed basis change and the local action on frame labels. In [the proposed ternary centralizer proof](../Calculations/Plane/Centralizer3.md) an early version assumed that a trace isometry preserved matrix rank. The revised proof separates the fixed orbits by their symmetric squared norms and then uses support of size 506. Check that only justified invariants are used at each step.
 * For [Three sign changes](Crayon.md), verify the lifting argument modulo 127 and the count with **both** directions of triality. The frame stabilizer can exchange the two directions. Check that the partner upper bound applies to the full stabilizer and that the ten starting pairs and twelve words attain it.
 * For [Thirteen points](TwoMoves.md), separate the arithmetic equality from group existence. Check the cutoff for the reduced forms and the dependence on the marked incident pair. The two word tests use the same matrix software.
 * For [Consistency through eight](ThroughSix.md), try to find a regrouping with more than three factors on one side or a use of a zero mode before it exists. In particular, distinguish the full sixth matrix from the restriction at seven, where spanning has already been proved.

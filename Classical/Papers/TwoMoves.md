@@ -55,7 +55,7 @@ has thirteen rational points. Mark $P=(0,1)$ and label $aP$ by $a$ modulo 13. Th
 
 ![Thirteen cyclic labels and the difference set of four marked points. The three nonzero points are the intersection of the two prime tests.](figures/thirteen.svg)
 
-In the [Norton generators implemented by Seysen](https://mmgroup.readthedocs.io/en/latest/api.html#mmgroup.bimm.Norton_generators), let $U$ be the order-13 move taking the indices $(r,s)$ to $(r-1,s+1)$. Take $X$ to be triality, the first Monster component of the incident product $P_0L_0$ in the Bimonster implementation. We use the explicit choices in the [word file](../Calculations/Finite/crayon.py). The curve labels the plane. Lifting these operations to the large space is an additional input. Translation by $P$ and the curve automorphism $(x,y)\mapsto(x+1+i,y)$ alone give a group of order just 39.
+In the [Norton generators implemented by Seysen](https://mmgroup.readthedocs.io/en/latest/api.html#mmgroup.bimm.Norton_generators), let $U$ be the order-13 move taking the indices $(r,s)$ to $(r-1,s+1)$. Take $X$ to be triality, the first Monster component of the incident product $P_0L_0$ in the Bimonster implementation. We use the explicit choices in the [word file](../Calculations/Finite/crayon.py). The curve labels the plane. The [new construction](Flag.md) gives explicit rules for this lift. Translation by $P$ and the curve automorphism $(x,y)\mapsto(x+1+i,y)$ alone give a group of order just 39.
 
 ## 3. One vector detects the primes
 
@@ -92,6 +92,6 @@ Their intersection is $C$, precisely the three intersections with $y=1$. They ar
 * **Three points are easy to obtain.** The multiplier forces any invariant triple to be a multiple of $C$. Adjoining zero then always gives a difference set. The [curve calculation](../Calculations/Finite/Incidence.md) also shows why the unmarked curve cannot single out this triple.
 * **Even a smaller group passes a simpler test.** The order of $U^aX$ alone is largest precisely for $a\in C$. A group of order 5,616 acting on the plane reproduces that maximum criterion and has neither 29 nor 41 as a factor.
 
-The clean remaining question is why the **particular** marked pair in §2 gives these two prime supports. A worthwhile proof would derive them from the action of the two moves on geometric data, without looking up the orders of products in the Monster. The larger challenge is to construct the moves themselves that way.
+The clean remaining question is why the **particular** marked pair in §2 gives these two prime supports. A worthwhile proof would derive them from the action of the two moves on geometric data, without looking up the orders of products in the Monster. [Two moves from thirteen points](Flag.md) constructs the matrices directly and leaves the explanation of the prime supports open.
 
 [Reproduction and dependencies](../Calculations/Finite/README.md) · [The finite group argument](Crayon.md)

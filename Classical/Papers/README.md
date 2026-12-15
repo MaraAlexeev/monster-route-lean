@@ -4,6 +4,8 @@
 
 ## What can we explain directly about the group?
 
+**[Two moves from thirteen points](Flag.md)** constructs two ternary matrices using only a marked plane and explicit rules. Their simultaneous comparison with the established Monster generators uses separate software. [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Run the calculator](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [Reproduce the checks](../Calculations/Plane/README.md)
+
 **[Three sign changes and the order of the Monster](Crayon.md)** gives the short simplicity argument and explains the orbit computation starting with the established matrix construction. [Replay both counts](../Calculations/Finite/README.md)
 
 **[Thirteen points and fifteen primes](TwoMoves.md)** gives an arithmetic expression for the full order and a finite experiment with two generators. One change of marking breaks the proposed interpretation. [The marked curve and a smaller group](../Calculations/Finite/Incidence.md)

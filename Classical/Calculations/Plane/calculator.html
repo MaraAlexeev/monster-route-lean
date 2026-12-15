@@ -1,0 +1,87 @@
+<style>
+#try-plane{background:#e8efeb;padding:clamp(15px,3vw,27px);border:1px solid #cbdbd6;border-radius:10px;margin:1.6rem 0;font:16px/1.45 system-ui,sans-serif}
+#try-plane fieldset{padding:0;margin:0;border:0;min-width:0}
+#try-plane legend{padding:0;font-weight:650;margin-bottom:.55rem}
+#try-plane .wordchoices{display:flex;flex-wrap:wrap;gap:7px}
+#try-plane button,#try-plane input{font:inherit;color:inherit;padding:.55em .85em;border:1px solid #81a79f;border-radius:6px;background:#fbfaf5;min-height:44px}
+#try-plane button{cursor:pointer}
+#try-plane button:focus-visible,#try-plane input:focus-visible{outline:3px solid #9b4222;outline-offset:2px}
+#try-plane button:disabled{opacity:.6;cursor:default}
+#try-plane button.active,#try-plane #runmove{background:#006560;border-color:#006560;color:white}
+#try-plane #letters{box-sizing:border-box;font:bold 17px/1.4 ui-monospace,monospace;letter-spacing:1.4px;width:100%;margin-top:.8em}
+#try-plane .readings{display:flex;flex-wrap:wrap;gap:1em 2em;margin-top:1.3rem}
+#try-plane output{display:block;font:1.9em Georgia,serif;font-variant-numeric:tabular-nums}
+#try-plane .plots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-bottom:1px solid #b6cbc3;padding-bottom:1rem;margin:1rem 0}
+#try-plane small{display:block;font-size:14px;color:#365364}
+#try-plane .plots span{display:block;font-weight:600}
+#try-plane .track{height:9px;background:#cedfd9;margin-top:.45rem}
+#try-plane .bar{height:100%;background:#006560}
+#try-plane #observe{display:block;min-height:1.5rem;color:#7f341e;font-weight:600;margin:.8em 0 .5em}
+@media print{#try-plane{display:none}}
+</style>
+<section id="try-plane" aria-label="Calculate a first return">
+<fieldset><legend>Choose a sequence or type your own</legend>
+<div class="wordchoices"><button data-w="U">U</button><button data-w="X">X</button><button data-w="UX" class="active">UX</button><button data-w="UXUUXUUUXX">UXU²XU³X²</button></div>
+<input id="letters" value="UX" aria-label="Sequence of U and X" maxlength="24" spellcheck="false" autocomplete="off">
+<small>Read left to right. Use up to 24 letters U and X.</small></fieldset>
+<div class="readings"><div>Repetitions<output id="cycles">0</output></div><div>Nonzero entries<output id="pop">1</output></div></div>
+<div class="plots">
+<div><small>Symmetric</small><span>1</span><div class="track"><div class="bar"></div></div></div>
+<div><small>Short lines</small><span>0</span><div class="track"><div class="bar"></div></div></div>
+<div><small>Tensor</small><span>0</span><div class="track"><div class="bar"></div></div></div>
+</div>
+<div class="wordchoices"><button id="runmove">Find first return</button><button id="stepmove">Apply once</button><button id="resetmove">Reset</button></div>
+<div id="observe" role="status" aria-live="polite">One entry is 1. The other 196,883 are zero.</div>
+<small>Each bar shows the fraction of its block in use. The return test compares every entry with the starting vector. All calculations run here on your device.</small>
+<noscript>This calculation requires JavaScript. The proof and downloadable Python version are available below.</noscript>
+</section>
+<script>
+(()=>{
+'use strict';
+@@MOVES@@
+const box=document.getElementById('try-plane'), get=id=>box.querySelector('#'+id);
+const status=get('observe'), n=get('cycles'), pop=get('pop'), field=get('letters');
+const choices=[...box.querySelectorAll('[data-w]')], bars=box.querySelectorAll('.plots .bar'), notes=box.querySelectorAll('.plots span');
+const run=get('runmove'),step=get('stepmove');
+let base, ops, v, k=0, play=false, epoch=0, result=false;
+const word=()=>field.value.replace(/\s/g,'').toUpperCase();
+function display(){
+ const breaks=[0,300,98580,196884];let total=0;
+ for(let j=0;j<3;j++){
+    let occ=0;
+    for(let i=breaks[j];i<breaks[j+1];i++)if(v[i])occ++;
+    total+=occ;
+    notes[j].textContent=occ.toLocaleString('en-US');
+    bars[j].style.width=(100*occ/(breaks[j+1]-breaks[j]))+'%';
+    bars[j].style.minWidth=occ?'2px':'0';
+ }
+ n.textContent=k;pop.textContent=total.toLocaleString('en-US');
+}
+function stop(){play=false;epoch++;step.disabled=result;run.textContent=result?'Run again':'Find first return'}
+function reset(){
+ result=false;stop();v=base;k=0;display();
+ for(const b of choices){const active=(word()===b.dataset.w);b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))}
+ status.textContent='One entry is 1. The other 196,883 are zero.';
+}
+function apply(){
+ let w=word();
+ if(!/^[UX]{1,24}$/.test(w)){stop();status.textContent='Use a sequence of U and X, for example UX.';return}
+ for(const s of w)v=ops[s](v);
+ k++;display();
+ if(ops.equal(v,base)){
+   result=true;stop();status.textContent='First return after '+k+(k===1?' repetition.':' repetitions.');
+ }else if(k>=250){result=true;stop();status.textContent='No return in the first 250 repetitions.'}
+ else status.textContent='The vector differs from the starting vector.';
+}
+try{ops=buildMoves();base=ops.start();reset()}catch(err){status.textContent='The construction failed a check. Please use the Python version.';throw err}
+for(const b of choices)b.onclick=()=>{field.value=b.dataset.w;reset()};
+field.oninput=reset;get('resetmove').onclick=reset;step.onclick=apply;
+run.onclick=()=>{
+ if(play){stop();status.textContent='Paused.';return}
+ if(result)reset();
+ play=true;step.disabled=true;run.textContent='Pause';const id=++epoch;
+ function tick(){if(!play||epoch!==id)return;apply();if(play)requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)
+};
+})();
+</script>

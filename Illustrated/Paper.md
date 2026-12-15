@@ -10,11 +10,13 @@
 
 Start with three copies of $`V_{E_8}`$ and take any sequence of [allowed cyclic orbifolds](#rule). If the final symmetry group is finite, the endpoint is Moonshine and its group is the Monster.
 
-**[Twenty-three classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
+**[Twenty-four classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
+
+**[Two moves from thirteen points](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html).** Mark four dots on a circle. From incidence and explicit sign and Fourier rules we build both matrices without loading any Monster elements. A separate calculation matches both moves on every basis vector. [Try the calculator](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [How to verify](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/README.md)
 
 **[Three sign changes and the order of the Monster](https://maraalexeev.github.io/monster-route-lean/crayon.html).** How does adding one symmetry help make the group simple? Starting with the established matrix action, two small certificates recover the orbit counts for the order. [Check the calculation](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Finite/README.md)
 
-**[Thirteen points and fifteen primes](https://maraalexeev.github.io/monster-route-lean/thirteen.html).** A marked elliptic curve labels the projective plane used for two explicit generators. A separate arithmetic recipe reproduces the entire order. Deriving the operations on the large space from the plane remains open.
+**[Thirteen points and fifteen primes](https://maraalexeev.github.io/monster-route-lean/thirteen.html).** A marked elliptic curve labels the projective plane used for two explicit generators. A separate arithmetic recipe reproduces the entire order. Why this marking detects all fifteen primes remains open.
 
 **[What can weight six distinguish?](https://maraalexeev.github.io/monster-route-lean/through-six.html)** The proposed comparison shows that every positive solution of the four ordered trace laws passes the reconstruction tests through weight eight. Uniqueness of the input geometry remains open.
 

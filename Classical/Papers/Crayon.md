@@ -8,6 +8,8 @@
 
 The diagram gives the part of the construction that is easy to draw. There is a second part. One must put actual operators on those spaces and prove they preserve the same multiplication. [Seysen's construction](https://arxiv.org/abs/2002.10921) supplies that part here. The dimensions and the signs alone would allow many groups.
 
+The [companion construction](Flag.md) builds the two generators from the plane. Its ternary simplicity argument is under review. This article uses the established action and centralizer theorem.
+
 ## 1. The argument that fits on one page
 
 Work in the rational Griess algebra. Take the group $G$ built from the Leech lattice, with its central sign change $z$. Adjoin triality $\tau$, an operation of order three. Put $M=\langle G,\tau\rangle$. Here are the structural facts the argument uses.
