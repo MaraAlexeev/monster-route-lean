@@ -8,7 +8,7 @@
 >
 > **[The route](https://maraalexeev.github.io/monster-route-lean/#statements).** Every finite-symmetry endpoint reachable from $V_{E_8}^{\otimes 3}$ by the specified cyclic orbifolds is Moonshine.
 >
-> **[Reconstruction](#recovering-a-sign-from-part-of-the-table).** Keep the even Leech subalgebra and erase every product involving its orthogonal complement. The second trace already forces the sign on those 98,304 dimensions. Can we recover the products themselves?
+> **[Reconstruction](https://maraalexeev.github.io/monster-route-lean/reconstruction.html).** Under the four mixed trace laws and positivity, a proposed proof recovers the Griess algebra from a six-dimensional copy of the symmetric matrices of order three. Can the laws force the [three vectors](https://maraalexeev.github.io/monster-route-lean/reconstruction.html#ThreeVectors) that generate this copy?
 >
 > **[A limit of averaging](#what-the-averages-miss).** Eleven averaged tests allow a table with trivial symmetry. For one five-level spectrum, the individual identities would force a matrix span of codimension at least **82,161**. Whether any table can satisfy them is open.
 >
@@ -88,11 +88,15 @@ $$
 
 Eliminating $Y$ gives $Z=2(X-228418368)$. In the known Moonshine construction the sign preserves multiplication, so $Z=0$. Any isometric copy of the same even subalgebra has exactly the same $X$. Hence its completion also has $Z=0$. Positivity forces every coefficient with three inputs in $M$ to vanish. Closure killed the coefficients with one input in $M$. These are exactly the coefficients that would change sign.
 
-**The next question is how to recover the missing action.** Can the traces through order four determine how $A$ acts on $M$, up to orthogonal changes of coordinates preserving the given data? Once that action is known, invariance gives $(mn,a)=(m,an)$ and $mn\in A$, so it determines every remaining product. The [earlier reconstruction](WhatForcesTheProducts.md) starts with a finer decomposition and several actions already specified. A first test is to recover the action of the 300 oscillator quadratics and then test the shortest lattice lines on a single triangle.
+**Can we recover the products themselves?** The [proposed reconstruction](https://maraalexeev.github.io/monster-route-lean/reconstruction.html#Recovery) uses four mixed trace laws. For the even Leech algebra with a fixed identification, it gives exactly two extensions of that identification. They differ by the sign just constructed. The key is that the squared norm of a quadratic matrix relation uses only traces of length at most four.
 
-**How little can we keep?** If the reconstruction works, discard the products between momentum states. Keep the 300-dimensional algebra of symmetric matrices of order 24 and 98,280 mutually orthogonal lines in its complement. On each line assume that a symmetric matrix $D$ acts by $2u^t D u$ for some unit vector $u$ in 24 dimensions. Leave the directions $u$ unspecified. Must these directions be the shortest lines of the Leech lattice, up to rotation? Can one then recover all products up to a change of basis? The [matrix argument](AxisMoments/MatrixAxes.md) uses additional VOA identities to get Ising vectors from the 300-dimensional algebra. The experiment here would use only the multiplication table and its short traces.
+**How little can we keep?** The argument can start with a six-dimensional algebra of symmetric matrices of order three, with product $DE+ED$ and pairing $\operatorname{tr}(DE)/2$. Its action on the perpendicular space includes exactly 21 copies of the ordinary three-dimensional action. Those copies supply the 63 entries connecting three coordinates to 21 new ones. Multiplying those entries gives the 231 independent entries of the missing symmetric block. In total we have $6+63+231=300$ dimensions of symmetric matrices of order 24.
 
-The existence question comes next. What forces even that 300-dimensional algebra to occur in an arbitrary candidate?
+The 300 matrices distinguish 98,280 lines. Their angles give the Leech configuration. Even the individual signs of the products can be recovered after fixing the basis conventions. Through each line there are 4,600 ordered pairs completing triangles. The trace requires a sum of $1{,}030{,}400$, and each summand is at most 224. Every term must reach the bound. Reversing one triangle while holding the complementary action fixed lowers the sum by 896 at each affected line.
+
+**What remains open?** A [test using three vectors](https://maraalexeev.github.io/monster-route-lean/reconstruction.html#ThreeVectors) is equivalent to the initial six-dimensional copy. We do not yet know how to make the trace identities supply such a triple. The argument concerns positive real algebras. It is independent of the earlier Lean route and awaits human review.
+
+[Full reconstruction](https://maraalexeev.github.io/monster-route-lean/reconstruction.html) · [Independent AI reviews and arithmetic checks](Reconstruction/README.md) · [Two-coordinate obstruction](Reconstruction/SeedReview.md#why-the-same-moment-argument-stops-at-two)
 
 [The earlier weight-three count](AxisMoments/WeightThreeCount.md) · [The reference action](Notes/MixedRigidity.md#1-exactly-what-is-supplied) · [Changing a single line](Notes/ThirdTrace.md#5-why-the-second-traces-alone-fail)
 
@@ -215,7 +219,7 @@ This explains a possible optimization within a family of models. It leaves a phy
 
 ## Where a new argument would matter
 
-For reconstruction, the immediate question is which products one must retain to recover the other ones. For existence, a separate algebraic target is the third solution of the quadratic equation. The proposed linearization shows that every solution is simple. Thus it would suffice to show that the full affine coordinate ring has dimension greater than two. A calculation in low degrees can overcount, and homogenizing the displayed equations introduces extra zeros at infinity.
+For reconstruction, the immediate question is how to find the three compatible vectors that generate the six-dimensional starting algebra. For existence, a separate algebraic target is the third solution of the quadratic equation. The proposed linearization shows that every solution is simple. Thus it would suffice to show that the full affine coordinate ring has dimension greater than two. A calculation in low degrees can overcount, and homogenizing the displayed equations introduces extra zeros at infinity.
 
 For a geometric approach, the first issue is how scalar agreement could force the vanishing of a specified primary insertion. The new comparison would give agreement of certain vacuum functions through 87 stress differences **if** the genus-19 argument holds. A primary at the output changes the problem.
 

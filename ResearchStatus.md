@@ -6,11 +6,13 @@
 
 **What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
 
-## How much of the table can we reconstruct? · 14 December
+## From six dimensions to the Griess algebra · 14 December
 
-[The sign calculation](Classical/Discoveries.md#recovering-a-sign-from-part-of-the-table) · [The earlier reconstruction](Classical/WhatForcesTheProducts.md) · [The five-level test and checker](Classical/Tests/SmallestBlock/README.md)
+[Read the reconstruction](https://maraalexeev.github.io/monster-route-lean/reconstruction.html) · [Source, reviews and exact checks](Classical/Reconstruction/README.md) · [Three-vector test](Classical/Reconstruction/ThreeVectors.md) · [Five-level test](Classical/Tests/SmallestBlock/README.md)
 
-Keep the 98,580-dimensional even Leech algebra with its metric. Erase every product involving the other 98,304 dimensions. A sum of squares recovers the sign under the second trace identity. **Can traces through order four recover the action on the complement up to an orthogonal change of basis?** Check the 300 oscillator quadratics first. Then compare one triangle of shortest lattice lines with a deliberately changed sign. If recovery works, reduce the input data. The existence of the required subalgebra is a separate problem.
+**Proposed conditional reconstruction.** With a marked even Leech subalgebra, four mixed trace laws on a positive real table determine all products. There are two extensions of the marking, differing by a sign. With just a metric copy of the symmetric matrices of order three, the proposed argument constructs a copy of order 24 and recovers the whole Griess algebra up to isometric isomorphism. The sign and the shortest lines are conclusions. See the exact assumptions in [Recovery](Classical/Reconstruction/Recovery.md) and the [fifth-trace reduction](Classical/Reconstruction/Foundations.md).
+
+**Open step.** Produce one coordinate stress and two compatible unit vectors in its eigenvalue-one space. The last test is sharp. In the standard algebra, changing a vector without changing its square can lower the last product norm from one to zero. [A two-coordinate weighted example](Classical/Reconstruction/SeedReview.md#why-the-same-moment-argument-stops-at-two) explains why repeating the same low-order moment argument can fail. It does not provide a counterexample in an actual algebra. Keep the finite-table question distinct from arguments that use additional vertex operators.
 
 For the parallel test on a proposed spectrum, the missing 82,161 directions are symmetric matrices. They provide no sign on the states by themselves. Check the mixed seventh trace and the two pointwise inequalities before attempting a dimension bound. The new classical arguments await human review.
 

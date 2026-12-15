@@ -10,7 +10,7 @@
 
 **[Proof idea](#abstract).** Subdivide into prime steps. Only Leech can lose the last weight-one currents. That step gives Moonshine, and every later step preserves its isomorphism class.
 
-**[How much multiplication forces a symmetry?](https://maraalexeev.github.io/monster-route-lean/research.html#recovering-a-sign-from-part-of-the-table)** A classical argument for review recovers a sign reversing 98,304 directions from the even Leech subalgebra and one trace identity. Eleven averaged tests allow trivial symmetry. For [one five-level spectrum](https://maraalexeev.github.io/monster-route-lean/research.html#what-the-averages-miss), the individual identities would force a matrix span to have codimension at least 82,161.
+**[Can six directions determine the Griess algebra?](https://maraalexeev.github.io/monster-route-lean/reconstruction.html)** A proposed reconstruction starts with the symmetric $`3\times3`$ matrices inside a positive real algebra of dimension 196,884 satisfying four mixed trace laws. It recovers 21 further coordinates, all 98,280 shortest Leech lines and the products up to isometric isomorphism. The open step is [finding three compatible vectors](https://maraalexeev.github.io/monster-route-lean/reconstruction.html#ThreeVectors) that give the initial six dimensions.
 
 **[Open beyond the route](https://maraalexeev.github.io/monster-route-lean/weight-two.html#Preliminaries).** Must every unitary strongly rational holomorphic VOA with $`c=24`$ and $`V_1=0`$ be Moonshine? Two orthogonal Ising vectors would suffice. Finding them without assuming a lattice is open.
 
