@@ -10,7 +10,9 @@
 >
 > Start with three copies of $V_{E_8}$ and take any sequence of [allowed cyclic orbifolds](https://maraalexeev.github.io/monster-route-lean/#rule). If the final symmetry group is finite, the endpoint is Moonshine and its group is the Monster.
 >
-> **[Twelve classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
+> **[Thirteen classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
+>
+> **[Why 196,883?](https://maraalexeev.github.io/monster-route-lean/capacity.html)** In a positive real vertex operator algebra at central charge 24 with no weight-one states, we propose a sharp upper bound of 196,883 weight-two primaries. Equality forces all four ordered trace laws. [At equality](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Extremal/Equality.md) the character is also forced. The first symmetry remains open. [Tests and failed approaches](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Extremal/README.md)
 >
 > **[A global maximum cannot have exactly three interior energies](https://maraalexeev.github.io/monster-route-lean/three-energies.html).** Under the four trace laws, three levels at a maximum would force the Potts spectrum. [Its products give a larger value](https://maraalexeev.github.io/monster-route-lean/potts.html), a perpendicular pair of axes and three independent commuting rotations of order three. The remaining case has four or more levels. These are classical proof proposals for review.
 >

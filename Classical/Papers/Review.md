@@ -4,6 +4,12 @@
 
 These are AI-generated proposals. Three independent AI readings examined mathematical failure modes, the implications for the larger question and the clarity of the presentation. The review led to corrections in the normalization of the path estimate, the distinction between two spaces of dimension 1,938, and the treatment of loops and remaining poles in the genus-twenty proof. No human endorsement is implied.
 
+## The dimension bound
+
+Start with [the common vacuum coordinate](Capacity.md). Can you independently derive the signs in (4) and the vacuum Gram coefficient in §3? Next check that the trace contractions use ordered tensors throughout §4. The finite-dimensional conclusion distinguishes the two cyclic orders in the fourth trace.
+
+The [equality addendum](../Calculations/Extremal/Equality.md) is separate. Check the hypotheses of Tuite and Van’s equation and derive the indicial polynomial directly. The module argument stops at grading-restricted generalized modules. An earlier proof of the same inequality under these hypotheses would be especially useful. No priority claim is made.
+
 ## For algebraic geometers
 
 Start with [the genus-twenty paper, §§2 and 8](Genus20.md#8-verification-guide). The question is whether an unmarked section of the twelfth power of the Hodge determinant vanishing twice along the irreducible boundary must vanish everywhere.

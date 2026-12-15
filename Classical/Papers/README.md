@@ -2,6 +2,12 @@
 
 **15 December 2026 · AI-generated classical research papers for independent review**
 
+## A sharp bound before assuming any symmetry
+
+**[Why 196,883?](Capacity.md)** For a positive real vertex operator algebra of central charge 24 with no weight-one states, each weight-two primary basis element contributes the same amount to a unit vector. This gives a proposed upper bound of 196,883. At equality the four trace laws used in the papers below follow, with no group assumption. [Character and design at equality](../Calculations/Extremal/Equality.md) · [Three approaches and their limits](../Calculations/Extremal/README.md)
+
+## The first symmetry
+
 Why should a multiplication law have any sign symmetry at all? One way to find out is to divide the total energy into two commuting parts. A state of total energy two then has a pair of energies $(h,2-h)$. Count the different values of $h$ strictly between zero and two.
 
 **Two such values would suffice.** Under the four mixed trace laws this condition on some division is equivalent to the existence of a charge-half axis. The question is whether the laws force even one such division. Here $M$ is the maximum of $(x^2,x)$ on the unit sphere. A stress satisfies $e^2=2e$. Splits always use two nonzero stresses. The separately [verified route theorem](../../Illustrated/Paper.md#verification) concerns a specified family of constructions.

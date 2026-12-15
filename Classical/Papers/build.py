@@ -27,6 +27,7 @@ chapters = [
     ("Tricritical","tricritical","From tricritical to Ising","Vertex algebras"),
     ("ThreeEnergies","three-energies","Three interior energies","Spectral arithmetic"),
     ("PottsFromTraces","potts","From Potts to rotations","First symmetry"),
+    ("Capacity","capacity","Why 196,883?","Vertex algebras"),
 ]
 files = {x[0]+'.md': x[1]+'.html' for x in chapters}
 def link(m):

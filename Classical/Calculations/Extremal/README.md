@@ -1,0 +1,53 @@
+# Which constraints explain the multiplication laws?
+
+*Research plan, results and objections · 15 December 2026 · AI-generated proposals awaiting human review*
+
+**Start with [the dimension bound](../../Papers/Capacity.md)** · [Rendered paper](https://maraalexeev.github.io/monster-route-lean/capacity.html) · [Consequences at equality](Equality.md)
+
+A list of possible energies for multiplication by one vector says little about whether a single algebra can realize that list in every direction. We set three tests that require simultaneous information about many products.
+
+## 1. Try to change the algebra
+
+**Challenge.** Infinitesimal perturbations already face a [rigidity argument](../../AxisMoments/RankIdentity.md). Try discrete changes, retaining all four ordered traces. A change of basis does not count.
+
+**Outcome.** [Products of negative vectors](OddProducts.md) gives a reconstruction from the ordered inner products of the products in the negative space of a sign symmetry. It also tests simultaneous sign changes over a binary grading. Up to 32 labels these changes cannot turn a solution attaining the cubic maximum four into a four-law solution missing it. The 64-label extension has an extra mean condition. These calculations found no competing algebra. They assume a grading and cannot supply the first sign.
+
+## 2. Look for a global reason for symmetry
+
+**Challenge.** Discard the coordinates and the individual commutator outputs. Keep all linear dependencies between them. Determine whether this preserves enough information, then perturb the data to test whether simple dimension arguments could work.
+
+**Outcome.** [Relations among commutators](Relations.md) proposes that their kernel determines the algebra up to isometric identification. Even an arbitrary real direct sum gives a sign if the spans of the mixed and unmixed outputs overlap in at most twelve dimensions. The missing step is to find such a splitting. A nearby family of projections retains the rank, positivity and row contraction but loses every independent commuting pair. These projections need not arise from multiplication. They rule out using the reduced data alone.
+
+## 3. Recover information from the surrounding theory
+
+**Challenge.** Start without the four trace laws or the dimension. Identify a consequence of positivity that can be checked with only a few grades. Test whether purported extra restrictions already follow from the table.
+
+**Outcome.** The [main paper](../../Papers/Capacity.md) gives a sharp dimension inequality in the positive vertex algebra setting. The equality case explains all four laws. The [equality calculation](Equality.md) applies the published exceptional-VOA character equation and finds the first failure of the conformal design condition at weight twelve. A [finite-dimensional variant](Cubic.md) obtains the fourth trace from just the first three and two lower bounds.
+
+[The weight-four commutant](Commuting.md) gives a conditional test for a coordinate at charge one. The first proposed weight-five sum of squares already follows from the four laws. Dropping the scalar row gives a false positive at every proper stress. Unitarity below charge one gives a quantitative gap for the physical theory. Whether that gap rules out any full four-law table is open.
+
+## What would change the conclusion?
+
+* Produce a second positive four-law table and distinguish it by an invariant, or derive a nontrivial stabilizer from the actual cubic. A balanced projection alone is too weak.
+* The [weight-twelve remainder](Equality.md) acts as a scalar on every weight-two primary. The same argument rules out all primary projections of the summed diagonal pairs as a way of separating directions there. Test the action on higher primaries, starting at weight three.
+* Identify an independent condition that excludes a strict inequality in (3). Maximizing the dimension by assumption cannot explain why a physical theory should do so.
+
+## Checks and scope
+
+Separate AI reviews reconstructed the low-weight Gram calculation, tested the ordered contractions and challenged the proposed controls. Review corrected a reversed pair of indices in the complex change of basis, strengthened the finite sign tests and improved the small-charge inequality. The addendum uses an external character equation. The sign and commutator results use the linked earlier project arguments. These classical arguments and computations have no human referee verdict or Lean verification.
+
+From this directory run the following with Python 3 and assertions enabled. The last two checks use SymPy. The weight-five calculation uses graph routines one directory above.
+
+~~~sh
+python3 -B capacity.py
+python3 -B equality.py
+python3 -B verify.py
+python3 -B relations.py
+python3 -B grade5.py
+python3 -B charge.py
+python3 -B cubic.py
+~~~
+
+The checks verify exact coefficients, polynomial relations, finite enumerations and numerical inequalities. They do not enumerate all possible products or prove that the Moonshine example is unique.
+
+[Research papers](../../Papers/README.md) · [Licenses and reuse](../../../LICENSING.md)

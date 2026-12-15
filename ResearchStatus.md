@@ -6,6 +6,12 @@
 
 **What simple conditions, motivated independently of the Monster, force a theory with this much symmetry?** We want to explain why the extra symmetries preserve multiplication and why a theory should have the structure that makes them possible.
 
+## Why 196,883? · 15 December
+
+[The proposed dimension bound](Classical/Papers/Capacity.md) starts with a positive real vertex operator algebra of CFT type, central charge 24 and no weight-one states. It derives the four ordered trace identities **if the upper bound is attained**. The [equality calculation](Classical/Calculations/Extremal/Equality.md) gives vacuum Casimirs through weight eleven, a nonzero primary remainder at twelve and, with the Tuite–Van character equation, the character and generation. No uniqueness or proof of a first symmetry follows here.
+
+[The three attempted routes](Classical/Calculations/Extremal/README.md) give specific counterexamples to weakened tests, including a spurious commuting direction after dropping the unit. A fourth trace violation in a table passing the first three now requires a negative eigenvalue in one of [two explicit forms](Classical/Calculations/Extremal/Cubic.md). The weight-twelve remainder acts as a scalar on weight-two primaries. Test its action on higher primaries next. Keep the assumptions on finite tables distinct from those on positive vertex algebras.
+
 ## The first symmetry and the geometry comparison · 15 December
 
 [Research papers](Classical/Papers/README.md) · [Calculations and counterexamples](Classical/Calculations/README.md) · [What to verify](Classical/Papers/Review.md)
