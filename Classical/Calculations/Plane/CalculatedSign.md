@@ -4,6 +4,8 @@
 
 [Construction](FromFlag.md) · [Three tests](ThreeTests.md) · [Two certificates](calculated_sign.py) · [All thirteen lines](Lines.md)
 
+**Later result.** The [two-line argument](PairTheorem.md) derives the comparison imposed below from the remaining hypotheses in this model.
+
 Draw thirteen dots on a circle. At each dot calculate one involution, called a star, from a line through it. Take two dots. Ask that the two stars change the switch for their pair in exactly the same way by conjugation. This comparison follows, for adjacent dots, if the ordered product of all thirteen stars is one. Go around the circle. **There is only one change to identify.**
 
 Here we identify it in the ternary construction. The last step uses one cube. The number of unchanged directions in a particular 24-space is either zero or eight. Rotation requires a multiple of three.

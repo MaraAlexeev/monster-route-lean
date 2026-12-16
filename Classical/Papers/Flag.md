@@ -12,7 +12,7 @@ Draw thirteen dots in a circle, numbered 0 to 12. Mark 0, 1, 3 and 9. Rotate the
 
 **One triangle explains a relation.** The three vertices and three sides give six switches. Draw their possible moves, preserving the six labels, the symmetries and the distinction between going straight and turning. The [smallest such drawing](#antipode) has 486 vertices. From any vertex, all twelve ways of walking straight for three steps reach the same opposite point. That coincidence gives the extra relation in Soicher’s presentation of the **Bimonster**, two copies of the Monster together with a symmetry that exchanges them. The identification of the full presentation uses a classical theorem. Minimizing the drawing is our extra assumption.
 
-**One comparison settles all 52 star calculations in the proposed proof.** There are four ways to calculate a symmetry called a star at each of thirteen points. Choose one way and rotate it around the circle. Pick any two points. If their stars conjugate the operation for that pair in the same way, [all 52 calculations agree with the prescribed symmetries](#calculated-sign). The three previously proposed row tests follow, as does the product relation used to choose a factor. We keep the ternary coordinates, rotation, point and line equations and three initial star commutations. With the fixed diagonal and an isometry, this supplies the sign needed to [recover 49,152 cycles](#7-what-two-commuting-lines-determine) up to a common change of basis.
+**One edge forces agreement at every pair of points.** A star is an involution calculated from a line by omitting one point. In the proposed proof, all four calculations at each of the thirteen points give the prescribed star. The key is [a move that must preserve a sign](#one-edge). We keep the ternary coordinates, the rotation, the point and line equations and three local commutations. The earlier pair comparison and the three tests on row operations now follow. With an isometry and a fixed diagonal, this supplies the sign used to [recover 49,152 cycles](#7-what-two-commuting-lines-determine) up to a common change of basis.
 
 **Two inner products recover a symmetry.** Keep a short axis and every axis whose inner product with it is 0 or 1 modulo 127. Their span determines an involution. The [paired calculation](#9-which-group-did-we-construct) uses this observation to recover the known Monster order under stated local assumptions. It also exposes a failure of counting directly modulo three.
 
@@ -36,9 +36,9 @@ Each labeled point and each joining line carries a switch. The crossing of the d
 
 ### 2. Which parts of the second matrix must we prescribe?
 
-**Result so far.** No image of an individual singleton needs to be supplied. The [one-pair argument](#calculated-sign) gives a local way to impose the product relation already present in the construction. The last step compares three lost dimensions with one possible replacement. The middle of the proof still uses several finite computations.
+**Result so far.** The [two-line proof](#one-edge) derives the pair comparison and the product relation in the fixed ternary model. The decisive step tests three lists of at most 256 sign assignments each. Several larger checks enter elsewhere.
 
-**Next test.** Can the point and line equations and the three initial commutations force even one pair of calculated stars to pass this comparison? By rotation, one pair would suffice. Look for a proof that two of the thirteen [commutators](../Calculations/Plane/CalculatedSign.md#2-the-circle) coincide, or a model where they are all distinct. A simultaneous change of basis in the [reference solution](../Calculations/Plane/MixedProbe.md) cannot give such a model.
+**Next test.** Can we see the decisive edge in the plane before listing the signs? Start with $L_8=\{1,5,6,8\}$ and the outside point 2. The line through 2 and 6 meets $D$ at 9. These data describe [both ends of the edge](../Calculations/Plane/OneEdge.md#2-the-edge-and-its-two-signs). Seek a direct incidence count for the two signs. The [reflection example](../Calculations/Plane/Obstruction.md) shows that any such explanation has to use some feature of the chosen representation.
 
 ### 3. Can the same two matrices give simplicity and the order?
 
@@ -336,7 +336,7 @@ Use the ternary space, the rotation $U$, the point pairs $p_i$ and the given sta
 
 There are four ways to calculate a star at a point. Choose a line through the point and omit that point. The other three points and the line form a four-node diagram of type $D_4$. Its central inversion is the calculated star. Start with the star at 1 obtained by omitting 1 from $\{0,1,3,9\}$ and rotate this choice around the circle. Call the resulting stars $d_i$. For example $d_1=(x p_3p_9)^3$.
 
-**The one extra comparison.** Choose any two distinct points $a,b$. Their pair operation is $p=P_aP_b$. Ask the stars at its two ends to give the same conjugate,
+**The earlier sufficient condition.** Choose any two distinct points $a,b$. Their pair operation is $p=P_aP_b$. Ask the stars at its two ends to give the same conjugate,
 
 $$
 d_a p d_a=d_b p d_b .
@@ -364,9 +364,38 @@ At point $i$ add $i$ to both entries. No unordered pair occurs on two lists, sin
 
 **4. Three losses, one replacement.** Suppose each star is wrong in $r$ independent directions. Rotation makes this number the same at every point. At points 1, 3 and 9 the errors use disjoint triples, all inside the prescribed singleton space $W$. Each error excludes $r$ directions from the negative space of $x^{-1}zx$ on the even summand. Together they leave at least $3r$ dimensions of $W$ outside that negative space. Both spaces have dimension 49,152. At point zero the [line identity](../Calculations/Plane/EvenStars.md#6-three-losses-and-one-replacement) allows at most $r$ dimensions outside. Thus $3r\le r$, forcing $r=0$.
 
-The product of the thirteen calculated stars is now the product of the thirteen given stars, which is one. The one-pair comparison and the full product relation are therefore equivalent under the stated hypotheses. Finding a reason for the first comparison itself is still open.
+The product of the thirteen calculated stars is now the product of the thirteen given stars, which is one. The one-pair comparison and the full product relation are therefore equivalent under the stated hypotheses. The next argument derives both from the remaining hypotheses.
 
 [Proof guide and verification scripts](../Calculations/Plane/README.md) · [Alternative argument for changes of basis](../Calculations/Plane/MixedProbe.md)
+
+<a id="one-edge"></a>
+
+### Why the comparison follows for every pair
+
+**The idea fits in one drawing.** Suppose a move takes a vector from $A$ to $B$. A symmetry commuting with that move must give the same sign at both ends, whenever it acts by signs there. If it fixes the vector at $A$, it also fixes its image at $B$.
+
+![Lines D and H meet at 1. A move on D would join two coordinates with opposite signs under a star on H.](figures/crossing-sign.svg)
+
+Take the lines $D=\{0,1,3,9\}$ and $H=\{11,12,1,7\}$. They meet at 1. Omit 1 from $H$ to calculate its star $e$. The three remaining points of $H$ are off $D$. And $H$ misses 0 and 9. The incidence rules therefore make $e$ commute with both $x=P_0D$ and $p_9=P_0P_9$. In particular it commutes with the move
+
+$$
+m=x p_9 x^{-1}.
+$$
+
+**How the edge arises.** In the fixed ternary coordinates, each point character on the tensor space has 24 dimensions. The change a calculated star makes to its point pair is measured by multiplying the conjugated pair by the original pair. We want this change to be $-I$ here. The [count on an eight-vertex cube](../Calculations/Plane/OppositeCube.md) leaves two possibilities. The change fixes zero or eight of the 24 directions. The number is the same in every frame.
+
+Suppose it fixes eight. At each vertex one can read four signs. There are only 256 ways to put a sign at each of eight vertices. To test one assignment, reserve the four-sign reading it uses at each vertex. Count how many of the eight required directions could still fit, including the reserved one if it qualifies. [Three small counts](../Calculations/Plane/OneEdge.md) give a contradiction.
+
+* The first forces $m$ to carry the coordinate line numbered 53,442 to the one numbered 59,568. This is one edge of the cube.
+* Read the same two coordinates from $H$. The second count forces $e$ to fix the first line pointwise. The third forces $e$ to negate the second.
+
+For a nonzero $v$ on the first line this gives $(ve)m=vm$ and $(vm)e=-vm$. They differ over the field of three elements. Commutation rules out eight.
+
+**Why this answers the question.** With zero fixed directions the change is $-I$ on the tensor part. The proof still has to show it is $+I$ on the other part. [Three simultaneous discrepancies](../Calculations/Plane/SharedEven.md) would cost more dimensions than they could replace. A [second line through the omitted point](../Calculations/Plane/LastLeaf.md) rules out the last individual discrepancies. This recovers the given star at all 52 flags. For every pair both ends give the same conjugate $zp$.
+
+**Where the construction matters.** A [25-dimensional example](../Calculations/Plane/Obstruction.md) satisfies all the incidence rules and the rotation, yet every pair fails. The result uses the prescribed representation, including the three starting commutations. Explaining the three counts directly from the geometry would bring the proof closer to a one-page construction.
+
+[Exact hypotheses and proof guide](../Calculations/Plane/PairTheorem.md) · [Shortest numerical check](../Calculations/Plane/one_move.py) · [A second count using three exclusions](../Calculations/Plane/RankEight.md)
 
 <a id="8-how-much-of-simplicity-follows"></a>
 

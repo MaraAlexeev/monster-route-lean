@@ -4,7 +4,15 @@
 
 AI-generated research calculations for independent review, 16 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
-## Why the three symmetries follow
+## Why every pair passes the comparison
+
+[Illustrated summary](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-edge) · [Exact hypotheses, proof and checks](PairTheorem.md) · [One edge](OneEdge.md)
+
+We now propose a proof **without the extra pair comparison**. Keep the fixed ternary coordinates, the rotation, the point powers, three local star commutations and the twelve line equations. The [two-line calculation](Commute.md) and [opposite vertices](OppositeCube.md) reduce the tensor problem to zero or eight fixed directions. In the eight case one edge joins coordinate lines on which a commuting star must give opposite signs. [Three counts](one_move.py) rule this out. The [common negative spaces](SharedEven.md) and [last leaf](LastLeaf.md) complete the argument on the even summand. Thus all 52 stars are recovered and every pair passes.
+
+An [explicit example](Obstruction.md) in another representation shows why the incidence relations by themselves cannot suffice. The scripts verify the finite counts, and the written arguments still need independent human review.
+
+## Earlier route assuming one comparison
 
 [Read the illustrated summary](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#calculated-sign). We propose that one comparison on a pair of points recovers all 52 calculated stars in the specified ternary construction. This implies invariance under all nine row sign operations, including the [three combined tests](ThreeTests.md). No assumption on the fixed diagonal enters this sign argument.
 
