@@ -10,11 +10,11 @@ $$
 \{4,7,11\},\qquad \{7,8,12\},\qquad \{8,10,11\}.
 $$
 
-For each triple take the **product** of its three coordinate sign changes. We propose that these three products suffice in place of the previous eight individual tests. There are two things to explain. Why should these combinations suffice? And why should any of them preserve the two subspaces in question? This note addresses the first question. The second is open.
+For each triple take the **product** of its three coordinate sign changes. We propose that these three products suffice in place of the previous eight individual tests. There are two things to explain. Why should these combinations suffice? And why should any of them preserve the two subspaces in question? This note addresses the first question. With one comparison of two stars, or equivalently the ordered product relation, the new argument answers the second on both [the tensor space](TensorStars.md) and [the even space](EvenStars.md).
 
 ## 1. Statement
 
-Use the ternary orthogonal space, right actions, rotation $U$, point pairs $p_i$ and given stars $s_i$ in [the construction](FromFlag.md). Let $D=\{0,1,3,9\}$ and $F$ be the nine affine points outside $D$. Write $E$ for the symmetric and short summands together, $T$ for the spin tensor summand, and $z$ for the sign negating $T$ alone. Let $x$ be an unknown isometry with the following properties.
+Use the ternary orthogonal space, right actions, rotation $U$, point pairs $p_i$ and given stars $s_i$ in [the construction](FromFlag.md). Let $D=\{0,1,3,9\}$ and $F$ be the nine affine points outside $D$. Write $E$ for the symmetric and short summands together, $T$ for the spin tensor summand, and $z$ for the sign negating $T$ alone. Use the [form of LineRigidity §1](LineRigidity.md#1-what-is-given-and-what-follows), with trace product on symmetric matrices and orthonormal short and $M,N$ coordinates. Let $x$ be an unknown isometry with the following properties.
 
 * $(p_i x)^3=1$ on $D$, including $p_0=1$, and $(p_f x)^2=1$ on $F$.
 * $x$ commutes with $s_1,s_3,s_9$.
@@ -168,4 +168,4 @@ python3 -B frame_test.py
 
 The [script](three_tests.py) includes both checks of the lemma and counts character pairs directly as well as testing independence by binary masks. They share the flag coordinates and rotation. The [diagram generator](three_picture.py) reads the signs from the code.
 
-**What is still missing?** Prove or disprove that the three products preserve the two common spaces, using the stated local and line equations and possibly the product of the thirteen star words calculated from $x$. If one also assumes that $x$ respects multiplication of labels by three, a single product would suffice by transport. The marked line has that symmetry. We have not shown that an arbitrary solution $x$ shares it.
+**What remains open?** The [one-pair proof](CalculatedSign.md) assumes a comparison implied by the ordered product of the thirteen calculated stars. Can the local and line equations alone force the three products of row operations to preserve the common spaces? The three original commutations with the given stars at infinity are retained in both questions.

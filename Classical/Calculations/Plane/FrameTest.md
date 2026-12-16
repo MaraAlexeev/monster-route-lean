@@ -17,7 +17,7 @@ Let $x$ be a linear isometry satisfying these conditions.
 * For $y=x^U$ and $p=p_{12}$, require $x^{-1}p y=y^{-1}p x$.
 * $z^x\in\widehat Q$.
 
-Then $z^x=w$ and $z^{x^{-1}}=zw$. Only **one** line comparison is used here. With all twelve, we can therefore apply the [common basis calculation](CycleFreedom.md) from its block decomposition onward. Membership of $z^x$ in the bit group is an extra assumption. We have no derivation of that membership from incidence or from the product of the thirteen star words alone.
+Then $z^x=w$ and $z^{x^{-1}}=zw$. Only **one** line comparison is used here. With all twelve, we can therefore apply the [common basis calculation](CycleFreedom.md) from its block decomposition onward. Membership of $z^x$ in the bit group is an extra assumption. A [later proof proposal](CalculatedSign.md) uses all twelve line comparisons and the ordered product of thirteen star words to derive [the exact image](EvenStars.md). Bare incidence remains insufficient for the present argument.
 
 ## 1. Possible images of the central sign
 

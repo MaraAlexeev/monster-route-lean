@@ -12,7 +12,7 @@ Draw thirteen dots in a circle, numbered 0 to 12. Mark 0, 1, 3 and 9. Rotate the
 
 **One triangle explains a relation.** The three vertices and three sides give six switches. Draw their possible moves, preserving the six labels, the symmetries and the distinction between going straight and turning. The [smallest such drawing](#antipode) has 486 vertices. From any vertex, all twelve ways of walking straight for three steps reach the same opposite point. That coincidence gives the extra relation in Soicher’s presentation of the **Bimonster**, two copies of the Monster together with a symmetry that exchanges them. The identification of the full presentation uses a classical theorem. Minimizing the drawing is our extra assumption.
 
-**One sign test replaces 49,152 prescribed cycles.** Mark a point and a line through it. The construction uses two matrices, a rotation and a move of order three. Our earlier argument supplied 49,152 cycles of the second move. We now propose a [proof that recovers all of them](#7-what-two-commuting-lines-determine) up to a common change of basis. It uses the fact that two lines commute. The bit action, rotation, local relations and a condition on one sign change remain inputs. Even before adding that last condition, the [local equations](#sign-count) determine the sign on 1,242 of the 2,048 singleton spaces. A [triple of affine points](#three-tests) gives a shorter sufficient condition.
+**One comparison settles all 52 star calculations in the proposed proof.** There are four ways to calculate a symmetry called a star at each of thirteen points. Choose one way and rotate it around the circle. Pick any two points. If their stars conjugate the operation for that pair in the same way, [all 52 calculations agree with the prescribed symmetries](#calculated-sign). The three previously proposed row tests follow, as does the product relation used to choose a factor. We keep the ternary coordinates, rotation, point and line equations and three initial star commutations. With the fixed diagonal and an isometry, this supplies the sign needed to [recover 49,152 cycles](#7-what-two-commuting-lines-determine) up to a common change of basis.
 
 **Two inner products recover a symmetry.** Keep a short axis and every axis whose inner product with it is 0 or 1 modulo 127. Their span determines an involution. The [paired calculation](#9-which-group-did-we-construct) uses this observation to recover the known Monster order under stated local assumptions. It also exposes a failure of counting directly modulo three.
 
@@ -36,9 +36,9 @@ Each labeled point and each joining line carries a switch. The crossing of the d
 
 ### 2. Which parts of the second matrix must we prescribe?
 
-**Result so far.** No image of an individual singleton needs to be supplied. Starting with the given bit action and rotation, the proof uses the local relations and one [test on a sign change](../Calculations/Plane/FrameTest.md). A different sufficient condition puts [four star words](../Calculations/Plane/StarRecovery.md) in the group of signed bit operations. Both routes require three specified star commutations. We keep the fixed diagonal for the full reconstruction.
+**Result so far.** No image of an individual singleton needs to be supplied. The [one-pair argument](#calculated-sign) gives a local way to impose the product relation already present in the construction. The last step compares three lost dimensions with one possible replacement. The middle of the proof still uses several finite computations.
 
-**Next test.** The [new count](#sign-count) identifies a common subspace of dimension 49,428. Can we show that the [three products](#three-tests) from the triple $4,7,11$ preserve it and its tensor counterpart? That would suffice. Try using the line equations and the product of the thirteen stars calculated from the unknown move. The [other projection](#6-why-the-signs-matter) shows why the signs matter. [Mixing the short symbols alone](../Calculations/Plane/ShortMixing.md) cannot produce a counterexample while preserving the given rotation, point pairs and three commutations.
+**Next test.** Can the point and line equations and the three initial commutations force even one pair of calculated stars to pass this comparison? By rotation, one pair would suffice. Look for a proof that two of the thirteen [commutators](../Calculations/Plane/CalculatedSign.md#2-the-circle) coincide, or a model where they are all distinct. A simultaneous change of basis in the [reference solution](../Calculations/Plane/MixedProbe.md) cannot give such a model.
 
 ### 3. Can the same two matrices give simplicity and the order?
 
@@ -259,7 +259,7 @@ The code and the point operations can be motivated by incidence. The choice of s
 
 Imagine erasing the entire second matrix $x$. Keep the bit operations, the rotation and the 24 fixed diagonal units. We want an isometry of order three satisfying the point relations, the three commutations with the given stars at infinity and the twelve equations for commuting lines. Put $z=+1$ on the symmetric and short symbols and $z=-1$ on the tensor space. Write $Q$ for the given group of signed bit operations on these spaces.
 
-**One more test suffices in our proposed proof.** Require
+**Our earlier sufficient condition** was
 $$
  x^{-1}zx\in Q .
 $$
@@ -286,7 +286,7 @@ Rows and columns are reordered separately in each picture to align the shared ro
 
 [How the 78 coordinates arise](../Calculations/Plane/OrbitSigns.md) · [The reconstructed pair cycles](../Calculations/Plane/PairGram.md) · [Checks and counterexamples](../Calculations/Plane/README.md)
 
-This is a computer-assisted argument for review. The [diagonal counterexample](../Calculations/Plane/PairGram.md#why-the-diagonal-assumption-matters) explains why the plan keeps that hypothesis. Dropping it and allowing the pair images throughout the symmetric block permits an inequivalent representation satisfying every word identity. The [next test](#proposed-research-plan) asks what would force the sign condition.
+This is a computer-assisted argument for review. The [diagonal counterexample](../Calculations/Plane/PairGram.md#why-the-diagonal-assumption-matters) explains why the plan keeps that hypothesis. Dropping it and allowing the pair images throughout the symmetric block permits an inequivalent representation satisfying every word identity. Below we give [a second route to the sign condition](#calculated-sign) using a local comparison equivalent to the product imposed to choose a factor.
 
 <a id="sign-count"></a>
 
@@ -314,7 +314,7 @@ $$
 \{4,7,11\},\quad \{7,8,12\},\quad \{8,10,11\}.
 $$
 
-For each triple, perform its three coordinate sign changes together. The new argument asks only that each **product** preserve the two common spaces. Individual changes are allowed to move them.
+For each triple, perform its three coordinate sign changes together. For this sufficient condition we only ask that each **product** preserve the two common spaces. It imposes no separate test on an individual change.
 
 ![Each of the eight columns gives the three coordinates with the indicated sign pattern. Green minus signs mark positions that change sign.](figures/three-tests.svg)
 
@@ -326,7 +326,47 @@ The tensor calculation leaves one 24-dimensional matrix for each of 32 indices. 
 
 One numerical obstruction is especially useful. At the last step, each pair among thirteen rotated matrices commutes up to a sign. If even one of those signs were negative, their products would give 4,096 independent matrices. The space of 24 by 24 matrices has dimension just 576.
 
-**Open question.** Why should the two common spaces be invariant under these three products? This remains an assumption. We have [two finite checks of the key matrix argument](../Calculations/Plane/ThreeTests.md#8-a-second-check-of-the-lemma-for-the-three-products) and [code to repeat the calculations](../Calculations/Plane/three_tests.py).
+[Two finite checks of the matrix argument](../Calculations/Plane/ThreeTests.md#8-a-second-check-of-the-lemma-for-the-three-products) · [Repeat the calculations](../Calculations/Plane/three_tests.py)
+
+<a id="calculated-sign"></a>
+
+### Why one pair forces the three symmetries
+
+Use the ternary space, the rotation $U$, the point pairs $p_i$ and the given stars $s_i$ of the [flag construction](../Calculations/Plane/FromFlag.md). Keep the point and line equations and the three commutations $[x,s_i]=1$ for $i=1,3,9$. Those commutations differ from the **three products of row operations** above, which we want to deduce.
+
+There are four ways to calculate a star at a point. Choose a line through the point and omit that point. The other three points and the line form a four-node diagram of type $D_4$. Its central inversion is the calculated star. Start with the star at 1 obtained by omitting 1 from $\{0,1,3,9\}$ and rotate this choice around the circle. Call the resulting stars $d_i$. For example $d_1=(x p_3p_9)^3$.
+
+**The one extra comparison.** Choose any two distinct points $a,b$. Their pair operation is $p=P_aP_b$. Ask the stars at its two ends to give the same conjugate,
+
+$$
+d_a p d_a=d_b p d_b .
+$$
+
+We do not prescribe that common value. [Norton’s factor relation](../Calculations/Plane/Signs.md), $(d_1U)^{13}=1$, already implies the comparison for an adjacent pair. The new proof also goes in reverse.
+
+**Proposed conclusion.** All four calculations at each point give its prescribed star. The move takes the central sign $z$ to the all-ones translation $w$. Thus all nine individual row operations preserve both common subspaces. The three products follow at once. This step uses no fixed diagonal. For the [full reconstruction](#7-what-two-commuting-lines-determine) we keep the isometry and fixed diagonal hypotheses.
+
+![On the left three certified moves force the fourth edge of a square. On the right the last possible exceptions join zero to 1, 3 and 9.](figures/star-square.svg)
+
+**1. One pair reaches the whole circle.** A star commutes with every pair missing its point. So the change it makes to a pair containing that point is independent of the other endpoint. Equality at two points repeats at every step of size $b-a$. Since thirteen is prime, those steps reach all points. [Twelve short symbols and one eight-vertex cube](../Calculations/Plane/CalculatedSign.md) identify the common change as $z$.
+
+The usual product relation gives the starting equality because a pair of adjacent dots commutes with eleven of the thirteen factors. If all thirteen multiply to one, the pair must commute with the product of the other two. This says exactly that those two stars give the same conjugate.
+
+**2. Three known edges give the fourth.** [Five signed letters](../Calculations/Plane/Lines.md) suffice to compare stars across two lines. On the tensor space, one common character space then makes three calculations at a point agree. A small square finishes the comparison with the given stars. To get from 4 to 5 go via 6 and 7. The steps use stars 2, 1 and 2. Since they commute and square to one, that path acts exactly like star 1. The numbers here label character spaces, distinct from the thirteen points. [One block of 24 symbols](../Calculations/Plane/TensorStars.md) supplies the fourth calculation at the point.
+
+**3. The last exceptions cannot cancel.** On the other summand, any discrepancy requires certain point signs to occur together. When a required partner is absent we can exclude that possibility. Repeating the [two exclusion rules](../Calculations/Plane/EvenStars.md) leaves just three possible exceptional labels at point zero,
+
+$$
+\{0,1\},\quad\{0,3\},\quad\{0,9\}.
+$$
+
+At point $i$ add $i$ to both entries. No unordered pair occurs on two lists, since none of $1,3,9$ is the negative of another modulo thirteen.
+
+**4. Three losses, one replacement.** Suppose each star is wrong in $r$ independent directions. Rotation makes this number the same at every point. At points 1, 3 and 9 the errors use disjoint triples, all inside the prescribed singleton space $W$. Each error excludes $r$ directions from the negative space of $x^{-1}zx$ on the even summand. Together they leave at least $3r$ dimensions of $W$ outside that negative space. Both spaces have dimension 49,152. At point zero the [line identity](../Calculations/Plane/EvenStars.md#6-three-losses-and-one-replacement) allows at most $r$ dimensions outside. Thus $3r\le r$, forcing $r=0$.
+
+The product of the thirteen calculated stars is now the product of the thirteen given stars, which is one. The one-pair comparison and the full product relation are therefore equivalent under the stated hypotheses. Finding a reason for the first comparison itself is still open.
+
+[Proof guide and verification scripts](../Calculations/Plane/README.md) · [Alternative argument for changes of basis](../Calculations/Plane/MixedProbe.md)
 
 <a id="8-how-much-of-simplicity-follows"></a>
 

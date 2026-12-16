@@ -8,7 +8,7 @@ The [common basis calculation](CycleFreedom.md) uses four specific matrices for 
 
 **Claim.** Each star word is then its prescribed signed matrix. This also gives the same answer on every line through the omitted point, and the product of all thirteen recovered stars is the identity. No product relation, transport of star words between different lines through a point, prescribed singleton cycles, or orbit minimality enters the proof.
 
-This still assumes the bit group and three local commutations. We assume membership separately. Whether the product relation for the star words and the other hypotheses force it remains open. We do use the known product identity for the given bit operators.
+This still assumes the bit group and three local commutations. We assume membership separately. The [later argument](EvenStars.md) derives the exact stars from the ordered product and the other hypotheses. We do use the known product identity for the given bit operators.
 
 ## 1. The input
 

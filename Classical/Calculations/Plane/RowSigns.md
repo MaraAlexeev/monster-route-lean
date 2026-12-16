@@ -6,7 +6,7 @@
 
 The construction has 2,048 groups of 24 singleton symbols. The original question was whether the equations force a particular sign change on the whole space. **The point equations and three local commutations alone force the sign on 1,242 of the singleton spaces.** No line comparison, star product or assumption about the image of the sign is needed for this part.
 
-We give a sufficient condition for the rest. It asks for invariance under the coordinate sign changes associated with **any eight of the nine points off the marked line**. We give a family of $2^{24}$ diagonal choices that pass this test and the local equations before we compare the lines. The comparison eliminates the ambiguity. Deriving the invariance itself remains open.
+We give a sufficient condition for the rest. It asks for invariance under the coordinate sign changes associated with **any eight of the nine points off the marked line**. We give a family of $2^{24}$ diagonal choices that pass this test and the local equations before we compare the lines. The comparison eliminates the ambiguity. A [later argument](EvenStars.md) derives invariance under every row operation if we add the ordered product of the thirteen calculated stars.
 
 ## 1. Setup and claims
 
@@ -164,9 +164,7 @@ This leaves $t=w$ or $zw$. The [two-trace argument](FrameTest.md#3-two-traces-ex
 
 ## What to try to break
 
-The first open implication is the one in §3. Do the original line equations and the product of the thirteen **calculated** star words imply that the two common subspaces are invariant under the eight row signs? The product identity for the given bit operators is a different statement. Using the formula $Y_e=X^{-1}\widehat T_e X$ for the known solution in place of a formula for the unknown $x$ would assume exactly the compatibility we need to explain.
-
-A narrower target is to prove the invariance just on $T$, or to prove directly that one forced singleton space can be transported to all the others. Neither follows from the counts in §2 alone.
+The new [ordered product argument](CalculatedSign.md) uses the product of thirteen **calculated** star words together with the local and line equations. It derives [tensor invariance](TensorStars.md) and [even invariance](EvenStars.md). The corresponding implication without that product remains open. The identity for the thirteen given stars is a different statement. Using the formula $Y_e=X^{-1}\widehat T_e X$ for the known solution in place of a formula for the unknown $x$ would assume the compatibility we want to explain.
 
 To reproduce the finite inputs with Python and NumPy, run these commands in this directory.
 

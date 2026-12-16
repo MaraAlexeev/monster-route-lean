@@ -4,9 +4,20 @@
 
 AI-generated research calculations for independent review, 16 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
-## The next question about the sign
+## Why the three symmetries follow
 
-[The count on 256 cubes](RowSigns.md) determines the conjugated sign on 1,242 singleton spaces using the point relations and three star commutations. The [three combined tests](ThreeTests.md) reduce the earlier eight-point hypothesis. Take the product of the coordinate operations at 4, 7 and 11, then form its two images under multiplication by three. Invariance of the two common sign spaces under these three products would suffice with the line equations. That invariance is open. [Changing the short coordinates alone](ShortMixing.md) cannot break the sign test if the given point pairs, rotation and three commutations are kept.
+[Read the illustrated summary](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#calculated-sign). We propose that one comparison on a pair of points recovers all 52 calculated stars in the specified ternary construction. This implies invariance under all nine row sign operations, including the [three combined tests](ThreeTests.md). No assumption on the fixed diagonal enters this sign argument.
+
+**Inputs.** Keep the given rotation and signed bit operators. Require the point powers, three commutations with the given infinity stars and the twelve line comparisons. Put $d_1=(x p_3p_9)^3$ and $d_i=d_1^{U^{1-i}}$. For any one pair of distinct points $a,b$ require $d_a p d_a=d_b p d_b$ where $p=p_a p_b$. The proposed proof shows this last comparison is equivalent, with the other hypotheses, to $(d_1U)^{13}=1$. That product selects a factor in [the known construction](Signs.md). We have not derived either version from incidence. The three initial commutations differ from the three row tests that follow.
+
+| Step | Argument | Finite check |
+|---|---|---|
+| 1 | [One pair gives one common commutator](CalculatedSign.md). Twelve labels and cube 122 identify it with $z$. | [calculated_sign.py](calculated_sign.py) |
+| 2 | [Intersecting lines](Lines.md) transfer the rule to every flag. | [lines_check.py](lines_check.py) |
+| 3 | [Three cubes, a square and block 91](TensorStars.md) recover all stars on $T$. | [tensor_stars.py](tensor_stars.py) |
+| 4 | [Missing partners](EvenStars.md) leave three possible exceptions at each point on $E$. Their lists are disjoint, forcing $3r\le r$ for the dimension of an error. | [even_stars.py](even_stars.py) |
+
+The scripts check the finite inputs. Reading the deductions for an arbitrary matrix requires the written proofs. The most useful independent checks are the transfer across two lines in step 2 and the exclusion rules in step 4. [MixedProbe](MixedProbe.md) gives an alternative for changes of basis of the reference solution. All these checks share the same underlying flag coordinates.
 
 ## Three results to check
 
@@ -17,6 +28,11 @@ AI-generated research calculations for independent review, 16 December 2026. All
 Run these checks here with Python and assertions enabled. The matrix checks need NumPy. The final check also needs mmgroup 1.0.8.
 
 ~~~sh
+python3 -B calculated_sign.py
+python3 -B lines_check.py
+python3 -B tensor_stars.py
+python3 -B even_stars.py
+python3 -B mixed_probe.py
 python3 -B two_leaves.py
 python3 -B frame_test.py
 python3 -B row_signs.py
