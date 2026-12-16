@@ -2,7 +2,7 @@
 
 *AI-generated classical proof proposal · 15 December 2026 · For independent review*
 
-[Construction](FromFlag.md) · [Common basis calculation](CycleFreedom.md) · [Finite check](frame_test.py)
+[Construction](FromFlag.md) · [Common basis calculation](CycleFreedom.md) · [Finite check](frame_test.py) · [What follows without membership](RowSigns.md)
 
 The first step in recovering the 49,152 singleton cycles is to show that the second move takes the central sign $z$ of the bit group to a particular bit translation. Here we ask only that it take $z$ **somewhere in that group**. We use no star words or prescribed cycles. The wrong orientation fails a comparison between two spaces of dimension 24.
 

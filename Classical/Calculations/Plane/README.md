@@ -4,6 +4,10 @@
 
 AI-generated research calculations for independent review, 15 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
+## The next question about the sign
+
+[The count on 256 cubes](RowSigns.md) determines the conjugated sign on 1,242 singleton spaces using the point relations and three star commutations. Invariance of the two common sign spaces under the row operations of any eight affine points would suffice for the rest, together with the line equations. That invariance is open. [Changing the short coordinates alone](ShortMixing.md) cannot break the sign test if the given point pairs, rotation and three commutations are kept.
+
 ## Three results to check
 
 * [The missing point](TwoLeaves.md) gives a model with all six lines of a quadrangle and just three points. Adding the fourth point is an open test in an arbitrary group.
@@ -15,6 +19,8 @@ Run these checks here with Python and assertions enabled. The matrix checks need
 ~~~sh
 python3 -B two_leaves.py
 python3 -B frame_test.py
+python3 -B row_signs.py
+python3 -B short_mixing.py
 python3 -B cycle_freedom.py
 python3 -B cycle_independent.py
 python3 -B gauge.py

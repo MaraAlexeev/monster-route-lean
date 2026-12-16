@@ -12,7 +12,7 @@ Draw thirteen dots in a circle, numbered 0 to 12. Mark 0, 1, 3 and 9. Rotate the
 
 **One triangle explains a relation.** The three vertices and three sides give six switches. Draw their possible moves, preserving the six labels, the symmetries and the distinction between going straight and turning. The [smallest such drawing](#antipode) has 486 vertices. From any vertex, all twelve ways of walking straight for three steps reach the same opposite point. That coincidence gives the extra relation in Soicher’s presentation of the **Bimonster**, two copies of the Monster together with a symmetry that exchanges them. The identification of the full presentation uses a classical theorem. Minimizing the drawing is our extra assumption.
 
-**One sign test replaces 49,152 prescribed cycles.** Mark a point and a line through it. The construction uses two matrices, a rotation and a move of order three. Our earlier argument supplied 49,152 cycles of the second move. We now propose a [proof that recovers all of them](#7-what-two-commuting-lines-determine) up to a common change of basis. It uses the fact that two lines commute. The bit action, rotation, local relations and a condition on one sign change remain inputs.
+**One sign test replaces 49,152 prescribed cycles.** Mark a point and a line through it. The construction uses two matrices, a rotation and a move of order three. Our earlier argument supplied 49,152 cycles of the second move. We now propose a [proof that recovers all of them](#7-what-two-commuting-lines-determine) up to a common change of basis. It uses the fact that two lines commute. The bit action, rotation, local relations and a condition on one sign change remain inputs. Even before adding that last condition, the [local equations](#sign-count) determine the sign on 1,242 of the 2,048 singleton spaces.
 
 **Two inner products recover a symmetry.** Keep a short axis and every axis whose inner product with it is 0 or 1 modulo 127. Their span determines an involution. The [paired calculation](#9-which-group-did-we-construct) uses this observation to recover the known Monster order under stated local assumptions. It also exposes a failure of counting directly modulo three.
 
@@ -38,7 +38,7 @@ Each labeled point and each joining line carries a switch. The crossing of the d
 
 **Result so far.** No image of an individual singleton needs to be supplied. Starting with the given bit action and rotation, the proof uses the local relations and one [test on a sign change](../Calculations/Plane/FrameTest.md). A different sufficient condition puts [four star words](../Calculations/Plane/StarRecovery.md) in the group of signed bit operations. Both routes require three specified star commutations. We keep the fixed diagonal for the full reconstruction.
 
-**Next test.** Can we deduce the sign condition from the remaining relations and the product of the thirteen stars? The [other projection](#6-why-the-signs-matter) explains why the choice of signs matters. A genuinely different solution would have to survive a simultaneous change of coordinates.
+**Next test.** The [new count](#sign-count) identifies a common subspace of dimension 49,428. Can we show that the coordinate sign changes attached to eight of the nine points off the marked line preserve it and its tensor counterpart? That would suffice. Try using the line equations and the product of the thirteen stars calculated from the unknown move. The [other projection](#6-why-the-signs-matter) shows why the signs matter. [Mixing the short symbols alone](../Calculations/Plane/ShortMixing.md) cannot produce a counterexample while preserving the given rotation, point pairs and three commutations.
 
 ### 3. Can the same two matrices give simplicity and the order?
 
@@ -270,7 +270,7 @@ $$
  x^{-1}p y=L_0L_j=L_jL_0=y^{-1}p x.
 $$
 
-**1. Which sign change?** Counting dimensions cuts the possibilities down to two. The wrong one would make two 24-dimensional matrices have the same trace. Their traces are $8$ and $-8$, different even modulo three. This [one-line comparison](../Calculations/Plane/FrameTest.md) forces the bit translation by the all-ones word. It determines which three families the second move cycles through.
+**1. Which sign change?** With membership in $Q$ assumed, counting dimensions cuts the possibilities down to two. The wrong one would make two 24-dimensional matrices have the same trace. Their traces are $8$ and $-8$, different even modulo three. This [one-line comparison](../Calculations/Plane/FrameTest.md) forces the bit translation by the all-ones word. It determines which three families the second move cycles through.
 
 **2. Which coordinates?** There are 2,048 sets of 24 singleton symbols. Initially each set could use a different orthogonal basis. Express the equation for two lines in two rotated bases. A nonzero overlap lets us compare signs in the two descriptions. Each comparison then applies to a whole rectangle of 32 rows and 32 columns. After three passes through the 768 rectangles the [calculation](../Calculations/Plane/CycleFreedom.md) leaves just one common basis. A [second check](../Calculations/Plane/cycle_independent.py) finds the same overlaps using binary characters.
 
@@ -287,6 +287,24 @@ Rows and columns are reordered separately in each picture to align the shared ro
 [How the 78 coordinates arise](../Calculations/Plane/OrbitSigns.md) · [The reconstructed pair cycles](../Calculations/Plane/PairGram.md) · [Checks and counterexamples](../Calculations/Plane/README.md)
 
 This is a computer-assisted argument for review. The [diagonal counterexample](../Calculations/Plane/PairGram.md#why-the-diagonal-assumption-matters) explains why the plan keeps that hypothesis. Dropping it and allowing the pair images throughout the symmetric block permits an inequivalent representation satisfying every word identity. The [next test](#proposed-research-plan) asks what would force the sign condition.
+
+<a id="sign-count"></a>
+
+### How much of the sign test follows from the equations?
+
+Start again without assuming $x^{-1}zx\in Q$. What can the point equations alone tell us, given the three local star commutations?
+
+The three signs $z$, $x^{-1}zx$ and $xzx^{-1}$ commute. That lets us count their eight possible patterns. The space fixed by the first two has dimension **49,428**. This is exactly the combined size of the symmetric, pair and octad spaces in the known construction. Equality of dimensions still leaves a question about which vectors they contain.
+
+The indices of the 2,048 singleton spaces form 256 cubes. Moving along any edge exchanges two multiplicities, say $a$ and $r$. At an index with no extra symbols, counting the dimensions forces $r\ge 3a$. Find such an index on each parity of the cube and we get $a\ge 3r$ as well. Both multiplicities vanish. This works in 234 cubes and forces the conjugated sign to negate **1,242 entire singleton spaces**.
+
+**What would finish it?** Choose any eight of the nine points off the marked line. Each supplies a coordinate sign change through its row of the code. Suppose these eight operations preserve both common spaces, where the first two signs are both positive or both negative. Then the signs already known on eight singleton spaces determine the sign on all 2,048. On the tensor space we still have at least $2^{24}$ possibilities satisfying the local equations.
+
+Here the commuting lines matter. They force the remaining 24-dimensional involution to commute with all thirteen of its rotations. If the rotation moved one simultaneous eigenspace, it would cycle thirteen different spaces. Adding the thirteen images of a nonzero vector would produce a nonzero fixed vector. But the 24-dimensional rotation has none. Thus the involution commutes with the rotation. The 21 positions distinguished by the eight rows must have a common sign. An invertible three-by-three submatrix of the rotation forces the same sign on the other three positions. The two traces above decide which sign it is.
+
+[Proof and counts](../Calculations/Plane/RowSigns.md) · [An unsuccessful search for a counterexample](../Calculations/Plane/ShortMixing.md)
+
+The question for the next step is whether the relations force that invariance under the eight coordinate changes. It is an additional assumption in this argument.
 
 <a id="8-how-much-of-simplicity-follows"></a>
 
