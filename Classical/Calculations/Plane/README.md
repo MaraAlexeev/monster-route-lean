@@ -4,6 +4,22 @@
 
 AI-generated research calculations for independent review, 15 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
+## Six directions
+
+**[The common antipode](Antipode.md)** gives a reason for the cube shortcut. Form a graph with one list of cosets for each cut of a triangle. Keep the local distinction between going straight and turning a corner, then minimize the number of vertices. The unique minimum has all twelve straight paths of length three from a vertex meeting at the same opposite point. This forces the fourth power to be trivial in the triangle group, a stronger conclusion than fixing a single outside switch. [Illustration](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#antipode) · [An independent symmetry of square diagonals](Redraw.md)
+
+Run `python3 -B antipode.py` here with standard Python 3. The [script](antipode.py) checks the 234 outside matchings, five small drawings, the seven-switch example of order-six transfers and the interchange of steps and diagonals. The ball column counts vertices within two steps. The endpoints column counts distinct results of three repetitions of a signed unit step. In the binary case the drawing itself cannot tell that route from a turn.
+
+| Transfers | Vertices per cut | Ball | Endpoints | Each axis closes after six steps | Fourth power trivial |
+| --- | ---: | ---: | ---: | --- | --- |
+| Full binary | 32 | 60 | 12 | No | No |
+| Full ternary | 243 | 85 | 2 | No | No |
+| Modulo three up to constants | 81 | 85 | 1 | Yes | Yes |
+| Full modulo five | 3,125 | 85 | 12 | No | No |
+| Modulo six up to constants | 1,296 | 85 | 6 | Yes | No |
+
+The numbers above count cosets in the triangle group. The following calculations count images of an outside switch. Those counts agree in these examples. In general a central element can act trivially on the images.
+
 ## Five switches
 
 [Can five switches detect a moved point? (PDF)](https://maraalexeev.github.io/monster-route-lean/five-switches.pdf) · [Illustrated context](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#five-switches) · [Python verification](five_switches.py)

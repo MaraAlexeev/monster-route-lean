@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="598" viewBox="0 0 660 598" role="img" aria-labelledby="t d">
+<title id="t">A common antipode in three straight steps</title>
+<desc id="d">A turn lets you reach the same end through another middle vertex. Going straight gives only one middle vertex. In the smallest graph, the twelve straight paths of three steps from P end at the same point Q. The arcs are schematic.</desc>
+<rect width="660" height="598" fill="#eff4f1" rx="14"/>
+<g fill="#153449" font-family="system-ui,sans-serif" font-size="23" font-weight="650" text-anchor="middle">
+<path d="M330 22V184M22 204H638" stroke="#bacfcd" fill="none" stroke-width="1.6"/>
+<text x="164" y="36">Turn</text><text x="495" y="36">Straight ahead</text>
+<path d="M96 136H232V61" stroke="#995016" stroke-dasharray="8 6" stroke-width="4" fill="none"/>
+<path d="M96 136V61H232M384 99H606" stroke="#006c62" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<g fill="#fff" stroke-width="4"><circle cx="232" cy="136" r="8" stroke="#995016"/><circle cx="96" cy="61" r="8" stroke="#006c62"/><circle cx="495" cy="99" r="8" stroke="#006c62"/></g>
+<circle cx="96" cy="136" r="9"/><circle cx="232" cy="61" r="9"/><circle cx="384" cy="99" r="9"/><circle cx="606" cy="99" r="9"/>
+<g font-size="20" font-weight="530"><text x="164" y="178">Two ways around</text><text x="495" y="178">Only one way</text></g>
+<text x="330" y="241" font-size="24">Three steps to the opposite point</text>
+<path d="M80 413C200 215 460 215 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="281" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="281" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<path d="M80 413C200 251 460 251 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="305" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="305" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<path d="M80 413C200 287 460 287 580 413" fill="none" stroke="#006c62" stroke-width="5"/>
+<circle cx="236.296" cy="329" r="7.5" fill="#006c62" stroke="#006c62" stroke-width="2"/>
+<circle cx="423.704" cy="329" r="7.5" fill="#006c62" stroke="#006c62" stroke-width="2"/>
+<path d="M80 413C200 323 460 323 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="353" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="353" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<path d="M80 413C200 359 460 359 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="377" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="377" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<path d="M80 413C200 395 460 395 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="401" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="401" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<path d="M80 413C200 431 460 431 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="425" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="425" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<path d="M80 413C200 467 460 467 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="449" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="449" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<path d="M80 413C200 503 460 503 580 413" fill="none" stroke="#a44c0e" stroke-width="5"/>
+<circle cx="236.296" cy="473" r="7.5" fill="#a44c0e" stroke="#a44c0e" stroke-width="2"/>
+<circle cx="423.704" cy="473" r="7.5" fill="#a44c0e" stroke="#a44c0e" stroke-width="2"/>
+<path d="M80 413C200 539 460 539 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="497" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="497" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<path d="M80 413C200 575 460 575 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="521" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="521" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<path d="M80 413C200 611 460 611 580 413" fill="none" stroke="#728e98" stroke-width="2.4"/>
+<circle cx="236.296" cy="545" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="423.704" cy="545" r="6" fill="#ffffff" stroke="#728e98" stroke-width="2.7"/>
+<circle cx="80" cy="413" r="13"/><circle cx="580" cy="413" r="13"/>
+<text x="44" y="422" font-size="28">P</text><text x="618" y="422" font-size="28">Q</text>
+</g></svg>

@@ -6,7 +6,7 @@ Draw thirteen dots in a circle. Mark dots 0, 1, 3 and 9. Rotate the marks, one s
 
 Choose a point and a line through it. Set both aside. **The twelve remaining points and twelve remaining lines give the 24 coordinates.** A rule for selecting eight at a time gives the binary Golay code. With these coordinates and twelve bits, we can calculate two generators of the Monster.
 
-[The cube shortcut](#cube) · [One pair and 81 positions](#one-pair) · [Five-switch proposal](#five-switches) · [Why four coordinates?](#one-triangle) · [Two paths to the same exchange](#two-frames) · [Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
+[The opposite point](#antipode) · [The cube shortcut](#cube) · [One pair and 81 positions](#one-pair) · [Five-switch proposal](#five-switches) · [Why four coordinates?](#one-triangle) · [Two paths to the same exchange](#two-frames) · [Conway’s Y and the Coxeter group](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [What the lines force](../Calculations/Plane/LineRigidity.md) · [One-page rule sheet](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Full formulas](../Calculations/Plane/FromFlag.md) · [Code and checks](../Calculations/Plane/README.md)
 
 ## 1. Try the two moves
 
@@ -125,7 +125,31 @@ Look at the three places marked $-1$. Two steps make only four unit changes, so 
 
 So we must count modulo three and identify records differing by a common shift. Now a two-step route is easy to draw. Its record is $(0,1,0,1,0,-2)$. Subtract it from the green route and we get exactly the displacement of [Soicher’s fourth power](#one-triangle).
 
-This explains detection. A changed position cannot have six equal entries. Somewhere two neighbors differ, and swapping them detects the move. We still need an independent reason to require the shortcut. Even the choice of cube matters. A [counterexample](../Calculations/Plane/Cube.md#why-the-cube-must-come-from-the-switches) has a shortcut across a different cube and fails detection.
+This explains detection. A changed position cannot have six equal entries. Somewhere two neighbors differ, and swapping them detects the move. The [smallest drawing that preserves turns](#antipode) gives one reason to expect this shortcut. The choice of cube matters. A [counterexample](../Calculations/Plane/Cube.md#why-the-cube-must-come-from-the-switches) has a shortcut across a different cube and fails detection.
+
+### Is there just one opposite point? {#antipode}
+
+Why should the two routes across the cube agree? Here is a way to get that equality by solving a different drawing problem.
+
+Cut the triangle’s hexagon at any of its six switches. The five remaining switches permute six places. For each cut, group together the operations that differ only by a preliminary permutation along that path. Draw the six groups containing the identity as a hexagon. Add all its images under the triangle moves. The [calculation with the six cuts](../Calculations/Plane/Antipode.md#why-there-are-six-directions) gives an easy way to draw the result.
+
+Write down six integers. In one step add or subtract one in any place. Adding one everywhere leaves the position unchanged. The sum modulo six tells us which cut we are looking at. Keep the six marks, all twelve first steps and the symmetry under translations and permutations.
+
+> Make the smallest drawing in which you can still tell going straight from turning a corner.
+
+Start along an edge. A turn gives two routes to the same endpoint, since you can take the steps in either order. Require exactly one continuation, apart from going back, for which there is no second route of two steps.
+
+![A turn belongs to a square. A straight continuation has a unique middle point. In the smallest drawing all twelve routes reach Q after three straight steps.](figures/antipode.svg)
+
+**The smallest drawing has a common opposite point.** Counting modulo two would make two steps in any one place give the same result as two steps in any other. That destroys the distinction. Modulo three we can keep the six residues up to a common shift, provided we also remember whether the sum was even or odd. The [minimum proof](../Calculations/Plane/Antipode.md#why-the-minimum-is-sharp) shows that this is the unique smallest choice. It has 486 vertices, 81 for each cut.
+
+Now walk straight for three steps. Every choice restores all the residues and flips the parity. That is why all twelve paths meet.
+
+**Back to the cube.** Three increases in place 2 and three decreases in place 4 have the same endpoint. The difference of the two records, after subtracting one everywhere, is $(-1,2,-1,2,-1,-1)$. Up to sign this is exactly the difference between the two routes across the cube. It also makes [Soicher’s fourth power](#one-triangle) the identity in the triangle group itself. The distinction matters because [fixing one outside switch](../Calculations/Plane/AcrossTriangles.md) alone can leave a nontrivial group element.
+
+**What remains a choice?** The plane pairs each vertex with its opposite side. This gives an opposite *type* of cut. It does not specify which copy to reach. We chose to minimize the drawing while preserving its two-step structure. Even making every straight track close in six steps [can give six different halfway points](../Calculations/Plane/Antipode.md#two-ways-to-get-the-wrong-answer).
+
+[Read the proof and counterexamples](../Calculations/Plane/Antipode.md) · [Another symmetry that interchanges steps and square diagonals](../Calculations/Plane/Redraw.md) · [Reproduce the checks](../Calculations/Plane/README.md#six-directions)
 
 ### One pair determines all 81 positions {#one-pair}
 
