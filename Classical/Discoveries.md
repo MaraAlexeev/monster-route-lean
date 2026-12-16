@@ -4,45 +4,21 @@
 
 [Read on GitHub Pages](https://maraalexeev.github.io/monster-route-lean/research.html) · [Illustrated proof](https://maraalexeev.github.io/monster-route-lean/) · [Two states at weight two](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Research index](README.md)
 
-> **TLDR for experts**
->
-> **[The route theorem](https://maraalexeev.github.io/monster-route-lean/#statements) · [Lean verification](https://maraalexeev.github.io/monster-route-lean/#verification)**
->
-> Start with three copies of $V_{E_8}$ and take any sequence of [allowed cyclic orbifolds](https://maraalexeev.github.io/monster-route-lean/#rule). If the final symmetry group is finite, the endpoint is Moonshine and its group is the Monster.
->
-> **[Twenty-four classical papers for review](https://maraalexeev.github.io/monster-route-lean/papers.html) · 15 December**
->
-> **[Two moves from thirteen points](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html).** Can we [close a triangle without adding a coordinate](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-triangle)? Our proposed proof shows that this minimum forces characteristic three and Soicher’s relation. Then [two paths](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#two-frames) share 24 operations. With one more coordinate they can share just four. [Conway’s Y](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [The spider](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#from-frames-to-spider) · [Matrix recovery](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/LineRigidity.md) · [Calculator](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html)
->
-> **[Three sign changes and the order of the Monster](https://maraalexeev.github.io/monster-route-lean/crayon.html).** How does adding one symmetry help make the group simple? Starting with the established matrix action, two small certificates recover the orbit counts for the order. [Check the calculation](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Finite/README.md)
->
-> **[Thirteen points and fifteen primes](https://maraalexeev.github.io/monster-route-lean/thirteen.html).** A marked elliptic curve labels the projective plane used for two explicit generators. A separate arithmetic recipe reproduces the entire order. Why this marking detects all fifteen primes remains open.
->
-> **[What can weight six distinguish?](https://maraalexeev.github.io/monster-route-lean/through-six.html)** The proposed comparison shows that every positive solution of the four ordered trace laws passes the reconstruction tests through weight eight. Uniqueness of the input geometry remains open.
->
-> **[Why 196,883?](https://maraalexeev.github.io/monster-route-lean/capacity.html)** In a positive real vertex operator algebra of central charge 24 with no weight-one states, we propose a sharp bound of 196,883 primary states of weight two. Equality gives all four ordered trace laws. [Four Casimirs](https://maraalexeev.github.io/monster-route-lean/four-casimirs.html) derives holomorphicity directly at equality. The remaining question is Moonshine uniqueness in this positive class.
->
-> **[The Monster as a projective symmetry group](https://maraalexeev.github.io/monster-route-lean/quadrics.html).** Map each weight-two direction to its square in a finite quotient. The proposed reconstruction recovers the original product from the embedded image. Moonshine gives the Monster. Must every equality case give the same image up to projective equivalence? [Checks and failed approaches](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Extremal/README.md)
->
-> **[Testing one table](https://maraalexeev.github.io/monster-route-lean/recursion.html).** At equality a prescribed product has at most one positive extension. The [positivity test](https://maraalexeev.github.io/monster-route-lean/positivity.html) stops at weight six. The consistency tests continue at every weight. A [Jacobi calculation](https://maraalexeev.github.io/monster-route-lean/jacobi.html) restricts infinitesimal changes. If two systems of quadrics can be made to agree after omitting at most 650 dimensions on each side, [the theories are isomorphic](https://maraalexeev.github.io/monster-route-lean/separation.html). We have no proof that such an overlap must occur.
->
-> **[A global maximum cannot have exactly three interior energies](https://maraalexeev.github.io/monster-route-lean/three-energies.html).** Under the four trace laws, three levels at a maximum would force the Potts spectrum. [Its products give a larger value](https://maraalexeev.github.io/monster-route-lean/potts.html), a perpendicular pair of axes and three independent commuting rotations of order three. The remaining case has four or more levels. These are classical proof proposals for review.
->
-> **[Two energies and 496 axes](https://maraalexeev.github.io/monster-route-lean/two-energies.html).** Under four mixed trace laws, finding a split with just two shared energy levels is equivalent to finding an Ising axis. One case gives 31 frames of 16 axes. Must such a split exist?
->
-> **[Genus twenty](https://maraalexeev.github.io/monster-route-lean/genus-20.html).** The proposed vanishing argument reduces the comparison to a ten-branch condition and covering pencils. The K3 surface argument needs expert review.
->
-> **[Higher energy states](https://maraalexeev.github.io/monster-route-lean/primary-actions.html)** · **[A global bound on the cubic](https://maraalexeev.github.io/monster-route-lean/global-maximum.html)** · **[Twenty-four directions](https://maraalexeev.github.io/monster-route-lean/frames.html)**
->
-> [Optimal paths](https://maraalexeev.github.io/monster-route-lean/antipodal.html) · [Commuting operators](https://maraalexeev.github.io/monster-route-lean/commuting.html) · [Singular squares](https://maraalexeev.github.io/monster-route-lean/singular-squares.html) · [Commutator bound](https://maraalexeev.github.io/monster-route-lean/commutator-bound.html) · [Tricritical to Ising](https://maraalexeev.github.io/monster-route-lean/tricritical.html)
->
-> **Earlier results** · [120° rotation](https://maraalexeev.github.io/monster-route-lean/research.html#a-rotation-in-two-coordinates) · [Reconstruction](https://maraalexeev.github.io/monster-route-lean/one-direction.html) · [96,256 missing directions](https://maraalexeev.github.io/monster-route-lean/research.html#one-missing-direction) · [Carpi–Codogni](https://github.com/MaraAlexeev/monster-route-lean/blob/main/CarpiCodogni/README.md)
+The Monster is the full symmetry group of Moonshine. **Which assumptions force that much symmetry?** The [route theorem](https://maraalexeev.github.io/monster-route-lean/#statements) settles one version. Every allowed sequence of cyclic orbifolds from three copies of $V_{E_8}$ that ends with finite symmetry reaches Moonshine. [Lean verification](https://maraalexeev.github.io/monster-route-lean/#verification) covers that family. The classical proposals below await human review.
 
-The Monster is the full symmetry group of the Moonshine vertex operator algebra. **How little do we have to assume before that group is forced?** The route theorem answers this for a specified family of constructions. The harder question is whether multiplication alone can force even the first nonidentity symmetry.
+## Main findings
 
-[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html) · [Limits of averaging](#what-the-averages-miss) · [The first sign](#can-multiplication-force-the-first-sign) · [Geometry](#what-a-surface-can-detect) · [Physics](#what-physics-can-select)
+**Finite geometry.** The [thirteen-point construction](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#main-findings) gives two ways into the problem. A minimum drawing with 486 vertices supplies Soicher’s additional relation for the Bimonster. A different construction uses a marked point and line plus explicit matrix rules. It lets us [calculate in one Monster](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane). The identification relies on established group theory. The [order calculation](https://maraalexeev.github.io/monster-route-lean/crayon.html) and [elliptic-curve calculation](https://maraalexeev.github.io/monster-route-lean/thirteen.html) reach the same integer by different methods. Why they agree is open.
 
-The formal theorem covers the specified paths. The later classical arguments are AI-generated drafts for human review. Arithmetic checks and counterexamples are linked alongside the proposals.
+**Multiplication.** We propose a [sharp upper bound of 196,883](https://maraalexeev.github.io/monster-route-lean/capacity.html) for weight-two primary states in a positive real vertex operator algebra of central charge 24 with no weight-one states. At equality the four ordered trace identities follow. They do not yet single out the multiplication table. The [consistency calculations through weight eight](https://maraalexeev.github.io/monster-route-lean/through-six.html) explain why checking those degrees alone has yet to distinguish a second geometry.
+
+**A first symmetry.** Under the trace assumptions, finding [two shared energy levels](https://maraalexeev.github.io/monster-route-lean/two-energies.html) in a suitable split would give an Ising axis and a route to a symmetry. At a global maximum, [three interior levels](https://maraalexeev.github.io/monster-route-lean/three-energies.html) lead to a contradiction. Four or more remain possible. The [surface argument](https://maraalexeev.github.io/monster-route-lean/genus-20.html) and [higher-weight calculations](https://maraalexeev.github.io/monster-route-lean/primary-actions.html) address different ways to distinguish the theories.
+
+## Proposed research plan
+
+The [first experiment](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan) concerns two triangles sharing a side. Can a local return rule force the same opposite point on every axis, with no minimum assumption? A larger example on one triangle shows exactly what to try to exclude. The next two experiments ask which matrix rules follow from incidence, then how to establish simplicity and the order from that same action.
+
+The rest of this guide records the parallel search for a first symmetry from multiplication, and where earlier tests failed. [All classical papers](https://maraalexeev.github.io/monster-route-lean/papers.html) · [What the averages miss](#what-the-averages-miss) · [The first sign](#can-multiplication-force-the-first-sign) · [Geometry](#what-a-surface-can-detect) · [Physics](#what-physics-can-select)
 
 ## Why weight two matters
 

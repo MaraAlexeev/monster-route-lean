@@ -61,6 +61,11 @@ def render(i, item):
     key,slug,short,field = item
     source = (here/(key+'.md')).read_text()
     title = escape(source.splitlines()[0][2:])
+    # Preserve public fragments when reorganizing the plane article.
+    # Its explicit anchors work in the GitHub reading copy as well.
+    if key == "Flag":
+        source = re.sub(r'^<a id="([\w-]+)"></a>\n\n(#{2,3} .+)$',
+                        r'\2 {#\1}', source, flags=re.M)
     source = re.sub(r'\\tag\{([^}]+)\}',r'\\qquad(\\text{\1})',source)
     source = re.sub(r'\\(lt|gt)\b',lambda m:'<' if m[1]=='lt' else '>',source)
     source = re.sub(r'^## (\d+)\. (.+)$',lambda m:m[0]+' {#'+m[1]+'-'+re.sub('[^a-z0-9]+','-',m[2].lower()).strip('-')+'}',source,flags=re.M)
@@ -96,12 +101,17 @@ document.querySelector('nav a[aria-current]')?.scrollIntoView({{block:'nearest'}
 """
     if key=="Flag":
         src=root/'Classical'/'Calculations'/'Plane'
+        # Show the article outline before the long paper catalogue.
+        page=page.replace('<details open id="library">','<details id="library">')
+        page=re.sub(r'(<details id="library">.*?</details>)\s*(<details open id="sections">.*?</details>)',
+                    r'\2\n\1',page,flags=re.S)
         marker='<p><a href="https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane">Calculate in the browser</a></p>'
         assert page.count(marker)==1
         diagram=(src/'diagram.html').read_text().replace('@@Y@@',(here/'figures'/'plane-y.svg').read_text())
         page=page.replace('<div id="plane-y"></div>',diagram)
         calculator=(src/'calculator.html').read_text().replace('@@MOVES@@',(src/'moves.js').read_text())
         page=page.replace(marker,calculator).replace('https://maraalexeev.github.io/monster-route-lean/rule-card.html','rule-card.html')
+        page=page.replace('https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#','#')
     (out/(slug+'.html')).write_text(page)
     print(key, html.count('<math '), 'equations')
 
