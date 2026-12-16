@@ -4,6 +4,23 @@
 
 AI-generated research calculations for independent review, 15 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
+## Three results to check
+
+* [The missing point](TwoLeaves.md) gives a model with all six lines of a quadrangle and just three points. Adding the fourth point is an open test in an arbitrary group.
+* [The one-sign test](FrameTest.md), [common basis](CycleFreedom.md), [rotation](Gauge.md) and [remaining blocks](LineRigidity.md) give a proposed reconstruction **without supplying any of the 49,152 singleton cycles**. They assume the bit action, rotation, point powers, three star commutations, line relations, fixed diagonal and membership of one conjugated sign in the bit group. [Four star words](StarRecovery.md) give another sufficient hypothesis.
+* [The order audit](OrderAudit.md) matches the two reductions on one orbit and recovers the involutions at a pair of axes from inner products. It lists the required local inputs and the false match modulo three.
+
+Run these checks here with Python and assertions enabled. The matrix checks need NumPy. The final check also needs mmgroup 1.0.8.
+
+~~~sh
+python3 -B two_leaves.py
+python3 -B frame_test.py
+python3 -B cycle_freedom.py
+python3 -B cycle_independent.py
+python3 -B gauge.py
+python3 -B order_audit.py --all
+~~~
+
 ## Six directions
 
 **[The common antipode](Antipode.md)** gives a reason for the cube shortcut. Form a graph with one list of cosets for each cut of a triangle. Keep the local distinction between going straight and turning a corner, then minimize the number of vertices. The unique minimum has all twelve straight paths of length three from a vertex meeting at the same opposite point. This forces the fourth power to be trivial in the triangle group, a stronger conclusion than fixing a single outside switch. [Illustration](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#antipode) · [An independent symmetry of square diagonals](Redraw.md)

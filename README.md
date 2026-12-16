@@ -10,7 +10,7 @@
 
 **[Can we draw the Monster?](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#main-findings)** A separate classical investigation starts with thirteen points. In the smallest drawing that distinguishes straight paths from turns, twelve paths meet at one opposite point. This gives a relation for the Bimonster. Two explicit matrices let us compute in one Monster using additional rules. These arguments are proposals for human review.
 
-**[Proposed research plan](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan).** First test whether two triangles sharing a side can force the opposite point without minimizing. Then test how much of the matrix action the diagram determines and what remains to derive simplicity and the order.
+**[One sign test](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#7-what-two-commuting-lines-determine).** With the bit action, rotation and local equations fixed, a condition on one sign change suffices in our proposed proof to recover 49,152 cycles up to a common change of basis. [What remains open](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan) · [Counting with two fields](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#9-which-group-did-we-construct)
 
 [Try the two moves](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [All 24 classical papers](https://maraalexeev.github.io/monster-route-lean/papers.html)
 

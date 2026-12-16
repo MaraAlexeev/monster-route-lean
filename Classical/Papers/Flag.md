@@ -12,9 +12,11 @@ Draw thirteen dots in a circle, numbered 0 to 12. Mark 0, 1, 3 and 9. Rotate the
 
 **One triangle explains a relation.** The three vertices and three sides give six switches. Draw their possible moves, preserving the six labels, the symmetries and the distinction between going straight and turning. The [smallest such drawing](#antipode) has 486 vertices. From any vertex, all twelve ways of walking straight for three steps reach the same opposite point. That coincidence gives the extra relation in Soicher’s presentation of the **Bimonster**, two copies of the Monster together with a symmetry that exchanges them. The identification of the full presentation uses a classical theorem. Minimizing the drawing is our extra assumption.
 
-**Two matrices let us compute in one Monster.** Mark a point and a line through it. With explicit rules for signs and coordinates, we get a rotation and a move of order three. [Eleven short words](#1-try-the-two-moves) exhibit all fifteen prime divisors of the Monster order. Comparing both matrices in one basis with an established representation [identifies the group](#9-which-group-did-we-construct). The triangle argument alone does not supply the matrix rules.
+**One sign test replaces 49,152 prescribed cycles.** Mark a point and a line through it. The construction uses two matrices, a rotation and a move of order three. Our earlier argument supplied 49,152 cycles of the second move. We now propose a [proof that recovers all of them](#7-what-two-commuting-lines-determine) up to a common change of basis. It uses the fact that two lines commute. The bit action, rotation, local relations and a condition on one sign change remain inputs.
 
-**One sign change and its conjugates generate the group.** Consequently every proper normal subgroup must avoid that sign. The remaining case can be settled if we can determine [every operation commuting with the sign](#8-how-much-of-simplicity-follows). We have a proposed proof with external inputs. The exact order calculation also requires a count of compatible pairs of vectors.
+**Two inner products recover a symmetry.** Keep a short axis and every axis whose inner product with it is 0 or 1 modulo 127. Their span determines an involution. The [paired calculation](#9-which-group-did-we-construct) uses this observation to recover the known Monster order under stated local assumptions. It also exposes a failure of counting directly modulo three.
+
+The first argument concerns the **Bimonster**. The last two concern matrices in **one Monster** and use additional structure. [Eleven short words](#1-try-the-two-moves) exhibit all fifteen prime divisors. What could make the extra structure inevitable?
 
 ## Proposed research plan
 
@@ -28,17 +30,21 @@ Use four points with no three collinear. Start with two triangles sharing a side
 
 Each labeled point and each joining line carries a switch. The crossing of the diagonals adds no switch. Around each triangle, alternate vertices and sides to form a hexagon. Label its switches $a,b,c,d,e,x$ in order. Add the [return relation](#one-triangle) $(abcdex)^5=1$ to the [incidence rules](#2-where-conway-s-y-appears).
 
-A decisive result would be a derivation of $(axcbed)^4=1$ or a representation in which this fourth power survives. A counterexample on four triangles would tell us to try the full plane. Failure to extend one particular representation settles neither question.
+**Result so far.** Erase $D$ but leave all three new lines $AD,BD,CD$. [An explicit example](../Calculations/Plane/TwoLeaves.md) still has six distinct halfway points. The switch at $D$ would have to commute with the entire first triangle and braid with the added lines. In these particular matrices only the identity commutes with the triangle. The example therefore stops one point short. It leaves the two-triangle question open.
+
+**Next test.** Work with $D$ present, initially without $BD$. Derive $(axcbed)^4=1$ or find a model where it survives. A counterexample on both triangles would make $BD$ the next test. Failure to extend one representation settles neither question.
 
 ### 2. Which parts of the second matrix must we prescribe?
 
-Keep the rotation, the operations on bits and the fixed diagonal of the [matrix construction](#3-what-the-plane-supplies). Also require that the product of the thirteen [star operations](../Calculations/Plane/Signs.md) be the identity. Otherwise the other Monster factor gives a known alternative. Remove the prescribed cycles linking individual short lines to tensor coordinates, one family at a time. Can we recover them from the [remaining equations](#7-what-two-commuting-lines-determine)? A counterexample must survive a change of basis. The 64 known choices of signs describe the same action.
+**Result so far.** No image of an individual singleton needs to be supplied. Starting with the given bit action and rotation, the proof uses the local relations and one [test on a sign change](../Calculations/Plane/FrameTest.md). A different sufficient condition puts [four star words](../Calculations/Plane/StarRecovery.md) in the group of signed bit operations. Both routes require three specified star commutations. We keep the fixed diagonal for the full reconstruction.
+
+**Next test.** Can we deduce the sign condition from the remaining relations and the product of the thirteen stars? The [other projection](#6-why-the-signs-matter) explains why the choice of signs matters. A genuinely different solution would have to survive a simultaneous change of coordinates.
 
 ### 3. Can the same two matrices give simplicity and the order?
 
-First audit the [centralizer argument](../Calculations/Plane/Centralizer3.md), especially how it uses the orbit with 506 nonzero middle coordinates. This would settle the remaining case for simplicity under the stated local group assumptions.
+**Result so far.** The [centralizer audit](../Calculations/Plane/OrderAudit.md) found that even after 46 entries disappear modulo three, the other 506 still identify the frame. All 502 transitions in the counting argument worked simultaneously modulo three and modulo 127. The proof uses local group facts and the reference matrix implementation.
 
-For the order, start with the **same formulas with powers of two in the denominators**, reduced modulo 3 and modulo 127. Run the [502 transitions](../Calculations/Finite/Action.md) on paired vectors, one over each field. Prove coverage of the paired orbit, allowing the two directions of the order-three move to be exchanged. Check that both projections are bijective and that the vectors span in each field. Finally prove that every operation fixing the designated ordered pair commutes with the sign. Matching numerical totals would leave that last step open.
+**Next test.** Verify the local relations directly from the flag formulas. In particular, when a symmetry of the frame exchanges the two directions of the order-three move, check that the same correcting operation works in both fields. This would remove a dependence on the reference action.
 
 [Read the geometric test](#antipode) · [Inspect the matrix construction](#3-what-the-plane-supplies) · [Questions for independent readers](Review.md)
 
@@ -251,22 +257,36 @@ The code and the point operations can be motivated by incidence. The choice of s
 
 ## What the commuting lines determine
 
-Imagine erasing every entry of the 759 Fourier matrices, and even the small cycles involving pairs. Keep the rotation and bit operations, the 24 fixed diagonal units and the cycles joining singleton lines to the tensor. Require the second move to be an isometry of order three satisfying the local point and star relations and all twelve rotated line commutations.
+Imagine erasing the entire second matrix $x$. Keep the bit operations, the rotation and the 24 fixed diagonal units. We want an isometry of order three satisfying the point relations, the three commutations with the given stars at infinity and the twelve equations for commuting lines. Put $z=+1$ on the symmetric and short symbols and $z=-1$ on the tensor space. Write $Q$ for the given group of signed bit operations on these spaces.
 
-**Can the erased entries be recovered?** The [proposed proof](../Calculations/Plane/LineRigidity.md) gives a positive answer up to a common change of basis. In particular the compatibility used in constructing the second move follows in the recovered coordinates.
+**One more test suffices in our proposed proof.** Require
+$$
+ x^{-1}zx\in Q .
+$$
+This says that changing coordinates by $x$ takes one particular sign change to some bit operation. We do not specify which one. Under these hypotheses the whole matrix is determined up to a change of basis preserving the given bit operations and the rotation.
 
-The key is to take two lines. They commute in the incidence Coxeter group. With $x=P_0L_0$, $p=P_0P_{-j}$ and $y=P_{-j}L_j$, cancellation of the point symbols gives
+The crucial equation has a short geometric origin. Write $x=P_0L_0$, $p=P_0P_{-j}$ and $y=P_{-j}L_j$. Cancelling repeated point symbols gives
 $$
  x^{-1}p y=L_0L_j=L_jL_0=y^{-1}p x.
 $$
 
-In one order we can read an unknown entry. In the other order we can often calculate it from the part of the action we kept. Doing this on the rotated copies determines all entries between labels that can be rotated to singletons. At most four of the 64 labels in any one block remain. Orthogonality and the point relations reduce the remaining choices to signs. Comparing the two lines once more connects these signs along the rotation.
+**1. Which sign change?** Counting dimensions cuts the possibilities down to two. The wrong one would make two 24-dimensional matrices have the same trace. Their traces are $8$ and $-8$, different even modulo three. This [one-line comparison](../Calculations/Plane/FrameTest.md) forces the bit translation by the all-ones word. It determines which three families the second move cycles through.
 
-**Why the qualification about coordinates?** Keep the small pair cycles in their original orientation. Exactly 64 matrices pass the tests. There is a simple description of their differences. The 13 lines make 78 unordered pairs. Under rotation, the pairs fall into six classes according to their separation on the circle. Each class gives thirteen coordinate symbols whose signs can all be changed together. These changes commute with the first move. Every word relation survives, and all 64 descriptions give the same group up to conjugacy.
+**2. Which coordinates?** There are 2,048 sets of 24 singleton symbols. Initially each set could use a different orthogonal basis. Express the equation for two lines in two rotated bases. A nonzero overlap lets us compare signs in the two descriptions. Each comparison then applies to a whole rectangle of 32 rows and 32 columns. After three passes through the 768 rectangles the [calculation](../Calculations/Plane/CycleFreedom.md) leaves just one common basis. A [second check](../Calculations/Plane/cycle_independent.py) finds the same overlaps using binary characters.
+
+**3. Is that basis compatible with the rotation?** Each nontrivial power of the rotation contains a solid square of 16 rows and 16 columns. Symmetry of the product of two lines determines its entries up to row and column signs. Two squares share twelve row positions. There are four ways their signs could agree on the overlap. Testing against the other powers leaves exactly one. The [rotation proof](../Calculations/Plane/Gauge.md) recovers all 576 entries.
+
+![Two powers of the actual coordinate rotation modulo three. Their dense squares share twelve row positions.](figures/rotation-squares.svg)
+
+Rows and columns are reordered separately in each picture to align the shared rows. [Generate this diagram](../Calculations/Plane/rotation_picture.py).
+
+**4. What is left?** The remaining singleton signs must agree along each orbit of the rotation. Changing signs once on whole orbits removes them. This recovers the 49,152 cycles. The [earlier two-line argument](../Calculations/Plane/LineRigidity.md) now recovers the pair cycles and all 759 Fourier matrices. Each step is a proposal for independent review.
+
+**Why the qualification about coordinates?** In the earlier problem, with both the singleton and pair cycles fixed in their original orientation, exactly 64 matrices pass the tests. There is a simple description of their differences. The 13 lines make 78 unordered pairs. Under rotation, the pairs fall into six classes according to their separation on the circle. Each class gives thirteen coordinate symbols whose signs can all be changed together. These changes commute with the first move. Every word relation survives, and all 64 descriptions give the same group up to conjugacy.
 
 [How the 78 coordinates arise](../Calculations/Plane/OrbitSigns.md) · [The reconstructed pair cycles](../Calculations/Plane/PairGram.md) · [Checks and counterexamples](../Calculations/Plane/README.md)
 
-This is a computer-assisted argument for review. The [diagonal counterexample](../Calculations/Plane/PairGram.md#why-the-diagonal-assumption-matters) explains why the plan keeps that hypothesis. Dropping it and allowing the pair images throughout the symmetric block permits an inequivalent representation satisfying every word identity. The [next test](#proposed-research-plan) varies the cycles instead.
+This is a computer-assisted argument for review. The [diagonal counterexample](../Calculations/Plane/PairGram.md#why-the-diagonal-assumption-matters) explains why the plan keeps that hypothesis. Dropping it and allowing the pair images throughout the symmetric block permits an inequivalent representation satisfying every word identity. The [next test](#proposed-research-plan) asks what would force the sign condition.
 
 <a id="8-how-much-of-simplicity-follows"></a>
 
@@ -296,7 +316,13 @@ There are two different ways to check what the construction gives.
 
 **Compare with the known Monster.** One signed change of coordinates matches both $U$ and $X$ with [Norton’s pair](TwoMoves.md). The [comparison](../Calculations/Plane/Comparison.md#2-does-one-change-of-basis-work-for-both-moves) checks every basis vector for each generator, giving 393,768 comparisons of full output vectors. Identifying the resulting group uses the established representation and maximal-subgroup results. It already relies on the simplicity of the Monster.
 
-**Count directly.** The [existing order calculation](Crayon.md) chooses an axis, a compatible partner and a symmetry fixing that ordered pair. Multiplying the three counts gives the Monster order. This argument starts with the established action. Its partner count uses arithmetic modulo 127. Our two matrices work modulo three, where reduction can create spurious orthogonal pairs. The [research plan](#proposed-research-plan) asks how much of the count we can justify for the matrices themselves.
+**Count by fixing two vectors.** Choose one axis, a compatible partner and an operation fixing both. The [earlier calculation](Crayon.md) made this count in an established representation. Our [paired calculation](../Calculations/Plane/OrderAudit.md) joins the two finite fields in the same argument. All 502 moves take paired vectors to their stated destinations. Reversing the moves gives the same orbit sizes row by row, starting with the same 196,560 short axes. This proves a bijection on the axes. Since they span, the two group actions are isomorphic.
+
+Why use two fields? In one row, an inner-product test for orthogonality gives **57,407 candidates modulo three and only 63 modulo 127**. Transporting actual pairs reaches all 63. A concrete false match in the larger list even fails to be fixed by the required involution.
+
+Why does fixing a pair suffice? Keep a short axis $P$ and all axes with inner product 0 or 1 with it modulo 127. In each field their span has dimension 100,628. Give this space sign $+1$ and its orthogonal complement sign $-1$. The calculation recovers the involution at $P$ from just those inner products. For the chosen pair the two involutions multiply to $z$. Every group element fixing the pair must therefore commute with $z$.
+
+The [audit and counts](../Calculations/Plane/OrderAudit.md) give the known order under the local action, comparison and centralizer hypotheses. The paired calculation still uses the reference implementation. An independent derivation from the plane would have to supply those inputs.
 
 The [one-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) give a finite group we can compute with. A comparably short proof of its order and simplicity remains the goal.
 

@@ -16,7 +16,7 @@ The Monster is the full symmetry group of Moonshine. **Which assumptions force t
 
 ## Proposed research plan
 
-The [first experiment](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan) concerns two triangles sharing a side. Can a local return rule force the same opposite point on every axis, with no minimum assumption? A larger example on one triangle shows exactly what to try to exclude. The next two experiments ask which matrix rules follow from incidence, then how to establish simplicity and the order from that same action.
+The [first experiment](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan) concerns two triangles sharing a side. Extra lines alone still allow six opposite points. Does adding the fourth point force them to coincide? The [matrix argument](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#7-what-two-commuting-lines-determine) now replaces 49,152 supplied cycles by a condition on one sign change, keeping the bit action and other local hypotheses. The [paired count](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#9-which-group-did-we-construct) explains how two finite fields distinguish the required pairs of axes. The next tests concern the sign condition and the local group inputs to the count.
 
 The rest of this guide records the parallel search for a first symmetry from multiplication, and where earlier tests failed. [All classical papers](https://maraalexeev.github.io/monster-route-lean/papers.html) · [What the averages miss](#what-the-averages-miss) · [The first sign](#can-multiplication-force-the-first-sign) · [Geometry](#what-a-surface-can-detect) · [Physics](#what-physics-can-select)
 
