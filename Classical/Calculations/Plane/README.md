@@ -2,11 +2,11 @@
 
 [Read the article and run the calculator](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html) · [Print the one-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Rule sheet source](RuleCard.md)
 
-AI-generated research calculations for independent review, 15 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
+AI-generated research calculations for independent review, 16 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
 ## The next question about the sign
 
-[The count on 256 cubes](RowSigns.md) determines the conjugated sign on 1,242 singleton spaces using the point relations and three star commutations. Invariance of the two common sign spaces under the row operations of any eight affine points would suffice for the rest, together with the line equations. That invariance is open. [Changing the short coordinates alone](ShortMixing.md) cannot break the sign test if the given point pairs, rotation and three commutations are kept.
+[The count on 256 cubes](RowSigns.md) determines the conjugated sign on 1,242 singleton spaces using the point relations and three star commutations. The [three combined tests](ThreeTests.md) reduce the earlier eight-point hypothesis. Take the product of the coordinate operations at 4, 7 and 11, then form its two images under multiplication by three. Invariance of the two common sign spaces under these three products would suffice with the line equations. That invariance is open. [Changing the short coordinates alone](ShortMixing.md) cannot break the sign test if the given point pairs, rotation and three commutations are kept.
 
 ## Three results to check
 
@@ -20,6 +20,7 @@ Run these checks here with Python and assertions enabled. The matrix checks need
 python3 -B two_leaves.py
 python3 -B frame_test.py
 python3 -B row_signs.py
+python3 -B three_tests.py
 python3 -B short_mixing.py
 python3 -B cycle_freedom.py
 python3 -B cycle_independent.py

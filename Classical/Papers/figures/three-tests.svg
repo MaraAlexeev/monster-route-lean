@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="348" viewBox="0 0 740 348" role="img" aria-labelledby="t d">
+<title id="t">Three sign changes group 24 positions into eight triples</title>
+<desc id="d">Each column gives three positions with the same three signs. A shaded minus changes a sign. The first column contains P2, P5, P6. The last contains the three points at infinity.</desc>
+<rect width="740" height="348" rx="14" fill="#eff4f1"/>
+<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#163144">
+<text x="95" y="43" font-size="19" font-weight="650">Affine points</text>
+<text x="454" y="43" font-size="19" font-weight="650">Signs on the 24 positions</text>
+<text x="95" y="86" font-size="22">4 · 7 · 11</text>
+<text x="95" y="129" font-size="22">7 · 8 · 12</text>
+<text x="95" y="172" font-size="22">8 · 10 · 11</text>
+<rect x="186" y="58" width="60" height="38" rx="4" fill="#fff"/>
+<text x="216" y="86" font-size="27" fill="#334f61">+</text>
+<rect x="186" y="101" width="60" height="38" rx="4" fill="#fff"/>
+<text x="216" y="129" font-size="27" fill="#334f61">+</text>
+<rect x="186" y="144" width="60" height="38" rx="4" fill="#fff"/>
+<text x="216" y="172" font-size="27" fill="#334f61">+</text>
+<text x="216" y="232" font-size="21">P2</text>
+<text x="216" y="271" font-size="21">P5</text>
+<text x="216" y="310" font-size="21">P6</text>
+<rect x="254" y="58" width="60" height="38" rx="4" fill="#fff"/>
+<text x="284" y="86" font-size="27" fill="#334f61">+</text>
+<rect x="254" y="101" width="60" height="38" rx="4" fill="#fff"/>
+<text x="284" y="129" font-size="27" fill="#334f61">+</text>
+<rect x="254" y="144" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="284" y="172" font-size="27" fill="#fff">−</text>
+<text x="284" y="232" font-size="21">P10</text>
+<text x="284" y="271" font-size="21">L1</text>
+<text x="284" y="310" font-size="21">L2</text>
+<rect x="322" y="58" width="60" height="38" rx="4" fill="#fff"/>
+<text x="352" y="86" font-size="27" fill="#334f61">+</text>
+<rect x="322" y="101" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="352" y="129" font-size="27" fill="#fff">−</text>
+<rect x="322" y="144" width="60" height="38" rx="4" fill="#fff"/>
+<text x="352" y="172" font-size="27" fill="#334f61">+</text>
+<text x="352" y="232" font-size="21">P12</text>
+<text x="352" y="271" font-size="21">L5</text>
+<text x="352" y="310" font-size="21">L9</text>
+<rect x="390" y="58" width="60" height="38" rx="4" fill="#fff"/>
+<text x="420" y="86" font-size="27" fill="#334f61">+</text>
+<rect x="390" y="101" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="420" y="129" font-size="27" fill="#fff">−</text>
+<rect x="390" y="144" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="420" y="172" font-size="27" fill="#fff">−</text>
+<text x="420" y="232" font-size="21">P8</text>
+<text x="420" y="271" font-size="21">L4</text>
+<text x="420" y="310" font-size="21">L8</text>
+<rect x="458" y="58" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="488" y="86" font-size="27" fill="#fff">−</text>
+<rect x="458" y="101" width="60" height="38" rx="4" fill="#fff"/>
+<text x="488" y="129" font-size="27" fill="#334f61">+</text>
+<rect x="458" y="144" width="60" height="38" rx="4" fill="#fff"/>
+<text x="488" y="172" font-size="27" fill="#334f61">+</text>
+<text x="488" y="232" font-size="21">P4</text>
+<text x="488" y="271" font-size="21">L3</text>
+<text x="488" y="310" font-size="21">L6</text>
+<rect x="526" y="58" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="556" y="86" font-size="27" fill="#fff">−</text>
+<rect x="526" y="101" width="60" height="38" rx="4" fill="#fff"/>
+<text x="556" y="129" font-size="27" fill="#334f61">+</text>
+<rect x="526" y="144" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="556" y="172" font-size="27" fill="#fff">−</text>
+<text x="556" y="232" font-size="21">P11</text>
+<text x="556" y="271" font-size="21">L11</text>
+<text x="556" y="310" font-size="21">L12</text>
+<rect x="594" y="58" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="624" y="86" font-size="27" fill="#fff">−</text>
+<rect x="594" y="101" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="624" y="129" font-size="27" fill="#fff">−</text>
+<rect x="594" y="144" width="60" height="38" rx="4" fill="#fff"/>
+<text x="624" y="172" font-size="27" fill="#334f61">+</text>
+<text x="624" y="232" font-size="21">P7</text>
+<text x="624" y="271" font-size="21">L7</text>
+<text x="624" y="310" font-size="21">L10</text>
+<rect x="662" y="58" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="692" y="86" font-size="27" fill="#fff">−</text>
+<rect x="662" y="101" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="692" y="129" font-size="27" fill="#fff">−</text>
+<rect x="662" y="144" width="60" height="38" rx="4" fill="#146b61"/>
+<text x="692" y="172" font-size="27" fill="#fff">−</text>
+<text x="692" y="232" font-size="21">P1</text>
+<text x="692" y="271" font-size="21">P3</text>
+<text x="692" y="310" font-size="21">P9</text>
+<path d="M22 196H718" stroke="#8ba7a4"/>
+<text x="95" y="249" font-size="19" font-weight="650">Positions with</text>
+<text x="95" y="275" font-size="19" font-weight="650">those signs</text>
+</g></svg>

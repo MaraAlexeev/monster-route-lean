@@ -1,6 +1,6 @@
 # Two moves from thirteen points
 
-*Classical research proposals · 15 December 2026 · AI-generated, for independent review*
+*Classical research proposals · 16 December 2026 · AI-generated, for independent review*
 
 Can we describe the Monster on one page and calculate with that description? In the spirit of John Conway, we also want the drawing to explain why the group is finite and simple, and how to compute its order.
 
@@ -12,7 +12,7 @@ Draw thirteen dots in a circle, numbered 0 to 12. Mark 0, 1, 3 and 9. Rotate the
 
 **One triangle explains a relation.** The three vertices and three sides give six switches. Draw their possible moves, preserving the six labels, the symmetries and the distinction between going straight and turning. The [smallest such drawing](#antipode) has 486 vertices. From any vertex, all twelve ways of walking straight for three steps reach the same opposite point. That coincidence gives the extra relation in Soicher’s presentation of the **Bimonster**, two copies of the Monster together with a symmetry that exchanges them. The identification of the full presentation uses a classical theorem. Minimizing the drawing is our extra assumption.
 
-**One sign test replaces 49,152 prescribed cycles.** Mark a point and a line through it. The construction uses two matrices, a rotation and a move of order three. Our earlier argument supplied 49,152 cycles of the second move. We now propose a [proof that recovers all of them](#7-what-two-commuting-lines-determine) up to a common change of basis. It uses the fact that two lines commute. The bit action, rotation, local relations and a condition on one sign change remain inputs. Even before adding that last condition, the [local equations](#sign-count) determine the sign on 1,242 of the 2,048 singleton spaces.
+**One sign test replaces 49,152 prescribed cycles.** Mark a point and a line through it. The construction uses two matrices, a rotation and a move of order three. Our earlier argument supplied 49,152 cycles of the second move. We now propose a [proof that recovers all of them](#7-what-two-commuting-lines-determine) up to a common change of basis. It uses the fact that two lines commute. The bit action, rotation, local relations and a condition on one sign change remain inputs. Even before adding that last condition, the [local equations](#sign-count) determine the sign on 1,242 of the 2,048 singleton spaces. A [triple of affine points](#three-tests) gives a shorter sufficient condition.
 
 **Two inner products recover a symmetry.** Keep a short axis and every axis whose inner product with it is 0 or 1 modulo 127. Their span determines an involution. The [paired calculation](#9-which-group-did-we-construct) uses this observation to recover the known Monster order under stated local assumptions. It also exposes a failure of counting directly modulo three.
 
@@ -38,7 +38,7 @@ Each labeled point and each joining line carries a switch. The crossing of the d
 
 **Result so far.** No image of an individual singleton needs to be supplied. Starting with the given bit action and rotation, the proof uses the local relations and one [test on a sign change](../Calculations/Plane/FrameTest.md). A different sufficient condition puts [four star words](../Calculations/Plane/StarRecovery.md) in the group of signed bit operations. Both routes require three specified star commutations. We keep the fixed diagonal for the full reconstruction.
 
-**Next test.** The [new count](#sign-count) identifies a common subspace of dimension 49,428. Can we show that the coordinate sign changes attached to eight of the nine points off the marked line preserve it and its tensor counterpart? That would suffice. Try using the line equations and the product of the thirteen stars calculated from the unknown move. The [other projection](#6-why-the-signs-matter) shows why the signs matter. [Mixing the short symbols alone](../Calculations/Plane/ShortMixing.md) cannot produce a counterexample while preserving the given rotation, point pairs and three commutations.
+**Next test.** The [new count](#sign-count) identifies a common subspace of dimension 49,428. Can we show that the [three products](#three-tests) from the triple $4,7,11$ preserve it and its tensor counterpart? That would suffice. Try using the line equations and the product of the thirteen stars calculated from the unknown move. The [other projection](#6-why-the-signs-matter) shows why the signs matter. [Mixing the short symbols alone](../Calculations/Plane/ShortMixing.md) cannot produce a counterexample while preserving the given rotation, point pairs and three commutations.
 
 ### 3. Can the same two matrices give simplicity and the order?
 
@@ -304,7 +304,29 @@ Here the commuting lines matter. They force the remaining 24-dimensional involut
 
 [Proof and counts](../Calculations/Plane/RowSigns.md) · [An unsuccessful search for a counterexample](../Calculations/Plane/ShortMixing.md)
 
-The question for the next step is whether the relations force that invariance under the eight coordinate changes. It is an additional assumption in this argument.
+<a id="three-tests"></a>
+
+### Three tests from one triple
+
+There is a shorter condition. Start with the points $4,7,11$. Multiply their labels by three modulo thirteen, then do it again. This operation preserves the marked line. The three triples are
+
+$$
+\{4,7,11\},\quad \{7,8,12\},\quad \{8,10,11\}.
+$$
+
+For each triple, perform its three coordinate sign changes together. The new argument asks only that each **product** preserve the two common spaces. Individual changes are allowed to move them.
+
+![Each of the eight columns gives the three coordinates with the indicated sign pattern. Green minus signs mark positions that change sign.](figures/three-tests.svg)
+
+Each operation changes twelve of the 24 signs. So does any product of two or all three. The eight possible sign patterns occur three times each. This gives a reason to look at these particular triples.
+
+**How the proof works.** On the singleton symbols the three products act by adding binary words to the indices. Their eight combinations carry the 1,242 known spaces onto all 2,048. Even the best pair of affine shifts reaches only 2,024 by this argument.
+
+The tensor calculation leaves one 24-dimensional matrix for each of 32 indices. In any two distinct rotated descriptions, every pair of indices occurs together exactly four times. So the line equation compares every matrix with every matrix in the rotated description. The [proposed proof](../Calculations/Plane/ThreeTests.md) shows that all 32 matrices must agree and be scalar.
+
+One numerical obstruction is especially useful. At the last step, each pair among thirteen rotated matrices commutes up to a sign. If even one of those signs were negative, their products would give 4,096 independent matrices. The space of 24 by 24 matrices has dimension just 576.
+
+**Open question.** Why should the two common spaces be invariant under these three products? This remains an assumption. We have [two finite checks of the key matrix argument](../Calculations/Plane/ThreeTests.md#8-a-second-check-of-the-lemma-for-the-three-products) and [code to repeat the calculations](../Calculations/Plane/three_tests.py).
 
 <a id="8-how-much-of-simplicity-follows"></a>
 

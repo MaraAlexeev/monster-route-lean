@@ -2,7 +2,7 @@
 
 *Classical proof proposal · 15 December 2026 · AI-generated for independent review*
 
-[Construction](FromFlag.md) · [Earlier test](FrameTest.md) · [Finite checks](row_signs.py) · [A failed counterexample strategy](ShortMixing.md)
+[Construction](FromFlag.md) · [Earlier test](FrameTest.md) · [Three combined tests](ThreeTests.md) · [Finite checks](row_signs.py) · [A failed counterexample strategy](ShortMixing.md)
 
 The construction has 2,048 groups of 24 singleton symbols. The original question was whether the equations force a particular sign change on the whole space. **The point equations and three local commutations alone force the sign on 1,242 of the singleton spaces.** No line comparison, star product or assumption about the image of the sign is needed for this part.
 
@@ -87,9 +87,9 @@ Require $[t,Y_e]=1$ for each of these eight rows. Equivalently the two spaces $E
 
 The nine affine coefficients express $\Omega$ as their sum, so adding the selected eight rows reaches every affine offset modulo $\Omega$. We need one starting space from §2 for each pattern on the three infinity bits. Examples are the eight indices
 
-$
+$$
 11,\ 15,\ 22,\ 26,\ 267,\ 278,\ 287,\ 290.
-$
+$$
 
 These are regular vertices in the covered cubes, one for each infinity pattern. Applying the selected operations shows that $t$ is negative on every $W_d$. This accounts for all 49,152 negative dimensions on $E$. Thus $t=w$ on $E$, and it fixes the remaining even symbols.
 
@@ -154,9 +154,9 @@ Yet $I+R+\cdots+R^{12}=0$ over the ternary field, as verified from the 24 by 24 
 
 What about the three points at infinity? In the coordinate order of [the construction](FromFlag.md), the submatrix of $R$ with rows $P_2,P_4,P_{10}$ and columns $P_1,P_3,P_9$ is
 
-$
+$$
 B=\begin{pmatrix}1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix}.
-$
+$$
 
 Its determinant is $-4$, nonzero modulo three. Commutation gives $\lambda B=B D_*|_{\{1,3,9\}}$. This forces the last three positions to have the same scalar action. Hence $D_*=\pm I$.
 
