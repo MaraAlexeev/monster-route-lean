@@ -2,9 +2,11 @@
 
 **15 December 2026 · AI-generated classical research papers for independent review**
 
+*Plane entry · Original AI model unverified · Created 2026-12-15 · Last updated 2026-12-16 by GPT-6.3 Astra*
+
 ## What can we explain directly about the group?
 
-**[Two moves from thirteen points](Flag.md)** starts with the [main findings](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#main-findings) and a [three-part research plan](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan). The [common opposite point](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#antipode) gives a relation for the Bimonster. A separate construction gives two matrices for one Monster. [Conway’s Y](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Calculator](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [Reproduce the checks](../Calculations/Plane/README.md)
+**[Two moves from thirteen points](Flag.md)** starts with four marks on a circle. [One cube edge](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-edge) explains a sign constraint in the proposed matrix construction. In a separate argument [twelve paths meet at one point](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#antipode), giving a relation for the Bimonster. [Open questions](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan) · [Other arguments](../Calculations/Plane/FurtherReading.md) · [Conway’s Y](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y) · [One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Calculator](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [Reproduce the checks](../Calculations/Plane/README.md)
 
 **[Three sign changes and the order of the Monster](Crayon.md)** gives the short simplicity argument and explains the orbit computation starting with the established matrix construction. [Replay both counts](../Calculations/Finite/README.md)
 

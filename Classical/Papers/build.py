@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# Original AI build script · Model unknown · Created 2026-12-15 · Last updated 2026-12-16 by GPT-6.3 Astra (rotating line)
 """Render the research papers to static, standalone MathML pages with Pandoc 3."""
 import base64
 from html import escape, unescape
@@ -73,6 +74,10 @@ def render(i, item):
     html = re.sub(r'href="([^"]+)"',link,html)
     if key=="Flag":
         html, number=re.subn(r'<p><img src="figures/plane-y.svg" [^>]*></p>', '<div id="plane-y"></div>',html)
+        assert number==1
+        src=root/'Classical'/'Calculations'/'Plane'
+        ring=(src/'rotate-line.html').read_text().replace('@@LINE@@',(here/'figures'/'six-gaps.svg').read_text())
+        html, number=re.subn(r'<p><img src="figures/six-gaps.svg" [^>]*></p>', lambda _:ring, html)
         assert number==1
         html=html.replace("https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#plane-y","#plane-y")
     html = re.sub(r'src="(figures/[^"]+)"',image,html)

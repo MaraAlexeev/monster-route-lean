@@ -1,14 +1,16 @@
 # Two moves from thirteen points
 
-[Read the article and run the calculator](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html) · [Print the one-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Rule sheet source](RuleCard.md)
+[Read the article and run the calculator](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html) · [Print the one-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Rule sheet source](RuleCard.md) · [Other arguments and counterexamples](FurtherReading.md)
+
+*Guide · Original AI model unverified · Created 2026-12-15 · Last updated 2026-12-16 by GPT-6.3 Astra*
 
 AI-generated research calculations for independent review, 16 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
 ## Why every pair passes the comparison
 
-[Illustrated summary](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-edge) · [Exact hypotheses, proof and checks](PairTheorem.md) · [One edge](OneEdge.md)
+[Illustrated summary](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-edge) · [Exact hypotheses, proof and checks](PairTheorem.md) · [Count on 24 positions](ThreeCubes.md) · [Full-coordinate count](OneEdge.md)
 
-We now propose a proof **without the extra pair comparison**. Keep the fixed ternary coordinates, the rotation, the point powers, three local star commutations and the twelve line equations. The [two-line calculation](Commute.md) and [opposite vertices](OppositeCube.md) reduce the tensor problem to zero or eight fixed directions. In the eight case one edge joins coordinate lines on which a commuting star must give opposite signs. [Three counts](one_move.py) rule this out. The [common negative spaces](SharedEven.md) and [last leaf](LastLeaf.md) complete the argument on the even summand. Thus all 52 stars are recovered and every pair passes.
+The proposed proof derives the pair comparison. Keep the fixed ternary coordinates, the rotation, the point powers, three local star commutations and the twelve line equations. The [two-line calculation](Commute.md) and [opposite vertices](OppositeCube.md) reduce the tensor problem to zero or eight fixed directions. In the eight case one edge joins coordinate lines on which a commuting star must give opposite signs. [Three tables](corner_counts.py) rule this out. The [cross-check](compare_corners.py) compares the readings on all 1,288 regular blocks with the full calculation. The [common negative spaces](SharedEven.md) and [last leaf](LastLeaf.md) complete the argument on the even summand. Thus all 52 stars are recovered and every pair passes.
 
 An [explicit example](Obstruction.md) in another representation shows why the incidence relations by themselves cannot suffice. The scripts verify the finite counts, and the written arguments still need independent human review.
 
