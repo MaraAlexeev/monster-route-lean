@@ -34,6 +34,16 @@ The proof uses two forks in the incidence diagram and a finite enumeration of bi
 
 **Revised question.** The count leaves 300 dimensions in the ternary construction. What do the original switches do on the common fixed space that the count omitted?
 
+## Third test · Force one line per pair
+
+Delete an incident point and line. The remaining 24 names index 276 pairs. For each pair the earlier count supplies two lines with a particular sign pattern. A three-cycle of the switches can organize these lines in two ways. It can complete a triangle of pairs, or it can bring in a third line from the common fixed space.
+
+Here is the obstruction to triangles. Twenty-seven explicit switch words move any triple of names to any other triple. One triangle would force at least 2,024 distinct patterns in a space of dimension 552. So each pair requires its own third line, giving $196{,}584+276=196{,}860$.
+
+[The triangle argument](Pairs.md) · [Orbit and sign checks](pairs.py) · [Output](pairs.txt)
+
+**Revised question.** The third lines account for all the off-diagonal entries of a symmetric 24-by-24 matrix. Can the switches force any of the diagonal part without assuming we have matrices?
+
 ## Reproduce the checks
 
 Work in this directory in a checkout containing the parent plane code and its SetLoop subdirectory. Use Python 3 with NumPy and assertions enabled.
@@ -43,4 +53,5 @@ python3 -B dimension.py
 python3 -B three_turns.py --compare
 c++ -std=c++17 -O3 Directions.cpp -o directions
 ./directions
+python3 -B pairs.py
 ~~~
