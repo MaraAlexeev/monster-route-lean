@@ -1,0 +1,25 @@
+E and E' extend only T and R. Both commute with every letter defining X.
+mn ABC uvw TQJ / FGP / RSL
+All nine heading comparisons follow.
+Aw mTQ nLP ICB / uUE / vVe
+Cw mRS nJP IAB / uYe / vWE
+Affine case
+  E forces V
+  E forces Y
+Av mTJ nGS IBC / uUE / wYW
+TG AuE vBY QmJ / nFR / SPh
+  F forces h
+21 switches, without using the other exterior row or I.
+Projective case
+  E forces V
+  E forces Y
+Av mTJ nGS IBC / uUE / wYW
+TG AuE vBY QmJ / nFR / SPh
+  F forces h
+  e forces U
+  e forces W
+Au mQJ nFR IBC / vVe / wWY
+QF Ave uBW TmJ / nGS / RPk
+  G forces k
+  e forces I
+All 26 switches reached.

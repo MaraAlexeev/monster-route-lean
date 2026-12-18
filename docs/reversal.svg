@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="512" viewBox="0 0 1120 512" role="img" aria-labelledby="title desc">
+<title id="title">Two reversals on six beads exchange opposite corners</title>
+<desc id="desc">Read J A m C L and F u n v G as adjacent swaps between consecutive beads. Reversing the strings sends A to C and u to v. It sends T to S and R to Q in the array of joins.</desc>
+<rect width="1120" height="512" rx="18" fill="#faf8f2"/>
+<path stroke="#d3cec1" stroke-width="2" d="M635 38V453 M32 464H1088"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#182e43" text-anchor="middle">
+<text x="320" y="52" font-size="28" font-weight="bold">Reverse both strings</text>
+<text x="868" y="52" font-size="28" font-weight="bold">Trace the joins</text>
+<text x="320" y="86" font-size="20">Each letter swaps two neighboring beads.</text>
+<text x="868" y="86" font-size="20">A ↔ C and u ↔ v</text>
+<path d="M80 186h480" stroke="#283e53" stroke-width="4"/>
+<circle cx="80" cy="186" r="21" fill="#1e766e"/><text x="80" y="193" fill="white" font-size="21" font-weight="bold">1</text>
+<text x="128" y="229" font-family="Georgia, serif" font-size="32">J</text>
+<path d="M80 161 q240 -116.8 480 0" fill="none" stroke="#1e766e" stroke-width="3"/>
+<circle cx="176" cy="186" r="21" fill="#ad492a"/><text x="176" y="193" fill="white" font-size="21" font-weight="bold">2</text>
+<text x="224" y="229" font-family="Georgia, serif" font-size="32">A</text>
+<path d="M176 161 q144 -89.06 288 0" fill="none" stroke="#ad492a" stroke-width="3"/>
+<circle cx="272" cy="186" r="21" fill="#4e637e"/><text x="272" y="193" fill="white" font-size="21" font-weight="bold">3</text>
+<text x="320" y="229" font-family="Georgia, serif" font-size="32">m</text>
+<path d="M272 161 q48 -61.32 96 0" fill="none" stroke="#4e637e" stroke-width="3"/>
+<circle cx="368" cy="186" r="21" fill="#4e637e"/><text x="368" y="193" fill="white" font-size="21" font-weight="bold">4</text>
+<text x="416" y="229" font-family="Georgia, serif" font-size="32">C</text>
+<circle cx="464" cy="186" r="21" fill="#ad492a"/><text x="464" y="193" fill="white" font-size="21" font-weight="bold">5</text>
+<text x="512" y="229" font-family="Georgia, serif" font-size="32">L</text>
+<circle cx="560" cy="186" r="21" fill="#1e766e"/><text x="560" y="193" fill="white" font-size="21" font-weight="bold">6</text>
+<path d="M80 340h480" stroke="#283e53" stroke-width="4"/>
+<circle cx="80" cy="340" r="21" fill="#1e766e"/><text x="80" y="347" fill="white" font-size="21" font-weight="bold">1</text>
+<text x="128" y="383" font-family="Georgia, serif" font-size="32">F</text>
+<path d="M80 315 q240 -116.8 480 0" fill="none" stroke="#1e766e" stroke-width="3"/>
+<circle cx="176" cy="340" r="21" fill="#ad492a"/><text x="176" y="347" fill="white" font-size="21" font-weight="bold">2</text>
+<text x="224" y="383" font-family="Georgia, serif" font-size="32">u</text>
+<path d="M176 315 q144 -89.06 288 0" fill="none" stroke="#ad492a" stroke-width="3"/>
+<circle cx="272" cy="340" r="21" fill="#4e637e"/><text x="272" y="347" fill="white" font-size="21" font-weight="bold">3</text>
+<text x="320" y="383" font-family="Georgia, serif" font-size="32">n</text>
+<path d="M272 315 q48 -61.32 96 0" fill="none" stroke="#4e637e" stroke-width="3"/>
+<circle cx="368" cy="340" r="21" fill="#4e637e"/><text x="368" y="347" fill="white" font-size="21" font-weight="bold">4</text>
+<text x="416" y="383" font-family="Georgia, serif" font-size="32">v</text>
+<circle cx="464" cy="340" r="21" fill="#ad492a"/><text x="464" y="347" fill="white" font-size="21" font-weight="bold">5</text>
+<text x="512" y="383" font-family="Georgia, serif" font-size="32">G</text>
+<circle cx="560" cy="340" r="21" fill="#1e766e"/><text x="560" y="347" fill="white" font-size="21" font-weight="bold">6</text>
+<g font-family="Georgia, serif" font-size="30"><text x="806" y="139" font-style="italic">u</text><text x="722" y="205">A</text>
+<rect x="762" y="151" rx="8" width="88" height="88" fill="#126c65"/><text x="806" y="206" fill="white" font-size="33">T</text>
+<rect x="857" y="151" rx="8" width="88" height="88" fill="#b14b2d"/><text x="901" y="206" fill="white" font-size="33">Q</text>
+<rect x="952" y="151" rx="8" width="88" height="88" fill="#ebe8e0"/><text x="996" y="206" fill="#455468" font-size="33">J</text>
+<text x="901" y="139" font-style="italic">v</text><text x="722" y="300">B</text>
+<rect x="762" y="246" rx="8" width="88" height="88" fill="#ebe8e0"/><text x="806" y="301" fill="#455468" font-size="33">F</text>
+<rect x="857" y="246" rx="8" width="88" height="88" fill="#ebe8e0"/><text x="901" y="301" fill="#455468" font-size="33">G</text>
+<rect x="952" y="246" rx="8" width="88" height="88" fill="#ebe8e0"/><text x="996" y="301" fill="#455468" font-size="33">P</text>
+<text x="996" y="139" font-style="italic">w</text><text x="722" y="395">C</text>
+<rect x="762" y="341" rx="8" width="88" height="88" fill="#b14b2d"/><text x="806" y="396" fill="white" font-size="33">R</text>
+<rect x="857" y="341" rx="8" width="88" height="88" fill="#126c65"/><text x="901" y="396" fill="white" font-size="33">S</text>
+<rect x="952" y="341" rx="8" width="88" height="88" fill="#ebe8e0"/><text x="996" y="396" fill="#455468" font-size="33">L</text>
+</g><text x="320" y="445" font-size="21">The center swaps m and n stay in place.</text>
+<g font-size="24" font-weight="bold"><text x="828" y="455" fill="#126c65">T ↔ S</text><text x="965" y="455" fill="#a83e1e">R ↔ Q</text></g>
+<text x="560" y="493" font-size="16" fill="#56616c">AI-generated by GPT-6.3 Astra · Created 2026-12-18 · Last updated 2026-12-18</text>
+</g></svg>

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (variant unverified)"><meta name="date" content="2026-12-18">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings section)"><meta name="date" content="2026-12-18">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#cubic">Four mirrors, three roots</a><a href="two-lines.html">All proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -56,6 +56,19 @@
 <p>All six hexagons use the same equality. A <a href="two-lines.html#Grid-md">three-by-three grid argument</a> then equates three returns at each of the two lines. Travel around a hexagon and come back from another direction. The new triple overlaps the old one, giving all four returns. Connectedness propagates the rule. Every induced twelve-cycle arises from exactly one pair of lines and one matching, giving 78 × 6 = 468.</p>
 <p>The reverse implication also holds. Thus the proposed relation and all the deflations have the same normal closure. <a href="https://doi.org/10.1006/jabr.2000.8494">Conway and Simons</a> identify the presented group. A particular realization may still be a proper quotient.</p>
 <p class="links"><a href="from-the-plane.html#2-where-conway-s-y-appears">Where Y₅₅₅ and the spider enter</a> · <a href="from-the-plane.html#set-loop">Try the twelve swaps</a></p>
+</div>
+</section>
+<section class="chapter" id="two-strings">
+<aside><span class="tag">A second approach</span><p>Two comparisons<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Reversal.md">Check the reversal ↗</a></aside>
+<div class="copy">
+<h2>Two strings and the Monster</h2>
+<p>Take the three remaining points on each line and draw their nine joins in a square. In this argument we compare the returns of the two lines and also those of one pair of points, one on each line.</p>
+<p>Leave out the cell <i>P</i> and the two red cells in the diagram below. Add the red lines <i>R</i> and <i>Q</i> one at a time. Both commute with the same 27 old switches. Can their product have infinite order?</p>
+<p><strong>Yes, if we omit just the rule that the two lines commute with each other.</strong> Restore that rule and the second line is already a word in the others.</p>
+<figure class="plate"><img src="reversal.svg" width="1120" height="512" alt="Reversing the two strings exchanges A and C, u and v, and the opposite corner pairs T and S, R and Q."><figcaption>Each letter exchanges the beads on either side. The same reversal exchanges the two green joins and the two red joins.</figcaption></figure>
+<p>Why the same reversal? Read the lower string from the other end. This exchanges the roles of the green and red pairs without changing the reversal. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Reversal.md">proof</a> checks precisely what happens to switches off the strings. The center cell follows too.</p>
+<p>Now mark a point outside the two lines. Three joins pass through it, one in each row and column. This point extends an arm of a classical three-armed diagram. By <a href="https://doi.org/10.1006/jabr.1999.7882">Ivanov’s theorem</a>, the even words in the resulting eighteen switches give the Monster. A second point sharing exactly one of those joins gives the Bimonster.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md">From the square to the two groups ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Start.md">All steps and checks ↗</a></p>
 </div>
 </section>
 <section class="chapter" id="turns">
@@ -174,5 +187,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (variant unverified) · Created 2026-12-18 · Last updated 2026-12-18<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings section and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

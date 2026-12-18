@@ -4,7 +4,7 @@
 
 Proposed obstruction for independent review. [The fifteen-switch tree](Tree15.md) · [Five points](Five.md)
 
-The obstruction applies to the indicated tree construction. It does not decide the group with two extra joins.
+**[The two-join question is now resolved by a reversal](Reversal.md).** The obstruction below applies to extending the indicated tree on separate arms. The two joins turn out to require only one arm. The [next two extensions](Completion.md) come from points outside the two starting lines.
 
 Use the original 31,671 switch labels, retaining their indices even if an enlarged presentation has a kernel on the old group. For each new join $R$ among $Av,Cu,Bw$, the old subgroup on the vertices other than its endpoints has three orbits of sizes $255,13056,18360$. In any nonabelian quotient of the presentation with two new joins, precisely the first 255 labels commute with $R$.
 
