@@ -1,0 +1,49 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+Depth 1, orbit 960, parent classes 1 x 1.
+Depth 2, orbit 3150, parent classes 3 x 32, ordered pair orbit 6.
+Depth 2, orbit 22400, parent classes 4 x 6, ordered pair orbit 12.
+Depth 3, orbit 1920, parent classes 1 x 840.
+230400 flags give 240 components.
+13 involutions, all 78 pairs and both comparisons hold at every point.
+Points reached: 31671. Longest selected path: 20.
+31671 conjugates of T distinguished on 13 test points.
+Opposite join: 3510 + 28160 + 1, singleton 5502 sent to A by CvGBFuLwJT.
+All 31,671 fixed-point tests at A and all 13 opposite-join pairs passed.
+Av fork mAJTA reaches orbit 18360.
+Av: 255 + 13056 + 18360, no singleton. S preserves each orbit.
+Cu fork mCLSC reaches orbit 18360.
+Cu: 255 + 13056 + 18360, no singleton. S preserves each orbit.
+Bw fork mBFGB reaches orbit 18360.
+Bw: 255 + 13056 + 18360, no singleton. S preserves each orbit.
+K5: 10 leaves braid A, 45 pairs commute, 10 triangles give m^AJTA.
+Av b=31, leaves=10
+triangles=10
+12=J 13=T 23=m 14=CmLSC 24=unFTu 34=BmCGLSCmB 15=BmFGB 25=BmCFGBmSC 35=wnJLw 45=BmCFGBLSC
+12=J 13=T 23=m 14=BmFGB 24=BmCFGBmSC 34=wnJLw 15=CmLSC 25=unFTu 35=BmCGLSCmB 45=BmCFGBLSC
+Cu b=1537, leaves=10
+triangles=10
+12=L 13=S 23=m 14=AmJTA 24=vnGSv 34=AmBFJTAmB 15=BmFGB 25=AmBFGBmTA 35=wnJLw 45=AmBFGBJTA
+12=L 13=S 23=m 14=BmFGB 24=AmBFGBmTA 34=wnJLw 15=AmJTA 25=vnGSv 35=AmBFJTAmB 45=AmBFGBJTA
+Bw b=28647, leaves=10
+triangles=10
+12=F 13=G 23=m 14=AmJTA 24=vnGSv 34=AmCJLTAmC 15=CmLSC 25=AmCJLSCmA 35=unFTu 45=AmCJLTASC
+12=F 13=G 23=m 14=CmLSC 24=AmCJLSCmA 34=unFTu 15=AmJTA 25=vnGSv 35=AmCJLTAmC 45=AmCJLTASC
+Cu: tree vertex X and all five reverse transports checked.
+Bw: all fourteen images of (B C)(w u)(F L)(G S)(J T) checked.
+Av: conjugation witness excluding a commuting product verified.
+Cu vs Av, rows and columns 255,13056,18360
+27 192 36
+192 6528 6336
+36 6336 11988
+Bw vs Av, rows and columns 255,13056,18360
+27 192 36
+192 6528 6336
+36 6336 11988
+Bw vs Cu, rows and columns 255,13056,18360
+27 192 36
+192 6528 6336
+36 6336 11988
+Triple intersection 8
+CmBGvnwFX: 1080 labels reached from B
+mBGvnwFX: 120 labels reached from B
+mBGvnwFXT: 255 labels reached from B

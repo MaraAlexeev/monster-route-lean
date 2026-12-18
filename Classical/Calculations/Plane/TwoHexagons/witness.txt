@@ -1,0 +1,4 @@
+Av A0 B2 C8 v1 u7 w11 m1 n2 F7 G12 J3 L5 T9 S8 R0 RATJAmAJTA square = (z,z)
+Cu C0 A2 B8 u1 v7 w11 m1 n2 F8 G6 J11 L3 T12 S9 R0 RCSLCmCLSC square = (z,z)
+Bw B0 A2 C8 w1 u7 v11 m1 n2 F9 G3 J12 L8 T7 S5 R0 RBGFBmBFGB square = (z,z)
+Three images have order exactly four.

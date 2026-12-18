@@ -501,4 +501,5 @@ int main() {
     fourth();
     verify();
     opposite();
+    return 0;
 }
