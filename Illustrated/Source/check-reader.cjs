@@ -1,8 +1,9 @@
+// Page routing edit by GPT-6 (variant unverified) · 2026-12-18 · Earlier source authorship and date unverified
 // Local, offline smoke test. Use a disposable headless browser with no personal profile.
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),assert=require('assert');
 const {pathToFileURL}=require('url');
 (async()=>{
- const file='../../docs/index.html';
+ const file='../../docs/route.html';
  const dest=fs.mkdtempSync(path.join(require('os').tmpdir(),'monster-reader-')); console.log(dest);
  const browser=await chromium.launch({executablePath:process.env.CHROME||undefined,headless:true,args:['--disable-background-networking','--disable-sync','--no-first-run']});
  try{

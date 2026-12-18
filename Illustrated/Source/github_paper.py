@@ -1,3 +1,4 @@
+# Page routing edit by GPT-6 (variant unverified) · 2026-12-18 · Earlier source authorship and date unverified
 """Prepare the GitHub reading copy. Preserve every equation and section target."""
 from pathlib import Path
 import re
@@ -12,13 +13,13 @@ ALT = {
 }
 
 def render(md, heads, used, repo, count, summary):
-    live = 'https://maraalexeev.github.io/monster-route-lean/'
+    live = 'https://maraalexeev.github.io/monster-route-lean/route.html'
     toc = '\n'.join(f'- [{title}](#{key})' for key,title in heads)
     header = f"""# The route to the Monster
 
 *In memory of John Horton Conway.*
 
-[Read the interactive edition]({live}) · [Download the HTML]({repo}/raw/refs/heads/main/docs/index.html) · [Works cited](#works-cited) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
+[Read the interactive edition]({live}) · [Download the HTML]({repo}/raw/refs/heads/main/docs/route.html) · [Works cited](#works-cited) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
 
 ## TLDR for experts
 

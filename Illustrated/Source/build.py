@@ -1,3 +1,4 @@
+# Page routing edit by GPT-6 (variant unverified) · 2026-12-18 · Earlier source authorship and date unverified
 """Build both reading editions of the illustrated proof from article.md."""
 import sys
 sys.dont_write_bytecode = True
@@ -117,7 +118,7 @@ page=f'''<!doctype html>
 <meta name="referrer" content="no-referrer">
 <title>The route to the Monster · {label}</title><style>{read('style.css')}</style></head>
 <body id="top"><a class="skip" href="#paper">Skip to the article</a><div id="read-progress" aria-hidden="true"></div>
-<div class="wrap"><div class="top"><span>{label}</span><nav><a href="#contents">Contents</a> · <a href="#illustrations">Figures</a></nav></div>
+<div class="wrap"><div class="top"><span>{label}</span><nav><a href="https://maraalexeev.github.io/monster-route-lean/">Thirteen points</a> · <a href="#contents">Contents</a> · <a href="#illustrations">Figures</a></nav></div>
 <header class="mast"><div><div class="kicker">Lattices &amp; finite groups</div>
 <h1>The route to<br>the <em>Monster</em></h1>
 <p class="dedication">In memory of John Horton Conway.</p>
@@ -153,7 +154,7 @@ c=Check();c.feed(page)
 missing=c.targets-c.ids
 assert not missing, sorted(missing)
 assert c.math == len(expected) > 0
-for dest in [project/'docs/index.html', HERE.parent/'The-Route-to-the-Monster.html']:
+for dest in [project/'docs/route.html', HERE.parent/'The-Route-to-the-Monster.html']:
     dest.write_text(page, encoding='utf-8')
 from github_paper import render
 render(md, heads, used, repo, len(expected), summary)

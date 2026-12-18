@@ -2,23 +2,27 @@
 
 *In memory of John Horton Conway.*
 
-**[Read the interactive paper](https://maraalexeev.github.io/monster-route-lean/)** · **[Research guide](https://maraalexeev.github.io/monster-route-lean/research.html)** · [GitHub edition](Illustrated/Paper.md) · [Works cited](Illustrated/Paper.md#works-cited) · [Download the interactive edition](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Download the Lean proof (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/releases/download/lean-proof-v1/monster-lean-proof-v1.zip)
+**[Start with the thirteen-point plane](https://maraalexeev.github.io/monster-route-lean/)** · [Proofs and computations](https://maraalexeev.github.io/monster-route-lean/two-lines.html) · [Interactive orbifold paper](https://maraalexeev.github.io/monster-route-lean/route.html) · [Research guide](https://maraalexeev.github.io/monster-route-lean/research.html) · [Works cited](Illustrated/Paper.md#works-cited) · [Download the interactive paper](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/route.html) · [Lean proof (ZIP)](https://github.com/MaraAlexeev/monster-route-lean/releases/download/lean-proof-v1/monster-lean-proof-v1.zip)
 
 ## TLDR for experts
 
+**[One braid in the thirteen-point plane](https://maraalexeev.github.io/monster-route-lean/#rule).** In the incidence Coxeter group of the plane of order three, take the product $X$ of any two line generators and the product $Y$ of the six points on exactly one of them. We propose that imposing $XYX=YXY$ once gives the same quotient as all 468 Conway–Simons deflations. The [certificate](https://maraalexeev.github.io/monster-route-lean/two-lines.html#Certificate-md) handles one ring. Propagation is by hand. Identifying the group as the Bimonster uses Conway–Simons.
+
+**[Conway’s signed game](https://maraalexeev.github.io/monster-route-lean/#game).** The 243 operations at a point give a hyperplane in a ternary Golay code. When the hole stays affine, return permutations form the transitive Mathieu group $M_{11}$. Of the 7,920 permutations, only 48 lift on the specified twelve eigenlines. The [next test](https://maraalexeev.github.io/monster-route-lean/#next) allows mixing of equal-character spaces on the 81 common operations. These are classical proposals for independent review.
+
 **[The route theorem](Illustrated/Paper.md#statements).** Starting with three copies of $V_{E_8}$, every sequence of [allowed cyclic orbifolds](Illustrated/Paper.md#rule) that ends with finite symmetry leads to Moonshine and its full group, the Monster. The shortest route takes two steps through the Leech lattice theory. [Lean verifies the specified family](Illustrated/Paper.md#verification). Unrestricted Moonshine uniqueness remains open.
 
-**[Can we draw the Monster?](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#main-findings)** Mark 0, 1, 3 and 9 on a circle of thirteen points. Their six gaps give the projective plane of order three. In the [smallest drawing that distinguishes straight paths from turns](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#antipode), twelve paths meet at one opposite point. This gives a relation for the Bimonster.
-
-**[Why 196,882?](Classical/Calculations/Plane/SETDimension/README.md)** Give the thirteen points and thirteen lines switches satisfying the incidence rules. Require the four returns at each point to agree. A proposed computer-assisted proof gives the sharp minimum over the field of three elements, starting from these relations alone. A nontrivial action of the even words requires 196,882 dimensions, and a full action with distinct switches requires 393,764. [The proof and the extra two dimensions](Classical/Calculations/Plane/SETDimension/Sharp.md) · [What remains open](Classical/Calculations/Plane/SETDimension/Research.md)
-
-**[One edge decides the signs](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-edge).** For one Monster, fix the specified ternary representation, rotation and bit operations. The proposed proof recovers all 52 star operations from the point and line equations and three initial commutations. The key contradiction is visible on a cube. A move would connect two directions with opposite signs under a star that commutes with it. [What remains open](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan) · [Other arguments and counterexamples](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/FurtherReading.md)
-
-*Thirteen-point summary · AI-generated · Original model unverified · Created 2026-12-15 · Last updated 2026-12-17 by GPT-6.3 Astra*
-
-[One SET and 468 loops](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#set-loop) · [Try the two moves](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [All 24 classical papers](https://maraalexeev.github.io/monster-route-lean/papers.html)
+*Research summary · Original AI model unverified · Created 2026-12-15 · Revised 2026-12-17 by GPT-6.3 Astra · Last updated 2026-12-18 by GPT-6 (variant unverified)*
 
 <!-- end expert summary -->
+
+## Proposed next experiment
+
+Choose a triangle in the [nine-point puzzle](https://maraalexeev.github.io/monster-route-lean/#puzzle). The original 243-word family and its transported image share 81 words. On restriction to that subgroup different eigenlines can acquire the same character. Can an integral isometry implement the triangle by mixing those lines? Compare the integral forms and gluing congruences first. A single mismatch rules it out.
+
+[One-comparison proof](Classical/Calculations/Plane/TwoLines/Proof.md) · [Two completions](Classical/Calculations/Plane/TwoLines/Pencil.md) · [One-move cover](Classical/Calculations/Plane/TwoLines/Hole.md) · [Loop calculation and obstruction](Classical/Calculations/Plane/TwoLines/Loops.md) · [Reproduce the checks](Classical/Calculations/Plane/TwoLines/README.md#reproduce-the-finite-steps)
+
+*AI-generated by GPT-6 (variant unverified) · Created 2026-12-18 · Last updated 2026-12-18*
 
 **[Why weight two?](https://maraalexeev.github.io/monster-route-lean/weight-two.html)** A shortest line in the Leech lattice supplies two states of the same energy. Together they determine Moonshine. The [genus-14 calculation](Classical/WeightTwo/README.md) separates the 71 standard examples. Whether these exhaust the possibilities remains open. [Earlier tests and counterexamples](Classical/Tests/README.md)
 
@@ -37,6 +41,10 @@ The identification of the Bimonster and its Monster factor uses the Conway–Sim
 *SET section and drawing · AI-generated by GPT-6.3 Astra · Created 2026-12-17 · Last updated 2026-12-17*
 
 ## Read the mathematics
+
+* [The dimension bound](Classical/Calculations/Plane/SETDimension/Sharp.md) asks why the switch relations already require 196,882 dimensions over the field of three elements for a nontrivial action of the even words. [One edge of a cube](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-edge) explains how to recover signs within the specified representation.
+* [Thirteen points and fifteen primes](https://maraalexeev.github.io/monster-route-lean/thirteen.html) compares the order calculation with a formula using supersingular elliptic curves. [All classical papers](https://maraalexeev.github.io/monster-route-lean/papers.html)
+
 
 * **[From one direction to 24 coordinates](https://maraalexeev.github.io/monster-route-lean/one-direction.html)** Measure how much of a unit vector’s square lies perpendicular to it. The proposed proof bounds this squared length by 8. A value within $10^{-9}$ of 8 would suffice for reconstruction. The [antipodal argument](https://maraalexeev.github.io/monster-route-lean/antipodal.html) gives a maximum strictly above 0.56. [Arguments and exact checks](Classical/OneDirection/README.md)
 

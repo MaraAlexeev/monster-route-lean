@@ -2,19 +2,17 @@
 
 *In memory of John Horton Conway.*
 
-[Read the interactive edition](https://maraalexeev.github.io/monster-route-lean/) · [Download the HTML](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/index.html) · [Works cited](#works-cited) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
+[Read the interactive edition](https://maraalexeev.github.io/monster-route-lean/route.html) · [Download the HTML](https://github.com/MaraAlexeev/monster-route-lean/raw/refs/heads/main/docs/route.html) · [Works cited](#works-cited) · [Mathematical companion](../Companion.md) · [Lean proof and reports](../QuietChecks/Replay.md)
 
 ## TLDR for experts
 
+**[One braid in the thirteen-point plane](https://maraalexeev.github.io/monster-route-lean/#rule).** In the incidence Coxeter group of the plane of order three, take the product $`X`$ of any two line generators and the product $`Y`$ of the six points on exactly one of them. We propose that imposing $`XYX=YXY`$ once gives the same quotient as all 468 Conway–Simons deflations. The [certificate](https://maraalexeev.github.io/monster-route-lean/two-lines.html#Certificate-md) handles one ring. Propagation is by hand. Identifying the group as the Bimonster uses Conway–Simons.
+
+**[Conway’s signed game](https://maraalexeev.github.io/monster-route-lean/#game).** The 243 operations at a point give a hyperplane in a ternary Golay code. When the hole stays affine, return permutations form the transitive Mathieu group $`M_{11}`$. Of the 7,920 permutations, only 48 lift on the specified twelve eigenlines. The [next test](https://maraalexeev.github.io/monster-route-lean/#next) allows mixing of equal-character spaces on the 81 common operations. These are classical proposals for independent review.
+
 **[The route theorem](#statements).** Starting with three copies of $`V_{E_8}`$, every sequence of [allowed cyclic orbifolds](#rule) that ends with finite symmetry leads to Moonshine and its full group, the Monster. The shortest route takes two steps through the Leech lattice theory. [Lean verifies the specified family](#verification). Unrestricted Moonshine uniqueness remains open.
 
-**[Can we draw the Monster?](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#main-findings)** Mark 0, 1, 3 and 9 on a circle of thirteen points. Their six gaps give the projective plane of order three. In the [smallest drawing that distinguishes straight paths from turns](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#antipode), twelve paths meet at one opposite point. This gives a relation for the Bimonster.
-
-**[One edge decides the signs](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-edge).** For one Monster, fix the specified ternary representation, rotation and bit operations. The proposed proof recovers all 52 star operations from the point and line equations and three initial commutations. The key contradiction is visible on a cube. A move would connect two directions with opposite signs under a star that commutes with it. [What remains open](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan) · [Other arguments and counterexamples](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/FurtherReading.md)
-
-*Thirteen-point summary · AI-generated · Original model unverified · Created 2026-12-15 · Last updated 2026-12-17 by GPT-6.3 Astra*
-
-[One SET and 468 loops](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#set-loop) · [Try the two moves](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [All 24 classical papers](https://maraalexeev.github.io/monster-route-lean/papers.html)
+*Research summary · Original AI model unverified · Created 2026-12-15 · Revised 2026-12-17 by GPT-6.3 Astra · Last updated 2026-12-18 by GPT-6 (variant unverified)*
 
 <details>
 <summary>Contents</summary>
@@ -45,7 +43,7 @@ Now put four identical dots a quarter of a turn apart on the rim. Try that small
 
 You can follow any of those four rotations by another. You can also undo each one. The rotations, together with the rule for combining them, form a **group**.
 
-[Try a turn of 15 degrees](https://maraalexeev.github.io/monster-route-lean/#circle-turns) on both circles. It works only on the plain one. A turn of 90 degrees works on both.
+[Try a turn of 15 degrees](https://maraalexeev.github.io/monster-route-lean/route.html#circle-turns) on both circles. It works only on the plain one. A turn of 90 degrees works on both.
 
 Mathematicians have classified the basic building blocks of finite groups. Most belong to infinite families. There are also 26 exceptions, called the *sporadic groups*. The largest of these is the **Monster**. Here is the [number of its symmetries](https://brauer.maths.qmul.ac.uk/Atlas/spor/M/).
 

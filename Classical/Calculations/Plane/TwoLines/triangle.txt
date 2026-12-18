@@ -1,0 +1,16 @@
+Fixed hole: 243 labels. {0: 1, 6: 84, 9: 152, 12: 6}
+All 156 directed moves on 729 words and 13 stationary choices verified.
+For every destination: {0: 1, 6: 264, 9: 440, 12: 24}
+Starting holes per word: {1: 78, 4: 494, 7: 156, 13: 1}
+All 13 starting holes needed. Each alone supplies six exclusive words.
+81 return to the family. 27 fixed and 54 changed.
+Spectra including the fixed plane: (5, 6, 3) (5, 3, 6)
+Mean slots [1, 4, 7, 10] linear / antilinear matches out of 81 [57, 57]
+Mean slots [3, 4, 9, 11] linear / antilinear matches out of 81 [45, 51]
+Mean slots [2, 4, 8, 12] linear / antilinear matches out of 81 [45, 51]
+Mean slots [1, 6, 9, 12] linear / antilinear matches out of 81 [45, 51]
+Mean slots [1, 5, 8, 11] linear / antilinear matches out of 81 [45, 51]
+Mean slots [3, 6, 8, 10] linear / antilinear matches out of 81 [81, 27]
+Mean slots [2, 5, 9, 10] linear / antilinear matches out of 81 [81, 27]
+Mean slots [2, 6, 7, 11] linear / antilinear matches out of 81 [81, 27]
+Mean slots [3, 5, 7, 12] linear / antilinear matches out of 81 [81, 27]

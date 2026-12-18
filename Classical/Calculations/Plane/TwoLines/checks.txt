@@ -1,0 +1,49 @@
+verify.py
+78 line pairs. Shared endpoint, order three, single and double shears verified.
+28 real columns. Metric preserved and W(BT)=(BT)e verified.
+All 26 lattice generators checked by enumeration of the 2187 code vectors.
+frame.py
+All 196 Gram entries agree.
+All 14 columns satisfy (B^-1 W B) T = T e.
+Transformed lattice generators modulo theta
+00111111111000
+00000000000000
+00222111000000
+00111222000000
+00210210201000
+00102021201000
+00021102201000
+00201201210000
+00012120210000
+00120012210000
+00000000000000
+00000000000000
+00000000000000
+22222222111000
+00111111111000
+00111111111000
+00000000111222
+12122122011200
+12221212011002
+12212221011020
+20020221011020
+20200122011200
+20002212011002
+20221020011002
+20212002011020
+20122200011200
+All 26 images are integral and in the lattice.
+columns.py
+26 reflections, 325 pair rules on all 26 basis vectors.
+The column experiment moves the common point vector off its line.
+256 sign vectors. The two answers are negatives on every vector.
+On 128 opposite pairs they agree, with both returns nontrivial.
+check.py
+48 uses of the comparison. 1664 expanded letters.
+Maximum height 41 with 8241 vectors checked.
+The ordinary letters cancel. The expanded word sends the first path root to the second.
+SurferDual.py
+height 15 roots 186870
+after folding 98532 classes
+after folding 14292 classes
+Two halves agree.

@@ -1,0 +1,6 @@
+Slice [(0, 1), (6, 84), (9, 152), (12, 6)]
+Golay [(0, 1), (6, 264), (9, 440), (12, 24)]
+Triples [(0, 1), (3, 8), (6, 240), (9, 464), (12, 16)]
+132 hexads, all 792 five-subsets covered once.
+113724 comparisons on 156 oriented moves
+Gram matrix, both eigenlines, four integral order-three maps and all pairwise commutations verified.

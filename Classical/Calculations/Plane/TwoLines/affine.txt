@@ -1,0 +1,14 @@
+Triangle generators, subgroup order: 28 7920
+Number of letters fixed among twelve: [(0, 2970), (1, 2760), (2, 1584), (3, 440), (4, 165), (12, 1)]
+Orbit size on an ordered tuple of length 1 12
+Orbit size on an ordered tuple of length 2 132
+Orbit size on an ordered tuple of length 3 1320
+Orbit size on an ordered tuple of length 4 7920
+Stabilizer of the 243-word slice: 48
+The action on the eleven other full-weight pairs is sharply four-transitive.
+The stabilizer is exactly GL(2,3). The orbit contains 165 slices.
+Orbit of the four points at infinity: 165
+Intersection sizes for images of the slice, counted over the 7920 elements:
+{81: 7872, 243: 48}
+Number of slices per word, then word count: {0: 2, 45: 22, 51: 220, 57: 440, 60: 44, 165: 1}
+Exactly the two nonzero constant words are omitted.

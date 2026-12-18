@@ -1,0 +1,5 @@
+Fixed hole: 243 labels. {0: 1, 6: 84, 9: 152, 12: 6}
+All 156 directed moves on 729 words and 13 stationary choices verified.
+For every destination: {0: 1, 6: 264, 9: 440, 12: 24}
+Starting holes per word: {1: 78, 4: 494, 7: 156, 13: 1}
+All 13 starting holes needed. Each alone supplies six exclusive words.
