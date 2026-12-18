@@ -6,7 +6,7 @@
 
 ## TLDR for experts
 
-**[One braid in the thirteen-point plane](https://maraalexeev.github.io/monster-route-lean/#rule).** In the incidence Coxeter group of the plane of order three, take the product $X$ of any two line generators and the product $Y$ of the six points on exactly one of them. We propose that imposing $XYX=YXY$ once gives the same quotient as all 468 Conway–Simons deflations. The [certificate](https://maraalexeev.github.io/monster-route-lean/two-lines.html#Certificate-md) handles one ring. Propagation is by hand. Identifying the group as the Bimonster uses Conway–Simons.
+**[One braid in the thirteen-point plane](https://maraalexeev.github.io/monster-route-lean/#braid).** In the incidence Coxeter group of the plane of order three, take the product $X$ of any two line generators and the product $Y$ of the six points on exactly one of them. We propose that imposing $XYX=YXY$ once gives the same quotient as all 468 Conway–Simons deflations. The [certificate](https://maraalexeev.github.io/monster-route-lean/two-lines.html#Certificate-md) handles one ring. Propagation is by hand. Identifying the group as the Bimonster uses Conway–Simons.
 
 **[Conway’s signed game](https://maraalexeev.github.io/monster-route-lean/#game).** The 243 operations at a point give a hyperplane in a ternary Golay code. When the hole stays affine, return permutations form the transitive Mathieu group $M_{11}$. Of the 7,920 permutations, only 48 lift on the specified twelve eigenlines. The [next test](https://maraalexeev.github.io/monster-route-lean/#next) allows mixing of equal-character spaces on the 81 common operations. These are classical proposals for independent review.
 
