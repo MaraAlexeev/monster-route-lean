@@ -21,7 +21,7 @@ where $A_w$ is the operation with word $w$? Here $g$ sends entries to their dest
 
 The [illustrated triangle](Loops.md) belongs to the third row. The answer comes from longer loops. The proof below separates the 432 successes from the failures by hand, using the loop group in [the previous calculation](Loops.md). The finer division of the failures comes from [two independent counts](shared-results.txt). The 432 successful permutations are counted once each, irrespective of how many matrices realize them.
 
-**Scope.** These are statements about integral unitary matrices. A return specifies how to conjugate operations on its shared domain. It need not be the permutation of individual eigenlines induced by the matrix. Nothing here identifies particular based braids or proves survival modulo the meridian squares. Human review is pending.
+**Scope.** These are statements about integral unitary matrices. A return specifies how to conjugate operations on its shared domain. It need not be the permutation of individual eigenlines induced by the matrix. See [one path for all 243 operations](Transport.md) for the comparison of based braids, and [the two conjugates](Cusp.md) for survival conditional on noncollapse. Human review is pending.
 
 ## The extra affine slot
 

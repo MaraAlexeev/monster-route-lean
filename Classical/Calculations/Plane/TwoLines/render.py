@@ -10,11 +10,12 @@ chapters={'Proof.md': 'One comparison', 'Certificate.md': 'Certificate', 'Grid.m
 # Place the new calculations adjacent to the loop question. Keep existing anchors.
 entries = {
     "Frame.md":"The missing origin","Choice.md":"An infinite alternative",
+    "Transport.md":"One path","Cusp.md":"Every nonabelian quotient",
     "Gates.md":"Four registers","Kernels.md":"Kernels at 13","FourStates.md":"Six registers",
 }
 old=list(chapters.items())
 chapters=dict(old[:11]+list(entries.items())+old[11:])
-for file in ["shared.py","loops_review.py","affine_frame.py","lift.py","choice.py",
+for file in ["cusp.py","cusp-results.txt","shared.py","loops_review.py","affine_frame.py","lift.py","choice.py",
              "gates.py","kernels.py","four_states.py","shared-results.txt","frame-results.txt",
              "choice-results.txt","gate-results.txt","kernel-results.txt"]:
     chapters[file]=file

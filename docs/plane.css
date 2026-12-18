@@ -85,3 +85,21 @@ button{padding:7px 10px}
 @media print{body{font-size:11pt;background:white}.controls,.controls:not([hidden]),nav,.directory,.actions{display:none}aside{position:static}.chapter,.hero{padding:18px 0}.chapter{display:block}figure,.eq,details{break-inside:avoid}h2,h3{break-after:avoid}}
 
 @media(max-width:410px){nav{font-size:12px;column-gap:10px}}
+
+#origins{border-block:1px solid var(--faint);padding:1.2em 0}
+.eq-pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:3%;max-width:610px;margin:auto}
+.eq-pair>span{font-size:1.65em;line-height:1;color:var(--muted)}
+.eq-pair strong{font:italic 500 clamp(16px,2.8vw,23px)/1.25 Georgia,serif;display:flex;min-height:2.7em;justify-content:center;align-items:center}
+.eq-pair svg{width:100%}
+#old-eq{color:var(--teal)}#new-eq{color:var(--rust)}
+#poly-index{min-width:70px;font-variant-numeric:tabular-nums}
+#origins .controls{display:flex;justify-content:center}
+@media(max-width:530px){.eq-pair{gap:4px}.eq-pair>span{font-size:19px}.eq-pair strong{min-height:3.8em;font-size:15px}#origins .controls{gap:7px}}
+@media print{#origins .controls{display:none}}
+
+#rows table{width:min(100%,510px);margin:auto;font:500 16px/1.4 var(--sans);border-collapse:collapse;font-variant-numeric:tabular-nums}
+#rows th,#rows td{padding:11px 6px;border-bottom:1px solid var(--faint);text-align:center}
+#rows th:first-child{width:38%;text-align:left}
+#rows thead{font-size:14px;color:var(--muted)}
+#rows tbody tr:last-child{background:#eef4ef;font-weight:700}
+#rows tbody tr:last-child>*{border-top:2px solid var(--ink)}

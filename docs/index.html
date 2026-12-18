@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
-<meta name="description" content="One proposed braid relation on the thirteen-point plane, its geometric origin, and a test using Conway’s signed game and the Mathieu group M11.">
+<meta name="description" content="A single braid on the thirteen-point plane, 81 shared operations in Conway’s puzzle and a proposed subgroup theorem for the ball braid group.">
 <meta name="author" content="GPT-6 (variant unverified)"><meta name="date" content="2026-12-18">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
@@ -11,7 +11,7 @@
 <a class="skip" href="#tldr">Skip to the statement</a>
 <header class="mast shell">
 <a href="#top" class="brand">The route to the Monster</a>
-<nav aria-label="Main"><a href="#game">Conway’s game</a><a href="#next">Next experiment</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
+<nav aria-label="Main"><a href="#game">Conway’s game</a><a href="#faithful">Survival</a><a href="#next">Next test</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero shell" id="tldr">
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="two-lines.html">Proofs and checks</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#faithful">What survives?</a><a href="two-lines.html">All proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -35,7 +35,7 @@
 <a href="#braid"><small>01 &nbsp; Presentation</small>One comparison <span>→</span></a>
 <a href="#turns"><small>02 &nbsp; Geometry</small>Why the braid occurs <span>→</span></a>
 <a href="#game"><small>03 &nbsp; Mathieu groups</small>7,920 permutations, 48 lifts <span>→</span></a>
-<a href="#next"><small>04 &nbsp; Proposed test</small>What 81 operations share <span>→</span></a>
+<a href="#origin"><small>04 &nbsp; The missing origin</small>384 more returns <span>→</span></a>
 </section>
 <article class="shell">
 <section class="chapter" id="braid">
@@ -94,18 +94,50 @@
 <p>Two different five-dimensional subspaces of the six-dimensional code span the whole code. If an integral isometry permuted the twelve eigenlines and took our subspace to a different one, multiplying the two families would realize a nonzero constant word. This would rotate all twelve lines through 120° while fixing their two-dimensional orthogonal complement. <a href="two-lines.html#Loops-md">An integral projection calculation rules this out.</a></p>
 <p>There is a useful control. A <a href="two-lines.html#Pencil-md">different self-dual completion</a> really does give 729 integral symmetries. It has words of weight three. The Golay code has minimum weight six. Counting the operations alone would miss the difference.</p>
 </div></section>
-<section id="next" class="chapter plan">
-<aside><span class="no">04</span><span class="tag">Proposed next step</span><p>Research question<br>Open for review</p></aside>
+<section id="origin" class="chapter">
+<aside><span class="no">04</span><span class="tag">The 81 operations</span><p>Proposed classification<br>All 7,920 returns checked</p><a href="two-lines.html#Frame-md">Proof and counts ↗</a></aside>
 <div class="copy">
-<h2>Can one triangle act on the 81 operations both sides share?</h2>
-<p>Take the particular triangle in the diagram. The initial and transported 243-word families meet in a four-dimensional space, giving 3⁴ = 81 common operations. On restriction to that smaller space, distinct eigenlines can have the same character. A map could mix those lines. For example, take the side opposite the origin. Its third affine point and its point at infinity have the same character on the common subgroup. These are two lines we could try to mix.</p>
-<ol class="test">
-<li><strong>Compare one triangle.</strong> Restrict to the words that start and end in the original family. Decompose the lattice by their simultaneous characters. Compare the corresponding integral forms and the congruences needed to reconstruct the full lattice.</li>
-<li><strong>Try to break it.</strong> One incompatible norm or congruence rules out this triangle. If a map exists, check whether two triangles compose correctly on their common domain. An arbitrary change to a new copy of the lattice would make the test vacuous.</li>
-<li><strong>Return to the paths.</strong> Even compatible lattice maps would still have to preserve the based paths and give a nontrivial action after imposing squares. Those are separate tests.</li>
-</ol>
-<p><strong>A question for a group theorist.</strong> Does the common subgroup of order 81 determine the twelve eigenlines up to the same 48 symmetries, or can its repeated characters support a genuinely different integral action?</p>
-<p class="links"><a href="two-lines.html#Loops-md">Precise comparison</a> · <a href="two-lines.html#affine-py">Permutation code</a> · <a href="two-lines.html#triangle-txt">Triangle checks</a></p>
+<h2>What changes when we move the origin?</h2>
+<p>The triangle above fails even a more generous test. Ask for a single integral symmetry that gives the right answer only on the 81 operations common to the original and transported families. Two directions now have the same eigenvalues. Even so, the lengths of the lattice vectors in their plane distinguish the two axes. Mixing them is impossible.</p>
+<p><strong>There are 384 other returns that pass.</strong> Each leaves one additional coordinate zero on the whole common family. To see why that matters, put the missing point back in the picture as the origin of the nine-point plane.</p>
+<h3>A crossing that moves</h3>
+<p>The zeros of <i>XY</i> form two lines crossing at the origin. A linear map keeps that crossing in place. The affine substitution (<i>X</i>, <i>Y</i>) ↦ (−<i>X</i>, 1−<i>Y</i>) moves it to (0, 1). The polynomial becomes <i>XY − X</i>. Both vanish at the two marked points.</p>
+<figure class="plate" id="origins" hidden>
+<div class="eq-pair"><div><strong id="old-eq">XY</strong><svg id="old-grid" role="img" viewBox="0 0 240 240"></svg></div>
+<span aria-hidden="true">→</span>
+<div><strong id="new-eq">XY − X</strong><svg id="new-grid" role="img" viewBox="0 0 240 240"></svg></div></div>
+<div class="controls"><button id="poly-prev" aria-label="Previous polynomial">←</button><span id="poly-index" aria-live="polite"></span><button id="poly-next" aria-label="Next polynomial">→</button><button id="poly-reset">Reset</button></div>
+<figcaption>Each disk shows the value modulo three. Colored disks are zeros. The rings mark (0, 0) and (0, 1). Explore all 81 polynomials of degree at most two vanishing at both points.</figcaption>
+</figure>
+<p>There are six coefficients in a polynomial of degree at most two. With three choices per coefficient, that gives 729 polynomials. Vanishing at one point leaves 243. Vanishing at two distinct points leaves 81.</p>
+<p>For a second origin <i>i</i>, the map <i>x</i> ↦ <i>i</i> − <i>x</i> exchanges three pairs of points off the line through 0 and <i>i</i>. A <a href="two-lines.html#Frame-md">seven-move puzzle loop</a> makes those same exchanges. The last swap differs. The affine map swaps 0 and <i>i</i>. The puzzle interchanges −<i>i</i> and the direction of the line at infinity. On the shared family each swap exchanges equal entries. That is why the operations agree.</p>
+<p><strong>Eight new origins times 48 linear choices give 384 additional returns.</strong> Including the original 48, exactly 432 puzzle returns pass. Their implementing maps form the affine group AGL₂(3). The 432 returns themselves do not form a subgroup of M₁₁. Two of the puzzle moves have a product of order five where the corresponding affine maps give a translation of order three.</p>
+<p class="links"><a href="two-lines.html#shared-py">Check all 384 × 81 comparisons</a> · <a href="two-lines.html#Choice-md">Why the same local rules also allow an infinite group</a></p>
+</div></section>
+<section id="faithful" class="chapter">
+<aside><span class="no">05</span><span class="tag">Survival</span><p>Classical argument<br>Human review pending</p><a href="two-lines.html#Cusp-md">Proof and checks ↗</a></aside>
+<div class="copy">
+<h2>What survives if two switches remain distinct?</h2>
+<p>Choose a particular point off the mirrors in the complex ball. The <a href="two-lines.html#Frame-md">lattice calculation</a> recovers thirteen positive directions from 39 null vectors. Its full projective unitary stabilizer consists of 729 choices of phase and 432 affine maps. A <a href="two-lines.html#Transport-md">single path</a> brings all five original generators to that point, so the original 243 operations sit inside this group.</p>
+<div class="note"><strong>Proposed theorem.</strong> Every map from the orbifold braid group onto a nonabelian group is one-to-one on this subgroup of order 729 × 432 = <strong>314,928</strong>.</div>
+<p>Here is the short argument. Suppose some nonzero polynomial phase is lost. Take one of least degree and subtract any translate. The result would have smaller degree, so it must vanish. That leaves only a constant phase to check.</p>
+<p>Put the nine affine coordinates in three rows. The constant phase turns all three together. Use three directions at infinity as a fourth row. Exchanging that row with a different affine row each time gives two new turns. Divide one by the other. Two rows cancel. In the original point coordinates, the opposite turns on the two remaining rows shift the labels along the lines through the hole.</p>
+<figure id="rows" class="plate">
+<table aria-label="Phase exponents for the two rotations"><thead><tr><th scope="col">Row left still</th><th scope="col">−1</th><th scope="col">0</th><th scope="col">1</th><th scope="col">∞</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">−1</th><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><th scope="row">Difference</th><td class="teal">1</td><td>0</td><td class="rust">−1</td><td>0</td></tr></tbody></table>
+<figcaption>Count turns about the common fixed point. Each column represents a row of three coordinates. Subtracting the exponents leaves the linear function <i>−z</i> on the affine rows and zero at infinity.</figcaption>
+</figure>
+<p>The <a href="two-lines.html#Cusp-md">common fixed point argument</a> checks the row exchanges in the lattice and makes the identity valid for paths. Losing that translation identifies a moved point with its image. The incidence relations then identify all 26 switches. Finally, distinct affine maps act differently on the polynomials, so they too survive whenever the phases do.</p>
+</div></section>
+<section id="next" class="chapter plan">
+<aside><span class="no">06</span><span class="tag">Next question</span><p>Open in this approach</p></aside>
+<div class="copy">
+<h2>Can one detect a single turn?</h2>
+<p>The subgroup theorem still allows all the switches to coincide after imposing their squares. A direct test for the constant phase would suffice. It rotates the nine affine coordinates by 120° and fixes the remaining directions.</p>
+<p>Try to assign a value to an orbifold path, including its endpoint symmetry, that is unchanged by inserting any conjugate of a meridian square, but changes under this phase. First test the value at the two points used in the row exchange. Then check that it is independent of the connecting path and extends across the whole arrangement. The endpoint matrices by themselves fail the first test, since meridians act there with order three.</p>
+<details><summary>Two experiments with the same code</summary><p>In a quantum model, a gate changing one code state into the other must touch at least <a href="two-lines.html#Gates-md">four registers</a>. The nine minimum choices are the nine lines missing the hole. At the prime 13, Frobenius and dual isogeny make the same two swaps on <a href="two-lines.html#Kernels-md">four cyclic kernels</a>. The analogous permutation of four code states takes <a href="two-lines.html#FourStates-md">six registers</a>. The two calculations agree on a permutation. Ordinary lattice duality fails the comparison. No link to Monster existence follows yet.</p></details>
 </div></section>
 </article>
 <section id="more" class="more shell"><p class="tag">Elsewhere in the project</p>

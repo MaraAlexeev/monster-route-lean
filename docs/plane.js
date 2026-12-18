@@ -97,4 +97,53 @@
   };
   by("restart").onclick=reset;
   by("puzzle-control").hidden=false;drawGame();
+  // f = a X² + b XY + c (Y²−Y) + d X. After the half-turn only d changes.
+  const tern = n=>((n+1)%3+3)%3-1;
+  const polys=[[0,1,0,0]];
+  for(const b of [1,0,-1])for(const c of [0,1,-1])for(const a of [0,1,-1])for(const d of [0,1,-1]){
+    if(b!==1||a||c||d)polys.push([a,b,c,d]);
+  }
+  const polynomial=(v)=>{
+    let s="";
+    v.forEach((m,i)=>{if(m)s+=(m===1?(s?" + ":""):(s?" − ":"−"))+["X²","XY","(Y² − Y)","X"][i]});
+    return s||"0";
+  };
+  function drawValues(key,coeff,hue){
+    const [a,b,c,d]=coeff;
+    const root=by(key+"-grid"),eq=polynomial(coeff);
+    root.replaceChildren();by(key+"-eq").textContent=eq;
+    const val=(x,y)=>tern(a*x*x+b*x*y+c*y*(y-1)+d*x);
+    const p=x=>130+74*x,q=y=>110-74*y;
+    const values=[-1,0,1],top=[1,0,-1];
+    const positions=top.flatMap(y=>values.map(x=>[x,y]));
+    for(const t of values){
+      for(const [x1,y1,x2,y2] of [[-1,t,1,t],[t,1,t,-1]]){
+        const full=values.every(r=>x1===x2?!val(t,r):!val(r,t));
+        svg(root,"line",{x1:p(x1),x2:p(x2),y1:q(y1),y2:q(y2),stroke:full?hue:"#bdc9c8","stroke-width":full?4:1.4});
+      }
+      label(root,p(t),223,t===-1?"−1":t,16,dim,500);
+      label(root,16,q(t),t===-1?"−1":t,16,dim,500);
+    }
+    const list=[];
+    for(const [x,y] of positions){
+      const z=val(x,y);
+      list.push(z);
+      if(x===0&&y>=0)circle(root,p(x),q(y),26,"none",ink,1.8);
+      circle(root,p(x),q(y),20,z?paper:hue,z?"#9cadac":hue,1.3);
+      label(root,p(x),q(y),z===-1?"−1":z,18,z?ink:paper);
+    }
+    root.setAttribute("aria-label",eq+". Columns −1, 0, 1. Rows 1, 0, −1. Values by row: "+list.join(", "));
+  }
+  let kPoly=0;
+  function displayPoly(){
+    const [a,b,c,d]=polys[kPoly];
+    drawValues("old",[a,b,c,d],teal);
+    drawValues("new",[a,b,c,tern(-d-b)],rust);
+    by("poly-index").textContent=(kPoly+1)+" of 81";
+    by("poly-reset").disabled=kPoly===0;
+  }
+  by("poly-prev").onclick=()=>{kPoly=(kPoly+80)%81;displayPoly()};
+  by("poly-next").onclick=()=>{kPoly=(kPoly+1)%81;displayPoly()};
+  by("poly-reset").onclick=()=>{kPoly=0;displayPoly()};
+  displayPoly();by("origins").hidden=false;
 })();

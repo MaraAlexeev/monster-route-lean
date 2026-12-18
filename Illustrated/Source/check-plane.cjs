@@ -40,6 +40,26 @@ const {pathToFileURL}=require("url");
   assert.match(await state(),/hole, C, I, A, D, E, J, G, L, B, F, K, H/);
   await p.locator("#restart").click();
   assert.equal(await state(),start);
+  await p.locator("#origins").screenshot({path:path.join(dest,"origins-"+width+".png")});
+  assert.equal(await p.locator("#new-eq").innerText(),"XY − X");
+  if(width===1320){
+    const count=await p.evaluate(()=>{
+      const seen=new Set();
+      for(let i=0;i<81;i++){
+        const values=id=>document.getElementById(id).getAttribute("aria-label").split("by row: ")[1].split(", ").map(Number);
+        const a=values("old-grid"), b=values("new-grid");
+        if(a[1]!==0||a[4]!==0||b[1]!==0||b[4]!==0||b.some((n,k)=>n!==a[[5,4,3,2,1,0,8,7,6][k]]))throw Error("Bad affine correspondence");
+        seen.add(a.join(","));
+        document.querySelector("#poly-next").click();
+      }
+      return seen.size;
+    });
+    assert.equal(count,81);
+  }
+  await p.locator("#poly-prev").click();
+  assert.equal(await p.locator("#poly-index").innerText(),"81 of 81");
+  await p.locator("#poly-reset").click();
+  assert.equal(await p.locator("#old-eq").innerText(),"XY");
   await p.goto(index+"#braid");
   assert.equal(await p.locator("#braid").count(),1);
   await p.goto(index+"#rule");
@@ -51,6 +71,7 @@ const {pathToFileURL}=require("url");
   await p.goto(index.replace("index.html","two-lines.html#Loops-md"));
   await fit();
   assert.equal(await p.locator("#Loops-md").count(),1);
+  for(const id of ["Frame-md","Transport-md","Cusp-md","Choice-md","Gates-md","Kernels-md","FourStates-md"])assert.equal(await p.locator("#"+id).count(),1);
   assert.deepEqual(errors,[]);
   console.log(width,"PASS");
   await p.close();

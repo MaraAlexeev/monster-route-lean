@@ -1,0 +1,5 @@
+All three conjugators pass the 26 root tests, all Gram pairings and all squares.
+The product of the two conjugates is the linear z-phase on all 14 slots.
+All three swaps and the constant phase fix the point of norm -10.
+Only the all-zero residual word meets the mirror constraints.
+It would need one entry of norm 9, violating the final lattice sum.
