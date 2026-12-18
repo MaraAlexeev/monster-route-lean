@@ -1,0 +1,9 @@
+Five ternary coordinates give 243 point labels and 108 mirrors.
+All 59,049 point pairs and all 123,201 ordered label pairs checked.
+The separate phase model passes all 45 pairs, the return and both routes.
+All 351 switches distinct in this model. All 2,808 generator actions agree.
+Labels carried outside the list by n: 291 points 243 two-coordinate mirrors 0 five-coordinate mirrors 48
+After forgetting the phase, n takes the 243 points outside and fixes all 108 mirrors.
+All 108 mirrors conjugated by the point at zero use only the 72 allowed points.
+The two coordinate charts agree on all 243 addresses and all six common generators.
+Two five-coordinate mirrors through zero conjugate to a two-coordinate mirror.
