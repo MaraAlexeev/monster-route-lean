@@ -1,0 +1,14 @@
+25 bits
+S=0, size 1, negative 0
+S=0, size 98280, negative 49152
+S=0, size 8292375, negative 4145152
+S=0, size 8386560, negative 4194304
+S=1, size 16777216, negative 8388608
+26 bits
+S=0, size 1, negative 0
+S=0, size 1, negative 0
+S=0, size 196560, negative 98304
+S=0, size 16584750, negative 8290304
+S=0, size 16773120, negative 8388608
+S=1, size 16777216, negative 8388608
+S=1, size 16777216, negative 8388608

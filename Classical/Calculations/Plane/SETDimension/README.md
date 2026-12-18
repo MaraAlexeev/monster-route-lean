@@ -18,6 +18,22 @@ A different ambiguity does yield to a small drawing. Compose a fold with a refle
 
 **Revised question.** Starting with abstract switches, how many dimensions can we force before prescribing a single matrix?
 
+## Second test · Equate the four returns at each point
+
+Pick a point. On one of its four lines, switch the line and then the other three points. Repeat that sequence three times. **Rule R** requires the same result whichever line through the point you chose. We impose this at every point. The rule is an extra hypothesis.
+
+Assume characteristic different from two and a nontrivial action of the even words. A single sign splits the space in two. The smallest moving orbit of sign patterns has 98,280 members. On that orbit, 49,152 patterns change sign under one specified operation. Two conjugate involutions must have equally many negative directions, so the other part contributes twice 49,152. This proves
+
+$$
+\dim V \ge 98{,}280+2\cdot49{,}152=196{,}584.
+$$
+
+The proof uses two forks in the incidence diagram and a finite enumeration of binary sign patterns. It assumes neither a matrix model nor any previous identification of the group. For the full switches acting together the corresponding bound is 393,168 unless all switches coincide.
+
+[Derivation and orbit tables](Directions.md) · [C++17 checker](Directions.cpp) · [Output](directions.txt)
+
+**Revised question.** The count leaves 300 dimensions in the ternary construction. What do the original switches do on the common fixed space that the count omitted?
+
 ## Reproduce the checks
 
 Work in this directory in a checkout containing the parent plane code and its SetLoop subdirectory. Use Python 3 with NumPy and assertions enabled.
@@ -25,4 +41,6 @@ Work in this directory in a checkout containing the parent plane code and its Se
 ~~~sh
 python3 -B dimension.py
 python3 -B three_turns.py --compare
+c++ -std=c++17 -O3 Directions.cpp -o directions
+./directions
 ~~~
