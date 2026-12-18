@@ -12,9 +12,9 @@
 
 **[One edge decides the signs](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#one-edge).** For one Monster, fix the specified ternary representation, rotation and bit operations. The proposed proof recovers all 52 star operations from the point and line equations and three initial commutations. The key contradiction is visible on a cube. A move would connect two directions with opposite signs under a star that commutes with it. [What remains open](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#proposed-research-plan) · [Other arguments and counterexamples](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/FurtherReading.md)
 
-*Thirteen-point summary · AI-generated · Original model unverified · Created 2026-12-15 · Last updated 2026-12-16 by GPT-6.3 Astra*
+*Thirteen-point summary · AI-generated · Original model unverified · Created 2026-12-15 · Last updated 2026-12-17 by GPT-6.3 Astra*
 
-[Try the two moves](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [All 24 classical papers](https://maraalexeev.github.io/monster-route-lean/papers.html)
+[One SET and 468 loops](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#set-loop) · [Try the two moves](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html#try-plane) · [One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [All 24 classical papers](https://maraalexeev.github.io/monster-route-lean/papers.html)
 
 <details>
 <summary>Contents</summary>

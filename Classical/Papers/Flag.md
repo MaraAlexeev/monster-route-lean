@@ -1,6 +1,6 @@
 # Two moves from thirteen points
 
-*Classical proof proposals for review · AI-generated · Original model unverified · Created 2026-12-15 · Rewritten and illustrated by GPT-6.3 Astra · Last updated 2026-12-16*
+*Classical proof proposals for review · AI-generated · Original model unverified · Created 2026-12-15 · Rewritten and illustrated by GPT-6.3 Astra · Last updated 2026-12-17*
 
 Can a drawing small enough to make with a crayon explain why the Monster exists? A good drawing would let us compute with the group and see why it is finite and simple. It might even tell us how to count its elements.
 
@@ -16,7 +16,7 @@ The six pairs of marks have six different gaps. So any pair of points determines
 
 The drawing has two uses. With a marked point and line, it supplies coordinates for [two matrices you can try](#1-try-the-two-moves). Within that representation, **one edge of a cube decides a sign at every point**. With switches at all 26 points and lines, a different argument gives [a relation for the Bimonster](#antipode), two copies of the Monster together with a symmetry exchanging them.
 
-[One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [The decisive edge](#one-edge) · [What remains open](#proposed-research-plan)
+[One-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [The decisive edge](#one-edge) · [One SET and 468 loops](#set-loop) · [What remains open](#proposed-research-plan)
 
 <a id="3-what-the-plane-supplies"></a>
 
@@ -164,6 +164,68 @@ At this minimum keep the parity of the sum and the six residues modulo three up 
 What does that say about the switches? Three increases in place 2 and three decreases in place 4 end together. Subtract one everywhere from the difference of the two records to obtain $(-1,2,-1,2,-1,-1)$. So this displacement acts trivially.
 
 Label the switches $a,b,c,d,e,x$ around the hexagon. The [word calculation](../Calculations/Plane/TriangleDimension.md#the-fourth-power-and-the-converse) shows that $(axcbed)^4$ leaves the order of the counters unchanged and translates by the negative of that very displacement. Thus $(axcbed)^4=1$. The identification of the resulting group uses the classical presentation theorem.
+
+<a id="set-loop"></a>
+
+## One SET and 468 loops
+
+**What can six cards tell us about a matrix with 393,768 rows?** Put the 26 switches on two copies of our 196,884-dimensional space. Each switch trades the copies. We want to know whether the switches around a loop act like swaps on a necklace.
+
+Number nine cards in reading order. Color goes by row and number goes by column. In this square any two cards determine a third. For each attribute the three must be all alike or all different.
+
+Take away **1, 5 and 9**. All three are solid, and their colors, counts and shapes are all different. Two cards survive in every row and column. Join each surviving pair. Go straight through the crossing at 5.
+
+![Cards 1, 5 and 9 leave a single loop through 2, 3, 6, 4, 7 and 8. Read each joining line as a switch too.](figures/set-loop.svg)
+
+Count the joining lines as switches too. Read C1 as the first color row and N3 as the third number column.
+
+**2** — C1 — **3** — N3 — **6** — C2 — **4** — N1 — **7** — C3 — **8** — N2 — **2**
+
+### What must card 2 do?
+
+Cut the loop at card 2. Place the remaining eleven labels in the gaps between twelve beads. A label swaps the two beads beside it. Walk from C1 to N2, then back from 8 to C1. On the outward walk A travels all the way to the right. On the return, B travels all the way to the left. Every middle bead goes home.
+
+![The eleven gaps between twelve beads and the end swap required of card 2.](figures/set-beads.svg)
+
+On the open path the [checked switch relations](../Calculations/Plane/SetLoop/Proof.md#verify-the-pair-rules-first) let us use the rules for adjacent swaps. So the 21-step walk exchanges the ends. **Does the actual matrix of card 2 equal that walk?** If it does, applying card 2 and then walking the path gives the identity. Call this 22-switch test $D$. Proving $D=I$ is what it means to *deflate* this loop.
+
+### Why two mistakes cannot hide each other
+
+The five card switches **3, 6, 4, 7, 8** swap only interior beads. They commute with the end swap and with card 2. Add the two directions for **shape** ($s$) and **fill** ($f$). They miss every row and column. So we have seven switches that commute with $D$ before we know whether $D$ passes.
+
+Fix $f$ red. Pair each of the other dots with $f$. Two switches bring us back to the same copy. These six pairs commute with one another. Each pair splits vectors into a red part that it fixes and a blue part that it negates. If a pair is called $Q$, then
+
+$$
+v=r+b,\qquad vQ=r-b.
+$$
+
+Add the answers to isolate red. Subtract to isolate blue. Modulo three, doubling just changes the sign. Repeat for all six pairs and we can recover every one of the **64 color patterns** separately.
+
+![Seven dots with fill fixed red. Three blue dots and four red dots give twelve unlike pairs, drawn as solid lines.](figures/set-seven.svg)
+
+There is even a way to count the basis vectors in each pile with two crayons. All red gives 4,692. When both colors occur, start with 4,416 and subtract 128 for each unlike pair. Three blue dots and four red ones give $3\times4=12$ unlike pairs, leaving 2,880 vectors. The [signed counts](../Calculations/Plane/SetLoop/Proof.md#why-the-pile-sizes-fit-on-a-drawing) explain the numbers.
+
+**Take one unused basis vector from each pile and add them.** If $D$ fixes the sum, it fixes each of those vectors, since we can separate the colors again and $D$ respects them. Continue until the largest pile runs out. The computer checked all 4,692 sums exactly. The crayons explain why this checks every vector.
+
+| Color split | Piles | Vectors per pile | Vectors covered |
+|---|---:|---:|---:|
+| 7 and 0 | 1 | 4,692 | 4,692 |
+| 6 and 1 | 7 | 3,648 | 25,536 |
+| 5 and 2 | 21 | 3,136 | 65,856 |
+| 4 and 3 | 35 | 2,880 | 100,800 |
+| **Total** | **64** | | **196,884** |
+
+### From one loop to the Monster
+
+The fill switch exchanges the two copies and commutes with the entire loop. That gives the other 196,884 coordinates. A [fold, a relabeling and a rotation](../Calculations/Plane/SetLoop/TheFold.md) carry the loop to all 468 chordless twelve-cycles. Each of these changes has been checked on the matrices themselves. A picture of the symmetry alone would leave that step unproved.
+
+With all 325 pair relations and all 468 deflations, the [Conway–Simons theorem](https://doi.org/10.1006/jabr.2000.8494) and a kernel argument identify the doubled action with the **Bimonster**. On one copy the even words give a single Monster. The [clock argument](../Calculations/Plane/SetLoop/Clock.md) shows that the original two moves $U$ and $X$ generate that factor.
+
+This is a computer-assisted proof for the specified matrices, open to independent review. SET supplies the geometry. The choice of signed bit operations and triality still needs an explanation from geometry alone.
+
+[Full matrix proof](../Calculations/Plane/SetLoop/Proof.md) · [Run the calculation](../Calculations/Plane/SetLoop/README.md#reproduce-the-result) · [Verification log](../Calculations/Plane/SetLoop/verification.txt)
+
+*SET section, diagrams and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-17 · Last updated 2026-12-17*
 
 <a id="9-which-group-did-we-construct"></a>
 

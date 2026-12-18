@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Original AI build script · Model unknown · Created 2026-12-15 · Last updated 2026-12-16 by GPT-6.3 Astra (rotating line)
+# Original AI build script · Model unknown · Created 2026-12-15 · Rotating line added 2026-12-16 by GPT-6.3 Astra · Last updated 2026-12-17 by GPT-6.3 Astra (SET diagrams)
 """Render the research papers to static, standalone MathML pages with Pandoc 3."""
 import base64
 from html import escape, unescape
@@ -76,6 +76,19 @@ def render(i, item):
         html, number=re.subn(r'<p><img src="figures/plane-y.svg" [^>]*></p>', '<div id="plane-y"></div>',html)
         assert number==1
         src=root/'Classical'/'Calculations'/'Plane'
+        # Static SVG plates remain readable in the source, downloads and print.
+        set_parts=(src/'SetLoop'/'figures.html').read_text().split('<!-- PART ')
+        plates={}
+        for part in set_parts[1:]:
+            name,body=part.split(' -->',1)
+            plates[name]=body.strip()
+        for name in ('loop','beads','seven'):
+            file='set-'+name+'.svg'
+            plate=plates[name].replace('@@SVG@@',(here/'figures'/file).read_text())
+            if name=='seven':
+                plate+='\n'+plates['script']
+            html, number=re.subn(r'<p><img src="figures/'+re.escape(file)+r'" [^>]*></p>',lambda _:plate,html)
+            assert number==1, file
         ring=(src/'rotate-line.html').read_text().replace('@@LINE@@',(here/'figures'/'six-gaps.svg').read_text())
         html, number=re.subn(r'<p><img src="figures/six-gaps.svg" [^>]*></p>', lambda _:ring, html)
         assert number==1
