@@ -6,7 +6,7 @@ There is a reason to specify the fixed point in [the affine construction](Frame.
 
 ## Change one reflection
 
-Use $n,A,B,C,R_i$ and $R_0$ from the affine frame and [the pencil](Pencil.md), with $n=e_{\rm time}+e_{\rm hole}$. The affine map $\rho_i(x)=i-x$ exchanges three disjoint pairs off the line through $0$ and $i$. Its fourth swap exchanges $R_i$ and $R_0$. That swap is the orthogonal reflection with norm-six normal
+Use $n,A,B,C,R_i$ and $R_0$ from the affine frame and [the pencil](Pencil.md), with $n=e_{\mathrm{time}}+e_{\mathrm{hole}}$. The affine map $\rho_i(x)=i-x$ exchanges three disjoint pairs off the line through $0$ and $i$. Its fourth swap exchanges $R_i$ and $R_0$. That swap is the orthogonal reflection with norm-six normal
 $$
 v'_i=R_i-R_0=A+B+n+R_i.
 $$
