@@ -2,9 +2,15 @@
 
 [Read the article and run the calculator](https://maraalexeev.github.io/monster-route-lean/from-the-plane.html) · [Print the one-page rules](https://maraalexeev.github.io/monster-route-lean/rule-card.html) · [Rule sheet source](RuleCard.md) · [Other arguments and counterexamples](FurtherReading.md)
 
-*Guide · Original AI model unverified · Created 2026-12-15 · Last updated 2026-12-16 by GPT-6.3 Astra*
+*Guide · Original AI model unverified · Created 2026-12-15 · Last updated 2026-12-17 by GPT-6.3 Astra*
 
 AI-generated research calculations for independent review, 16 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
+
+## One SET and all 468 loops
+
+[The seven-dot drawing](SetLoop/README.md) · [Full matrix proof](SetLoop/Proof.md) · [The Monster factor](SetLoop/Clock.md) · [Reproducible checks](SetLoop/verification.txt)
+
+In the specified ternary model, deleting cards 1, 5 and 9 from a SET square selects a twelve-switch loop. Six commuting signs let 4,692 sums test all 196,884 basis vectors on one copy. The fill direction exchanges copies, and three verified changes of coordinates give every chordless twelve-cycle. This supplies a computer-assisted deflation proof for independent review. The identification with the Bimonster uses the Conway–Simons theorem. The question of which geometric hypotheses force the matrix rules remains open.
 
 ## Why every pair passes the comparison
 
