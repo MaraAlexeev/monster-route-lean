@@ -180,4 +180,6 @@ The check applies to the abstract list. Its 1,080 entries map onto the 1,080 dis
 
 Since $T$ commutes with the eight generators, it commutes with all 120 switches in the first orbit and braids with all 960 in the other. Provided the old switches remain distinct, $T$ cannot be one of them. It is fixed by the eight generators and neither orbit has size one. Thus the two cases really are disjoint.
 
-**Next question.** Conjugate $T$ by words in the old group. The orbit is finite because the old group is finite. Is the union of that orbit and the old list closed under conjugation by $T$? Only its action on the new orbit remains to check. If closure fails, find the first extra switch and describe its orbit. A finite image alone cannot prove closure.
+**Question answered in [Part IV](Thirteen.md).** Conjugate $T$ by words in the old group. The orbit is finite because the old group is finite. Is the union of that orbit and the old list closed under conjugation by $T$? Only its action on the new orbit remains to check. If closure fails, find the first extra switch and describe its orbit. A finite image alone cannot prove closure.
+
+**Answer.** The first list misses 2,160 switches. [Part IV](Thirteen.md) gives the count and the closure proof.

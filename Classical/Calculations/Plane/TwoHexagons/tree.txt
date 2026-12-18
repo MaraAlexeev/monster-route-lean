@@ -1,0 +1,12 @@
+12 switch involutions, 66 pairs and both comparisons hold on the 1,080 lines.
+One orbit with label counts 3 + 729 + 108 + 240.
+The 1,080 permutations are distinguished on the twelve original labels alone.
+59,049 mixed pairs, the cyclic offsets and 58,320 final conjugations checked.
+All 1,166,400 ordered pairs close in the explicit model.
+Au leaves the E8 diagram CmBGvnwF with orbits 120 960
+Av leaves the E8 diagram CmBFunwG with orbits 120 960
+Cu leaves the E8 diagram AmBGvnwF with orbits 120 960
+Cv leaves the E8 diagram AmBFunwG with orbits 120 960
+The nine old letters form the full tree and generate all 1,080 switches.
+Four conjugation identities transport the spider word into finite E6.
+Integral E6 calculation: the fifth power is a reflection, the tenth is 1.

@@ -4,7 +4,7 @@
 
 Proposed proof for independent review. Three AI reviews found no gap. Human review is pending.
 
-[Start with the result for all twelve switches](Twelve.md) · [Short guide](Start.md)
+[Start with the result for all twelve switches](Twelve.md) · [Short guide](Start.md) · [One more line and 31,671 conjugates](Thirteen.md) · [The spider relation](Y432.md)
 
 Draw two lines $m,n$ and omit their intersection. Label the three other points on $m$ by $A,B,C$ and those on $n$ by $u,v,w$. Draw just two more lines, $F=Bu$ and $G=Bv$.
 
