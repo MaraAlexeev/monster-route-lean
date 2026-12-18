@@ -2,3 +2,4 @@
 All 98280 labels are exactly the small orbit in Directions.
 Three shears and the fixed octad test passed.
 27 switch words, each with eight fixed names. Orbits of size 759 and 2024.
+On names, the three parallel Klein groups have six orbits of four.

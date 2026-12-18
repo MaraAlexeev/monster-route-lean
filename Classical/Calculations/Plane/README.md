@@ -8,7 +8,9 @@ AI-generated research calculations for independent review, 16 December 2026. All
 
 ## Does the SET diagram force 196,884 dimensions?
 
-[The dimension investigation](SETDimension/README.md) separates faithful actions, a fixed scalar and an invariant pairing. A three-turn rule chooses a sign without testing an existing switch. We also give smaller faithful actions.
+[Four steps from the switches to a dimension bound](SETDimension/README.md) · [Exact theorem](SETDimension/Sharp.md) · [Research plan and controls](SETDimension/Research.md)
+
+Under the incidence rules and equality of the four returns at each point, we propose a sharp minimum over the three-element field. The even words need **196,882** dimensions for a nontrivial action. The full switches need **393,764** unless all coincide. A fixed nonzero isotropic vector and a nondegenerate invariant symmetric form force the familiar 196,884 for even words. The proof uses finite orbit enumeration and needs human review.
 
 ## One SET and all 468 loops
 

@@ -124,3 +124,21 @@ octads={tuple(i for i in range(24) if f.code[d]>>i&1) for d in f.octads}
 assert orbit(next(iter(octads)))==octads
 assert len(orbit((0,1,2)))==2024
 print('27 switch words, each with eight fixed names. Orbits of size 759 and 2024.')
+
+# A control for the open characteristic-zero question in Research.md.
+# It describes the action on names alone.
+parallel=[g for (a,b),g in words.items() if 1 in joining(a,b)]
+assert len(parallel)==9
+assert all(u[v[k]]==v[u[k]] for u in parallel for v in parallel for k in range(24))
+sizes=[]
+left=set(range(24))
+while left:
+    q=[left.pop()]
+    for k in q:
+        for g in parallel:
+            if g[k] in left:
+                q.append(g[k])
+                left.remove(g[k])
+    sizes.append(len(q))
+assert sizes==[4]*6
+print('On names, the three parallel Klein groups have six orbits of four.')
