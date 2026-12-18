@@ -1,0 +1,10 @@
+Target -> (source, direction) {'F1': ('S3', 1), 'F2': ('N2', 1), 'F3': ('S3', -1), 'c': ('4', 1), 'f': ('5', 1), 'h': ('C2', 1), 'n': ('4', -1), 's': ('6', 1)}
+First half all 300 symmetric, 98280 short and 4096 x 24 tensor coordinates passed. Opposite sign negates the tensor part.
+Second half all 300 symmetric, 98280 short and 4096 x 24 tensor coordinates passed. Opposite sign negates the tensor part.
+Checked the 24 spin intertwining identities.
+The direct fold agrees with two reverse turns and a flag permutation.
+Clock period and both involutions checked on both halves.
+vvh checked on all 13 points and all 13 lines.
+j checked on all 13 points and all 13 lines.
+Recovered all eight switches from the 18 on both 196,884-coordinate spaces.
+Reference lift agrees on both halves.

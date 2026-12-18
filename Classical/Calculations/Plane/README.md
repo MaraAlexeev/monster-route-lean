@@ -6,6 +6,10 @@
 
 AI-generated research calculations for independent review, 16 December 2026. All files in this directory use right actions. The construction starts with the cyclic plane, a chosen incident point and line, and the rules derived from Norton, Conway and Seysen. The source of these rules is explained in [FromFlag.md](FromFlag.md). We do not claim a priority result or uniqueness from incidence.
 
+## Does the SET diagram force 196,884 dimensions?
+
+[The dimension investigation](SETDimension/README.md) separates faithful actions, a fixed scalar and an invariant pairing. A three-turn rule chooses a sign without testing an existing switch. We also give smaller faithful actions.
+
 ## One SET and all 468 loops
 
 [The seven-dot drawing](SetLoop/README.md) · [Full matrix proof](SetLoop/Proof.md) · [The Monster factor](SetLoop/Clock.md) · [Reproducible checks](SetLoop/verification.txt)
