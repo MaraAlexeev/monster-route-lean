@@ -43,7 +43,7 @@ $$
 **Why that gives finiteness.** Imagine a shortest sequence written using the enlarged list. If a switch occurs twice, take the part between the two occurrences. Replace each intervening switch by its conjugate under the repeated one. The two ends disappear and every replacement is still on the list. For example, if the repeated switch is $a$, then
 
 $$
-a\,b\,c\,d\,a=(aba)(aca)(ada).
+abcda=(aba)(aca)(ada).
 $$
 
 That is three entries instead of five. Hence no shortest sequence has more than 1,080 entries. This is a bound on word length. Order the list. In the lexicographically first shortest word, any descending pair $ba$ could be replaced by $a b^a$. Thus the chosen word is strictly increasing. This gives an upper bound of $2^{1080}$ elements without having to know their exact number.
@@ -64,7 +64,7 @@ The numerical geometry is classical. The candidate contribution is the deduction
 
 ## Why the next line changes the count
 
-Join $A$ to $u$ by a path $A$–$T$–$u$. This is the new line in the plane. No new comparison is imposed. Eight old switches commuting with $T$ form this tree.
+Join $A$ to $u$ by a path `A — T — u`. This is the new line in the plane. No new comparison is imposed. Eight old switches commuting with $T$ form this tree.
 
 ```text
  C ─ m ─ B ─ G ─ v ─ n ─ w
@@ -84,7 +84,7 @@ The proof uses finite computations to check that the list is closed and that all
 
 ## The opposite line adds nothing
 
-Next draw $C$–$S$–$v$. The eleven switches other than $C,v$ fix exactly one of the 31,671 switches. Call it $X$. It satisfies all the rules for $S$. Why must $S=X$ in the group defined by the drawing?
+Next draw `C — S — v`. The eleven switches other than $C,v$ fix exactly one of the 31,671 switches. Call it $X$. It satisfies all the rules for $S$. Why must $S=X$ in the group defined by the drawing?
 
 [The proof](Opposite.md) moves the possible difference between the two to nine positions. These differences commute, each squares to one and the product along each line is one. Put the original difference at the star.
 
