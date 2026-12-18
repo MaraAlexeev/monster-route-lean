@@ -23,6 +23,10 @@ All representations here are finite-dimensional. Faithfulness and irreducibility
 
 ## Even words
 
+The count has four parts. One sign forces 196,584 directions. The pairs of 24 names require another 276. Four commuting involutions contribute fifteen more. Two parallel rows require six independent lines, and the crossing between them forces a seventh. The last step uses only the fact that a single involution cannot braid with two opposite involutions on a nonzero space.
+
+A flag is a point on a line. When we change the marked flag we use the same operators with different names. We do not assume a linear operator implementing any symmetry of the diagram. Where a permutation of the 24 names must act on vectors, we exhibit a word in switches that induces it.
+
 [The sign orbits](Directions.md) give the first 196,584 dimensions. For a representation below 393,168 they leave a space $U$ fixed by the point pairs and stars. [The 27 switch words](Pairs.md) force 276 distinct lines in $U$, with a complementary space $D$. [The last seven](Seven.md) proves $\dim D\ge15+7$. Thus
 
 $$
@@ -45,7 +49,7 @@ The fixed-line argument in [Seven §1](Seven.md#1-counting-the-same-minus-signs-
 
 ## Realization over three elements
 
-The upper bound uses the repository's [specific ternary matrices](../FromFlag.md). We rely on the existing [325 pair checks](../SetLoop/Proof.md#verify-the-pair-rules-first) for the doubled action. The loop identification in that paper is unnecessary here. To check R, apply [the local star computation](../test_sign.py) and [clock transport](../SetLoop/Clock.md). Here are the details that connect the conventions.
+The upper bound uses the repository's [specific ternary matrices](../FromFlag.md). We rely on the existing [325 pair checks](../SetLoop/Proof.md#verify-the-pair-rules-first) for the doubled action. A fresh run of the [prerequisite checker](../SetLoop/prerequisites.py) reproduced the [archived output](../SetLoop/verification.txt#L22-L41) exactly, including the 8,468 sums testing the representative line pair on all 196,884 coordinates. The loop identification in that paper is unnecessary here. To check R, apply [the local star computation](../test_sign.py) and [clock transport](../SetLoop/Clock.md). Here are the details that connect the conventions.
 
 * The local word is $(P_a M P_b P_c)^3$, which is conjugate to the return by $P_a$. Both give the same central inversion in the four-node $D_4$ group.
 * On the second half the calculation on the marked line gives the prescribed star $\sigma_i$. Rotation gives $\sigma_i$ on all four lines omitting $i$ from the retained leaves.

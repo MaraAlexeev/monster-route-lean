@@ -64,7 +64,7 @@ $$
 T_eZ'_eR_e=1.
 $$
 
-The three families separately are commuting involutions. For one octad the equation also makes its three factors commute. Compare the equations for two distinct flag rows $e,f$ with that for $e+f$, which is again an octad since the rows meet in four places. Substituting $Z'_a=T_aR_a$ shows $R_e T_f=T_fR_e$. The flag rows form a basis. Conjugating by $X$ now makes all three families commute, and the displayed equation holds for all $e\in C$.
+Within each of the three families the involutions commute. For one octad the equation also makes its three factors commute. Compare the equations for two distinct flag rows $e,f$ with that for $e+f$, which is again an octad since the rows meet in four places. Substituting $Z'_a=T_aR_a$ shows $R_e T_f=T_fR_e$. The flag rows form a basis. Conjugating by $X$ now makes all three families commute, and the displayed equation holds for all $e\in C$.
 
 Simultaneously diagonalize. Record a common eigenvector by the three characters of these families, writing 0 for the trivial character. Each entry is zero or a pair. The three entries add to zero in the dual binary space. The symmetric difference of their supports has size at most six. It belongs to $C$ by self-duality, so the minimum distance forces it to be empty. The possibilities, up to order, are
 

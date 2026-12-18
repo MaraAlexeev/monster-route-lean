@@ -104,7 +104,13 @@ $$
 [h'_b,x_{ab}]=(s_1P_rP_s)^L .
 $$
 
-The four other points miss $L$. Their even products act trivially on the common fixed space $U$ containing $D$. Thus the commutators agree on $U$, and $h_a h'_b$ commutes with the crossing there.
+The four other points miss $L$. Their even products act trivially on the common fixed space $U$ containing $D$. Thus the commutators agree on $U$. Write their common value as $c$. Since the two parallel operations are involutions,
+
+$$
+t^{x_{ab}}=(h_a c)(h'_b c)^{-1}=h_a(h'_b)^{-1}=t .
+$$
+
+This calculation needs no assumption that $c$ is central.
 
 ## 5. Six independent lines
 
