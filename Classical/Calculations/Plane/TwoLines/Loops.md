@@ -43,7 +43,9 @@ There is a useful numerical check. The 165 images of $S$ cover exactly 727 words
 
 [Reproduce the group and orbit counts](affine.py) · [Output](affine.txt) · [Additional triangle check](triangle.py) · [Its output](triangle.txt)
 
-## Proposed next test
+## The test on 81 operations
+
+**Outcome.** The [lattice calculation](Frame.md) rules out this triangle and identifies 384 other loops that work on their shared domains. It also shows why the choice of a [common fixed point](Choice.md) matters. Here is the test that led to it.
 
 There is a concrete alternative to lifting an entire loop on the twelve eigenlines. A triangle moving $S$ to a different hyperplane leaves a common four-dimensional space, hence 81 compatible operations. On that smaller space several eigenlines may have the same character. A map between equal-character spaces can mix vectors, even when the individual lines cannot be permuted integrally.
 

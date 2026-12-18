@@ -1,0 +1,1 @@
+Eight alternative involutions, 208 lattice images, 5408 pairings and cone formulas passed.

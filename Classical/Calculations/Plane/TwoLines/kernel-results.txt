@@ -1,0 +1,18 @@
+5 4 models. Supersingular j [0] failures under both requirements [0]
+7 6 models. Supersingular j [6] failures under both requirements [6]
+11 20 models. Supersingular j [0, 1] failures under both requirements [0]
+13 sample, d = 2 dual = {(5, 6): (5, 7), (5, 7): (5, 6), (8, 4): (8, 9), (8, 9): (8, 4)}
+13 12 models. Supersingular j [5] failures under both requirements []
+17 32 models. Supersingular j [0, 8] failures under both requirements [0]
+19 36 models. Supersingular j [7, 18] failures under both requirements [18]
+23 66 models. Supersingular j [0, 3, 19] failures under both requirements [0]
+29 84 models. Supersingular j [0, 2, 25] failures under both requirements [0]
+31 90 models. Supersingular j [2, 4, 23] failures under both requirements [23]
+41 160 models. Supersingular j [0, 3, 28, 32] failures under both requirements [0]
+47 230 models. Supersingular j [0, 9, 10, 36, 44] failures under both requirements [0]
+59 348 models. Supersingular j [0, 15, 17, 28, 47, 48] failures under both requirements [0]
+71 490 models. Supersingular j [0, 17, 24, 40, 41, 48, 66] failures under both requirements [0]
+Number of supersingular equations tested for p>3 1578
+2 coefficient 0 cycles (1, 1, 2) choices 2
+2 coefficient 1 cycles (4,) choices 0
+25 control. 1 + sqrt(2) is a noncube. Cycles (1, 3).

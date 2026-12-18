@@ -1,0 +1,12 @@
+All 26 images are integral and pass all 13 line tests.
+All 676 Gram entries and 26 squares pass.
+The 11 active raw lines follow the indicated permutation.
+The remaining line mixes with H. Pairing of its image with A: (-3, 3)
+The 14 frame vectors have the required Gram matrix and both marked directions.
+Signed quadratic weights: {0: 1, 6: 156, 9: 494, 12: 78}
+All 26 generators satisfy every affine-frame congruence.
+All 39 predicted null vectors have pairing −3 and lie in L.
+Nine affine involutions pass all 26 root tests and square to identity.
+All 432 affine maps preserve the full 729-word code.
+The seven-step loop agrees on 81 words. Full-weight control counts are 6 and 12.
+The illustrated triangle has one collision, slots 8 and 12. No active slot vanishes.

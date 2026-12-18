@@ -7,6 +7,17 @@ os.chdir(Path(__file__).resolve().parent)
 arch={'arm64':'aarch64'}.get(platform.machine(),platform.machine())
 pandoc=shutil.which('pandoc') or f'/Applications/quarto/bin/tools/{arch}/pandoc'
 chapters={'Proof.md': 'One comparison', 'Certificate.md': 'Certificate', 'Grid.md': 'Grid lemma', 'Chord.md': 'The chord', 'Rings.md': '468 rings', 'Four.md': 'Four turns', 'Elation.md': 'A translation', 'Five.md': '243 operations', 'Pencil.md': 'Two completions', 'Hole.md': 'Signed moves', 'Loops.md': '7,920 permutations', 'Survive.md': 'Survival', 'Columns.md': 'Column test', 'Survival.md': 'Return test', 'SurferDual.py': 'SurferDual.py', 'affine.py': 'affine.py', 'check.py': 'check.py', 'columns.py': 'columns.py', 'frame.py': 'frame.py', 'one_move.py': 'one_move.py', 'pencil_check.py': 'pencil_check.py', 'projection_check.py': 'projection_check.py', 'triangle.py': 'triangle.py', 'verify.py': 'verify.py', 'affine.txt': 'affine.txt', 'checks.txt': 'checks.txt', 'one_move.txt': 'one_move.txt', 'pencil.txt': 'pencil.txt', 'triangle.txt': 'triangle.txt'}
+# Place the new calculations adjacent to the loop question. Keep existing anchors.
+entries = {
+    "Frame.md":"The missing origin","Choice.md":"An infinite alternative",
+    "Gates.md":"Four registers","Kernels.md":"Kernels at 13","FourStates.md":"Six registers",
+}
+old=list(chapters.items())
+chapters=dict(old[:11]+list(entries.items())+old[11:])
+for file in ["shared.py","loops_review.py","affine_frame.py","lift.py","choice.py",
+             "gates.py","kernels.py","four_states.py","shared-results.txt","frame-results.txt",
+             "choice-results.txt","gate-results.txt","kernel-results.txt"]:
+    chapters[file]=file
 def name(k): return k.replace('.','-')
 out=['''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,7 +42,8 @@ footer{margin-top:2rem}nav{gap:8px 15px}li{margin:.45em auto}
 @media(max-width:600px){h1,h2,h3,.cap,pre{overflow-wrap:anywhere}math[display=inline]{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden}aside,p,li,figure,td,th{min-width:0}body{font-size:17px}article{padding:34px 17px}nav{padding:13px 17px;gap:6px 16px}td,th{padding:9px;min-width:120px}table{font-size:14px}}
 @media print{nav,footer{display:none}article{break-before:page;padding:0}body{font-size:11pt}table{font-size:10pt}pre{white-space:pre-wrap;font-size:8pt}}
 </style></head><body><nav id="top"><a href="index.html">← Overview</a>''']
-for k,t in list(chapters.items())[:14]:out.append(f'<a href="#{name(k)}">{t}</a>')
+for k,t in chapters.items():
+    if k.endswith('.md'):out.append(f'<a href="#{name(k)}">{t}</a>')
 out.append('</nav><main>')
 for i,(k,t) in enumerate(chapters.items()):
     txt=Path(k).read_text()

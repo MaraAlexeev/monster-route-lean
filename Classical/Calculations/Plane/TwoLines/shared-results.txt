@@ -1,0 +1,23 @@
+Triangle generators, subgroup order: 28 7920
+Number of letters fixed among twelve: [(0, 2970), (1, 2760), (2, 1584), (3, 440), (4, 165), (12, 1)]
+Orbit size on an ordered tuple of length 1 12
+Orbit size on an ordered tuple of length 2 132
+Orbit size on an ordered tuple of length 3 1320
+Orbit size on an ordered tuple of length 4 7920
+Stabilizer of the 243-word slice: 48
+The action on the eleven other full-weight pairs is sharply four-transitive.
+The stabilizer is exactly GL(2,3). The orbit contains 165 slices.
+Orbit of the four points at infinity: 165
+Intersection sizes for images of the slice, counted over the 7920 elements:
+{81: 7872, 243: 48}
+Number of slices per word, then word count: {0: 2, 45: 22, 51: 220, 57: 440, 60: 44, 165: 1}
+Exactly the two nonzero constant words are omitted.
+Outside GL: (has zero, has collision) [((False, False), 3456), ((False, True), 4032), ((True, True), 384)]
+Eight puzzle moves generate 7920. Their affine lifts generate 18.
+Orders on composing independent moves: puzzle 5, affine 3.
+All 384 x 81 label matches and equivariance checked.
+XY becomes XY-X. No old linear map sends the first to the second.
+The six sum edges form a hexagon. Twelve induced actions occur on one domain.
+Distinct possible pair cuts 66
+Counts Counter({(0, 1): 4032, (0, 0): 3456, (1, 1): 384})
+Representative [((2, 1, 0, 3, 7, 11, 9, 4, 8, 6, 10, 5), ((1, 4), (1, 7), (1, 4)), True), ((2, 1, 0, 6, 10, 5, 3, 7, 11, 9, 4, 8), ((1, 4), (1, 10), (1, 4)), True), ((2, 1, 0, 3, 11, 7, 6, 5, 10, 9, 8, 4), ((1, 4), (1, 11), (1, 4)), True), ((2, 1, 0, 6, 5, 10, 9, 8, 4, 3, 11, 7), ((1, 4), (5, 10), (7, 11)), False), ((2, 1, 0, 9, 4, 8, 6, 10, 5, 3, 7, 11), ((1, 5), (1, 8), (1, 5)), True), ((2, 1, 0, 9, 8, 4, 3, 11, 7, 6, 5, 10), ((1, 5), (4, 8), (7, 11)), False)]

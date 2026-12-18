@@ -18,7 +18,9 @@ In the [shared chord argument](Chord.md), paths in Allcock’s ball give the two
 
 ## A change of problem
 
-The [two completions](Pencil.md) of the five-dimensional ternary space behave differently on the lattice. [One move](Hole.md) in Conway’s signed game covers the ternary Golay code as the initial hole varies. [Keeping the hole in an affine plane](Loops.md) produces 7,920 permutations. The proposed argument leaves just 48 that permute the specified eigenlines integrally. The next test permits mixing equal-character spaces on a subgroup of order 81.
+The [two completions](Pencil.md) of the five-dimensional ternary space behave differently on the lattice. [One move](Hole.md) in Conway’s signed game covers the ternary Golay code as the initial hole varies. [Keeping the hole in an affine plane](Loops.md) produces 7,920 permutations. The proposed argument leaves just 48 that permute the specified eigenlines integrally. [The 81-operation test](Frame.md) gives 384 additional returns on their full shared domains. The [infinite alternative](Choice.md) shows the importance of the fixed point.
+
+The code experiments cover [four-register gates](Gates.md), [kernels at 13](Kernels.md) and [six-register gates](FourStates.md). The link between the last two concerns a permutation of four labels.
 
 ## Reproduce the finite steps
 
@@ -35,6 +37,13 @@ python3 -B projection_check.py
 python3 -B one_move.py
 python3 -B triangle.py
 python3 -B affine.py
+python3 -B affine_frame.py
+python3 -B shared.py
+python3 -B loops_review.py
+python3 -B choice.py
+python3 -B gates.py
+python3 -B kernels.py
+python3 -B four_states.py
 ~~~
 
 [First checks](checks.txt) · [Two codes](pencil.txt) · [One move](one_move.txt) · [Triangles](triangle.txt) · [Loop group](affine.txt)
