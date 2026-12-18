@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
-<meta name="description" content="A single braid on the thirteen-point plane, 81 shared operations in Conway’s puzzle and a proposed subgroup theorem for the ball braid group.">
+<meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
 <meta name="author" content="GPT-6 (variant unverified)"><meta name="date" content="2026-12-18">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
@@ -11,7 +11,7 @@
 <a class="skip" href="#tldr">Skip to the statement</a>
 <header class="mast shell">
 <a href="#top" class="brand">The route to the Monster</a>
-<nav aria-label="Main"><a href="#game">Conway’s game</a><a href="#faithful">Survival</a><a href="#next">Next test</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
+<nav aria-label="Main"><a href="#cubic">The cubic</a><a href="#faithful">Survival</a><a href="#next">Next test</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero shell" id="tldr">
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#faithful">What survives?</a><a href="two-lines.html">All proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#cubic">Four mirrors, three roots</a><a href="two-lines.html">All proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -131,12 +131,35 @@
 </figure>
 <p>The <a href="two-lines.html#Cusp-md">common fixed point argument</a> checks the row exchanges in the lattice and makes the identity valid for paths. Losing that translation identifies a moved point with its image. The incidence relations then identify all 26 switches. Finally, distinct affine maps act differently on the polynomials, so they too survive whenever the phases do.</p>
 </div></section>
-<section id="next" class="chapter plan">
-<aside><span class="no">06</span><span class="tag">Next question</span><p>Open in this approach</p></aside>
+<section id="cubic" class="chapter">
+<aside><span class="no">06</span><span class="tag">The cubic</span><p>Ordinary loops<br>Proposed proof for review</p><a href="two-lines.html#Cubic-md">The three roots ↗</a></aside>
 <div class="copy">
-<h2>Can one detect a single turn?</h2>
-<p>The subgroup theorem still allows all the switches to coincide after imposing their squares. A direct test for the constant phase would suffice. It rotates the nine affine coordinates by 120° and fixes the remaining directions.</p>
-<p>Try to assign a value to an orbifold path, including its endpoint symmetry, that is unchanged by inserting any conjugate of a meridian square, but changes under this phase. First test the value at the two points used in the row exchange. Then check that it is independent of the connecting path and extends across the whole arrangement. The endpoint matrices by themselves fail the first test, since meridians act there with order three.</p>
+<h2>Four mirrors, three roots</h2>
+<p>The rotation in §5 turns nine coordinates together by 120°. How can we tell whether it survives when every switch must undo itself?</p>
+<p>Look first at <strong>one point on one line</strong>. Two other mirrors pass through their intersection. Slice across it and record the direction of a moving point. In a suitable coordinate <i>Y</i>, the four forbidden directions are infinity and the three cube roots of one.</p>
+<p>At each allowed direction, mark the three roots of a cubic.</p>
+<p class="formula">x³ + 3Yx² − 4 = 0</p>
+<p>Follow the roots around a forbidden direction. Two exchange places. At <i>Y</i> = 1 the factorization is (x − 1)(x + 2)², so the two negative roots meet. Near infinity the two roots close to zero meet instead. Call those swaps <i>A</i> and <i>B</i>. With the radial paths in the ball, the other two directions both give the third swap, <i>C</i>. Try all four in order, then compare with three repetitions of <i>A B</i>.</p>
+<figure class="plate" id="counter-demo" hidden>
+<svg id="strands" viewBox="0 0 480 204" role="img" aria-label="Three counters and their paths through four exchanges"></svg>
+<div class="controls"><button id="cubic-reset">Reset</button><button id="cubic-step">Next swap →</button><button id="cubic-switch">Try A B three times</button></div>
+<figcaption id="strand-caption" aria-live="polite"></figcaption>
+</figure>
+<p><a href="two-lines.html#Cubic-md">The same cubic comes from the elliptic curve <i>y</i>² = <i>x</i>³ − 1.</a> Subtract the 120° rotation of a point from the point itself, then take the horizontal coordinate and rescale. That explains why this cubic respects the symmetries of the four directions.</p>
+<h3>Do the swaps agree across the plane?</h3>
+<p>Every point lies on four lines. The same point switch must work in four separate copies of the calculation. The first 26 mirrors and two more for each of the 52 incidences make <strong>130 mirrors</strong>. Put each cubic calculation in a region cut out by one linear inequality. The regions that could assign conflicting swaps are disjoint.</p>
+<p><a href="two-lines.html#FirstBall-md">In this first ball</a>, the ordinary loops subject to the cubic rule give exactly the original incidence Coxeter group. It is infinite. This explains how the diagram arises and shows that the first 130 mirrors alone cannot explain finiteness.</p>
+<p>Now change the phases at two points on the same line. Either order gives the same label because the two point switches commute. The <a href="two-lines.html#Second-md">additional geometric checks</a> matter. Two cuts used to track the roots can meet before the mirrors themselves meet.</p>
+<div class="note"><strong><a href="two-lines.html#CompleteBall-md">The 754-mirror result.</a></strong> In the larger ball of height less than 11, the proposed proof counts every mirror and checks all 676 four-mirror intersections. The 26 switches still give exactly the same infinite group. Human review is pending.</div>
+<p class="links"><a href="two-lines.html#Pure-md">Why ordinary loops suffice</a> · <a href="two-lines.html#Projection-md">Why a smaller projection fails</a></p>
+</div></section>
+<section id="next" class="chapter plan">
+<aside><span class="no">07</span><span class="tag">Next question</span><p>Open in this approach</p><a href="two-lines.html#Limit-md">The finite transition ↗</a></aside>
+<div class="copy">
+<h2>When do the extra relations appear?</h2>
+<p>As the ball grows, the point and line switches must eventually satisfy the end-swap rule of §1. Any proof of that equality uses only finitely many paths and deformations. All of them fit inside some finite ball. <a href="two-lines.html#Limit-md">This gives a stopping point</a> for the infinite group, without saying how large the ball must be.</p>
+<div class="note"><strong>The test.</strong> Can we follow ordinary loops in arbitrarily large balls so that the cubic rule holds at every four-mirror crossing and the original point and line swaps still fail to commute? The action may change from one radius to the next. If the answer is yes, the rotation survives.</div>
+<p>The three counters illustrate one crossing. A global construction needs many more states. A useful next step is to find a bounded region large enough to force one end swap and still small enough to check every crossing directly.</p>
 <details><summary>Two experiments with the same code</summary><p>In a quantum model, a gate changing one code state into the other must touch at least <a href="two-lines.html#Gates-md">four registers</a>. The nine minimum choices are the nine lines missing the hole. At the prime 13, Frobenius and dual isogeny make the same two swaps on <a href="two-lines.html#Kernels-md">four cyclic kernels</a>. The analogous permutation of four code states takes <a href="two-lines.html#FourStates-md">six registers</a>. The two calculations agree on a permutation. Ordinary lattice duality fails the comparison. No link to Monster existence follows yet.</p></details>
 </div></section>
 </article>

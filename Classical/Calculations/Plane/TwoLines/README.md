@@ -26,6 +26,12 @@ The code experiments cover [four-register gates](Gates.md), [kernels at 13](Kern
 
 [One path](Transport.md) identifies the original 243 based elements inside the finite stabilizer. [Two conjugates](Cusp.md) give a shorter proposed proof that every nonabelian quotient is faithful on the entire stabilizer. The argument does not rule out collapse to a cyclic group after imposing the squares.
 
+## Four mirrors and three roots
+
+The [cubic](Cubic.md) assigns transpositions to four directions. The [ordinary-loop argument](Pure.md) explains the local relations needed to test whether the rotation survives. [Projection tests](Projection.md) lose essential information.
+
+The [first ball](FirstBall.md) has 130 mirrors. [Tilted caps](Second.md) extend the construction to another 624 crossings. [Arcs on the sphere](Threshold.md) give an independent way to see which swaps repeat. The [complete count and access proof](CompleteBall.md) gives the proposed isomorphism with the incidence Coxeter group on the ball of height below 11. The [finite transition argument](Limit.md) explains why this group must eventually change. Extending a nonabelian action to arbitrary radii remains open in this approach.
+
 ## Reproduce the finite steps
 
 From this directory use Python 3.10 or later with assertions enabled. NumPy is used only by the second matrix check. The programs run locally without downloads.
@@ -49,6 +55,11 @@ python3 -B cusp.py
 python3 -B gates.py
 python3 -B kernels.py
 python3 -B four_states.py
+python3 -B triangles.py
+python3 -B below11.py
+python3 -B second.py
+python3 -B access.py
+python3 -B caps.py
 ~~~
 
 [First checks](checks.txt) · [Two codes](pencil.txt) · [One move](one_move.txt) · [Triangles](triangle.txt) · [Loop group](affine.txt)

@@ -103,3 +103,9 @@ button{padding:7px 10px}
 #rows thead{font-size:14px;color:var(--muted)}
 #rows tbody tr:last-child{background:#eef4ef;font-weight:700}
 #rows tbody tr:last-child>*{border-top:2px solid var(--ink)}
+
+#counter-demo{padding:12px 0 0;border-block:1px solid var(--faint)}
+#strands{width:min(100%,540px)}
+#counter-demo .controls{gap:8px;flex-wrap:wrap}
+#strand-caption{min-height:3em;font-variant-numeric:tabular-nums}
+@media(max-width:440px){#counter-demo .controls button{font-size:12px;padding:6px 8px}}

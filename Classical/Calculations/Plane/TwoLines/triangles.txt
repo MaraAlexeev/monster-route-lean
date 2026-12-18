@@ -1,0 +1,7 @@
+All projections have positive real normalized values on every non-containing mirror.
+Minima in the homogeneous tau projection convention, per category:
+foot 130 (3-sqrt(3))/6
+incident pair 312 1
+old-old orthogonal 273 (3+sqrt(3))/6
+old-new orthogonal 1872 (3-sqrt(3))/6
+Distinct fourfold pencils 52

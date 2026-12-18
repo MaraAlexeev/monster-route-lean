@@ -1,0 +1,8 @@
+Retained mirrors 754 pencils Counter({2: 624, 1: 52})
+Cut pairs tested from 7 orbit representatives within bound Counter({'commute': 1070, 'same pencil': 213})
+Least real coefficient 0.005582275
+Least excluded heights {'incompatible first caps': 11.584147804, 'cap layers 1 and 2': 11.56530132, 'cap layers 2 and 2': 11.478726217, 'second cap and external cut': 11.136090147}
+First-cap exceptions at one flag, by external/member depth and Re h_cap(q) Counter({(1, 1, 0.355662433): 12, (2, 0, 0.394337567): 12, 'none': 12})
+Second-pencil radial arcs verified by Bernstein signs.
+Representative triangle checks: {'outside triangle': 9000, 'member edge': 36}
+All 754 mirrors covered by mixed pencils.

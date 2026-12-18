@@ -146,4 +146,54 @@
   by("poly-next").onclick=()=>{kPoly=(kPoly+1)%81;displayPoly()};
   by("poly-reset").onclick=()=>{kPoly=0;displayPoly()};
   displayPoly();by("origins").hidden=false;
+  // Each column applies one permutation to the three positions.
+  const strands=by("strands");
+  if(strands){
+    const choices=["ACBC","ABABAB"];
+    const switches={A:[1,0,2], B:[0,2,1], C:[2,1,0]};
+    const describe={A:"top and middle",B:"middle and bottom",C:"top and bottom"};
+    const palette=[teal,rust,ink];
+    let choice=0, done=0;
+    function diagram(){
+      const word=choices[choice], left=43, dx=394/word.length, y=n=>55+53*n;
+      strands.replaceChildren();
+      const tracks=word.split("").map((a,j)=>{
+        const x=left+j*dx;
+        const active=j<done;
+        label(strands,x+dx/2,17,a,21,active?ink:dim,active?750:400);
+        if(j===done)svg(strands,"line",{x1:x+dx/2-11,y1:31,x2:x+dx/2+11,y2:31,stroke:rust,"stroke-width":2.5});
+        for(let n=0;n<3;n++)svg(strands,"line",{x1:x,y1:y(n),x2:x+dx,y2:y(n),stroke:"#c6d3cd","stroke-width":1.4,"stroke-dasharray":"3 4"});
+        return switches[a];
+      });
+      const ids=[0,1,2];
+      for(let j=0;j<done;j++){
+        const x=left+j*dx;
+        for(const n of [1,0,2]){
+          const t=tracks[j][n], d="M"+x+" "+y(n)+" C"+(x+.41*dx)+" "+y(n)+" "+(x+.59*dx)+" "+y(t)+" "+(x+dx)+" "+y(t);
+          for(const [stroke,width] of [[paper,11],[palette[ids[n]],4.6]])
+            svg(strands,"path",{d,fill:"none",stroke,"stroke-width":width});
+        }
+        const next=tracks[j].map(n=>ids[n]);
+        ids.splice(0,3,...next);
+      }
+      for(let n=0;n<3;n++){
+        if(done>0)circle(strands,left,y(n),6,palette[n]);
+        const id=ids[n],x=left+dx*done;
+        circle(strands,x,y(n),17,palette[id]);label(strands,x,y(n),String(id+1),18,paper);
+      }
+      let msg=done+" / "+word.length+" · ";
+      if(done===word.length)msg+=choice?"Three repetitions of A B restore the starting order.":"All four circles together restore the starting order.";
+      else if(choice && done===2)msg+="A B moves every counter. Two more repetitions restore them.";
+      else msg+=word[done]+" exchanges the "+describe[word[done]]+" positions.";
+      by("strand-caption").textContent=msg;
+      strands.setAttribute("aria-label",word+". Top to bottom after "+done+" swaps: "+ids.map(i=>i+1).join(", ")+".");
+      by("cubic-reset").disabled=done===0;
+      by("cubic-step").disabled=done===word.length;
+      by("cubic-switch").textContent=choice?"Try A C B C":"Try A B three times";
+    }
+    by("cubic-step").onclick=()=>{done++;diagram()};
+    by("cubic-reset").onclick=()=>{done=0;diagram()};
+    by("cubic-switch").onclick=()=>{choice=1-choice;done=0;diagram()};
+    diagram();by("counter-demo").hidden=false;
+  }
 })();

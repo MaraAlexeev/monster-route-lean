@@ -1,0 +1,8 @@
+All 624 mixed old pairs, both orientations, give the assigned four-cut foot.
+Pair classification ('N', 13, 0, 1, 1, 1) {'early contact': 2, 'orthogonal': 15, 'at foot': 4}
+Pair classification ('N', 13, 0, 1, 1, -1) {'at foot': 6, 'orthogonal': 16}
+Pair classification ('N', 0, 13, 17, 1, 1) {'orthogonal': 15, 'early contact': 2, 'at foot': 4}
+Pair classification ('N', 0, 13, 17, 1, -1) {'orthogonal': 16, 'at foot': 6}
+First contact height (approximate) 10.197476314463199
+Cap squared radius below 1/16, exact comparison
+All external cuts, old caps, and distinct centers pass the exact separation bounds.

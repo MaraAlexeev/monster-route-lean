@@ -11,11 +11,15 @@ chapters={'Proof.md': 'One comparison', 'Certificate.md': 'Certificate', 'Grid.m
 entries = {
     "Frame.md":"The missing origin","Choice.md":"An infinite alternative",
     "Transport.md":"One path","Cusp.md":"Every nonabelian quotient",
+    "Cubic.md":"Four mirrors", "Pure.md":"Ordinary loops", "CompleteBall.md":"754 mirrors",
+    "FirstBall.md":"First 130", "Second.md":"Tilted caps", "Threshold.md":"Spherical arcs",
+    "Limit.md":"The finite transition", "Projection.md":"Failed projections",
     "Gates.md":"Four registers","Kernels.md":"Kernels at 13","FourStates.md":"Six registers",
 }
 old=list(chapters.items())
 chapters=dict(old[:11]+list(entries.items())+old[11:])
-for file in ["cusp.py","cusp-results.txt","shared.py","loops_review.py","affine_frame.py","lift.py","choice.py",
+for file in ["below11.py","below11.txt","access.py","access.txt","triangles.py","triangles.txt",
+             "second.py","second.txt","caps.py","caps.txt","cusp.py","cusp-results.txt","shared.py","loops_review.py","affine_frame.py","lift.py","choice.py",
              "gates.py","kernels.py","four_states.py","shared-results.txt","frame-results.txt",
              "choice-results.txt","gate-results.txt","kernel-results.txt"]:
     chapters[file]=file

@@ -12,6 +12,8 @@
 
 **[The point stabilizer](https://maraalexeev.github.io/monster-route-lean/two-lines.html#Cusp-md).** We propose that every nonabelian quotient of the orbifold braid group is faithful on a subgroup of order 314,928. Two conjugates of one phase give a plane translation. The remaining problem for this approach is to show directly that the meridian squares leave a nonabelian quotient. The classical arguments await independent human review.
 
+**[Four mirrors and three roots](https://maraalexeev.github.io/monster-route-lean/#cubic).** A cubic assigns the same third transposition to two extra mirrors at each incidence. In the ball of height below 11 we propose that the group of ordinary loops subject to this local rule and full-circle involutions is exactly the infinite incidence Coxeter group. The [count and access proof](Classical/Calculations/Plane/TwoLines/CompleteBall.md) covers all 754 mirrors. Some larger finite ball must impose additional relations.
+
 **[The route theorem](Illustrated/Paper.md#statements).** Starting with three copies of $V_{E_8}$, every sequence of [allowed cyclic orbifolds](Illustrated/Paper.md#rule) that ends with finite symmetry leads to Moonshine and its full group, the Monster. The shortest route takes two steps through the Leech lattice theory. [Lean verifies the specified family](Illustrated/Paper.md#verification). Unrestricted Moonshine uniqueness remains open.
 
 *Research summary · Original AI model unverified · Created 2026-12-15 · Revised 2026-12-17 by GPT-6.3 Astra · Last updated 2026-12-18 by GPT-6 (variant unverified)*
@@ -20,7 +22,7 @@
 
 ## Proposed next experiment
 
-Can one detect the constant phase after imposing the meridian squares? It rotates all nine affine coordinates together. A useful test must respect the [common path](Classical/Calculations/Plane/TwoLines/Transport.md) and the [two row exchanges](Classical/Calculations/Plane/TwoLines/Cusp.md). The endpoint matrices alone fail because each meridian acts with order three. [Explore the 81 shared operations](https://maraalexeev.github.io/monster-route-lean/#origin) or [read the proposed test](https://maraalexeev.github.io/monster-route-lean/#next).
+Find a bounded region forcing one twelve-cycle end swap, while two adjacent generators still fail to commute. A [finite transition](Classical/Calculations/Plane/TwoLines/Limit.md) must occur, but the current proof gives no upper bound on its height. Establishing noncommutation at arbitrarily large radii would prove directly that the [constant phase](Classical/Calculations/Plane/TwoLines/Cusp.md) survives the meridian squares. [Try the cubic](https://maraalexeev.github.io/monster-route-lean/#cubic).
 
 [One-comparison proof](Classical/Calculations/Plane/TwoLines/Proof.md) · [Two completions](Classical/Calculations/Plane/TwoLines/Pencil.md) · [One-move cover](Classical/Calculations/Plane/TwoLines/Hole.md) · [Loop calculation and obstruction](Classical/Calculations/Plane/TwoLines/Loops.md) · [Reproduce the checks](Classical/Calculations/Plane/TwoLines/README.md#reproduce-the-finite-steps)
 
