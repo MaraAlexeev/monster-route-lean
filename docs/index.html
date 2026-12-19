@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
-<meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, three patterns)"><meta name="date" content="2026-12-19">
+<meta name="description" content="A single braid on the thirteen-point plane, a count of 550 middles and a five-step test for finiteness and simplicity.">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps)"><meta name="date" content="2026-12-19">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -11,7 +11,7 @@
 <a class="skip" href="#tldr">Skip to the statement</a>
 <header class="mast shell">
 <a href="#top" class="brand">The route to the Monster</a>
-<nav aria-label="Main"><a href="#cubic">The cubic</a><a href="#faithful">Survival</a><a href="#next">Next test</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
+<nav aria-label="Main"><a href="#cubic">The cubic</a><a href="#faithful">Survival</a><a href="#five-steps">Next test</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero shell" id="tldr">
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#three-patterns">Three patterns left</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#five-steps">The five-step test</a><a href="#three-patterns">550 ways through a turn</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -486,12 +486,14 @@
 <section class="chapter" id="three-patterns">
 <aside><span class="tag">The last two steps</span><p>Proposed proofs<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreePatterns.md">The case split ↗</a></aside>
 <div class="copy">
-<h2>Three patterns left</h2>
+<h2>550 ways through a turn</h2>
 <p>Draw four dots in a row, <i>x</i> — <i>y</i> — <i>v</i> — <i>w</i>. Read the first turn by multiplying the switches at <i>x</i> and <i>v</i>. Read the last by multiplying those at <i>y</i> and <i>w</i>. Our aim is to shorten the path or redraw it so the last product has order six. That would settle the first of the two counting questions above.</p>
+<p><strong>The new case is a marked four.</strong> Here the product at the ends of a turn has order four, and its square differs from the middle switch. Exactly 550 vertices can serve as that middle. Pair them by multiplying by the square. The 275 pairs give 275 directions in 23 dimensions.</p>
+<p>Why count directions? Suppose every choice of middle made the last product have order four. The signed vector for the endpoint would be perpendicular to all 275 directions, hence to the space they span. This leaves two possible arrangements. In one the chosen pairs must miss a set of 28 lines, in the other a set of 256. A calculation in seven dimensions forces them to meet <em>both</em>. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Marked.md">Read the proof ↗</a></p>
 <figure class="plate">
 <svg viewBox="0 0 564 289" role="img" aria-labelledby="cases-title cases-desc">
 <title id="cases-title">The two turns in a three-step path</title>
-<desc id="cases-desc">Rows give the first turn and columns the last. Any nonadjacent commuting turn shortens. A braid at either end gives a shortcut or an order-six finish. Three cases reduce to two marked fours. The unresolved patterns are two marked fours, six followed by far four, and two far fours.</desc>
+<desc id="cases-desc">Rows give the first turn and columns the last. Any nonadjacent commuting turn shortens. A braid at either end gives a shortcut or an order-six finish. Every marked four gives a shortcut or a last six. Two cases remain open, a six followed by a far four and two far fours.</desc>
 <g font-family="system-ui,sans-serif" font-size="14" text-anchor="middle" fill="#283d47">
 <g font-size="13" font-weight="700" letter-spacing="1.7"><text x="339" y="24">LAST TURN</text><text x="67" y="59">FIRST</text></g>
 <text x="167" y="59">Commute</text><text x="111" y="94" text-anchor="end">Commute</text>
@@ -512,27 +514,59 @@
 <rect x="470" y="113" width="82" height="39" rx="5" fill="#eef3f5"/><text x="511" y="138" fill="#315567">Six</text>
 <rect x="126" y="156" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="167" y="181" fill="#00594e">Cut</text>
 <rect x="212" y="156" width="82" height="39" rx="5" fill="#eef3f5"/><text x="253" y="181" fill="#315567">Six</text>
-<rect x="298" y="156" width="82" height="39" rx="5" fill="#a63b1d"/><text x="339" y="181" fill="#ffffff">A</text>
+<rect x="298" y="156" width="82" height="39" rx="5" fill="#eef3f5"/><text x="339" y="181" fill="#315567">Six</text>
 <rect x="384" y="156" width="82" height="39" rx="5" fill="#eef3f5"/><text x="425" y="181" fill="#315567">Six</text>
-<rect x="470" y="156" width="82" height="39" rx="5" fill="#faf0dc"/><text x="511" y="181" fill="#85521a">To A</text>
+<rect x="470" y="156" width="82" height="39" rx="5" fill="#eef3f5"/><text x="511" y="181" fill="#315567">Six</text>
 <rect x="126" y="199" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="167" y="224" fill="#00594e">Cut</text>
 <rect x="212" y="199" width="82" height="39" rx="5" fill="#eef3f5"/><text x="253" y="224" fill="#315567">Six</text>
-<rect x="298" y="199" width="82" height="39" rx="5" fill="#faf0dc"/><text x="339" y="224" fill="#85521a">To A</text>
+<rect x="298" y="199" width="82" height="39" rx="5" fill="#eef3f5"/><text x="339" y="224" fill="#315567">Six</text>
 <rect x="384" y="199" width="82" height="39" rx="5" fill="#eef3f5"/><text x="425" y="224" fill="#315567">Six</text>
-<rect x="470" y="199" width="82" height="39" rx="5" fill="#a63b1d"/><text x="511" y="224" fill="#ffffff">B</text>
+<rect x="470" y="199" width="82" height="39" rx="5" fill="#a63b1d"/><text x="511" y="224" fill="#ffffff">Open</text>
 <rect x="126" y="242" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="167" y="267" fill="#00594e">Cut</text>
 <rect x="212" y="242" width="82" height="39" rx="5" fill="#eef3f5"/><text x="253" y="267" fill="#315567">Six</text>
-<rect x="298" y="242" width="82" height="39" rx="5" fill="#faf0dc"/><text x="339" y="267" fill="#85521a">To A</text>
+<rect x="298" y="242" width="82" height="39" rx="5" fill="#eef3f5"/><text x="339" y="267" fill="#315567">Six</text>
 <rect x="384" y="242" width="82" height="39" rx="5" fill="#eef3f5"/><text x="425" y="267" fill="#315567">Six</text>
-<rect x="470" y="242" width="82" height="39" rx="5" fill="#a63b1d"/><text x="511" y="267" fill="#ffffff">C</text>
+<rect x="470" y="242" width="82" height="39" rx="5" fill="#a63b1d"/><text x="511" y="267" fill="#ffffff">Open</text>
 </g></g></svg>
-<figcaption><strong>Cut</strong> means a shortcut. <strong>Six</strong> means a last turn of order six unless there is already a shortcut. <strong>To A</strong> means we can reduce to A unless we have succeeded. Here “commute” refers to nonadjacent commuting endpoints. A far four has product square equal to the middle switch. A marked four has a different square.</figcaption>
+<figcaption><strong>Cut</strong> means a shortcut. <strong>Six</strong> means a last turn of order six unless there is already a shortcut. Here “commute” refers to nonadjacent commuting endpoints. A far four has product square equal to the middle switch. A marked four has a different square.</figcaption>
 </figure>
 <p><strong>Two ways to gain room.</strong> A commuting turn has exactly 9,200 possible middle vertices. Using the signs on those vertices we can always cut the three steps to two. When the first turn is a braid, a different calculation supplies at least 1,080 choices for the first middle vertex giving a final six, unless we can shorten.</p>
-<p><strong>Why does a six followed by a marked four reduce to A?</strong> Seven switches multiply to the identity. If every choice of middle left a six at the first turn, each of those seven switches would exchange the same two objects. Seven exchanges cannot be the identity. The proof of the exchange uses only the three adjacent swaps on four letters.</p>
-<p>The remaining patterns are <strong>A</strong>, two marked fours, <strong>B</strong>, a six followed by a far four, and <strong>C</strong>, two far fours. Solving all three would still leave the comparison of the sizes of the two layers.</p>
+<p><strong>What if the marked four comes last?</strong> Seven switches multiply to the identity. If every choice of middle left a six at the first turn, each of those seven switches would exchange the same two objects. Seven exchanges cannot be the identity. So we can change the first turn and apply one of the other cases. The proof of the exchange uses only the three adjacent swaps on four letters.</p>
+<p>Two patterns remain open for this three-step argument. Both end in a far four. Instead of settling them one at a time and then comparing layer sizes, we can use the part already proved to <a href="#five-steps">test five steps at once</a>.</p>
 <p class="note"><strong>A second way to prove finiteness.</strong> Draw a new edge for every pair joined by an order-six turn. It would suffice to show that the two ends of one new edge share at least four sevenths of their new neighbors. The known Monster graph gives about 66.15%. Deriving enough overlap from the switches is open.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreePatterns.md">Seven dots and four letters ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Commuting.md">The 9,200 middles ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/BraidEnds.md">The braid count ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FarTurns.md">Far and marked turns ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap.md">Why four sevenths works ↗</a></p>
+</div>
+</section>
+
+<section class="chapter" id="five-steps">
+<aside><span class="tag">The next question</span><p>Open in the switch presentation</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveSteps.md">The three counts ↗</a></aside>
+<div class="copy">
+<h2>Can five steps always be shortened?</h2>
+<p>Take a shortest path of five steps. The <a href="#three-patterns">local moves</a> let us draw it with a rigid turn at each end. A rigid turn has only one possible middle. It is either a six or a far four.</p>
+<figure class="plate">
+<svg viewBox="0 0 560 212" role="img" aria-labelledby="five-title five-desc">
+<title id="five-title">Comparing four lists along a five-step path</title>
+<desc id="five-desc">Mark positions zero, two, three and five. Each of the three comparisons between consecutive marked positions loses less than one third of a list if the proposed bound holds. A shared vertex would give a route of length at most four.</desc>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="15" font-weight="600">
+<path d="M45 92H515" fill="none" stroke="#516573" stroke-width="2.5"/>
+<path d="M45 67Q139 5 233 67M327 67Q421 5 515 67" fill="none" stroke="#087466" stroke-width="2.5"/>
+<path d="M242 67Q280 34 318 67" fill="none" stroke="#b64c23" stroke-width="2.5"/>
+<text x="139" y="24" fill="#006257">six or far four</text><text x="421" y="24" fill="#006257">six or far four</text>
+<text x="280" y="38" fill="#993a18">edge</text>
+<g fill="#193a41"><circle cx="45" cy="92" r="10"/><circle cx="233" cy="92" r="10"/><circle cx="327" cy="92" r="10"/><circle cx="515" cy="92" r="10"/></g>
+<g fill="#fffdf8" stroke="#516573" stroke-width="2.5"><circle cx="139" cy="92" r="6"/><circle cx="421" cy="92" r="6"/></g>
+<g fill="#193a41" font-size="16"><text x="45" y="122">0</text><text x="233" y="122">2</text><text x="327" y="122">3</text><text x="515" y="122">5</text></g>
+<path d="M45 110 Q89 172 260 172 M300 172 Q471 172 515 110" stroke="#087466" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<g fill="#087466"><circle cx="280" cy="172" r="10"/><text x="280" y="204">one vertex on all four lists</text></g>
+<text x="114" y="182" fill="#516573">≤ 2 steps</text><text x="446" y="182" fill="#516573">≤ 2 steps</text>
+</g></svg>
+<figcaption>Read the dark dots from left to right. The dashed route is the shortcut we want to prove exists.</figcaption>
+</figure>
+<p>At each dark dot list every vertex within two steps. <strong>Do consecutive lists share more than two thirds of their entries?</strong> If so, we lose less than a third at each of three comparisons. At least one entry survives them all. Both endpoints can reach it in two steps or fewer.</p>
+<p><strong>Why four steps would be enough.</strong> We can now calculate exactly what lies within two steps of one dot. Every nontrivial quotient keeps all those vertices distinct. Any pair of vertices at distance at most four fits in one such neighborhood, centered at a midpoint. So if five steps always shorten, no proper nontrivial quotient can identify any vertices. Together with the finite stabilizer calculation, this would prove finiteness and simplicity after removal of the central involution.</p>
+<p class="note"><strong>What we know.</strong> In the known Monster graph, the overlaps are 70.77% across an edge, 68.58% across a six and 68.50% across a far four. These numbers come from the <a href="https://www.math.rwth-aachen.de/~mfer/data/M/M_1.pdf">published spectrum</a>. We still have to prove enough overlap from the drawing. Two paths that meet in a known image could end at different vertices here.</p>
+<p><strong>Where to look.</strong> Start with an edge. Count ways to go round it in four more steps, with a six at each end. Each such walk certifies a different shared entry. We counted every example that uses the same middle twice. Together they cover just 0.00256% of the six-list. The next calculation concerns genuine pentagons.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveSteps.md">The five-step test ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDot.md">The stabilizer and simplicity ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/marked_arithmetic.py">Check the numbers ↗</a></p>
 </div>
 </section>
 
@@ -632,7 +666,7 @@
 <p class="links"><a href="two-lines.html#Pure-md">Why ordinary loops suffice</a> · <a href="two-lines.html#Projection-md">Why a smaller projection fails</a></p>
 </div></section>
 <section id="next" class="chapter plan">
-<aside><span class="no">07</span><span class="tag">Next question</span><p>Open in this approach</p><a href="two-lines.html#Limit-md">The finite transition ↗</a></aside>
+<aside><span class="no">07</span><span class="tag">The geometric question</span><p>Open in this approach</p><a href="two-lines.html#Limit-md">The finite transition ↗</a></aside>
 <div class="copy">
 <h2>When do the extra relations appear?</h2>
 <p>As the ball grows, the point and line switches must eventually satisfy the end-swap rule of §1. Any proof of that equality uses only finitely many paths and deformations. All of them fit inside some finite ball. <a href="two-lines.html#Limit-md">This gives a stopping point</a> for the infinite group, without saying how large the ball must be.</p>
@@ -652,5 +686,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-19 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, three patterns, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-19 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

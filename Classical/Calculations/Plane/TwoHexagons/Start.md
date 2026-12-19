@@ -21,7 +21,9 @@ These are proposed arguments for human review. Three independent AI reviews foun
 
 **Counting just the starting dots.** [A shorter test](TwoStepsBack.md) reduces the path problem to two questions about vertices three steps away. [Opposite signs](SignedCount.md) give the exact size of the target set from the local lemmas. [Counting ordered endings](Endings.md) and [550 ways through a marked turn](MarkedEndings.md) explain how much freedom the turns allow. Seven checks and the classical table settle the shorter test in the known Monster graph. Deriving it from the switches alone remains open.
 
-**Three patterns left.** [The case split](ThreePatterns.md) shows which three-step paths still need a new idea. A [commuting turn](Commuting.md) has exactly 9,200 possible middles and always leads to a shortcut. A [braid](BraidEnds.md) at either end gives a shortcut or an order-six finish. [Far and marked turns](FarTurns.md) give further reductions. A separate [four-sevenths criterion](Overlap.md) would settle finiteness by bounding one overlap. The actual bound remains open.
+**Five steps and a test for simplicity.** [A marked turn](Marked.md) has exactly 550 middles. The 275 pairs give directions in 23 dimensions. [A commuting turn](Commuting.md) has 9,200 middles and [a braid](OneDot.md#4-the-braid-has-exactly-31671-middles) has 31,671. With the [braid count](BraidEnds.md) and [far-turn moves](FarTurns.md), these leave [two rigid patterns](ThreePatterns.md) in the three-step problem.
+
+Every nontrivial quotient must [preserve the entire ball of radius two](OneDot.md). So we can aim directly for diameter at most four. [Three overlap counts](FiveSteps.md) would suffice. The known Monster action passes the numerical test. Deriving the overlap from the drawing is the next question. A separate [four-sevenths criterion](Overlap.md) would settle finiteness alone.
 
 ## The drawing
 

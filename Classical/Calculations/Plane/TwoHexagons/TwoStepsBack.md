@@ -6,7 +6,7 @@
 
 **The question.** In the [graph of the eighteen switches](Shortcuts.md), can every sufficiently long path be rearranged to expose a shortcut? A positive answer would give a direct finiteness proof. The argument below reduces one way of proving it to two statements about the **third** layer. Both hold in the known Monster graph. They remain to be derived for the presentation.
 
-[Three remaining patterns](ThreePatterns.md) explains the progress on coverage. In a separate argument, [one overlap of four sevenths](Overlap.md) would suffice to prove finiteness directly.
+[Two remaining patterns](ThreePatterns.md) explains the progress on coverage. In a separate argument, [one overlap of four sevenths](Overlap.md) would suffice to prove finiteness directly.
 
 ## One dot for each possible start
 

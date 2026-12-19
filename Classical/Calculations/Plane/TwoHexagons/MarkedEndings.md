@@ -4,6 +4,8 @@
 
 [Counting starts](TwoStepsBack.md) · [A test for every ending](Endings.md) · [A shorter derivation of 324](SignedCount.md) · [Calculation](marked_counts.cpp) · [Subsets](marked_support.cpp) · [Output](marked_counts.txt)
 
+**Update.** [The 275-pair proof](Marked.md) gives exactly 550 choices without the lower-bound enumeration below. The older counting method also provides information about mixtures of different turns.
+
 **Proposed proof for independent review.** A turn of marked order four has at least **550 possible middle vertices**. For this count, 324 are adjacent to the original middle vertex, 224 more make another turn of the same type with it, one more commutes with it without being adjacent, and the original vertex counts once. We give lower bounds that work when several types of turns occur together.
 
 All vertices below are actual cosets in [the full graph](Shortcuts.md), with local coordinates from [Eight Turns](EightTurns.md). The argument uses the earlier local lemmas. No identification of the ambient group is assumed.
