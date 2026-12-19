@@ -1,0 +1,7 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+z X A = 28728 28432 28558. Common dots 63, one orbit of 288 choices for t
+Ordered chains 811402871685120, pairs per chain 105, moving frames per chain 210
+Rigid in 0, 1, 2, 3 colors: 2130706432 232783872 0 7340032
+Immediate last-turn shortcuts in one of three colors: 6291456

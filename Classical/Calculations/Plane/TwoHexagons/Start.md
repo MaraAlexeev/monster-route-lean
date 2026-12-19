@@ -17,7 +17,7 @@ Start with twelve switches. Two comparisons force a finite list of **1,080** con
 
 These are proposed arguments for human review. Three independent AI reviews found no gap in the 1,080 argument. The extensions have also had AI review. No claim of priority is made.
 
-**Paths at eighteen.** There are [eight ways to turn](EightTurns.md) up to the action at the middle vertex. In three cases the path shortens. In three others one can exchange the middle vertex. In two it is unique. [The counting argument](Shortcuts.md) shows why moving two consecutive turns together is worth trying.
+**Paths at eighteen.** There are [eight ways to turn](EightTurns.md) up to the action at the middle vertex. In three cases the path shortens. In three others one can exchange the middle vertex. In two it is unique. [The counting argument](Shortcuts.md) shows why moving two consecutive turns together is worth trying. [A spare block](MovingTogether.md) supplies a simultaneous move in three families, including 315 alternative paths for the five-bead example. [The fourth step](ThreeChoices.md) gives an exact count of immediate shortcuts and a sufficient test for a uniform bound. The general test is open.
 
 ## The drawing
 

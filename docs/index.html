@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns)"><meta name="date" content="2026-12-19">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends)"><meta name="date" content="2026-12-19">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -359,6 +359,95 @@
 </div>
 </section>
 
+<section class="chapter" id="moving-together">
+<aside><span class="tag">Moving two bends</span><p>Proposed proof<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/MovingTogether.md">The five-block proof ↗</a></aside>
+<div class="copy">
+<h2>Four dots leave a spare block</h2>
+<p>Here is a way to move two rigid bends together. Take two frames <i>B</i> and <i>C</i> of 23 dots with three dots in common. Set those three aside. The twenty remaining dots on either side split into five matching blocks of four. Dots on opposite sides commute exactly when their blocks match.</p>
+<p>Pick <i>z, X</i> on the first side and <i>t, A</i> on the second as shown. Multiply the two chosen switches on each side to get the endpoints. The path passes through <i>z</i> and <i>t</i>. Circling a dot means multiplying its switch by the operation of its frame.</p>
+<figure class="plate">
+<svg viewBox="0 0 560 327" role="img" aria-labelledby="blocks-title blocks-desc">
+<title id="blocks-title">Three endpoint orders in five matching blocks</title>
+<desc id="blocks-desc">In all three drawings z and t share a block number. When X and A match too, the endpoint product has order three. Moving A to a different block gives order five. Returning A to the matching block and circling it gives order six. The fifth block is unused throughout.</desc>
+<g fill="#243c45" text-anchor="middle" font-size="17"><text x="50" y="20">Order</text><text x="163" y="20">Block 1</text><text x="248" y="20">Block 2</text><text x="333" y="20">Block 3</text><text x="418" y="20">Block 4</text><text x="503" y="20">Spare</text></g><g transform="translate(0 32)" text-anchor="middle" fill="#243c45">
+<text x="50" y="54" font-size="37" font-weight="600">3</text><text x="101" y="32" font-size="20">B</text><text x="101" y="72" font-size="20">C</text>
+<rect x="125" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<text x="144" y="32" font-size="21" font-weight="600" fill="#243c45">z</text>
+<circle cx="168" cy="25" r="3" fill="#85918f"/><circle cx="179" cy="25" r="3" fill="#85918f"/><circle cx="190" cy="25" r="3" fill="#85918f"/>
+<text x="144" y="72" font-size="21" font-weight="600" fill="#243c45">t</text>
+<circle cx="168" cy="65" r="3" fill="#85918f"/><circle cx="179" cy="65" r="3" fill="#85918f"/><circle cx="190" cy="65" r="3" fill="#85918f"/>
+<rect x="210" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<text x="229" y="32" font-size="21" font-weight="600" fill="#243c45">X</text>
+<circle cx="253" cy="25" r="3" fill="#85918f"/><circle cx="264" cy="25" r="3" fill="#85918f"/><circle cx="275" cy="25" r="3" fill="#85918f"/>
+<text x="229" y="72" font-size="21" font-weight="600" fill="#243c45">A</text>
+<circle cx="253" cy="65" r="3" fill="#85918f"/><circle cx="264" cy="65" r="3" fill="#85918f"/><circle cx="275" cy="65" r="3" fill="#85918f"/>
+<rect x="295" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<circle cx="314" cy="25" r="3" fill="#85918f"/><circle cx="338" cy="25" r="3" fill="#85918f"/><circle cx="349" cy="25" r="3" fill="#85918f"/><circle cx="360" cy="25" r="3" fill="#85918f"/>
+<circle cx="314" cy="65" r="3" fill="#85918f"/><circle cx="338" cy="65" r="3" fill="#85918f"/><circle cx="349" cy="65" r="3" fill="#85918f"/><circle cx="360" cy="65" r="3" fill="#85918f"/>
+<rect x="380" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<circle cx="399" cy="25" r="3" fill="#85918f"/><circle cx="423" cy="25" r="3" fill="#85918f"/><circle cx="434" cy="25" r="3" fill="#85918f"/><circle cx="445" cy="25" r="3" fill="#85918f"/>
+<circle cx="399" cy="65" r="3" fill="#85918f"/><circle cx="423" cy="65" r="3" fill="#85918f"/><circle cx="434" cy="65" r="3" fill="#85918f"/><circle cx="445" cy="65" r="3" fill="#85918f"/>
+<rect x="465" y="3" width="76" height="83" rx="8" fill="#d8ebe2" stroke="#14665f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="484" cy="25" r="3" fill="#14665f"/><circle cx="508" cy="25" r="3" fill="#14665f"/><circle cx="519" cy="25" r="3" fill="#14665f"/><circle cx="530" cy="25" r="3" fill="#14665f"/>
+<circle cx="484" cy="65" r="3" fill="#14665f"/><circle cx="508" cy="65" r="3" fill="#14665f"/><circle cx="519" cy="65" r="3" fill="#14665f"/><circle cx="530" cy="65" r="3" fill="#14665f"/>
+</g>
+<g transform="translate(0 133)" text-anchor="middle" fill="#243c45">
+<text x="50" y="54" font-size="37" font-weight="600">5</text><text x="101" y="32" font-size="20">B</text><text x="101" y="72" font-size="20">C</text>
+<rect x="125" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<text x="144" y="32" font-size="21" font-weight="600" fill="#243c45">z</text>
+<circle cx="168" cy="25" r="3" fill="#85918f"/><circle cx="179" cy="25" r="3" fill="#85918f"/><circle cx="190" cy="25" r="3" fill="#85918f"/>
+<text x="144" y="72" font-size="21" font-weight="600" fill="#243c45">t</text>
+<circle cx="168" cy="65" r="3" fill="#85918f"/><circle cx="179" cy="65" r="3" fill="#85918f"/><circle cx="190" cy="65" r="3" fill="#85918f"/>
+<rect x="210" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<text x="229" y="32" font-size="21" font-weight="600" fill="#243c45">X</text>
+<circle cx="253" cy="25" r="3" fill="#85918f"/><circle cx="264" cy="25" r="3" fill="#85918f"/><circle cx="275" cy="25" r="3" fill="#85918f"/>
+<circle cx="229" cy="65" r="3" fill="#85918f"/><circle cx="253" cy="65" r="3" fill="#85918f"/><circle cx="264" cy="65" r="3" fill="#85918f"/><circle cx="275" cy="65" r="3" fill="#85918f"/>
+<rect x="295" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<circle cx="314" cy="25" r="3" fill="#85918f"/><circle cx="338" cy="25" r="3" fill="#85918f"/><circle cx="349" cy="25" r="3" fill="#85918f"/><circle cx="360" cy="25" r="3" fill="#85918f"/>
+<text x="314" y="72" font-size="21" font-weight="600" fill="#243c45">A</text>
+<circle cx="338" cy="65" r="3" fill="#85918f"/><circle cx="349" cy="65" r="3" fill="#85918f"/><circle cx="360" cy="65" r="3" fill="#85918f"/>
+<rect x="380" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<circle cx="399" cy="25" r="3" fill="#85918f"/><circle cx="423" cy="25" r="3" fill="#85918f"/><circle cx="434" cy="25" r="3" fill="#85918f"/><circle cx="445" cy="25" r="3" fill="#85918f"/>
+<circle cx="399" cy="65" r="3" fill="#85918f"/><circle cx="423" cy="65" r="3" fill="#85918f"/><circle cx="434" cy="65" r="3" fill="#85918f"/><circle cx="445" cy="65" r="3" fill="#85918f"/>
+<rect x="465" y="3" width="76" height="83" rx="8" fill="#d8ebe2" stroke="#14665f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="484" cy="25" r="3" fill="#14665f"/><circle cx="508" cy="25" r="3" fill="#14665f"/><circle cx="519" cy="25" r="3" fill="#14665f"/><circle cx="530" cy="25" r="3" fill="#14665f"/>
+<circle cx="484" cy="65" r="3" fill="#14665f"/><circle cx="508" cy="65" r="3" fill="#14665f"/><circle cx="519" cy="65" r="3" fill="#14665f"/><circle cx="530" cy="65" r="3" fill="#14665f"/>
+</g>
+<g transform="translate(0 234)" text-anchor="middle" fill="#243c45">
+<text x="50" y="54" font-size="37" font-weight="600">6</text><text x="101" y="32" font-size="20">B</text><text x="101" y="72" font-size="20">C</text>
+<rect x="125" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<text x="144" y="32" font-size="21" font-weight="600" fill="#243c45">z</text>
+<circle cx="168" cy="25" r="3" fill="#85918f"/><circle cx="179" cy="25" r="3" fill="#85918f"/><circle cx="190" cy="25" r="3" fill="#85918f"/>
+<text x="144" y="72" font-size="21" font-weight="600" fill="#243c45">t</text>
+<circle cx="168" cy="65" r="3" fill="#85918f"/><circle cx="179" cy="65" r="3" fill="#85918f"/><circle cx="190" cy="65" r="3" fill="#85918f"/>
+<rect x="210" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<text x="229" y="32" font-size="21" font-weight="600" fill="#243c45">X</text>
+<circle cx="253" cy="25" r="3" fill="#85918f"/><circle cx="264" cy="25" r="3" fill="#85918f"/><circle cx="275" cy="25" r="3" fill="#85918f"/>
+<circle cx="229" cy="65" r="17" fill="#fff" stroke="#a74424" stroke-width="3"/>
+<text x="229" y="72" font-size="21" font-weight="600" fill="#a74424">A</text>
+<circle cx="253" cy="65" r="3" fill="#85918f"/><circle cx="264" cy="65" r="3" fill="#85918f"/><circle cx="275" cy="65" r="3" fill="#85918f"/>
+<rect x="295" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<circle cx="314" cy="25" r="3" fill="#85918f"/><circle cx="338" cy="25" r="3" fill="#85918f"/><circle cx="349" cy="25" r="3" fill="#85918f"/><circle cx="360" cy="25" r="3" fill="#85918f"/>
+<circle cx="314" cy="65" r="3" fill="#85918f"/><circle cx="338" cy="65" r="3" fill="#85918f"/><circle cx="349" cy="65" r="3" fill="#85918f"/><circle cx="360" cy="65" r="3" fill="#85918f"/>
+<rect x="380" y="3" width="76" height="83" rx="8" fill="#f2eee5"/>
+<circle cx="399" cy="25" r="3" fill="#85918f"/><circle cx="423" cy="25" r="3" fill="#85918f"/><circle cx="434" cy="25" r="3" fill="#85918f"/><circle cx="445" cy="25" r="3" fill="#85918f"/>
+<circle cx="399" cy="65" r="3" fill="#85918f"/><circle cx="423" cy="65" r="3" fill="#85918f"/><circle cx="434" cy="65" r="3" fill="#85918f"/><circle cx="445" cy="65" r="3" fill="#85918f"/>
+<rect x="465" y="3" width="76" height="83" rx="8" fill="#d8ebe2" stroke="#14665f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="484" cy="25" r="3" fill="#14665f"/><circle cx="508" cy="25" r="3" fill="#14665f"/><circle cx="519" cy="25" r="3" fill="#14665f"/><circle cx="530" cy="25" r="3" fill="#14665f"/>
+<circle cx="484" cy="65" r="3" fill="#14665f"/><circle cx="508" cy="65" r="3" fill="#14665f"/><circle cx="519" cy="65" r="3" fill="#14665f"/><circle cx="530" cy="65" r="3" fill="#14665f"/>
+</g>
+</svg>
+<figcaption>Read down the left column for the order of the product of the endpoints. The circle in the last drawing changes the order from three to six. In all three drawings the green block supplies a move.</figcaption>
+</figure>
+<p><strong>Why the move works.</strong> Each column specifies a third frame containing both blocks and the three shared dots. Since <i>z</i> and <i>t</i> share a column, the four chosen dots occupy at most three. Use either of the two guaranteed spare columns. Its operation changes both switches on each side by the same factor. The factor occurs twice in each endpoint and cancels. The two interior vertices change together. The proof checks that the endpoint vertices themselves stay fixed, even with the circled dot.</p>
+<p>The middle drawing has <strong>315 alternative paths</strong> of this form, from 105 pairs of frames in three colors. The bottom drawing gives walks of arbitrary length on which the earlier order-three and order-five moves cannot even start. The spare block works here too.</p>
+<h3>Does moving the bends save a step?</h3>
+<p>Append one step making another rigid turn of order six. Fix one pair of frames and try its three colors. Divide the 2,370,830,336 continuations into 2,261 equal parts by count. In <strong>6</strong> parts a color gives an immediate shortcut. In <strong>2,248</strong> a color allows another route of the same length, with no immediate shortcut at the last bend. In <strong>7</strong> the turn stays rigid in every color. If two colors stay rigid, the third must too.</p>
+<p class="note"><strong>What would finish the proof?</strong> Record the possible last two steps of a path. If every extension without a shortcut could preserve all those choices and add one more, a shortest path could have only bounded length. We have a sufficient symmetry test for this increase. Whether it always holds is open.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/MovingTogether.md">Three orders in one drawing ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeChoices.md">The exact count ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeChoices.md#a-sufficient-test-for-all-long-paths">The remaining test ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/moving_together.cpp">Replay code ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/moving_together.txt">Output ↗</a></p>
+</div>
+</section>
+
 <section class="chapter" id="turns">
 <aside><span class="no">02</span><span class="tag">Geometry</span><p>Proposed hand proof in Allcock’s complex ball</p><a href="two-lines.html#Chord-md">Check the paths ↗</a></aside>
 <div class="copy">
@@ -475,5 +564,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-19 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-19 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>
