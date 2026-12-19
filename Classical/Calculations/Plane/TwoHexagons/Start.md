@@ -19,6 +19,8 @@ These are proposed arguments for human review. Three independent AI reviews foun
 
 **Paths at eighteen.** There are [eight ways to turn](EightTurns.md) up to the action at the middle vertex. In three cases the path shortens. In three others one can exchange the middle vertex. In two it is unique. [The counting argument](Shortcuts.md) shows why moving two consecutive turns together is worth trying. [A spare block](MovingTogether.md) supplies a simultaneous move in three families, including 315 alternative paths for the five-bead example. [The fourth step](ThreeChoices.md) gives an exact count of immediate shortcuts and a sufficient test for a uniform bound. The general test is open.
 
+**Counting just the starting dots.** [A shorter test](TwoStepsBack.md) reduces the path problem to two questions about vertices three steps away. [Opposite signs](SignedCount.md) give the exact size of the target set from the local lemmas. [Counting ordered endings](Endings.md) and [550 ways through a marked turn](MarkedEndings.md) explain how much freedom the turns allow. Seven checks and the classical table settle the shorter test in the known Monster graph. Deriving it from the switches alone remains open.
+
 ## The drawing
 
 [Twelve-switch theorem](Twelve.md) · [Start at the beginning of the proof](README.md) · [How the two drawings fit](Crossed.md)

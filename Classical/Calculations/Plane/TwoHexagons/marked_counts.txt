@@ -1,0 +1,29 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Asymmetric circles 24
+Circles 1012
+signature 9,144 inside 9 count 420
+signature 15,0 inside 7 count 30
+signature 27,192 inside 11 count 210
+profile 3,0 inside 3 count 70
+profile 5,16 inside 5 count 84
+Signed intersection 324, marked degree 22348085760, matched alternatives at least 112
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Inside heptads 15, allowed supports 1024
+Ordered-pair orbit 210
+weight / orbit size
+0 / 1
+4 / 105
+6 / 70
+6 / 210
+8 / 15
+8 / 420
+10 / 42
+10 / 126
+12 / 35
+On zero and the orbit of size 15, n absent implies T and J agree.
+Under 112 pairs, weight-zero pairs 14..21 plus (weight 8, orbit 15, pairs per support 6, incidences 42)
+Together with the asymmetric circle this gives at least 224 matched alternatives, hence 550 middles.

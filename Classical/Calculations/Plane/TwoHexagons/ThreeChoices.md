@@ -136,3 +136,5 @@ Why would this suffice? Fix the edge $v,w$. Its pointwise stabilizer partitions 
 The original extension contributes one more ending $(y,v)$. It is outside all the outputs, since $y^g=v$ would require $y=w$, a backtrack. So each further step strictly increases the number of attainable endings unless we can shorten. There are at most $N^2$ endings, where $N$ is the finite vertex degree.
 
 **The gap is the witness.** The 315 exchanges preserve both rigid turns and their order. They do not automatically give this orbit correspondence. For example, before the move $zv$ has order six, whereas after it $q_i$ commutes with $t$. An edge swap taking the input ending to the output would preserve that order. Even with the [marked move](MovingTogether.md#a-spare-block-still-works-with-marked-dots), whether enough endings can always be carried across an arbitrary edge remains open.
+
+[Next, count just the possible starting points of the last two steps.](TwoStepsBack.md)

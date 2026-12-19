@@ -1,0 +1,9 @@
+mmgroup 1.0.8
+2B reached by w - v - p
+3A reached by w - v - p
+4A reached by w - v - p
+4B reached by w - v - p
+6A reached by w - v - p
+3C has a neighbor in the order-six layer
+5A has a neighbor in the order-six layer
+Minimum expansion from orbit sizes: 7730625/3667016 > 21/10

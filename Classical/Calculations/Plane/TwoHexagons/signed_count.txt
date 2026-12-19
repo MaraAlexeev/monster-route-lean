@@ -1,0 +1,8 @@
+A J = 566865 J. B J = 84672512 J. J squared = 3105000 J.
+Marked multiplier 2816 modulus 11500
+Folded marked and far: 11174042880 23113728
+Rank and trace of a switch: 4371 -493
+Eight signed sizes: 1 1 3968055 3968055 2370830336 2370830336 22348085760 46227456
+Valency: 27143910000
+Order-six second layer: 64353605265653760000
+Eight-letter control: (6, 4, 7)
