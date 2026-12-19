@@ -1,0 +1,21 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Compression: 299 label orbits.
+Signature 23 0 1 : 1 x 1 = 1
+Signature 7 16 2 : 253 x 2 = 506
+Signature 3 20 5 : 1771 x 16 = 28336
+Signature 2 21 10 : 253 x 512 = 129536
+Signature 1 16 8 : 1771 x 1024 = 1813504
+Signature 1 14 6 : 7590 x 128 = 971520
+Signature 1 6 3 : 1771 x 64 = 113344
+Signature 1 0 2 : 23 x 1024 = 23552
+Signature 0 15 13 : 506 x 2048 = 1036288
+Signature 0 11 23 : 15456 x 2048 = 31653888
+Signature 0 9 14 : 30360 x 1024 = 31088640
+Signature 0 7 9 : 8855 x 512 = 4533760
+Signature 0 5 13 : 28336 x 2048 = 58032128
+Signature 0 3 14 : 17710 x 2048 = 36270080
+Signature 0 1 18 : 10626 x 2048 = 21762048
+Signature 0 1 17 : 4048 x 2048 = 8290304
+Distinct signatures 16, frames reached 195747435

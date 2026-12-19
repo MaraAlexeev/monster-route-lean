@@ -4,7 +4,7 @@
 
 [Old group](Order.md) · [The circled switches](Squares.md) · [Marked frames](Frames.md) · [Checker](circles.cpp) · [Transcript](circles.txt)
 
-**Why this helps.** To study the product of two switches from the orbit of $R$, one can first move one of them back to $R$. There are still 86,316,516 possibilities for the other. Two counts reduce that list to thirteen examples. The counts classify positions. They do not determine the product orders without further proof.
+**Why this helps.** To study the product of two switches from the orbit of $R$, one can first move one of them back to $R$. There are still 86,316,516 possibilities for the other. Two counts reduce that list to thirteen examples. The [product proof](CircleProducts.md) now gives the orders in all thirteen positions, up to one common central involution that may be trivial.
 
 Use the [old notation](Chain.md). A circle is a translate $X=O^w$ of the 255 old switches commuting with $R$, where $w$ belongs to the fourteen-switch group $H$. The 13,056 old switches braiding with $R$ form the set $M$. Both $O$ and $M$ are preserved by $K$, the stabilizer of $O$.
 

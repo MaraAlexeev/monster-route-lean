@@ -1,0 +1,45 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+255,0: 1 via
+45,210: 3 via 29178 8350 29178
+15,0: 2 via 29178 3046 29178
+27,192: 2 via 29178 29286
+12,162: 3 via 29178 8350
+5,130: 3 via 29178 3046
+2,112: 4 via 29178 8350 11
+0,60: 3 or 6 via 29178 3046 11
+0,90: 4 via 29178 3046 955
+1,56: 4 via 29178 3046 29441
+9,144: 4 via 29178 8350 1376
+0,120: 3 via 29178 8350 942
+vATJmAmJTBCmA sig 0,60
+0,0 : 36
+0,60 : 720
+0,90 : 7200
+1,56 : 1200
+2,112 : 2700
+5,130 : 1200
+vATmAmTJBCmA sig 0,90
+0,0 : 6
+0,60 : 720
+0,90 : 5820
+0,120 : 36
+1,56 : 360
+2,112 : 4590
+5,130 : 1224
+9,144 : 120
+12,162 : 180
+ATJmAmJTAATJwvnunvwJTA sig 0,120
+0,90 : 4536
+0,120 : 120
+2,112 : 7560
+12,162 : 840
+27 frames per triple; 16 distinct with intersection {J,n,T} via subsets of m,F,L,b.
+0,0: a b c d = 29178 3046 11 28945. Cross intersections 7 3 3.
+Auxiliary labels 9467 28903 give centralizer label 29187
+Auxiliary labels 9467 28903 give centralizer label 872
+Auxiliary labels 6985 11726 give centralizer label 5127
+Auxiliary labels 2733 29169 give centralizer label 1597
+Old label 5429 gives two braids and a pair of signature 0,60.
+Generation witness 31 28583 349

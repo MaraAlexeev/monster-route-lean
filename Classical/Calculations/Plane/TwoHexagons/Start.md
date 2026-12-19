@@ -105,7 +105,9 @@ Multiply the five triples on the right. The six letters in the outer rows each a
 
 At fourteen switches the [stabilizer argument](Chain.md) gives the [exact order and simplicity of the even subgroup](Order.md). The calculation ends with 23 mutually commuting switches. [Four dots determine three more](FourDots.md) explains why the permutations they induce give the classical binary Golay code.
 
-At fifteen switches we can count three disjoint families of conjugates. The earlier 31,671 remain distinct. The new switch has 86,316,516 positions under the old group, with [thirteen relative positions](Circles.md). A [frame with one mark](Frames.md) gives another 4,502,191,005 switches. The [square calculations](Squares.md) and [conjugation rule](OldPairs.md) describe their interactions with the old labels. This gives a lower bound on the total and leaves the direct finiteness problem open. The separate identification route below uses Ivanov’s theorem.
+At fifteen switches we start with three disjoint families of conjugates. The earlier 31,671 remain distinct. The new switch has 86,316,516 positions under the old group, with [thirteen relative positions](Circles.md). A [frame with one mark](Frames.md) gives another 4,502,191,005 switches. The [square calculations](Squares.md) and [conjugation rule](OldPairs.md) describe their interactions with the old labels. The [circle products](CircleProducts.md) reveal [at least 36,452,352 more switches](Escapes.md).
+
+The [sixteen frame positions](FramePositions.md) give exact orders for all products of two frame squares. If two frames share exactly two marks, [four moves reduce to the shared pair](MarkedMoves.md) up to one central factor. If we fix three marks, the 27 frames through them generate [exactly 64 operations](ThroughThree.md). Controlling arbitrary repetitions directly remains open. The separate identification route below uses Ivanov’s theorem.
 
 ## Why four steps suffice
 

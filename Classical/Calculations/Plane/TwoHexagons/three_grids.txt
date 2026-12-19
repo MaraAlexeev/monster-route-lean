@@ -1,0 +1,7 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+(0,11) f=3597 u=195, a b c d = 31 195 28728 6661 , old edges ab cd, fixed marks of b,d: 7,1
+(0,9) f=4043 u=170, a b c d = 31 64 28728 322 , old edges ab cd bc, fixed marks of b,d: 7,1
+(0,3) f=3598 u=28939, a b c d = 31 190 28728 11806 , old edges ab cd, fixed marks of b,d: 7,7
+Last row: frame moved by bd has signature (3,20).

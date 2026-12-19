@@ -1,0 +1,7 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Five common neighbors. Six-bit labels satisfy all 45 lines.
+Lines 45, rank 21
+Singletons 27, pair sums 36
+36 sums have 6 unordered decompositions.

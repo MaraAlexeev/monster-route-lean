@@ -1,0 +1,22 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Two frames generate R with H via 31 383 28939
+Two steps via 2126,28583 give -1 order 5
+Two steps via 2126,29170 give 15 order 3
+Two steps via 2126,28565 give 5 order 5
+Two steps via 2126,322 give 116 order 3
+Two steps via 2126,1799 give 320 order 2
+Two steps via 2126,3598 give 100 order 3
+Triple 106 via 100,116, heptad from 246
+Triple 114 via 116,116, heptad from 5854
+Triple 221 via 116,116, heptad from 3696
+Via fixed frame and 29170: 1 squares to 116
+Via fixed frame and 2275: 7 squares to 320
+Rank 18, one seven-contact: order 6.
+320: all 20 outside marks give adjacent frames.
+116: shared mark gives 106 with singleton contact. All 6 singleton and 16 seven-contact marks pass.
+Split via 879 at 106: 7 marks passed.
+Split via 15641 at 114: 14 marks passed.
+221: second common mark 9117 via 30163 at 106. All 21 others give triples.
+Split via 13232 at 221: 2 marks passed.

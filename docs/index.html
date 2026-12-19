@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings and four dots sections)"><meta name="date" content="2026-12-18">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots and two dots sections)"><meta name="date" content="2026-12-18">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -93,8 +93,37 @@
 <figcaption>Pressing four dots and pressing the other three give the same permutation of the old switches. In the group the products differ by the central involution.</figcaption></figure>
 <p>There are 2,048 different permutations from these dots. There are also exactly 2,048 ways to choose at most three of them, including the empty choice. Why can’t two choices agree? The last obstruction would split twenty dots into triples. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FourDots.md">The counting argument</a> recovers the classical binary Golay code from two calculated facts about the drawing.</p>
 <p><strong>At fifteen switches</strong>, the same 23 dots label a much larger family. Take a set of 23 obtained by moving this one, then mark a single dot. The result specifies one of 4,502,191,005 distinct switches. We can recover the set and the mark from the switch.</p>
-<p><strong>What remains open.</strong> These are exact counts for particular families. A direct proof of finiteness still needs to control what repeated use of the new switch can produce. The separate identification by Ivanov’s theorem already settles finiteness by another route.</p>
+<p><a href="#two-dots">What happens when we use the fifteenth switch again? ↓</a></p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Order.md">Order and simplicity ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Squares.md">The 2,295 squares ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Frames.md">Marked frames ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Circles.md">Thirteen cases ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OldPairs.md">The remaining central factor ↗</a></p>
+</div>
+</section>
+<section class="chapter" id="two-dots">
+<aside><span class="tag">The fifteenth switch</span><p>Direct argument<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/MarkedMoves.md">The two-dot proof ↗</a></aside>
+<div class="copy">
+<h2>Four moves leave two dots</h2>
+<p>Call a set of 23 dots obtained by moving the original drawing a <em>frame</em>. Each frame has its own operation, which undoes itself. To make one, alternate the fifteenth switch with a suitable old switch, twice each. Moving this example by the old group gives all 195,747,435 frame operations.</p>
+<p>Choose two frames with exactly two dots in common. Perform the left operation, the right, the left, the right. The entire sequence reduces to pressing the two shared dots, up to one fixed central factor.</p>
+<figure class="plate" style="margin-inline:0">
+<svg viewBox="0 0 600 222" role="img" aria-labelledby="two-title two-desc" style="width:100%;display:block">
+<title id="two-title">Two frames with two common marks</title>
+<desc id="two-desc">Each frame has 21 colored dots and two shared black dots, u and v. Performing A, B, A, B gives the shared switches u and v after the central factor is removed.</desc>
+<g fill="none" stroke-width="1.4"><circle cx="112" cy="110" r="90" stroke="#00675f"/><circle cx="240" cy="110" r="90" stroke="#a74424"/></g>
+<g fill="#00675f"><circle cx="157.39" cy="187.71" r="5.5"/><circle cx="135.68" cy="196.83" r="5.5"/><circle cx="112.34" cy="200.00" r="5.5"/><circle cx="88.98" cy="197.01" r="5.5"/><circle cx="67.20" cy="188.06" r="5.5"/><circle cx="48.48" cy="173.76" r="5.5"/><circle cx="34.11" cy="155.10" r="5.5"/><circle cx="25.08" cy="133.35" r="5.5"/><circle cx="22.00" cy="110.00" r="5.5"/><circle cx="25.08" cy="86.65" r="5.5"/><circle cx="34.11" cy="64.90" r="5.5"/><circle cx="48.48" cy="46.24" r="5.5"/><circle cx="67.20" cy="31.94" r="5.5"/><circle cx="88.98" cy="22.99" r="5.5"/><circle cx="112.34" cy="20.00" r="5.5"/><circle cx="135.68" cy="23.17" r="5.5"/><circle cx="157.39" cy="32.29" r="5.5"/><circle cx="192.33" cy="69.41" r="5.5"/><circle cx="200.91" cy="96.02" r="5.5"/><circle cx="200.91" cy="123.98" r="5.5"/><circle cx="192.33" cy="150.59" r="5.5"/></g>
+<g fill="#a74424"><circle cx="194.61" cy="187.71" r="5.5"/><circle cx="216.32" cy="196.83" r="5.5"/><circle cx="239.66" cy="200.00" r="5.5"/><circle cx="263.02" cy="197.01" r="5.5"/><circle cx="284.80" cy="188.06" r="5.5"/><circle cx="303.52" cy="173.76" r="5.5"/><circle cx="317.89" cy="155.10" r="5.5"/><circle cx="326.92" cy="133.35" r="5.5"/><circle cx="330.00" cy="110.00" r="5.5"/><circle cx="326.92" cy="86.65" r="5.5"/><circle cx="317.89" cy="64.90" r="5.5"/><circle cx="303.52" cy="46.24" r="5.5"/><circle cx="284.80" cy="31.94" r="5.5"/><circle cx="263.02" cy="22.99" r="5.5"/><circle cx="239.66" cy="20.00" r="5.5"/><circle cx="216.32" cy="23.17" r="5.5"/><circle cx="194.61" cy="32.29" r="5.5"/><circle cx="159.67" cy="69.41" r="5.5"/><circle cx="151.09" cy="96.02" r="5.5"/><circle cx="151.09" cy="123.98" r="5.5"/><circle cx="159.67" cy="150.59" r="5.5"/></g>
+<g fill="#162e38" stroke="#fff" stroke-width="2"><circle cx="176" cy="46.72" r="8.5"/><circle cx="176" cy="173.28" r="8.5"/></g>
+<g text-anchor="middle" fill="#162e38" font-family="Georgia, serif" font-size="24" font-style="italic">
+<text x="176" y="31">u</text><text x="176" y="204">v</text>
+<text fill="#00675f" x="87" y="121" font-size="34">A</text><text fill="#a74424" x="265" y="121" font-size="34">B</text>
+<text x="475" y="73" font-size="33"><tspan fill="#00675f">A</tspan> <tspan fill="#a74424">B</tspan> <tspan fill="#00675f">A</tspan> <tspan fill="#a74424">B</tspan></text>
+<path d="M475 89v36m-9-9 9 9 9-9" stroke="#637b82" stroke-width="2" fill="none"/>
+<text x="475" y="168" font-size="33">u v</text></g></svg>
+<figcaption>The full rule is <em>ABAB = h u v</em>. The same <em>h</em> works for every pair. It commutes with every switch and squares to the identity, so setting it equal to the identity cannot change whether the group is finite.</figcaption>
+</figure>
+<p><strong>Why just those two?</strong> Once the two common dots are fixed, the symmetries preserving both frames can move any of the other 21 dots of the first frame to any other. The calculation produces a third frame. Its overlap with the first must therefore be just the two shared dots or the entire frame. The product orders rule out the first possibility.</p>
+<p><strong>Fix three dots instead.</strong> Exactly 27 frames contain them. The 27 operations commute, and every product fits into six bits. Of the 64 possibilities, one is the identity, 27 are single frames, and the other 36 are products of pairs. Each of those 36 has exactly six drawings for this triple.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThroughThree.md">Three dots, six bits ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FramePositions.md">The 16 frame positions ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeGrids.md">The grid arguments ↗</a></p>
+<p><strong>What is still missing?</strong> Every pair of frame operations returns in at most six repetitions. But we may keep changing the pair. Starting with just the old switches, the 86,316,516 positions of the new switch under the old group, and the marked frames, one more move produces at least 36,452,352 switches outside that list. We still need a finite list closed under every further move. Ivanov’s theorem settles finiteness by a separate route.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/CircleProducts.md">The 13 circle products ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Escapes.md">Why the list grows ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/MarkedMoves.md">How one move changes a mark ↗</a></p>
 </div>
 </section>
 <section class="chapter" id="turns">
@@ -213,5 +242,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, diagram and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, two dots, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>
