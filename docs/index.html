@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings)"><meta name="date" content="2026-12-19">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, three patterns)"><meta name="date" content="2026-12-19">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#three-patterns">Three patterns left</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -483,6 +483,59 @@
 </div>
 </section>
 
+<section class="chapter" id="three-patterns">
+<aside><span class="tag">The last two steps</span><p>Proposed proofs<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreePatterns.md">The case split ↗</a></aside>
+<div class="copy">
+<h2>Three patterns left</h2>
+<p>Draw four dots in a row, <i>x</i> — <i>y</i> — <i>v</i> — <i>w</i>. Read the first turn by multiplying the switches at <i>x</i> and <i>v</i>. Read the last by multiplying those at <i>y</i> and <i>w</i>. Our aim is to shorten the path or redraw it so the last product has order six. That would settle the first of the two counting questions above.</p>
+<figure class="plate">
+<svg viewBox="0 0 564 289" role="img" aria-labelledby="cases-title cases-desc">
+<title id="cases-title">The two turns in a three-step path</title>
+<desc id="cases-desc">Rows give the first turn and columns the last. Any nonadjacent commuting turn shortens. A braid at either end gives a shortcut or an order-six finish. Three cases reduce to two marked fours. The unresolved patterns are two marked fours, six followed by far four, and two far fours.</desc>
+<g font-family="system-ui,sans-serif" font-size="14" text-anchor="middle" fill="#283d47">
+<g font-size="13" font-weight="700" letter-spacing="1.7"><text x="339" y="24">LAST TURN</text><text x="67" y="59">FIRST</text></g>
+<text x="167" y="59">Commute</text><text x="111" y="94" text-anchor="end">Commute</text>
+<text x="253" y="59">Braid</text><text x="111" y="137" text-anchor="end">Braid</text>
+<text x="339" y="59">Marked 4</text><text x="111" y="180" text-anchor="end">Marked 4</text>
+<text x="425" y="59">Order 6</text><text x="111" y="223" text-anchor="end">Order 6</text>
+<text x="511" y="59">Far 4</text><text x="111" y="266" text-anchor="end">Far 4</text>
+<g font-size="16" font-weight="600">
+<rect x="126" y="70" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="167" y="95" fill="#00594e">Cut</text>
+<rect x="212" y="70" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="253" y="95" fill="#00594e">Cut</text>
+<rect x="298" y="70" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="339" y="95" fill="#00594e">Cut</text>
+<rect x="384" y="70" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="425" y="95" fill="#00594e">Cut</text>
+<rect x="470" y="70" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="511" y="95" fill="#00594e">Cut</text>
+<rect x="126" y="113" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="167" y="138" fill="#00594e">Cut</text>
+<rect x="212" y="113" width="82" height="39" rx="5" fill="#eef3f5"/><text x="253" y="138" fill="#315567">Six</text>
+<rect x="298" y="113" width="82" height="39" rx="5" fill="#eef3f5"/><text x="339" y="138" fill="#315567">Six</text>
+<rect x="384" y="113" width="82" height="39" rx="5" fill="#eef3f5"/><text x="425" y="138" fill="#315567">Six</text>
+<rect x="470" y="113" width="82" height="39" rx="5" fill="#eef3f5"/><text x="511" y="138" fill="#315567">Six</text>
+<rect x="126" y="156" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="167" y="181" fill="#00594e">Cut</text>
+<rect x="212" y="156" width="82" height="39" rx="5" fill="#eef3f5"/><text x="253" y="181" fill="#315567">Six</text>
+<rect x="298" y="156" width="82" height="39" rx="5" fill="#a63b1d"/><text x="339" y="181" fill="#ffffff">A</text>
+<rect x="384" y="156" width="82" height="39" rx="5" fill="#eef3f5"/><text x="425" y="181" fill="#315567">Six</text>
+<rect x="470" y="156" width="82" height="39" rx="5" fill="#faf0dc"/><text x="511" y="181" fill="#85521a">To A</text>
+<rect x="126" y="199" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="167" y="224" fill="#00594e">Cut</text>
+<rect x="212" y="199" width="82" height="39" rx="5" fill="#eef3f5"/><text x="253" y="224" fill="#315567">Six</text>
+<rect x="298" y="199" width="82" height="39" rx="5" fill="#faf0dc"/><text x="339" y="224" fill="#85521a">To A</text>
+<rect x="384" y="199" width="82" height="39" rx="5" fill="#eef3f5"/><text x="425" y="224" fill="#315567">Six</text>
+<rect x="470" y="199" width="82" height="39" rx="5" fill="#a63b1d"/><text x="511" y="224" fill="#ffffff">B</text>
+<rect x="126" y="242" width="82" height="39" rx="5" fill="#e3f1ec"/><text x="167" y="267" fill="#00594e">Cut</text>
+<rect x="212" y="242" width="82" height="39" rx="5" fill="#eef3f5"/><text x="253" y="267" fill="#315567">Six</text>
+<rect x="298" y="242" width="82" height="39" rx="5" fill="#faf0dc"/><text x="339" y="267" fill="#85521a">To A</text>
+<rect x="384" y="242" width="82" height="39" rx="5" fill="#eef3f5"/><text x="425" y="267" fill="#315567">Six</text>
+<rect x="470" y="242" width="82" height="39" rx="5" fill="#a63b1d"/><text x="511" y="267" fill="#ffffff">C</text>
+</g></g></svg>
+<figcaption><strong>Cut</strong> means a shortcut. <strong>Six</strong> means a last turn of order six unless there is already a shortcut. <strong>To A</strong> means we can reduce to A unless we have succeeded. Here “commute” refers to nonadjacent commuting endpoints. A far four has product square equal to the middle switch. A marked four has a different square.</figcaption>
+</figure>
+<p><strong>Two ways to gain room.</strong> A commuting turn has exactly 9,200 possible middle vertices. Using the signs on those vertices we can always cut the three steps to two. When the first turn is a braid, a different calculation supplies at least 1,080 choices for the first middle vertex giving a final six, unless we can shorten.</p>
+<p><strong>Why does a six followed by a marked four reduce to A?</strong> Seven switches multiply to the identity. If every choice of middle left a six at the first turn, each of those seven switches would exchange the same two objects. Seven exchanges cannot be the identity. The proof of the exchange uses only the three adjacent swaps on four letters.</p>
+<p>The remaining patterns are <strong>A</strong>, two marked fours, <strong>B</strong>, a six followed by a far four, and <strong>C</strong>, two far fours. Solving all three would still leave the comparison of the sizes of the two layers.</p>
+<p class="note"><strong>A second way to prove finiteness.</strong> Draw a new edge for every pair joined by an order-six turn. It would suffice to show that the two ends of one new edge share at least four sevenths of their new neighbors. The known Monster graph gives about 66.15%. Deriving enough overlap from the switches is open.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreePatterns.md">Seven dots and four letters ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Commuting.md">The 9,200 middles ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/BraidEnds.md">The braid count ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FarTurns.md">Far and marked turns ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap.md">Why four sevenths works ↗</a></p>
+</div>
+</section>
+
 <section class="chapter" id="turns">
 <aside><span class="no">02</span><span class="tag">Geometry</span><p>Proposed hand proof in Allcock’s complex ball</p><a href="two-lines.html#Chord-md">Check the paths ↗</a></aside>
 <div class="copy">
@@ -599,5 +652,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-19 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-19 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, three patterns, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

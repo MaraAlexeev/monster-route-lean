@@ -1,0 +1,6 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Old rank 783. Counts at -1, 0, 1: 2520 26631 2520
+Stabilizer factors: 66 20 9 8 7 6 5 4 3 2 giving 479001600
+Unique patterns 5841. Dots fixed after closure 31671

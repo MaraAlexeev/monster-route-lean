@@ -21,6 +21,8 @@ These are proposed arguments for human review. Three independent AI reviews foun
 
 **Counting just the starting dots.** [A shorter test](TwoStepsBack.md) reduces the path problem to two questions about vertices three steps away. [Opposite signs](SignedCount.md) give the exact size of the target set from the local lemmas. [Counting ordered endings](Endings.md) and [550 ways through a marked turn](MarkedEndings.md) explain how much freedom the turns allow. Seven checks and the classical table settle the shorter test in the known Monster graph. Deriving it from the switches alone remains open.
 
+**Three patterns left.** [The case split](ThreePatterns.md) shows which three-step paths still need a new idea. A [commuting turn](Commuting.md) has exactly 9,200 possible middles and always leads to a shortcut. A [braid](BraidEnds.md) at either end gives a shortcut or an order-six finish. [Far and marked turns](FarTurns.md) give further reductions. A separate [four-sevenths criterion](Overlap.md) would settle finiteness by bounding one overlap. The actual bound remains open.
+
 ## The drawing
 
 [Twelve-switch theorem](Twelve.md) · [Start at the beginning of the proof](README.md) · [How the two drawings fit](Crossed.md)
