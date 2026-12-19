@@ -91,4 +91,4 @@ The three summands appear separately in the [transcript](carry.txt).
 
 Run with assertions enabled after the [old-label checks](Order.md). Only the action on the old labels enters the computation.
 
-For words of length five or more, [one ring suffices](EndCircles.md). There is no guarantee that a long word displays even one. [An explicit repeating sequence](Frozen.md) resists a substantial list of local rewrites. Finiteness of the fifteen-switch group by this approach remains open.
+For words of length five or more, [one ring suffices](EndCircles.md). There is no guarantee that a long word displays even one. [An explicit repeating sequence](Frozen.md) resists a substantial list of local rewrites. A larger set of rules [exposes a pair at constant length](Expose.md). [Counting possible endings](LastFrames.md) proves finiteness directly.

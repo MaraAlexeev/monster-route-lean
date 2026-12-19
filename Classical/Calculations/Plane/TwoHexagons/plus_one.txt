@@ -1,0 +1,15 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Compression: 299 label orbits.
+Biplane checked.
+1771 flags. 12288 inputs per flag, 6144 distinct sets of 15.
+15 endings, at most 1 sets from 2 inputs.
+19 endings, at most 2 sets from 4 inputs.
+21 endings, at most 2 sets from 4 inputs.
+22 endings, at most 3 sets from 6 inputs.
+23 endings, at most 4 sets from 8 inputs.
+24 endings, at most 6 sets from 12 inputs.
+25 endings, at most 12 sets from 24 inputs.
+26 endings, at most 16 sets from 32 inputs.
+5914 unions checked.

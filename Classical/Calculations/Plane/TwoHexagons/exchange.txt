@@ -1,0 +1,9 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Compression: 299 label orbits.
+A,B signature 0,1,18. B profile 5,16. Sole contact of 4717 in E: 16295.
+Triple 660 2275 16295
+Triple 362 6728 28809
+Triple 0 28432 28809
+At fixed B the two orbital sizes are 21762048 and 340032, ratio 64.

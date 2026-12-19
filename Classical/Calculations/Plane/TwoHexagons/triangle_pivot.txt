@@ -1,0 +1,15 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Original triangle, all pairs at 11.
+23552 candidates, 264 meet next, 6 meet both, 2 meet both at 116.
+23552 candidates, 264 meet next, 10 meet both, 4 meet both at 116.
+23552 candidates, 264 meet next, 6 meet both, 3 meet both at 116.
+Control triangle, all pairs at 11.
+23552 candidates, 264 meet next, 0 meet both, 0 meet both at 116.
+23552 candidates, 264 meet next, 0 meet both, 0 meet both at 116.
+23552 candidates, 264 meet next, 0 meet both, 0 meet both at 116.
+Pivot 9276, singleton mark 28458.
+Common mark 18312, x 23053, y 2139, r 15730.
+Common mark 5333, x 29718, y 4456, r 2136.
+Seven to six. Adjacent positions after normalization 3 1 3 1 11.

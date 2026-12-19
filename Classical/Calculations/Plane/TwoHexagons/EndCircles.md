@@ -112,7 +112,7 @@ Use [the circle passage](Carry.md) across the squares after the chosen pair. The
 
 If no earlier shortening occurred, at least three squares now precede the circle. Set aside the free factor at the far left. Take the inverse of the remaining word. Every letter is an involution, so this reverses the order and puts the circle first. Transport it to $R$ by an old conjugation and apply the five-move result to this circle and the first three squares following it. Reverse and undo the coordinate change. These operations preserve square length. The argument gives no uniform bound yet for words that avoid all consecutive three-mark pairs.
 
-**Where the boundary lies.** [Three squares can require three](NeedThree.md). At four, the single surviving case above is unresolved. A [separate count](ExceptionalFour.md) puts its minimum at three or four. At five and above, it suffices to expose one three-mark pair without increasing length. See [the obstruction to using just local moves](Frozen.md).
+**Where the boundary lies.** [Three squares can require three](NeedThree.md). At four, the single surviving case above is unresolved. A [separate count](ExceptionalFour.md) puts its minimum at three or four. At five and above, it suffices to expose one three-mark pair without increasing length. For sufficiently long words, [five-place substitutions suffice to expose the pair](Expose.md). A [more restricted list of rules](Frozen.md) can fail.
 
 ## Replay
 

@@ -1,0 +1,7 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+891 frames. 6237 lines, relation rank 869, commutator rank 20.
+22 bits, layer counts: 1 891 253044 3178560 759132 2673 3
+Verified the splits for 759132 fours, 2673 fives and 3 sixes.
+20 bits, layer counts: 1 891 253044 794640

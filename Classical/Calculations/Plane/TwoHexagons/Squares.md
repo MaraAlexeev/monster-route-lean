@@ -4,7 +4,7 @@
 
 [Drawing](Start.md) · [Fourteen switches](Order.md) · [Stabilizers](Chain.md) · [Checker](squares.cpp) · [Transcript](squares.txt)
 
-**The question.** Can we prove finiteness from the drawing alone, without identifying the group first? At fourteen switches we can [count the group and prove simplicity of its even part](Order.md). At fifteen, we can count whole families of switches and calculate their products. A direct proof of finiteness remains open. These are proposed computer-assisted proofs for human review.
+**The question.** Can we prove finiteness from the drawing alone, without identifying the group first? At fourteen switches we can [count the group and prove simplicity of its even part](Order.md). At fifteen, we can count whole families of switches and calculate their products. The [count of possible endings](LastFrames.md) uses these families to prove finiteness. These are proposed computer-assisted proofs for human review.
 
 ## A drawing to remember
 

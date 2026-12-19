@@ -1,0 +1,14 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Compression: 299 label orbits.
+Position -1, replacement -1, old and new endings -1
+Position 3, replacement 5, old and new endings 3
+Position 11, replacement 11, old and new endings 11
+Position 5, replacement 3, old and new endings 5
+Position 7, replacement 7, old and new endings 7
+Position 9, replacement 9, old and new endings 9
+Position 15, replacement 15, old and new endings 15
+Position 106, replacement 106, old and new endings 106
+Position 114, replacement 114, old and new endings 114
+Verified 36 instructions and 9 tests.

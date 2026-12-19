@@ -1,0 +1,12 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Compression: 299 label orbits.
+Seed 3, mixed position 114 -> 114
+Seed 4, mixed position 0 -> 0
+Seed 5, mixed position 108 -> 108
+Seed 6, mixed position 216 -> 216
+Seed 8, mixed position 10000 -> 10000
+Seed 10, mixed position 6 -> 6
+Seed 7, mixed position 10006 -> 10006
+Seed 9, mixed position 12 -> 12

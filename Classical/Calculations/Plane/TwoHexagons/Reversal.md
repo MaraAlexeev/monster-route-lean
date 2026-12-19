@@ -72,7 +72,7 @@ The same result holds for any ordered pair chosen from $R,Q,P$. Indeed [the two 
 
 In particular, we may construct $P$ from the fifteen switches containing $R$. We already constructed $Q$ from those same switches. There is only one pair left to check. The word $d$ uses neither $B$ nor $w$, the only two neighbors of $P$. Hence $P$ commutes with $d$ and with $R$, so it commutes with $Q=R^d$.
 
-The presentations on fifteen, sixteen and seventeen switches therefore give isomorphic groups. The [tree argument](Tree15.md) identifies the first with $Y_{433}$. Its finiteness and the name $C_2\times(2\cdot\mathbb B)$, where $\mathbb B$ is the Baby Monster, use [Ivanov, Table I](https://doi.org/10.1006/jabr.1999.7882). The two substitutions above do not require that identification.
+The presentations on fifteen, sixteen and seventeen switches therefore give isomorphic groups. The [tree argument](Tree15.md) identifies the first with $Y_{433}$. [Counting possible endings](LastFrames.md) gives a direct finiteness proof. The identification as $C_2\times(2\cdot\mathbb B)$, where $\mathbb B$ is the Baby Monster, uses [Ivanov, Table I](https://doi.org/10.1006/jabr.1999.7882). The two substitutions above do not require that identification.
 
 ## A second way to see generation
 

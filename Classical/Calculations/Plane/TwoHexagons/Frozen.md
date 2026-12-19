@@ -4,6 +4,8 @@
 
 [Shortening across a gap](Carry.md) · [Frame positions](FramePositions.md) · [Six bits](ThroughThree.md)
 
+**Update.** A [fourth frame](TrianglePivot.md) shortens every seven-letter word on this triangle. The [general proof](Expose.md) allows a wider set of substitutions than those tested below.
+
 Take three frames given by these old words on the initial frame.
 
 | Frame | Word |
