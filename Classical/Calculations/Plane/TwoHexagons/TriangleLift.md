@@ -90,4 +90,4 @@ $$
 =76{,}532{,}479{,}683{,}774{,}853{,}939{,}200.
 $$
 
-This matches the [ATLAS order for $\,{}^2E_6(2)$](https://brauer.maths.qmul.ac.uk/Atlas/exc/TE62/). The calculation uses the earlier computer-assisted geometry. The closed-walk argument does not enumerate the 3,968,055 vertices. The table of known groups is used only for comparison. The exact order before dividing out the center and the direct finiteness problem with no fixed dots are separate questions.
+This matches the [ATLAS order for $\,{}^2E_6(2)$](https://brauer.maths.qmul.ac.uk/Atlas/exc/TE62/). The calculation uses the earlier computer-assisted geometry. The closed-walk argument does not enumerate the 3,968,055 vertices. The table of known groups is used only for comparison. The [central-factor argument](KeepTheCenter.md) gives the exact order before dividing by the center. Direct finiteness with unrestricted frames remains open.

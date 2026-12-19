@@ -38,4 +38,4 @@ Restoring $\delta$ costs a factor of at most two. No group identification is nee
 
 ## The boundary
 
-Every fixed-dot family is now finite. Consecutive pairs of frames having a dot in common is a weaker condition. The common dot may change from pair to pair. The [two-dot calculation](FiveFamilies.md) describes a group shared by two of these finite families. Controlling paths between such families is a separate problem.
+Every fixed-dot family is now finite. Consecutive pairs of frames having a dot in common is a weaker condition. The common dot may change from pair to pair. The [two-dot calculation](FiveFamilies.md) describes a group shared by two of these finite families. The [extra-frame test](OneMoreFrame.md) determines when the generated group is already the full even group. Controlling paths between such families remains a separate problem.

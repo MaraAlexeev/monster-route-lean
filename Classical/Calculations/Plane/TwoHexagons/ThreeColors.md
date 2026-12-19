@@ -98,7 +98,7 @@ The [two calculations](FortyFive.md) have a common explanation. Count the differ
 
 **Why not count all conjugates?** That would presume the main difficulty solved. If the full class of $h$ were known to be finite, its subgroup would already be finite. Order the class and take the lexicographically first shortest word. Replace any descent $ba$ by $a b^a$. Equal adjacent letters cancel, so this word must be strictly increasing. Moreover $h_i X_i$ belongs to that class by the [four-bead argument](MixedThree.md), as do the color swaps. So every square lies in this subgroup, and only the finite old group is needed in addition.
 
-**Across overlapping drawings.** The [five-family proof](FiveFamilies.md) closes one list under all three colors on 891 frames. Its [3,968,055 entries](FiveSizes.md) give a simple quotient, whose [order follows by triangle moves](TriangleLift.md). Even [one persistent dot](OneFixed.md) suffices for finiteness. Can one control a word in which the common dot changes? A bound on each separate family is insufficient.
+**Across overlapping drawings.** The [five-family proof](FiveFamilies.md) closes one list under all three colors on 891 frames. Its [3,968,055 entries](FiveSizes.md) give a simple quotient, whose [order follows by triangle moves](TriangleLift.md). Even [one persistent dot](OneFixed.md) suffices for finiteness. The [extra-frame test](OneMoreFrame.md) shows why even pairwise intersection of the whole family is insufficient. It also gives a finite group when the product of the two dots persists.
 
 ## Other ways to organize the drawing
 

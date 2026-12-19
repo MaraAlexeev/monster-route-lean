@@ -102,4 +102,4 @@ Run in this directory, with assertions enabled.
 
 [Source](fixed_dots.cpp) · [Output](fixed_dots.txt). The program uses the existing old switch permutations. It checks the choices of frames, ranks and graph incidences used here and in the next two notes. It does not enumerate the group being proved finite. The group-theoretic deductions are on paper. Earlier dependencies include [the old group](Order.md), [its frames](Frames.md), [the six-bit calculation](ThroughThree.md) and the color identities linked above. No claim of priority is made.
 
-Continue to [counting the five families and proving simplicity](FiveSizes.md).
+Continue to [counting the five families and proving simplicity](FiveSizes.md), then [recovering the center](KeepTheCenter.md) and [adding one frame](OneMoreFrame.md).
