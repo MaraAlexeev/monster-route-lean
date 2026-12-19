@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame)"><meta name="date" content="2026-12-18">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns)"><meta name="date" content="2026-12-19">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -16,12 +16,12 @@
 <main>
 <section class="hero shell" id="tldr">
 <div>
-<p class="tag">Finite groups &nbsp; / &nbsp; 18 December 2026</p>
+<p class="tag">Finite groups &nbsp; / &nbsp; 19 December 2026</p>
 <h1>Two lines and<br>the <em>Bimonster</em></h1>
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#one-more-frame">One extra frame at eighteen</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -327,6 +327,38 @@
 </div>
 </section>
 
+<section class="chapter" id="eight-turns">
+<aside><span class="tag">Eight turns</span><p>Proposed direct proof<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EightTurns.md">Read the local proof ↗</a></aside>
+<div class="copy">
+<h2>How far can a path go?</h2>
+<p>A direct proof of finiteness at eighteen switches would follow from a bound on the length of a shortest path. The vertices are cosets of the finite seventeen-switch subgroup. A step changes the chosen row. To start, fix the middle vertex of two steps and ask how the path can turn.</p>
+<p><strong>There are eight possibilities.</strong> Three shorten immediately, including turning back. Three admit another route around a square. In the remaining two the endpoints determine the middle vertex uniquely. For one, multiply the endpoint involutions and cube the product. For the other, square it. The result is the middle involution.</p>
+<figure class="plate">
+<svg viewBox="0 0 560 190" role="img" aria-labelledby="two-paths-title two-paths-desc">
+<title id="two-paths-title">Two paths of length three with the same endpoints</title>
+<desc id="two-paths-desc">The upper path passes through z and t. The lower path passes through X and A. Short vertical edges join z to X and t to A. Each pair of successive steps on either route has a unique middle vertex.</desc>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M180 45V145 M380 45V145" stroke="#8a9291" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M47 95L180 45H380L513 95" stroke="#a74424" stroke-width="4"/>
+<path d="M47 95L180 145H380L513 95" stroke="#14665f" stroke-width="4"/>
+</g>
+<g fill="#243c45"><circle cx="47" cy="95" r="8"/><circle cx="513" cy="95" r="8"/></g>
+<g fill="#a74424"><circle cx="180" cy="45" r="7"/><circle cx="380" cy="45" r="7"/></g>
+<g fill="#14665f"><circle cx="180" cy="145" r="7"/><circle cx="380" cy="145" r="7"/></g>
+<g fill="#243c45" font-size="23" text-anchor="middle" font-style="italic">
+<text x="22" y="102">x</text><text x="538" y="102">v</text>
+<text x="180" y="27">z</text><text x="380" y="27">t</text>
+<text x="180" y="179">X</text><text x="380" y="179">A</text>
+</g>
+</svg>
+<figcaption>Neither bend can move on its own. Both can move together. Take a point <i>A</i> on row <i>z</i> and its reflected point <i>X</i> on row <i>t</i>. Set <i>x = zX</i> and <i>v = tA</i>. The two routes have equal length.</figcaption>
+</figure>
+<p><strong>Why the list ends at eight.</strong> In the smaller graph on neighbors of one vertex, pair each sign with its opposite. Every four-step path in this folded graph shortens. In the hardest case 105 of 3,510 old dots escape the first test. At most nine of those commute pairwise. A frame would need 22, so it always contains a dot that gives a shortcut. The <a href="https://www.math.rwth-aachen.de/homes/mfer/data/B/B_2.pdf">rank-eight action</a> is classical. The argument here derives its eight positions from the switch relations.</p>
+<p class="note"><strong>What remains.</strong> A counting argument shows that a sufficiently long path in the full graph can be rearranged to expose a shortcut or one of the two rigid turns. Can three-step exchanges like the one above force a shortcut even when rigid turns intervene?</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EightTurns.md">Why eight ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Shortcuts.md">Exchanges and the counting argument ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/eight_turns.cpp">Replay code ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/eight_turns.txt">Results ↗</a></p>
+</div>
+</section>
+
 <section class="chapter" id="turns">
 <aside><span class="no">02</span><span class="tag">Geometry</span><p>Proposed hand proof in Allcock’s complex ball</p><a href="two-lines.html#Chord-md">Check the paths ↗</a></aside>
 <div class="copy">
@@ -443,5 +475,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-19 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>
