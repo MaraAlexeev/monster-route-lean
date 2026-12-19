@@ -4,6 +4,8 @@
 
 [Main proof](LastFrames.md) · [Checker](two_marks_short.cpp) · [Transcript](two_marks_short.txt)
 
+**All three colors.** See [Five families](FiveFamilies.md) for the finite group through two dots at eighteen switches. The shorter length estimates here concern a single color.
+
 Suppose every frame in an interval of a word contains the same two old marks $u,v$. That interval costs at most four squares. **An interval of four such squares already costs at most three.** In particular a shortest word cannot keep two old marks at every step for even four steps.
 
 The final representations may leave the family of frames containing $u,v$. We first work inside the family. The proof uses the old-label table, [frame positions](FramePositions.md), [two-mark rule](MarkedMoves.md), [circle identity](CrossTriples.md) and [eleven cases](Eleven.md), with no identification of the group.

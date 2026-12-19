@@ -1,0 +1,11 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Deletion at m: ten switches reach 3510 old labels including b. m is in the initial frame.
+891 distinct opposition rows, rank 20. 6237 lines, relation rank 869.
+693 distinct pencils. Each has 27 frames, rank 6 and connected neighbor graph.
+All 693 x 864 x 27 mixed pairing tests passed.
+All 891 frames: 42 neighbors, 336 one-dot meetings, 512 opposites in one orbit.
+Every closed neighborhood spans 12 formal bits, 10 in the opposition image.
+All one-dot pairs have a common neighbor. Both lower-link connectivity tests passed.
+Class size 3968055. All 14 proper block sizes fail divisibility.

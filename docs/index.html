@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings and three colors sections)"><meta name="date" content="2026-12-18">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections)"><meta name="date" content="2026-12-18">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -215,9 +215,57 @@
 <figcaption>Each dot represents a distinct conjugate of a color swap. Each column groups switches that give the same ending when free moves are allowed. The six columns have room for all 30 inputs.</figcaption>
 </figure>
 <p>Where do the numbers come from? Start with a swap of two colors. Perform a sequence of moves, make the swap, then undo the sequence. This gives a new version of the swap, called a conjugate. In this small drawing there are 540 distinct versions. Several can give the same ending. Counting them separately works for <em>every</em> step within this drawing.</p>
-<p><strong>The open question.</strong> Can we choose the endings directly from the geometry? We need a bounded list that still works when a word leaves this drawing. If two drawings use the same output, we must show that they have enough places between them. Assuming there are only finitely many conjugates in the whole group would already settle finiteness.</p>
+<p><strong>Can we choose the endings directly from the geometry?</strong> The <a href="#fixed-dots">next proof</a> does this for 891 frames at once. A bound for all conjugates in the full group would already settle finiteness.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeColors.md">Color rules and open cases ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FortyFive.md">The two counts ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/check447.txt">Exact matching check ↗</a></p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/MixedThree.md">Four and five beads ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/AffineInverse.md">How 18 switches give all 21 ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SmallAlphabet.md">A six-letter obstruction ↗</a></p>
+</div>
+</section>
+<section class="chapter" id="fixed-dots">
+<aside><span class="tag">One or two fixed dots</span><p>Proposed direct proofs<br>Computer-assisted<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveFamilies.md">Read the argument ↗</a></aside>
+<div class="copy">
+<h2>Keep one dot. What can you prove?</h2>
+<p>Allow any of the three colors, in any order, on any frame containing one chosen dot. That gives <strong>142,155 frames</strong>. All the resulting operations form a finite group.</p>
+<p>The short proof changes the drawing. Arrange the nine points of the affine plane in three rows. Take the chosen switch to be the top row. Cross out that line and its three points. The other two rows and their nine joins give a seventeen-switch diagram. It already contains a starting frame operation, both color swaps up to a central factor, and enough old moves to reach every frame we need. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneFixed.md">The one-dot proof ↗</a></p>
+<h3>Two dots give a simple quotient</h3>
+<p>Require a second dot to stay fixed. This leaves 891 frames. Here we can say considerably more. Set aside the operations that commute with everything in this smaller group. The resulting group is <strong>simple</strong>, and we can compute its order from the drawing.</p>
+<p>Choose the next blue frame. Exactly 512 frames share no further dots with it. The crucial observation is that <strong>any one of those 512 can stand for all of them</strong> once we allow red moves that touch the blue frame. This reduces an arbitrary red word before the blue move to two cases. Five families of switches then suffice for the entire calculation.</p>
+<p>Starting with a color swap, we obtain exactly <strong>3,968,055</strong> distinct switches by conjugation. The five family sizes rule out any nontrivial partition preserved by the group. Because the switches generate the group and each is a commutator, this gives simplicity after removing the center.</p>
+<h3>Count the group by erasing triangles</h3>
+<p>Join two switches when their product is another switch on the list. To count the group we have to account for every way a sequence of moves can take us back to the starting switch. The proof ranks the vertices relative to that start, then removes the highest ones.</p>
+<figure class="plate" style="margin-inline:0">
+<svg viewBox="0 0 610 161" role="img" aria-labelledby="lift-title lift-desc" style="width:100%;display:block">
+<title id="lift-title">Replace a high point of a walk with a path of lower neighbors</title>
+<desc id="lift-desc">The path first climbs through a red point. Three triangles connect the red point to a lower teal path. Moving across those triangles removes the red point without changing the endpoints.</desc>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="16">
+<g transform="translate(0 0)">
+<text x="100" y="22" font-weight="600" fill="#243c45">A high point</text>
+
+<path d="M22 110L100 49L178 110" stroke="#a74424" stroke-width="2.5" fill="none"/><circle cx="100" cy="49" r="6" fill="#a74424"/>
+
+<g fill="#00675f"><circle cx="22" cy="110" r="6"/><circle cx="178" cy="110" r="6"/></g>
+</g>
+<g transform="translate(205 0)">
+<text x="100" y="22" font-weight="600" fill="#243c45">Fill with triangles</text>
+<path d="M22 110L100 49L178 110L125 140H75Z" fill="#b96c42" fill-opacity=".085"/><path d="M75 140L100 49L125 140" stroke="#a74424" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
+<path d="M22 110L100 49L178 110" stroke="#a74424" stroke-width="2.5" fill="none"/><circle cx="100" cy="49" r="6" fill="#a74424"/>
+<path d="M22 110L75 140L125 140L178 110" stroke="#00675f" stroke-width="2.5" fill="none"/><g fill="#00675f"><circle cx="75" cy="140" r="5.5"/><circle cx="125" cy="140" r="5.5"/></g>
+<g fill="#00675f"><circle cx="22" cy="110" r="6"/><circle cx="178" cy="110" r="6"/></g>
+</g>
+<g transform="translate(410 0)">
+<text x="100" y="22" font-weight="600" fill="#243c45">A lower path</text>
+
+
+<path d="M22 110L75 140L125 140L178 110" stroke="#00675f" stroke-width="2.5" fill="none"/><g fill="#00675f"><circle cx="75" cy="140" r="5.5"/><circle cx="125" cy="140" r="5.5"/></g>
+<g fill="#00675f"><circle cx="22" cy="110" r="6"/><circle cx="178" cy="110" r="6"/></g>
+</g>
+</g></svg>
+<figcaption>The two ends stay fixed. At each step we may exchange one side of a triangle for the other two. A closed walk eventually shrinks to its starting point.</figcaption>
+</figure>
+<p>The order is the number of switches times the size of the stabilizer of one switch. The three factors count the switches, the red operations modulo the center and the old permutations of the frames.</p>
+<p style="text-align:center;font-variant-numeric:tabular-nums"><strong>3,968,055 × 2<sup>21</sup> × 9,196,830,720<br>= 76,532,479,683,774,853,939,200</strong></p>
+<p>The result agrees with the <a href="https://brauer.maths.qmul.ac.uk/Atlas/exc/TE62/">known order of ²E₆(2)</a>. The five counts also agree with its <a href="https://pure.manchester.ac.uk/ws/portalfiles/portal/59970048/FULL_TEXT.PDF#page=118">published involution data</a>. The derivation uses the earlier geometry. Numerical agreement alone does not establish an isomorphism.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveFamilies.md">The five families ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveSizes.md">Count and simplicity ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TriangleLift.md">Triangle proof ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/fixed_dots.cpp">Checker ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/fixed_dots.txt">Output ↗</a></p>
+<p><strong>What if the dot changes?</strong> A sequence can move between finite families without keeping any dot throughout. The next test is to find a short rule for a path that leaves one family and returns through another. Finiteness of each family alone gives no bound on the whole eighteen-switch group.</p>
 </div>
 </section>
 <section class="chapter" id="turns">
@@ -336,5 +384,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

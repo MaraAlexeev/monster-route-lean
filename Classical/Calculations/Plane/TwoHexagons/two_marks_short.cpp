@@ -118,4 +118,6 @@ void check(){
     auto t=distances(chars,20);assert(*max_element(t.begin(),t.end())==3);
 }
 }
+#ifndef TWO_MARKS_NO_MAIN
 int main(){old_stabilizer::pair_code::check();}
+#endif

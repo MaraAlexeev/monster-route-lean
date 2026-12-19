@@ -4,7 +4,7 @@
 
 [Starting diagram](Start.md) · [Counting endings through seventeen](LastFrames.md) · [The two local counts](FortyFive.md) · [Reproducible checks](check447.txt)
 
-**Proposed classical arguments for review.** At eighteen switches we can prove a rule valid on the whole drawing. The counting argument works on two finite parts of that drawing. Extending the count to arbitrary words remains open here. The [known identification](Completion.md) is not used in these deductions.
+**Proposed classical arguments for review.** At eighteen switches we can prove a rule valid on the whole drawing. The small counting tests below led to a proof for [all 891 frames through two fixed dots](FiveFamilies.md). A different argument gives [finiteness through one fixed dot](OneFixed.md). Extending the count to arbitrary words remains open here. The [known identification](Completion.md) is not used in these deductions.
 
 ## What to draw
 
@@ -98,7 +98,7 @@ The [two calculations](FortyFive.md) have a common explanation. Count the differ
 
 **Why not count all conjugates?** That would presume the main difficulty solved. If the full class of $h$ were known to be finite, its subgroup would already be finite. Order the class and take the lexicographically first shortest word. Replace any descent $ba$ by $a b^a$. Equal adjacent letters cancel, so this word must be strictly increasing. Moreover $h_i X_i$ belongs to that class by the [four-bead argument](MixedThree.md), as do the color swaps. So every square lies in this subgroup, and only the finite old group is needed in addition.
 
-**Next test.** Use the [891 frames through two fixed marks](TwoMarks.md). Construct candidate endings directly by the old action and the three-color rules. When a new ending comes from two frames, test it against a third frame outside their local drawing. Check the capacities for overlapping drawings together. A proof needs a bounded list and consistent transfers across the overlaps. The local counts alone give neither.
+**Across overlapping drawings.** The [five-family proof](FiveFamilies.md) closes one list under all three colors on 891 frames. Its [3,968,055 entries](FiveSizes.md) give a simple quotient, whose [order follows by triangle moves](TriangleLift.md). Even [one persistent dot](OneFixed.md) suffices for finiteness. Can one control a word in which the common dot changes? A bound on each separate family is insufficient.
 
 ## Other ways to organize the drawing
 
