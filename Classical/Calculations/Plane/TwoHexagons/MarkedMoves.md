@@ -131,7 +131,7 @@ $$
 (t z_A)^{z_T}=h\,u v t\, z_A z_J.
 $$
 
-By transitivity, for **any** two frames meeting in three marks, multiply their two squares and the three common marks, with the factor $h$. The result is a conjugate switch. It depends only on the unordered pair. [Three dots, six bits](ThroughThree.md) answers the coincidence question when the common triple is fixed. Comparisons across triples remain open. We do not count these descriptions as additional distinct switches.
+By transitivity, for **any** two frames meeting in three marks, multiply their two squares and the three common marks, with the factor $h$. The result is a conjugate switch. It depends only on the unordered pair. [Three dots, six bits](ThroughThree.md) answers the coincidence question when the common triple is fixed. [Across different triples](CrossTriples.md) these are exactly the circle switches. The many descriptions allow us to [shorten long words](EndCircles.md).
 
 ## Replay
 

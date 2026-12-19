@@ -1,0 +1,16 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Old label orbits under the fifteen dots: 329
+Seed; profile and counts 15 0 0 140 0; nodes 67; frames 2295
+Seed 152; profile and counts 3 0 1 5 192; nodes 420; frames 64260
+Seed 29286; profile and counts 5 16 0 0 80; nodes 2499; frames 771120
+Seed 28583; profile and counts 1 14 0 0 7; nodes 24630; frames 17625600
+Seed 322; profile and counts 0 0 0 0 0; nodes 2610; frames 2350080
+Seed 349; profile and counts 1 8 0 7 0; nodes 4470; frames 2203200
+Seed 152 29178; profile and counts 2 16 0 1 0; nodes 10605; frames 6168960
+Seed 152 29170; profile and counts 0 6 0 0 10; nodes 52710; frames 49351680
+Seed 152 211; profile and counts 0 0 0 5 80; nodes 2667; frames 2056320
+Seed 152 322; profile and counts 0 12 0 0 8; nodes 88830; frames 82252800
+Seed 29286 391; profile and counts 0 6 0 0 0; nodes 37184; frames 32901120
+Total 195747435, direct shortening 160496235

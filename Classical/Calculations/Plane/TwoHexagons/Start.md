@@ -107,7 +107,9 @@ At fourteen switches the [stabilizer argument](Chain.md) gives the [exact order 
 
 At fifteen switches we start with three disjoint families of conjugates. The earlier 31,671 remain distinct. The new switch has 86,316,516 positions under the old group, with [thirteen relative positions](Circles.md). A [frame with one mark](Frames.md) gives another 4,502,191,005 switches. The [square calculations](Squares.md) and [conjugation rule](OldPairs.md) describe their interactions with the old labels. The [circle products](CircleProducts.md) reveal [at least 36,452,352 more switches](Escapes.md).
 
-The [sixteen frame positions](FramePositions.md) give exact orders for all products of two frame squares. If two frames share exactly two marks, [four moves reduce to the shared pair](MarkedMoves.md) up to one central factor. If we fix three marks, the 27 frames through them generate [exactly 64 operations](ThroughThree.md). Controlling arbitrary repetitions directly remains open. The separate identification route below uses Ivanov’s theorem.
+The [sixteen frame positions](FramePositions.md) give exact orders for all products of two frame squares. If two frames share exactly two marks, [four moves reduce to the shared pair](MarkedMoves.md) up to one central factor. If we fix three marks, the 27 frames through them generate [exactly 64 operations](ThroughThree.md). The pair has [64,260 ordered drawings](CrossTriples.md) once we include the shared switches and the central factor.
+
+**A shortening rule.** Count frame squares, treating old words and the common central factor as free. From length five onward, a single adjacent pair with exactly three shared marks [forces a shorter word](EndCircles.md). First [move the pair along the word](Carry.md). At the end two required labels fail to commute, so a frame cannot contain both. The proof uses an [eleven-case calculation](Eleven.md). At length three [a counterexample](NeedThree.md) needs all three moves. A direct bound on words [without a three-mark pair](Frozen.md) remains open. The separate identification route below uses Ivanov’s theorem.
 
 ## Why four steps suffice
 

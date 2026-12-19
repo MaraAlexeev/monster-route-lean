@@ -1,0 +1,24 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+322 <-> 31
+3416 <-> 1104
+5365 <-> 1189
+5896 <-> 1036
+11528 <-> 11197
+11788 <-> 989
+12660 <-> 12759
+13690 <-> 13643
+All 3 label orbits and obstruction tests passed.
+B 1080 C 2160
+Orbit 0 pair 31 20876 size 189540
+Orbit 1 pair 2 29202 size 379080
+class 0 seed 764
+ 2 0 x 324
+ 8 0 x 567
+sum 891 x 189540
+class 1 seed 870
+ 0 2 x 324
+ 0 8 x 567
+sum 891 x 379080
+Covered 195747435

@@ -1,0 +1,12 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Triangle by old words empty, 13367 21574 7130, 3067 31466 19336. Every pair has position 11.
+One, three, seven common marks of the two heptads: 112, 140, 1.
+0 extra split steps to an equal, seven- or three-mark pair: 320 716 2300
+1 extra split steps to an equal, seven- or three-mark pair: 7 106 114 221
+2 extra split steps to an equal, seven- or three-mark pair: -1 1 3 5 9 15 100 116
+3 extra split steps to an equal, seven- or three-mark pair: 11
+Move the base one seven-step by 167 (in current coordinates), giving 116.
+Move the base one seven-step by 29222 (in current coordinates), giving 221.
+Move the base one seven-step by 28652 (in current coordinates), giving 320.

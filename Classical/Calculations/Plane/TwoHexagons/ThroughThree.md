@@ -12,7 +12,7 @@
 | One frame square | 27 |
 | Product of two frame squares meeting in just the three marks | 36 |
 
-Each operation in the last row has exactly six unordered descriptions. For the larger problem this matters because [one more move](MarkedMoves.md#the-21-other-marks) gives just such a product, multiplied by the three common marks and one fixed central factor. We can now identify the repetitions **for a fixed triple**. Counting across different triples remains open.
+Each operation in the last row has exactly six unordered descriptions. For the larger problem this matters because [one more move](MarkedMoves.md#the-21-other-marks) gives just such a product, multiplied by the three common marks and one fixed central factor. [Comparing different triples](CrossTriples.md) gives 64,260 ordered drawings once the three shared switches and the central factor are included.
 
 ## Draw the 27 points
 
@@ -68,7 +68,7 @@ $$
 h\left(\prod_{t\in L}t\right) z_A z_J
 $$
 
-is a conjugate switch whenever $A\cap J=L$. Multiplication by the fixed prefactor preserves equality and inequality. Thus there are exactly **36 switches per fixed triple** of this form. They may overlap other descriptions. We do not add them to the [lower bound](Escapes.md).
+is a conjugate switch whenever $A\cap J=L$. Multiplication by the fixed prefactor preserves equality and inequality. Thus there are exactly **36 switches per fixed triple** of this form. [They are all circle switches](CrossTriples.md), so they are already in the [earlier count](Escapes.md).
 
 ## Replay
 

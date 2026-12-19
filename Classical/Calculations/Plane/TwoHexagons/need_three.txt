@@ -1,0 +1,32 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Old images after one square: 23
+Position 2300 returns 31671
+Position 716 returns 23
+Position 320 returns 255
+Position 221 returns 2
+Position 116 returns 11
+Position 114 returns 1
+Position 106 returns 11
+Position 100 returns 23
+Position 15 returns 0
+Position 11 returns 0
+Position 9 returns 0
+Position 7 returns 0
+Position 5 returns 0
+Position 3 returns 0
+Position 1 returns 0
+Position -1 returns 2
+Frame, then R: 255
+Frame 152, then R: 23
+Frame 29286, then R: 11
+Frame 28583, then R: 1
+Frame 322, then R: 8
+Frame 349, then R: 1
+Frame 152 29178, then R: 2
+Frame 152 29170, then R: 0
+Frame 152 211, then R: 0
+Frame 152 322, then R: 0
+Frame 29286 391, then R: 0
+F^322 then R returns 8 labels: 322 3416 5365 5896 11528 11788 12660 13690

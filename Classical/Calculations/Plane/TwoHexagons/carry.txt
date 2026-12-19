@@ -1,0 +1,18 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Carry past ATJwvnunvwJTA using uwJT.
+Carry past AATwJBCmAmCBJwTA using wnJ.
+0,0 via same frame, returns 0+0+0=0
+0,60 via same frame, returns 0+0+0=0
+0,90 via same frame, returns 0+0+0=0
+0,120 via same frame, returns 0+0+0=0
+1,56 via same frame, returns 1+0+0=1
+2,112 via same frame, returns 2+0+0=2
+5,130 via same frame, returns 5+0+6=11
+9,144 via same frame, returns 9+2+0=11
+12,162 via seven, returns 12+0+24=36
+15,0 via same frame, returns 15+8+0=23
+27,192 via same frame, returns 27+36+192=255
+45,210 via seven, returns 45+0+210=255
+255,0 via same frame, returns 255+18360+13056=31671

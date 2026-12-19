@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots and two dots sections)"><meta name="date" content="2026-12-18">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots and shortening sections)"><meta name="date" content="2026-12-18">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -124,6 +124,33 @@
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThroughThree.md">Three dots, six bits ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FramePositions.md">The 16 frame positions ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeGrids.md">The grid arguments ↗</a></p>
 <p><strong>What is still missing?</strong> Every pair of frame operations returns in at most six repetitions. But we may keep changing the pair. Starting with just the old switches, the 86,316,516 positions of the new switch under the old group, and the marked frames, one more move produces at least 36,452,352 switches outside that list. We still need a finite list closed under every further move. Ivanov’s theorem settles finiteness by a separate route.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/CircleProducts.md">The 13 circle products ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Escapes.md">Why the list grows ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/MarkedMoves.md">How one move changes a mark ↗</a></p>
+</div>
+</section>
+<section class="chapter" id="shortening">
+<aside><span class="tag">Shortening a word</span><p>Computer-assisted proof<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EndCircles.md">Proof and replay ↗</a></aside>
+<div class="copy">
+<h2>Twenty-four dots in a frame of twenty-three</h2>
+<p><strong>Take any sequence of five or more frame operations.</strong> If two consecutive frames share exactly three dots, the same group element can be written with fewer frame operations. Count only those operations. We can use the old fourteen switches and the central factor <em>h</em> as often as needed.</p>
+<p><strong>Circle the pair.</strong> For the three dots you chose there are six ways to draw the same pair product. If you also use the three shared switches and <em>h</em>, you can change which three dots are shared. The resulting operation has <strong>64,260 possible last frames</strong>.</p>
+<p><strong>Move the circle.</strong> Compare it with the next frame. In nine of eleven cases a new drawing immediately saves a move. In the other two you can make the second frame share three dots with the next one. Circle that new pair. Continue to the end, then read backwards. Now the circled pair comes first, with at least three more frames after it.</p>
+<p><strong>Why it has to stop.</strong> Use different drawings to shorten the first four moves. A calculation over all 195,747,435 choices of the fourth frame leaves one exceptional configuration, up to symmetry. In that configuration, each of three redrawings can fail to shorten the first five moves only if the fifth frame contains eight specified dots.</p>
+<figure class="plate" style="margin-inline:0">
+<svg viewBox="0 0 584 188" role="img" aria-labelledby="missing-title missing-desc" style="display:block;width:100%">
+<title id="missing-title">The last frame would need twenty-four distinct dots</title>
+<desc id="missing-desc">Three rows of eight dots give the three disjoint sets required if all the drawings fail. The last frame holds only twenty-three dots.</desc>
+<g font-family="system-ui,sans-serif" fill="#253e46"><text x="17" y="39" font-size="17">Drawing 1</text><g fill="#00675f"><circle cx="144" cy="33" r="10"/><circle cx="182" cy="33" r="10"/><circle cx="220" cy="33" r="10"/><circle cx="258" cy="33" r="10"/><circle cx="296" cy="33" r="10"/><circle cx="334" cy="33" r="10"/><circle cx="372" cy="33" r="10"/><circle cx="410" cy="33" r="10"/></g>
+<text x="17" y="88" font-size="17">Drawing 2</text><g fill="#a74424"><circle cx="144" cy="82" r="10"/><circle cx="182" cy="82" r="10"/><circle cx="220" cy="82" r="10"/><circle cx="258" cy="82" r="10"/><circle cx="296" cy="82" r="10"/><circle cx="334" cy="82" r="10"/><circle cx="372" cy="82" r="10"/><circle cx="410" cy="82" r="10"/></g>
+<text x="17" y="137" font-size="17">Drawing 3</text><g fill="#283e58"><circle cx="144" cy="131" r="10"/><circle cx="182" cy="131" r="10"/><circle cx="220" cy="131" r="10"/><circle cx="258" cy="131" r="10"/><circle cx="296" cy="131" r="10"/><circle cx="334" cy="131" r="10"/><circle cx="372" cy="131" r="10"/><circle cx="410" cy="131" r="10"/></g>
+<path d="M439 17 h12 v130 h-12" fill="none" stroke="#72868b" stroke-width="1.8"/>
+<text text-anchor="middle" x="514" y="73" font-size="26" font-weight="600">24</text>
+<text text-anchor="middle" x="514" y="98" font-size="17">required</text>
+<text x="277" y="176" font-size="17" text-anchor="middle" fill="#00675f">Every frame has only 23 dots.</text>
+</g></svg>
+<figcaption>The rows are disjoint. At least one drawing must work. There is an even shorter contradiction. A dot in the first row and one in the second do not commute. All the dots of a frame commute.</figcaption>
+</figure>
+<p><strong>The limit of the rule.</strong> An example with three moves really needs three. At four, one case remains undecided. And a sequence can be as long as we like without displaying the required pair. Can we always expose one in a sufficiently long sequence without adding moves? A positive answer would give a direct proof of finiteness at fifteen switches.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/CrossTriples.md">Where 64,260 comes from ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Carry.md">Moving a pair ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Eleven.md">Eleven cases ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EndCircles.md">The five-move proof ↗</a></p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NeedThree.md">Three moves are necessary ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ExceptionalFour.md">The remaining case at four ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Frozen.md">Why local rewrites can fail ↗</a></p>
 </div>
 </section>
 <section class="chapter" id="turns">
@@ -242,5 +269,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, two dots, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

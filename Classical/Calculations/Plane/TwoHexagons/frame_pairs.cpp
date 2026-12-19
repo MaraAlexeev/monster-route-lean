@@ -111,4 +111,6 @@ void run(){
     cout<<"Distinct signatures "<<shapes.size()<<", frames reached "<<total<<endl;
 }
 }
+#ifndef FRAME_PAIRS_NO_MAIN
 int main(){old_stabilizer::run();}
+#endif

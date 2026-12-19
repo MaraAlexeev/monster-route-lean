@@ -1,0 +1,57 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Compression: 299 label orbits.
+test 322  -> 0
+test 152 211  -> 1
+test 152 29170  -> 2
+test 29286 391  -> 3
+test 322 28467  -> 3
+28336 frames meet the last in three. 30 end circles.
+4666 labels lie on at least one circle.
+1 x 1 total 1, survivors 0 0 0
+253 x 2 total 507, survivors 0 0 0
+1771 x 16 total 28843, survivors 5120 5120 0
+253 x 512 total 158379, survivors 7040 5120 0
+1771 x 1024 total 1971883, survivors 268736 8576 288
+7590 x 128 total 2943403, survivors 2277056 8576 288
+1771 x 64 total 3056747, survivors 3131072 12416 288
+23 x 1024 total 3080299, survivors 3143360 12416 288
+506 x 2048 total 4116587, survivors 3215120 12416 288
+15456 x 2048 total 35770475, survivors 5530088 14576 288
+30360 x 1024 total 66859115, survivors 10053968 16436 288
+8855 x 512 total 71392875, survivors 11733608 16436 288
+28336 x 2048 total 129425003, survivors 15549768 17156 288
+17710 x 2048 total 165695083, survivors 17774538 21116 288
+10626 x 2048 total 187457131, survivors 18730620 21926 288
+4048 x 2048 total 195747435, survivors 19136124 22646 288
+116 x 144
+Distinct survivors 144, still exceptional after extra moves 0
+28336 frames meet the last in three. 35 end circles.
+5280 labels lie on at least one circle.
+1 x 1 total 1, survivors 0 0 0
+253 x 2 total 507, survivors 0 0 0
+1771 x 16 total 28843, survivors 0 0 0
+253 x 512 total 158379, survivors 0 0 0
+1771 x 1024 total 1971883, survivors 130592 26880 0
+7590 x 128 total 2943403, survivors 1274912 42240 0
+1771 x 64 total 3056747, survivors 2249760 42240 0
+23 x 1024 total 3080299, survivors 2266144 42256 0
+506 x 2048 total 4116587, survivors 2330464 43232 16
+15456 x 2048 total 35770475, survivors 3791056 127568 16
+30360 x 1024 total 66859115, survivors 6778096 275408 5056
+8855 x 512 total 71392875, survivors 8467616 282408 5056
+28336 x 2048 total 129425003, survivors 10692104 443744 5056
+17710 x 2048 total 165695083, survivors 12198504 531104 5056
+10626 x 2048 total 187457131, survivors 13367448 581504 5056
+4048 x 2048 total 195747435, survivors 13842200 596984 5176
+-1 x 120
+9 x 2520
+15 x 16
+Distinct survivors 2656, still exceptional after extra moves 1
+Unique exceptional frame in coordinates with X at the base: 43 51 232 322 1005 1508 1562 3416 3418 5365 5896 11528 11788 12660 13690 28431 28524 28694 28818 29063 29187 29398 29406
+Required by drawing 1: 390 1849 1892 1946 2533 6968 7386 7423
+Required by drawing 2: 11943 11949 11977 11997 20847 21423 21454 21498
+Required by drawing 3: 10928 13971 14215 14475 19668 21677 21701 23363
+The 35 disjoint sets of eight require 280 distinct marks.
+End circles 0 and 1 give noncommuting return labels 1946 21498.
