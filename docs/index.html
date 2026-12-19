@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings section)"><meta name="date" content="2026-12-18">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings and four dots sections)"><meta name="date" content="2026-12-18">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -69,6 +69,32 @@
 <p>Why the same reversal? Read the lower string from the other end. This exchanges the roles of the green and red pairs without changing the reversal. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Reversal.md">proof</a> checks precisely what happens to switches off the strings. The center cell follows too.</p>
 <p>Now mark a point outside the two lines. Three joins pass through it, one in each row and column. This point extends an arm of a classical three-armed diagram. By <a href="https://doi.org/10.1006/jabr.1999.7882">Ivanov’s theorem</a>, the even words in the resulting eighteen switches give the Monster. A second point sharing exactly one of those joins gives the Bimonster.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md">From the square to the two groups ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Start.md">All steps and checks ↗</a></p>
+</div>
+</section>
+<section class="chapter" id="four-dots">
+<aside><span class="tag">The direct argument</span><p>23 commuting switches<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FourDots.md">The short proof ↗</a></aside>
+<div class="copy">
+<h2>Four dots determine three more</h2>
+<p>How far can we get from the drawing without invoking a theorem identifying the group? At <strong>fourteen switches</strong> we can count the group and prove that the even words form a simple group. The calculation ends with 23 switches that all commute. Draw a dot for each one.</p>
+<figure class="plate" style="margin-inline:0">
+<svg viewBox="0 0 600 194" role="img" aria-labelledby="frame-title frame-desc" style="width:100%;display:block">
+<title id="frame-title">Four chosen dots have the same effect as three others</title>
+<desc id="frame-desc">A row of four solid teal dots and a row of three orange rings represent equivalent actions. At right are the remaining sixteen gray dots in a square.</desc>
+<g font-size="17" text-anchor="middle" font-family="system-ui, sans-serif" fill="#162e38">
+<text x="161" y="25">Choose any four</text>
+<text x="161" y="105" font-family="Georgia, serif" font-style="italic" font-size="19">same permutation</text>
+<text x="161" y="181">Find the unique three</text>
+<text x="457" y="25">Sixteen left over</text></g>
+<g fill="#00675f"><circle cx="83" cy="59" r="11"/><circle cx="135" cy="59" r="11"/><circle cx="187" cy="59" r="11"/><circle cx="239" cy="59" r="11"/></g>
+<g fill="none" stroke="#a74424" stroke-width="4"><circle cx="109" cy="139" r="10"/><circle cx="161" cy="139" r="10"/><circle cx="213" cy="139" r="10"/></g>
+<path d="M307,24V177" stroke="#cbd6d3"/>
+<g fill="#91a5aa"><circle cx="397" cy="59" r="7"/><circle cx="437" cy="59" r="7"/><circle cx="477" cy="59" r="7"/><circle cx="517" cy="59" r="7"/><circle cx="397" cy="95" r="7"/><circle cx="437" cy="95" r="7"/><circle cx="477" cy="95" r="7"/><circle cx="517" cy="95" r="7"/><circle cx="397" cy="131" r="7"/><circle cx="437" cy="131" r="7"/><circle cx="477" cy="131" r="7"/><circle cx="517" cy="131" r="7"/><circle cx="397" cy="167" r="7"/><circle cx="437" cy="167" r="7"/><circle cx="477" cy="167" r="7"/><circle cx="517" cy="167" r="7"/></g>
+</svg>
+<figcaption>Pressing four dots and pressing the other three give the same permutation of the old switches. In the group the products differ by the central involution.</figcaption></figure>
+<p>There are 2,048 different permutations from these dots. There are also exactly 2,048 ways to choose at most three of them, including the empty choice. Why can’t two choices agree? The last obstruction would split twenty dots into triples. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FourDots.md">The counting argument</a> recovers the classical binary Golay code from two calculated facts about the drawing.</p>
+<p><strong>At fifteen switches</strong>, the same 23 dots label a much larger family. Take a set of 23 obtained by moving this one, then mark a single dot. The result specifies one of 4,502,191,005 distinct switches. We can recover the set and the mark from the switch.</p>
+<p><strong>What remains open.</strong> These are exact counts for particular families. A direct proof of finiteness still needs to control what repeated use of the new switch can produce. The separate identification by Ivanov’s theorem already settles finiteness by another route.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Order.md">Order and simplicity ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Squares.md">The 2,295 squares ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Frames.md">Marked frames ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Circles.md">Thirteen cases ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OldPairs.md">The remaining central factor ↗</a></p>
 </div>
 </section>
 <section class="chapter" id="turns">
@@ -187,5 +213,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings section and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, diagram and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

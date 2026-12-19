@@ -1,0 +1,17 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+0,0 vAJwnuTATunwJmATJwvnuFunvwJTAm : 255 2 60 16 4 => at least 24192
+0,60 vATJmAmJTBCmAmCB : 60 2 12 5 2 => at least 3290112
+0,90 vATmAmTJBCmAmCBJ : 15 2 6 4 2 => at least 32901120
+0,120 ATJmAmJTAATJwvnunvwJTA : 120 56 9 3 => at least 261120
+1,56 vunFuTATuFnuvLwunBFuTwJAJwTuFBnuwLATwLuFBmCmBFuLwTA : 14 12 8 2 2 2 2 => at least 2203200
+2,112 vATJmAmJT : 2 12 8 4 2 => at least 30844800
+5,130 ATJmAmJTAv : 5 4 3 2 4 2 2 2 => at least 12337920
+9,144 vAJwnuTATunwJ : 6 2 3 2 16 8 2 2 => at least 1285200
+12,162 vATmAmT : 12 2 9 2 3 2 3 2 => at least 3046400
+15,0 ATJmAmJTA : 15 14 12 8 16 8 4 2 => at least 2295
+27,192 vA : 13056 x 1575 / 192 => at least 107100
+45,210 v : 45 16 7 6 5 4 3 2 => at least 13056
+255,0  : 255 126 60 24 16 8 4 2 => at least 1
+Total 86316516

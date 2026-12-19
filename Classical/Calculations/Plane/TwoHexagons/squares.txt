@@ -1,0 +1,42 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+28728 commuting marks in K: 127
+29286 commuting marks in K: 45
+31 commuting marks in K: 15
+Rank of transported octads 11
+Frame actions 2048
+Product of the 15 is central and odd.
+A-profile multiplicity 1
+31671 --> 3511 x=28728
+   representatives 3
+   checked 1/1 near/far representatives and 0 isolated, 21840 exceptional near and 2816 far edges.
+3511 --> 695 x=28434
+   representatives 4
+   checked 1/1 near/far representatives and 1 isolated, 1680 exceptional near and 512 far edges.
+695 -> 183 at 5502
+index <= 2079, allocated 2079
+loops 3 missing 0
+ row 0; path square 0
+ row 2074; path 29178 28449 28432 29187 28458 29178 28432 29187 28866 28458 28449 29178 28432 28866 28449 29178 square 2077
+ row 2077; path 29178 28449 28432 29178 28866 28458 28449 29187 28432 29178 28866 28458 28449 29187 28432 29178 square 2074
+swap via 28558 wJAJw inverts all
+183 -> 55 at 1537
+index <= 540, allocated 540
+loops 3 missing 0
+ row 0; path square 0
+ row 490; path 28866 28458 29187 28432 0 28866 28458 29187 0 28866 square 503
+ row 503; path 28866 0 29187 28458 28432 28866 0 29187 28458 28866 square 490
+swap via 39 wnuTATunw inverts all
+55 -> 23 at 28458
+index <= 48, allocated 48
+loops 1 missing 0
+Spaces by distance: 1 30 280 960 1024
+Transported relation: 0 28458 28449 1025 28432 31 28434 1036
+Ordered pairs of extra labels: 56
+Distance 2: 75 64 via 28493 137, transported to 1795 1794
+Distance 3: 31 349 via 28583
+Distance 4: 31 907 via 11550 747 29192 11317 24029. All 255 labels preserved as a set.
+Label 28728 commutes with 2304 middle labels.
+Label 29286 commutes with 1576 middle labels.
+Label 31 commutes with 1344 middle labels.

@@ -1,0 +1,9 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Every product of b with another outside label lies in the group of the 15.
+Remaining nonisolated labels in the frame after the first four: 16
+Noncommuting frame counts: 0/23 16/8096 22/23552
+Excluded by the 3-versus-4 test: 18352
+Action of words fixing the square on the 23-set: 23 22 21 20 16 3 = 10200960
+Frames 195747435 pointed 4502191005

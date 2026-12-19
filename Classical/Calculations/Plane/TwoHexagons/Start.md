@@ -101,6 +101,12 @@ Next draw `C — S — v`. The eleven switches other than $C,v$ fix exactly one 
 
 Multiply the five triples on the right. The six letters in the outer rows each appear twice. The letters $d,f$ do not appear. Only the star survives, so it equals one. That is why the extra generator is forced to be an old word.
 
+## How far can the drawing take us on its own?
+
+At fourteen switches the [stabilizer argument](Chain.md) gives the [exact order and simplicity of the even subgroup](Order.md). The calculation ends with 23 mutually commuting switches. [Four dots determine three more](FourDots.md) explains why the permutations they induce give the classical binary Golay code.
+
+At fifteen switches we can count three disjoint families of conjugates. The earlier 31,671 remain distinct. The new switch has 86,316,516 positions under the old group, with [thirteen relative positions](Circles.md). A [frame with one mark](Frames.md) gives another 4,502,191,005 switches. The [square calculations](Squares.md) and [conjugation rule](OldPairs.md) describe their interactions with the old labels. This gives a lower bound on the total and leaves the direct finiteness problem open. The separate identification route below uses Ivanov’s theorem.
+
 ## Why four steps suffice
 
 Add the line through $A,v$ as the fifteenth switch. A cross of five switches gives two parallel mirrors. Their product is a translation. The cross alone allows arbitrarily many distinct steps.
