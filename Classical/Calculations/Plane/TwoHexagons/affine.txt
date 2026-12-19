@@ -1,0 +1,6 @@
+Both dual opposite pairs, their incidences on 17, and d_C^d_A=d_B.
+Poles ('T', 'G')  omissions before h: ['C', 'L', 'V', 'w']
+Poles ('T', 'L')  omissions before h: ['B', 'G', 'Y', 'v']
+Common fork word [('T', 'AEu'), ('u', 'FRT')] and all 20 incidences.
+All 36 point comparisons and 12 parallel-line comparisons.
+The 36 reversals close under conjugation and generate 432 affine permutations.

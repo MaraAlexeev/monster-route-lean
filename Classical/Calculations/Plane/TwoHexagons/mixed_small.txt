@@ -1,0 +1,3 @@
+100. X1 Y2 X3 = t r Y1 on five beads.
+221. Defining relations and mixed braid on seven points.
+All six conjugation equations hold as permutations. Use parity for the central factors.

@@ -1,0 +1,20 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+Depth 1, orbit 960, parent classes 1 x 1.
+Depth 2, orbit 3150, parent classes 3 x 32, ordered pair orbit 6.
+Depth 2, orbit 22400, parent classes 4 x 6, ordered pair orbit 12.
+Depth 3, orbit 1920, parent classes 1 x 840.
+230400 flags give 240 components.
+13 involutions, all 78 pairs and both comparisons hold at every point.
+Points reached: 31671. Longest selected path: 20.
+31671 conjugates of T distinguished on 13 test points.
+Opposite join: 3510 + 28160 + 1, singleton 5502 sent to A by CvGBFuLwJT.
+All 31,671 fixed-point tests at A and all 13 opposite-join pairs passed.
+Av fork mAJTA reaches orbit 18360.
+Av: 255 + 13056 + 18360, no singleton. S preserves each orbit.
+Cu fork mCLSC reaches orbit 18360.
+Cu: 255 + 13056 + 18360, no singleton. S preserves each orbit.
+Bw fork mBFGB reaches orbit 18360.
+Bw: 255 + 13056 + 18360, no singleton. S preserves each orbit.
+None of the seven nonempty subsets of ABC fixes m by conjugation.
+The fork and bead words each send ABCmuvwnFGJLT to CBAmvuwnGFLJS.
+Their difference has even length 102 and fixes 31671 switches.

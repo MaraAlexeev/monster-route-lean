@@ -111,7 +111,7 @@ The [sixteen frame positions](FramePositions.md) give exact orders for all produ
 
 **A shortening rule.** Count frame squares, treating old words and the common central factor as free. From length five onward, a single adjacent pair with exactly three shared marks [forces a shorter word](EndCircles.md). First [move the pair along the word](Carry.md). At the end two required labels fail to commute, so a frame cannot contain both. The proof uses an [eleven-case calculation](Eleven.md). At length three [a counterexample](NeedThree.md) needs all three moves. Even the [repeating triangle](Frozen.md) admits a [shortening in seven places](TrianglePivot.md).
 
-**Arbitrary words.** [Count the possible endings](LastFrames.md) of a shortest word, giving each circle weight 64. Each step adds at least one to a bounded count. This gives finiteness through seventeen switches without identification. The [local version](Expose.md) exposes three shared marks by length-preserving substitutions on at most five places. The proof uses [27 local cases](EndingTests.md). The next question is how adjoining an exterior point changes the possible endings.
+**Arbitrary words.** [Count the possible endings](LastFrames.md) of a shortest word, giving each circle weight 64. Each step adds at least one to a bounded count. This gives finiteness through seventeen switches without identification. The [local version](Expose.md) exposes three shared marks by length-preserving substitutions on at most five places. The proof uses [27 local cases](EndingTests.md). At eighteen, [three colors](ThreeColors.md) give new commutator identities and [two local counts](FortyFive.md). Consistent transfers between overlapping drawings remain open.
 
 ## Why four steps suffice
 

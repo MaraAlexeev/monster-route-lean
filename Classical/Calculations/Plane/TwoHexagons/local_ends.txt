@@ -1,0 +1,8 @@
+23040 elements, 36 free, 640 positions
+Among the 27, the only ending of (A^uv)_2 A_1 is A_1.
+60 conjugates. 6 free, 18 + 2 x 9 over squares, 18 new.
+116 and 106 give the same 18 new involutions.
+Available small orbits by size [(1, 3), (6, 4), (9, 11), (18, 11)]
+Active labels 38 edges 82
+Active labels 38 edges 88
+Unique successful addition in 598 trials: the 18 new positions.

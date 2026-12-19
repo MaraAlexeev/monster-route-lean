@@ -1,0 +1,19 @@
+index 40320
+distance layers [1, 81, 3429, 33738, 3067, 4]
+orbits [81, 162, 162, 3, 3, 2]
+active 402 of 413
+degree Counter({2: 130, 3: 118, 1: 92, 4: 48, 6: 12, 5: 2})
+[1, 1, 1, 1, 1, 1] total 413 matched 378 of 402
+Hall deficit 24
+bottleneck inputs by orbit [(1, 12), (2, 18)]
+all possible outputs by orbit [(3, 2), (4, 2), (5, 2)]
+[1, 1, 1, 6, 6, 3] total 447 matched 436 of 436
+[2, 1, 1, 6, 6, 3] total 528 matched 506 of 506
+free order 324 base [0, 1, 2, 3]
+conjugates 540 in free subgroup 12
+0 162 conjugates above 81 positions, e.g. prtrp
+1 162 conjugates above 162 positions, e.g. pvuprtrpuvp
+2 162 conjugates above 162 positions, e.g. puvwuvprtrpvuwvup
+3 18 conjugates above 3 positions, e.g. puvrpuwvptrtrtpvwuprvup
+4 18 conjugates above 3 positions, e.g. pvurpvwuvprtrpvuwvpruvp
+5 6 conjugates above 2 positions, e.g. puwrpuvprtrpvuprwup

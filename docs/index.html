@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a three-root calculation and a proposed theorem on 754 mirrors in Allcock’s ball.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening and possible endings sections)"><meta name="date" content="2026-12-18">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings and three colors sections)"><meta name="date" content="2026-12-18">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -21,7 +21,7 @@
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
 <p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. Explaining finiteness, simplicity and the order directly from the drawing is still the goal.</p>
-<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<div class="actions"><a class="action" href="#braid">Read the argument ↓</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -186,9 +186,38 @@
 <figcaption>When the two pairs meet, choose <em>T</em> sharing three dots with <em>V</em>. Draw <em>TV</em> in one of the five other ways, say <em>DE</em>. Since <em>T</em> undoes itself, <em>TDE = V</em>. Four places become four places, with three dots shared by the last two. Only the indicated intersections are drawn.</figcaption>
 </figure>
 <p>Every substitution uses at most five consecutive frame operations. These are proved identities, with old factors allowed to move past one frame at a time. The original switch-by-switch derivations can take more space.</p>
-<p><strong>What remains?</strong> Adjoining the first exterior point gives the presentation whose even words are the Monster by Ivanov’s theorem. Can the same count be made to work there? The direct proof here stops just before that point.</p>
+<p><strong>What remains?</strong> Adjoining the first exterior point gives the presentation whose even words are the Monster by Ivanov’s theorem. Can the same count be made to work there? The <a href="#eighteen">three-color calculation</a> gives a partial answer.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/LastFrames.md">Weighted count ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EndingTests.md">All 27 tests ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Expose.md">Five places at a time ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/PlusOne.md">Why frames alone were difficult ↗</a></p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TrianglePivot.md">The repeating triangle ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks.md">Two persistent marks ↗</a></p>
+</div>
+</section>
+<section class="chapter" id="eighteen">
+<aside><span class="tag">Eighteen switches</span><p>Proposed local results<br>Full count open<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeColors.md">Three-color proof ↗</a></aside>
+<div class="copy">
+<h2>One frame, three colors</h2>
+<p>The eighteenth switch is a point off the two lines. It gives three versions of each frame operation. We call them colors. The following rules hold throughout the drawing after we set aside a single <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/CentralCube.md">central switch</a>.</p>
+<p><strong>On the same frame, any two different colors give the third.</strong> If two frames share seven dots, their operations commute in any colors. If they share exactly three dots and have different colors, reversing their order costs precisely the three shared switches. All three are free in our count.</p>
+<h3>Why count an ending more than once?</h3>
+<p>Take a smaller drawing with 27 frames in three colors. Each time we append a frame, we need to replace every possible old ending without using the same place twice. In one test, <strong>30 inputs have just six possible outputs</strong>. Even the best matching falls short by 24.</p>
+<figure class="plate" style="margin-inline:0">
+<svg viewBox="0 0 564 205" role="img" aria-labelledby="six-title six-desc" style="width:100%;display:block">
+<title id="six-title">Six endings account for thirty switches</title>
+<desc id="six-desc">Each of the first four endings represents six conjugates of a color swap. Each of the last two represents three. The six counts sum to thirty.</desc>
+<g font-family="system-ui,sans-serif" text-anchor="middle" color="#00675f"><text x="282" y="20" font-size="16" font-weight="600" fill="#243c45">Six possible endings</text>
+<g transform="translate(62 0)"><rect x="-32" y="39" width="64" height="124" rx="9" fill="#00675f" fill-opacity=".07" stroke="currentColor"/><g fill="currentColor"><circle cy="151" r="6"/><circle cy="131" r="6"/><circle cy="111" r="6"/><circle cy="91" r="6"/><circle cy="71" r="6"/><circle cy="51" r="6"/></g><text y="190" font-size="22" fill="currentColor">6</text></g>
+<g transform="translate(150 0)"><rect x="-32" y="39" width="64" height="124" rx="9" fill="#00675f" fill-opacity=".07" stroke="currentColor"/><g fill="currentColor"><circle cy="151" r="6"/><circle cy="131" r="6"/><circle cy="111" r="6"/><circle cy="91" r="6"/><circle cy="71" r="6"/><circle cy="51" r="6"/></g><text y="190" font-size="22" fill="currentColor">6</text></g>
+<g transform="translate(238 0)"><rect x="-32" y="39" width="64" height="124" rx="9" fill="#00675f" fill-opacity=".07" stroke="currentColor"/><g fill="currentColor"><circle cy="151" r="6"/><circle cy="131" r="6"/><circle cy="111" r="6"/><circle cy="91" r="6"/><circle cy="71" r="6"/><circle cy="51" r="6"/></g><text y="190" font-size="22" fill="currentColor">6</text></g>
+<g transform="translate(326 0)"><rect x="-32" y="39" width="64" height="124" rx="9" fill="#00675f" fill-opacity=".07" stroke="currentColor"/><g fill="currentColor"><circle cy="151" r="6"/><circle cy="131" r="6"/><circle cy="111" r="6"/><circle cy="91" r="6"/><circle cy="71" r="6"/><circle cy="51" r="6"/></g><text y="190" font-size="22" fill="currentColor">6</text></g>
+<g color="#a74424" transform="translate(414 0)"><rect x="-32" y="99" width="64" height="64" rx="9" fill="#a74424" fill-opacity=".07" stroke="currentColor"/><g fill="currentColor"><circle cy="151" r="6"/><circle cy="131" r="6"/><circle cy="111" r="6"/></g><text y="190" font-size="22" fill="currentColor">3</text></g>
+<g color="#a74424" transform="translate(502 0)"><rect x="-32" y="99" width="64" height="64" rx="9" fill="#a74424" fill-opacity=".07" stroke="currentColor"/><g fill="currentColor"><circle cy="151" r="6"/><circle cy="131" r="6"/><circle cy="111" r="6"/></g><text y="190" font-size="22" fill="currentColor">3</text></g>
+</g>
+</svg>
+<figcaption>Each dot represents a distinct conjugate of a color swap. Each column groups switches that give the same ending when free moves are allowed. The six columns have room for all 30 inputs.</figcaption>
+</figure>
+<p>Where do the numbers come from? Start with a swap of two colors. Perform a sequence of moves, make the swap, then undo the sequence. This gives a new version of the swap, called a conjugate. In this small drawing there are 540 distinct versions. Several can give the same ending. Counting them separately works for <em>every</em> step within this drawing.</p>
+<p><strong>The open question.</strong> Can we choose the endings directly from the geometry? We need a bounded list that still works when a word leaves this drawing. If two drawings use the same output, we must show that they have enough places between them. Assuming there are only finitely many conjugates in the whole group would already settle finiteness.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeColors.md">Color rules and open cases ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FortyFive.md">The two counts ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/check447.txt">Exact matching check ↗</a></p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/MixedThree.md">Four and five beads ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/AffineInverse.md">How 18 switches give all 21 ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SmallAlphabet.md">A six-letter obstruction ↗</a></p>
 </div>
 </section>
 <section class="chapter" id="turns">
@@ -307,5 +336,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-18 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

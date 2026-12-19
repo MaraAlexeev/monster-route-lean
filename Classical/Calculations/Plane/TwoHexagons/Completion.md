@@ -106,6 +106,8 @@ The four cells on the center row and column away from $I$ are original points. I
 
 ### The affine plane
 
+[An inverse by words](AffineInverse.md) now proves the equivalence at eighteen and twenty-one directly, without the identification or noncollapse argument below. The [three-color rules](ThreeColors.md) address the separate problem of bounding the group directly.
+
 Starting with $E$ and its two companions, we still need $h$. Use the dual table at $A,v$.
 
 ~~~text
