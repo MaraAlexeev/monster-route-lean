@@ -58,8 +58,7 @@ For a fixed $x$, the [trace identity](NineRows.md#a-single-missing-entry) gives 
 
 $$
 \frac{\sum_{y\in U(x)} (AF)_{xy}(CM)_{xy}}
-     {\sum_{y\in U(x)} (AF)_{xy}}
-=
+     {\sum_{y\in U(x)} (AF)_{xy}} =
 \frac{\sum_{l\ne U}
    \big(T(A,M,l)T(C,F,l)-T(A,F,l)T(C,M,l)\big)/k_l}
  {10\,444\,800\, k_F}.
