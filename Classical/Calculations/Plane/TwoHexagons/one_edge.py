@@ -91,42 +91,44 @@ data = Path(__file__).with_name('nine_spectrum.txt').read_text().splitlines()
 k = list(map(int, next(l for l in data if l.startswith('Nine orbit sizes')).split()[3:]))
 B = [list(map(int, next(l for l in data if l.startswith(c+' ')
                          and l.split()[1].isdigit()).split()[1:])) for c in 'IACBMFSEU']
-total = 0
-early_sets = ('F','FnS','FnSQ','FPSQ')
-if '--window' in argv:
-    from window import odd_lines
-    early_sets = tuple(odd_lines('Ceu-vw'[j:j+3]) for j in range(4))
-for p, early, x in zip(values, early_sets, (1,2,4,8)):
-    h = values[p]
-    assert h[0] == 0
-    assert all((k[1]*a - sum(b*c for b, c in zip(r, h))) % p == 1
-               for a, r in zip(h, B))
-    s = sum(a*b for a, b in zip(k, h)) % p
-    w = early+'ABv'+''.join(c for c in lines if c not in early)+'Cuwe'
-    g = word(w)
-    assert g.order() == p and dots[8]**g == dots[1]
-    v = axes[8]
-    sums = [0]*16
-    counts = [0]*9
-    for j in range(p):
-        if '--orders' in argv:
-            t = MM(v.g_axis)
-        for i in dots:
-            tag = v.product_class(axes[i])
+
+if __name__ == '__main__':
+    total = 0
+    early_sets = ('F','FnS','FnSQ','FPSQ')
+    if '--window' in argv:
+        from window import odd_lines
+        early_sets = tuple(odd_lines('Ceu-vw'[j:j+3]) for j in range(4))
+    for p, early, x in zip(values, early_sets, (1,2,4,8)):
+        h = values[p]
+        assert h[0] == 0
+        assert all((k[1]*a - sum(b*c for b, c in zip(r, h))) % p == 1
+                   for a, r in zip(h, B))
+        s = sum(a*b for a, b in zip(k, h)) % p
+        w = early+'ABv'+''.join(c for c in lines if c not in early)+'Cuwe'
+        g = word(w)
+        assert g.order() == p and dots[8]**g == dots[1]
+        v = axes[8]
+        sums = [0]*16
+        counts = [0]*9
+        for j in range(p):
             if '--orders' in argv:
-                assert (t*dots[i]).order() == int(tag[0])
-            if tag in ('4A','4B'):
-                assert v.product_class(v*dots[i]) == {'4A':'2B','4B':'2A'}[tag]
-            a = classes.index(tag)
-            counts[a] += 1
-            sums[i] += h[a]
-            total += 1
-        v = v*g
-    assert v.g_axis == dots[8] and counts[0] == 2
-    effect = (sum(sums[8:8+x]) - x*pow(15, -1, p)*sum(sums)) % p
-    assert effect != 0
-    print(w, 'positions', counts, flush=True)
-    print('columns 1..15', [a % p for a in sums[1:]])
-    print('p, red, orbit sum, s, change', p, x, effect, s, effect*pow(s, -1, p) % p, flush=True)
-assert total == 3000
-print('Pairs', total, 'explicit order checks', '--orders' in argv)
+                t = MM(v.g_axis)
+            for i in dots:
+                tag = v.product_class(axes[i])
+                if '--orders' in argv:
+                    assert (t*dots[i]).order() == int(tag[0])
+                if tag in ('4A','4B'):
+                    assert v.product_class(v*dots[i]) == {'4A':'2B','4B':'2A'}[tag]
+                a = classes.index(tag)
+                counts[a] += 1
+                sums[i] += h[a]
+                total += 1
+            v = v*g
+        assert v.g_axis == dots[8] and counts[0] == 2
+        effect = (sum(sums[8:8+x]) - x*pow(15, -1, p)*sum(sums)) % p
+        assert effect != 0
+        print(w, 'positions', counts, flush=True)
+        print('columns 1..15', [a % p for a in sums[1:]])
+        print('p, red, orbit sum, s, change', p, x, effect, s, effect*pow(s, -1, p) % p, flush=True)
+    assert total == 3000
+    print('Pairs', total, 'explicit order checks', '--orders' in argv)
