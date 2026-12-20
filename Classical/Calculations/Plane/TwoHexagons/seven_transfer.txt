@@ -1,0 +1,6 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+eligible 352 seven 462 singleton 231
+All 462 gave 20-by-20 bijections; usable d per h from 80 to 80
+Usable seven type r per remaining k from 192 to 192

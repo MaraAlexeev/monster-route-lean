@@ -4,6 +4,8 @@
 
 [Setup and finiteness](FiveFamilies.md) · [Order calculation](TriangleLift.md) · [Incidence and rank check](fixed_dots.cpp) · [Transcript](fixed_dots.txt)
 
+The [geometric proof](FrameRank.md) recovers the incidence and rank inputs, including the 27-frame tests. In the [alternative order of proof](KeepBoth.md) the neighborhood codimension ten suffices until the center is determined. The direct calculation below gives exact ranks from the start.
+
 Keep the notation of the [five-family proof](FiveFamilies.md). The two fixed dots are suppressed. Put $t=h_1$, $s=h_2$, let $U$ be the red subgroup, $O$ the visible dot group and $P=UO$. The finite list $L$ consists of five orbits under $P$. Here $c$ runs through the visible dots, $A$ through the frames, and a superscript $U$ means all conjugates under $U$.
 
 | Family | Elements | Number | Product with $t$ |

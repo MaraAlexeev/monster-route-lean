@@ -1,0 +1,5 @@
+Old order, frames, action bound 8178940946586009600 195747435 10200960
+Contact moments 31648 80224 170016 283360 283360
+Two-dot group order 306129918735099415756800
+27 frames, 45 lines, 432 ordered nonadjacent pairs, polar rank 6
+nonincidence rank 9, incidence rank 10, 280 nonconcurrent triple sums
