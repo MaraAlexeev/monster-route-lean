@@ -37,6 +37,7 @@ roots = [27143910000,2887650000,468855000,236547000,41967000,13224600,2693304,70
 assert len(set(roots)) == 9
 total = 0
 square_rank = 0
+weights, dims = [], []
 square_diagonal = 0
 scores = [752,80,-16,23,8,-4,-1,2,-4]
 sq = [v*v for v in scores]
@@ -56,6 +57,8 @@ for r in roots:
     assert coeff >= 0
     if coeff:
         print('  Squared Gram diagonal contribution',coeff)
+        weights.append(coeff)
+        dims.append(rank)
         square_rank += rank
     if r == roots[1]:
         assert [integer(Q(752*x,f[0])) for x in f] == scores

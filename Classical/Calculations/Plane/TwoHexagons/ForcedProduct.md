@@ -10,7 +10,7 @@ $$
 $$
 No equivariance or multiplication eigenvalues are prescribed. Each generating switch is recovered from this product and its own vector. It negates exactly the space where multiplication by that vector has eigenvalue $1/32$. The algebra satisfies the Monster fusion rules.
 
-The input is the particular graph and the preceding geometric calculations. This argument starts with its vertices and switches. It does not prove that abstract multiplication identities alone produce the vertices, or that the constructed group is the full automorphism group.
+The input is the particular graph and the preceding geometric calculations. This argument starts with its vertices and switches. The [test modulo 13](ThirteenTest.md) recovers the vertices and the full automorphism group in this specific real algebra. These arguments do not establish existence of such axes in a competing algebra.
 
 ## The only possible product
 
@@ -117,7 +117,7 @@ $$
 $$
 So the full real automorphism group is a closed subgroup of an orthogonal group and hence compact.
 
-At an idempotent $a_i$ the derivative of $z\mapsto z^2-z$ is $2L_{a_i}-I$. It is invertible since $1/2$ is absent from the spectrum. Hence $a_i$ is isolated among the idempotents. Its orbit is discrete and compact, thus finite. The axes span, so an automorphism is determined by the images of a finite basis of axes. This proves finiteness. It leaves open in this argument whether the orbit under all automorphisms is already the original set of axes.
+At an idempotent $a_i$ the derivative of $z\mapsto z^2-z$ is $2L_{a_i}-I$. It is invertible since $1/2$ is absent from the spectrum. Hence $a_i$ is isolated among the idempotents. Its orbit is discrete and compact, thus finite. The axes span, so an automorphism is determined by the images of a finite basis of axes. This proves finiteness. To identify that finite group, [compare every candidate axis with all the original ones](ThirteenTest.md).
 
 Run `python3 -B axis_check.py` to reproduce [the trace arithmetic](axis_check.txt). The argument for the second sign uses the local fixed-space theorem.
 

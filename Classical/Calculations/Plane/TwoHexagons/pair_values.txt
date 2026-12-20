@@ -1,0 +1,7 @@
+Even-gap overlaps coincide for gaps two and four.
+14z = -1xxx +288xx -15xy -4338x -66y +16896
+14d = -1xxy +270xx +4xy -14xz -1yy -1094x +288y +70z -4608
+14e = -1xyy -19dx +284xy +8yy +4yz +152d -3262x -2304y -52z +26624
+Reduced 113 +1xxxxx -312xxxx +15xxxy +11512xxx -462xxy +14xyy -149760xx +1240xy +28yy +796672x -1552y -1437696
+Reduced 311 +8xxxxx -2419xxxx +120xxxy +70228xxx -3311xxy +112xyy -754560xx +31326xy +532yy +3416576x -115288y -5351424
+Resultant = -464833600 times product of x minus each of (0, 4, 4, 5, 6, 8, 13, 32, 256)
