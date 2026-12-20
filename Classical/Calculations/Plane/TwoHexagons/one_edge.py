@@ -4,6 +4,7 @@
 
 Run python3 -B one_edge.py. Add --orders to check all 3,000 product
 orders as group elements as well as classifying them by axis products.
+Add --window for the four schedules in Window.md.
 This does not enter the switch order proof or the closed-walk count.
 """
 from importlib.metadata import version
@@ -91,7 +92,11 @@ k = list(map(int, next(l for l in data if l.startswith('Nine orbit sizes')).spli
 B = [list(map(int, next(l for l in data if l.startswith(c+' ')
                          and l.split()[1].isdigit()).split()[1:])) for c in 'IACBMFSEU']
 total = 0
-for p, early, x in zip(values, ('F','FnS','FnSQ','FPSQ'), (1,2,4,8)):
+early_sets = ('F','FnS','FnSQ','FPSQ')
+if '--window' in argv:
+    from window import odd_lines
+    early_sets = tuple(odd_lines('Ceu-vw'[j:j+3]) for j in range(4))
+for p, early, x in zip(values, early_sets, (1,2,4,8)):
     h = values[p]
     assert h[0] == 0
     assert all((k[1]*a - sum(b*c for b, c in zip(r, h))) % p == 1

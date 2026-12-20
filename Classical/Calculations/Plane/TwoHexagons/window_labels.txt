@@ -1,0 +1,13 @@
+mnTQFPRSLABvJGCuwe positions [2, 33, 0, 26, 41, 12, 206, 115, 0]
+columns 1..15 [12, 17, 4, 2, 27, 2, 24, 12, 20, 1, 12, 23, 27, 15, 13]
+p, red, orbit sum, s, change 29 1 25 11 26
+nTQFPABvmJGRSLCuwe positions [2, 30, 0, 23, 27, 6, 340, 187, 0]
+columns 1..15 [35, 14, 19, 30, 40, 7, 33, 35, 29, 7, 17, 3, 14, 29, 7]
+p, red, orbit sum, s, change 41 2 16 25 40
+TQFGRSABvmnJPLCuwe positions [2, 30, 0, 21, 50, 23, 511, 248, 0]
+columns 1..15 [49, 7, 43, 8, 8, 3, 36, 49, 21, 31, 42, 37, 34, 30, 43]
+p, red, orbit sum, s, change 59 4 49 10 58
+QJGPSLABvmnTFRCuwe positions [2, 35, 0, 23, 33, 19, 656, 297, 0]
+columns 1..15 [54, 19, 54, 13, 2, 69, 51, 54, 32, 32, 50, 14, 51, 49, 55]
+p, red, orbit sum, s, change 71 8 27 13 13
+Pairs 3000 explicit order checks True

@@ -6,7 +6,7 @@
 
 **Proposed computer-assisted results for review.** Press all eighteen switches once. By changing which lines go first, we get motions of orders **29, 41, 59 and 71**. All four send the same dot to the same neighbor. The reason for that shared step fits in a drawing of four beads.
 
-The two dots also belong to a set of fifteen. Four yes-or-no tests divide these fifteen into the four colorings that give the same primes by [counting pairs](ThreePiles.md). We check the connection for the actual motions below. We found the four schedules by search. Deriving the schedules from the colors is still open.
+The two dots also belong to a set of fifteen. Four yes-or-no tests divide these fifteen into the four colorings that give the same primes by [counting pairs](ThreePiles.md). We check the connection for the actual motions below. We found the four schedules by search. [Five changes suffice](FiveChanges.md#3-five-changes-suffice-and-four-cannot) proves their optimality for a fixed point block. A [sliding window](Window.md) gives a different set of schedules directly from the ordered colorings.
 
 ## Play once through the drawing
 
@@ -112,7 +112,7 @@ This last calculation uses the external `mmgroup` implementation, with the [char
 
 The colors alone cannot specify a unique cyclic subgroup in a way that respects all symmetries. The switch $L$ fixes the entire colored clique pointwise. If it normalized an order-$p$ subgroup, it would centralize or invert a generator $g$. Centralizing would make $g$ fix the vertex $L$, impossible at these four primes. Inverting would make $LL^g=g^2$, impossible since the product of two vertex switches has [order at most six](NineRows.md).
 
-The drawing of eighteen switches supplies extra information. The next question is whether there is a **rule for choosing the early lines from the tests**, with a proof of the period that avoids computing the powers in a large representation. The table is an existence certificate. We searched permutations of the switches with `mmgroup`, then restricted the search to two blocks of lines alternating with two blocks of points. The five-mark check is separate from that search.
+The drawing of eighteen switches supplies extra information. The [window rule](Window.md) now chooses early lines from the ordered tests. A proof of the periods avoiding computations in a large representation remains open. The table is an existence certificate. We searched permutations of the switches with `mmgroup`, then restricted the search to two blocks of lines alternating with two blocks of points. The five-mark check is separate from that search.
 
 ## Replay
 
