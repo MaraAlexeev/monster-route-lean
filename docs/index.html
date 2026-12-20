@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
 <meta name="description" content="A single braid on the thirteen-point plane, a proposed order calculation from nine positions and the multiplication they determine.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, nine positions and the product)"><meta name="date" content="2026-12-20">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, nine positions, word test and the product)"><meta name="date" content="2026-12-20">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -20,8 +20,9 @@
 <h1>Two lines and<br>the <em>Bimonster</em></h1>
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
-<p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. For the eighteen-switch diagram inside it, a proposed proof uses <strong>nine positions of two vertices</strong> to derive finiteness, simplicity and the exact order of the even subgroup. The same nine positions lead to a multiplication in 196,884 dimensions.</p>
-<div class="actions"><a class="action" href="#nine-positions">How to count the Monster ↓</a><a href="#nine-scores">What fixes the multiplication?</a><a href="#test-thirteen">The test modulo 13</a><a href="#one-orbit">A second count using one orbit</a><a href="#half">Why two steps from each end suffice</a><a href="#braid">The single braid</a><a href="#pentagons">Seven families of pentagons</a><a href="#five-steps">The five-step test</a><a href="#three-patterns">550 ways through a turn</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. For the eighteen-switch diagram inside it, a proposed proof uses <strong>nine positions of two vertices</strong> to derive finiteness, simplicity and the exact order of the even subgroup. The same nine positions lead to a multiplication in 196,884 dimensions. To compute with the group, follow just five marked dots.</p>
+<div class="actions"><a class="action" href="#nine-positions">How to count the Monster ↓</a><a href="#five-dots">Compute with five dots</a><a href="#nine-scores">What fixes the multiplication?</a><a href="#test-thirteen">The test modulo 13</a></div>
+<details><summary>More diagrams and proofs</summary><div class="actions"><a href="#one-orbit">A second count using one orbit</a><a href="#half">Why two steps from each end suffice</a><a href="#braid">The single braid</a><a href="#pentagons">Seven families of pentagons</a><a href="#five-steps">The five-step test</a><a href="#three-patterns">550 ways through a turn</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div></details>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -620,10 +621,59 @@
 <figcaption>The first nine lines, drawn as spokes. The first two steps give distinct points. At the third step nine paths arrive at each new point. These incidence rules give a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NineLines.md">generalized hexagon of order (2, 8)</a>.</figcaption>
 </figure>
 <p>The smallest intersection gives <strong>10,444,800</strong> possible last edges after a far turn. Different paths can lead to the same endpoint. Counting triangles determines the repetition factor of <strong>143,127,000</strong>. Dividing the path count by that factor gives the last 91,569,524,834,304,000 dots.</p>
-<p class="note">Adding all nine positions gives <strong>97,239,461,142,009,186,000</strong> dots. Multiply by the order of the stabilizer of one dot to obtain the order of the Monster. The proposed count uses local calculations and a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/AffineWitness.md">nonabelian matrix example</a>. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md">classical identification</a> names the group. Neither the known order nor the global vector orbit is needed for the count.</p>
+<p class="note">Adding all nine positions gives <strong>97,239,461,142,009,186,000</strong> dots. Multiply by the order of the stabilizer of one dot to obtain the order of the Monster. The proposed count uses local calculations and a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Switches.md">one-file nonabelian example</a>. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md">classical identification</a> names the group. Neither the known order nor the global vector orbit is needed for the count.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FarFar.md">The three intersections ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NineRows.md">Why the division works ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/nine_rows.txt">Arithmetic ↗</a></p>
 </div>
 </section>
+<section class="chapter" id="five-dots">
+<aside><span class="tag">Computation</span><p>Five marked dots<br>Proposed proof</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/switches.cpp">One-file program ↗</a></aside>
+<div class="copy">
+<h2>How can we tell two moves apart?</h2>
+<p>Think of a rotation of a solid. If it fixes three marked points off a common line, it fixes the solid. For the eighteen switches we can use a similar test. <strong>Two words give the same motion exactly when they send five particular dots to the same places.</strong> For the full presentation we compare their parity too.</p>
+<p>Mark a pair of dots whose switches braid. Among the 31,671 dots adjacent to both, the switch <i>Q</i> commutes with exactly 255. Use <i>Q</i> for the third mark. To choose the last two, move <i>Q</i> by one word and by its reverse.</p>
+<figure class="plate">
+<svg viewBox="0 0 608 348" role="img" aria-labelledby="five-tour-title five-tour-desc">
+<title id="five-tour-title">Read two hexagons and insert the two joins</title>
+<desc id="five-tour-desc">On the upper hexagon start at m and read C, L, w, J, A. Insert T and S. On the lower hexagon start at B and read F, u, n, v, G. The joins are omitted from the drawing.</desc>
+<path d="M38 81V267M245 81V267" fill="none" stroke="#afbeb6" stroke-width="2.5"/>
+<path d="M38 81L96 132H187L245 81L187 30H96Z M38 267L96 216H187L245 267L187 318H96Z" fill="none" stroke="#00675f" stroke-width="3"/>
+<g fill="#a74424">
+<path d="M60 93L76 114L53 102Z M60 255L76 234L53 246Z"/>
+<path d="M134 125L150 132L134 139Z M134 209L150 216L134 223Z"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="21" font-weight="600" text-anchor="middle">
+<g transform="translate(38 81)"><circle r="19" fill="#a74424" stroke="#a74424" stroke-width="2"/><text y="7" fill="#fff">m</text></g>
+<g transform="translate(96 132)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">C</text></g>
+<g transform="translate(187 132)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">L</text></g>
+<g transform="translate(245 81)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">w</text></g>
+<g transform="translate(187 30)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">J</text></g>
+<g transform="translate(96 30)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">A</text></g>
+<g transform="translate(38 267)"><circle r="19" fill="#a74424" stroke="#a74424" stroke-width="2"/><text y="7" fill="#fff">B</text></g>
+<g transform="translate(96 216)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">F</text></g>
+<g transform="translate(187 216)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">u</text></g>
+<g transform="translate(245 267)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">n</text></g>
+<g transform="translate(187 318)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">v</text></g>
+<g transform="translate(96 318)"><circle r="19" fill="#fffdf8" stroke="#00675f" stroke-width="2"/><text y="7" fill="#162e38">G</text></g>
+</g>
+<g font-family="system-ui,sans-serif">
+<g fill="#49616a" font-size="17" font-weight="600"><text x="311" y="55">1 · Upper hexagon</text><text x="311" y="157">2 · Two joins</text><text x="311" y="257">3 · Lower hexagon</text></g>
+<g font-size="27" font-weight="600" letter-spacing="3" fill="#00675f">
+<text x="311" y="95"><tspan fill="#a74424">m</tspan> C L w J A</text>
+<text x="311" y="197">T S</text>
+<text x="311" y="297"><tspan fill="#a74424">B</tspan> F u n v G</text>
+</g>
+<path d="M311 121H586 M311 221H586" stroke="#c0cec7"/>
+</g>
+</svg>
+<figcaption>Begin at each orange point and follow the arrows. Between the two circuits insert <i>T</i>, joining <i>A</i> to <i>u</i>, and <i>S</i>, joining <i>C</i> to <i>v</i>. This reads every old switch once.</figcaption>
+</figure>
+<p>Each of the last three marks picks out a list of 255 dots. Give each list its own color. For every entry, count its commuting contacts of each color, including itself. Keep the old color and use the counts to split each color into finer classes.</p>
+<p class="note"><strong>3 → 22 → 671 → 765 colors.</strong> After three rounds every entry is distinguished. A motion fixing the five marks must preserve all those colors. This fixes enough switches to determine the rest. Two lists could never do this after the chosen pair, by a simple order bound.</p>
+<p>To compute, replace each dot with a vector over the field of three elements. The <a href="#nine-positions">nine-position proof</a> shows that distinct dots get distinct vectors. The program follows just five. The separate check that the matrices satisfy the defining relations uses the whole space.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveDots.md">The proof and how to try it ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Switches.md">Why the switches give a nonabelian group ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Seventy.md">An alternative using 70 representatives ↗</a></p>
+</div>
+</section>
+
 <section class="chapter" id="nine-scores">
 <aside><span class="tag">The representation</span><p>Nine inner products<br>One multiplication</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NineSpectrum.md">Read the derivation ↗</a></aside>
 <div class="copy">
@@ -931,5 +981,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-20 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, the two hexagons, nine vectors, local generators, marked pairs, triangles, two-step and seven-dot proofs, parity, the Fano plane, twelve letters, diameter three, the nine positions, multiplication, the test modulo 13, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-20 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, the two hexagons, nine vectors, local generators, marked pairs, triangles, two-step and seven-dot proofs, parity, the Fano plane, twelve letters, diameter three, the nine positions, multiplication, the test modulo 13, the five-dot computation, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

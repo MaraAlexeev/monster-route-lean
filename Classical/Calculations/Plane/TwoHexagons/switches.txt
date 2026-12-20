@@ -1,0 +1,9 @@
+All three squared translations negate the marked vector.
+The old seventeen fix the starting vector. The eighteenth moves it.
+Order 13, local relations, fork and noncollapse passed.
+Line difference 1 passed on all 196884 coordinates.
+Line difference 2 passed on all 196884 coordinates.
+Line difference 3 passed on all 196884 coordinates.
+Line difference 4 passed on all 196884 coordinates.
+Line difference 5 passed on all 196884 coordinates.
+Line difference 6 passed on all 196884 coordinates.

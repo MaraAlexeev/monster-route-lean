@@ -1,0 +1,10 @@
+14 switches. Pairs of (rows, blanks) after each round.
+(62,120) (118,272) (240,642) (516,1662) (1174,4102) (2690,10062) (6218,24816) (14894,64180) (9700,23068) (14004,29940) (18952,33306) (23590,28450) (27071,18892) (29318,12220) (30692,6986) (31401,2940) (31639,392) (31669,28) (31671,0)
+31671 distinct conjugates in the model.
+A B C m* u v w n*  ->  J F L m w* G n B*
+A^(TJwLuFBGvC) = S
+(nwLJuT)^5 S fixes the fourteen old labels.
+colors 22
+colors 671
+colors 765
+v in second set, A^m in third set.

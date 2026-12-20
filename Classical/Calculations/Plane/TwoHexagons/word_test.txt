@@ -1,0 +1,8 @@
+ee -> identity
+A -> nonidentity
+mA -> nonidentity
+mAmAmA -> identity
+eQeQeQ -> identity
+mABCmABCmABCnuvwnuvwnuvw -> identity
+BmFGBmFGBmFGwnJLwnJLwnJL -> identity
+nwLJuTnwLJuTnwLJuTnwLJuTnwLJuTS -> odd central involution

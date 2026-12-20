@@ -4,6 +4,8 @@
 
 **Start here for the proposed geometric proof.** [Count nine positions of a second vertex](NineRows.md) to obtain the order, then use [nine inner products](NineSpectrum.md) to construct the representation of degree 196,883. Add one common coordinate. Once the unit is fixed and every lifted vertex is required to square to itself, [the multiplication is unique](ForcedProduct.md). The generating switch at each vertex is determined by its multiplication operator. [Five moments](FifthMoment.md) and [a test modulo 13](ThirteenTest.md) recover the original vertices and give the full real automorphism group, using [six identities for pairs of axes](PairValues.md). [Four constituents give Norton’s inequality](NortonFromFour.md). The local calculations and a separate noncollapse witness remain substantial. Human review is pending.
 
+**Compute with the drawing.** [One C++ file](Switches.md) gives a nonabelian model and a word program. [Five marked dots](FiveDots.md) suffice to tell two elements apart. Once we have fixed the starting pair, three circles suffice and two cannot. A separate [symmetry argument](Seventy.md) reduces the line relations in the earlier model to checks on 70 basis vectors.
+
 **Two operations.** [A rotation and one sign change](LocalPair.md) generate the local matrix group. A single intersection in the plane explains why the nonzero binary labels lie in just three orbits. [Two counts and 123 triangles](ShortPairs.md) then give the orbit size without traversing millions of frames per row.
 
 **The stabilizer at one dot.** [Two steps determine the size of the link](TwoStepsEnough.md). The number of paths to a marked endpoint is at most 648 by counting squares and at least 648 by positivity. A [second proof](Neighborhoods.md) explains how the neighborhoods of seven commuting dots span the space of dimension 4,371.
@@ -149,7 +151,7 @@ Add the line through $A,v$ as the fifteenth switch. A cross of five switches giv
 
 ![A fifth point lets us compare edges that meet](Five.svg)
 
-In [the coordinates of the cross](Five.md), this forces the fourth power of the original translation to be the identity. A [separate witness](Witness.md) shows that two steps do not suffice. The five switches in the cross generate a group of **12,288 elements**. The same conclusions hold for either of the other two choices, added individually.
+In [the coordinates of the cross](Five.md), this forces the fourth power of the original translation to be the identity. A [separate witness](Switches.md#three-lower-bounds-at-once) shows that two steps do not suffice. The five switches in the cross generate a group of **12,288 elements**. The same conclusions hold for either of the other two choices, added individually.
 
 The [whole fifteen-switch group](Tree15.md) has a different description. A change of generators gives the tree group $Y_{433}$. Ivanov’s theorem identifies it as the direct product of a group of order two and the double cover of the Baby Monster. This identification is independent of the five-point argument.
 

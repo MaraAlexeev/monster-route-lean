@@ -33,7 +33,7 @@ Each row is a single orbit of $T$. The two rows for products of order three are 
 2. [Three steps suffice](ThreeSteps.md) proves diameter three by counting walks from both ends. At this point the graph is finite, and [separation through distance three](OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood) proves simplicity and $C_G(t)=T$ for the base switch $t$.
 3. All shortest paths to a residual endpoint have two far turns or two sixes. [One seven](OneSeven.md) gives a path with two far turns to every such endpoint. [The common fixed sets](FarFar.md) then prove transitivity on these pairs, product order three and exactly 10,444,800 residual extensions of each far pair.
 
-All nine positions are symmetric, the last by its description as the complement of the first eight. The argument uses no prior global order, pentagon bound, large vector orbit or theorem identifying $G$ by name. It **does** use substantial local calculations and a separate proof that the presentation has a nonabelian image, for example the [affine matrix witness](AffineWitness.md).
+All nine positions are symmetric, the last by its description as the complement of the first eight. The argument uses no prior global order, pentagon bound, large vector orbit or theorem identifying $G$ by name. It **does** use substantial local calculations and a separate proof that the presentation has a nonabelian image, for example the [one-file certificate](Switches.md). The same nine rows lead to a [test for equality of words](FiveDots.md).
 
 ## The triangle counts
 
