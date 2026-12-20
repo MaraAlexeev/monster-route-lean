@@ -16,7 +16,7 @@ The answers are exactly the fifteen primes dividing the [order of the Monster](h
 
 The same count has a second interpretation. Put the red, blue and gold dots on the three different sides of a triangle, one edge per dot. Treat edges with the same endpoints as distinct. Two edges connect all three corners exactly when their colors differ. **The answer counts spanning trees.**
 
-The switches can also supply the colors. [Four fixed commuting switches](#one-choice-of-four-switches) suffice to produce the entire list without a primality test. The [companion argument](ThreeCorners.md) identifies the triangle's finite group, including its pairing, on an elliptic curve. The link with an individual Monster symmetry is open.
+The switches can also supply the colors. [Four fixed commuting switches](#one-choice-of-four-switches) suffice to produce the entire list without a primality test. The [companion argument](ThreeCorners.md) identifies the triangle's finite group, including its pairing, on an elliptic curve. For 29, 41, 59 and 71, [Why fifteen?](WhyFifteen.md) relates an individual symmetry to a coloring of actual vertices.
 
 ## Why the groups have sizes 3, 4, 4, 4, 4
 
@@ -152,6 +152,6 @@ A seven and a singleton can break uniform parity in at most one four, ruling out
 
 ## What remains
 
-The frame explains where the block sizes and the two rows come from once we reserve one drawing. The triangle explains the pair count as a determinant. We still need to explain why that determinant should control a symmetry of the full graph. [Three corners and one extra unit](ThreeCorners.md) gives a precise test of this question and an obstruction to the simplest answer.
+The frame explains where the block sizes and the two rows come from once we reserve one drawing. The triangle explains the pair count as a determinant. [Three corners and one extra unit](ThreeCorners.md) explains an obstruction to realizing a translation by a permutation. [A harmonic labeling](WhyFifteen.md#from-a-particular-symmetry-to-a-triangle) overcomes the obstruction for a specified symmetry of one of the four orders. Building the symmetry from the coloring remains open.
 
 These are proposed arguments for independent human review. No claim of priority is intended.

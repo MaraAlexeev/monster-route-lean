@@ -213,4 +213,4 @@ kills the columns of $G$ and sends $(1,-1)$ to one. Add the resulting constant t
 
 There is a sharp limit to this construction. **No permutation of the vertices can realize the addition of one on a nine-position labeling.** A permutation preserves the set of labels used. A nonempty set invariant under addition of one must contain all $p$ residues, whereas the labeling uses at most nine.
 
-The comparison uses the computed equality of the four orders. A structural explanation of that equality is still missing. A more demanding next problem is to produce the small triangle by a reduction of the large graph that preserves an integral pairing. An abstract identification of cyclic groups of equal prime order does not suffice.
+The comparison uses the computed equality of the four orders. [Why fifteen?](WhyFifteen.md) now embeds the triangle group with its pairing into the actual graph Jacobian. A combination of columns produces a harmonic labeling for each chosen symmetry. [Which pairs are edges?](WhichEdge.md) checks uniqueness of the directed-edge rule. Why one should choose that normalization from the start remains open.
