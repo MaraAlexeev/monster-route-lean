@@ -4,6 +4,8 @@
 
 *A reading guide to the proposed computer-assisted proof. Independent review is still needed.*
 
+**[Why the eighteenth switch goes here](Eighteenth.md).** Of 84 triples of cells, 78 would identify every switch. Cover one cell and count the marks on its four arms. The surviving six choices are equivalent. The [tetrahedron problem](Tetrahedra.md) asks for a direct construction of the new switch. [Two shorter counts](AuditEighteen.md) give alternatives at the diameter and order steps.
+
 A finite model can hide differences between words. At first we ask ours only to distinguish **two switches**. By the end, following **five marks** in it decides equality in the quotient by the odd center. Recording parity as well decides equality of arbitrary words. In between we count from the drawing. The construction is short. The proof still needs substantial local calculations.
 
 ## Draw the group
@@ -72,7 +74,7 @@ It reports the odd central involution. Thus $(nwLJuT)^5=S$ in the quotient. Pari
 
 **Where the name enters.** The [change of generators][name] gives the full presentation $Y_{443}$. Ivanov’s theorem, cited there, identifies this with $C_2\times\mathbb M$. Its derived group is the Monster. By parity and the connected braid diagram, that subgroup is $G$. Finiteness, simplicity, order and computation above use no such identification.
 
-**Review priority.** The walk comparison needs the [single far orbit][orbit] and pointwise counts before finiteness. Averages would leave a gap. Check also the [alternative diameter proof](NoFourthStep.md) and the [two-by-two determinant](OneMinor.md) that determines the triangle counts even before the final orbit is established. The [algebra][algebra] and the [two quartics][quartics] that recover its axes are a separate result.
+**Review priority.** The balanced walk comparison uses the [single far orbit][orbit] and pointwise counts before finiteness. Averages alone would leave a gap. [Two shorter counts](AuditEighteen.md) give a way to avoid averaging over far pairs at that step and a bound using 550 middles in place of the [two-by-two determinant](OneMinor.md). The [algebra][algebra] and the [two quartics][quartics] that recover its axes are a separate result.
 
 [hex]: OneComparison.md
 [model]: Switches.md
