@@ -34,10 +34,13 @@ For now accept three facts about the drawing. We prove them below.
 
 **Motions.** Leaving out $F$, we can compute with motions of eight coordinates. Write $\tau(x)$ for translation by $2x$. The discrepancy $G^D G$ is $\tau(\sigma)$, where $\sigma=(1,1,1,1,1,1,1,1)/2$.
 
-**Centers.** Write $J_a$ for inversion about $a$, the map $x\mapsto 2a-x$. The switch $F$ commutes with inversions about the following centers. Here $e_i$ denotes the $i$th unit vector.
+**Centers.** Write $J_a$ for inversion about $a$, the map $x\mapsto 2a-x$. The switch $F$ commutes with inversions about the following centers. Here $e_i$ is the unit vector at position $i$.
 
 $$
-p_{ij}=e_i+e_j\quad(1\le i<j\le5),\qquad
+p_{ij}=e_i+e_j\quad(1\le i\lt j\le 5),
+$$
+
+$$
 q=2e_6,\qquad r=e_1+e_2+e_3+e_4+e_5-3e_6.
 $$
 
