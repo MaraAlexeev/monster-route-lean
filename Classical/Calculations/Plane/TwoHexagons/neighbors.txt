@@ -1,0 +1,4 @@
+Link span 1939 trace -109 intersection 915
+Orthogonal differences, independent sums, last vector 891 23 1
+Frame character multiplicities [47, 2, 1, 8]
+rank 4371 degree 27143910000 marked 11174042880 far 23113728
