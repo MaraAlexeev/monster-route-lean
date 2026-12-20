@@ -41,7 +41,7 @@ Use a capital letter for both a relation and its adjacency matrix. Write $k_i$ f
 $$
 T(i,j,l)=k_l(ij)_l
 $$
-for any of the first eight relations. We count triangles with prescribed sides and a given first vertex. Permuting the sides leaves the answer unchanged. For instance all triangles can first be counted with all starting points, then divided by the number of vertices by transitivity. Finiteness follows from ThreeSteps. Thus $T(i,j,l)$ is a multiple of the least common multiple of the three valencies.
+for any of the first eight relations. We count triangles with prescribed sides and a given first vertex. Permuting the sides leaves the answer unchanged. For instance all triangles can first be counted with all starting points, then divided by the number of vertices by transitivity. Finiteness follows from [the diameter proof](ThreeSteps.md). Thus $T(i,j,l)$ is a multiple of the least common multiple of the three valencies.
 
 For $i=A,C$ and $j=M,F,S,E$ all terms with $l=I,A,C,B$ are known, since $T(i,j,l)=k_j(il)_j$ by symmetry. There remain twenty unknown integers after we divide out the least common multiples. Take the ten unordered pairs $jl$ in the order
 $$
@@ -64,7 +64,9 @@ This needs just $AC=CA$.
 
 ## A small arithmetic certificate
 
-The [checker](nine_rows.py) uses only integer and rational arithmetic. Run `python3 -B nine_rows.py` with Python 3.10 or later beside [edge_size.py](edge_size.py), with assertions enabled. See the [output](nine_rows.txt). This replays the final arithmetic. The geometric inputs need separate checking.
+The [checker](nine_rows.py) and its [shared coordinates](triangle_data.py) use only integer and rational arithmetic. Run `python3 -B nine_rows.py` with Python 3.10 or later beside [edge_size.py](edge_size.py), with assertions enabled. See the [output](nine_rows.txt). This replays the final arithmetic. The geometric inputs need separate checking.
+
+The [spectral alternative](ElevenMod37.md) uses the same fourteen equations. It avoids the box search below and also gives a different proof that two far turns suffice, by reducing a walk count modulo 37.
 
 The fourteen equations leave six coordinates free. We give one solution and six directions by specifying just these coordinates, at zero-based indices $2,3,5,6,8,16$. Solving the twenty equations for each supplied column recovers its other entries. Their integrality is checked. The six directions are a basis of the integer kernel. Indeed five six-rowed minors of the direction matrix have greatest common divisor one. By Cramer's rule each minor times any coordinate in this basis is integral, proving the assertion. Thus no assumption about how good the guessed basis is enters the proof.
 
@@ -84,7 +86,7 @@ Compare the inner products of rows with the same starting point. The equality we
 $$
 \langle AM,CF\rangle=\langle AF,CM\rangle.
 $$
-Indeed the two sides are the diagonal entries of $AMFC$ and $AFMC$. By vertex transitivity one may take the normalized trace, then use transpose, cyclic permutation and $AC=CA$. On $U$ the first product contributes nothing. In the second product $AF$ is positive everywhere by the seven argument. As $U$ is a single orbit, $CM$ is constant there. Consequently
+Indeed the two sides are the diagonal entries of $AMFC$ and $AFMC$. By vertex transitivity one may take the normalized trace, then use transpose, cyclic permutation and $AC=CA$. On $U$ the first product contributes nothing. In the second product $AF$ is positive on that entire orbit by the seven argument. As $U$ is a single orbit, $CM$ is constant there. Consequently
 $$
 (CM)_U=\frac{1}{10444800 k_F}
 \sum_{l\ne U}\frac{T(A,M,l)T(C,F,l)-T(A,F,l)T(C,M,l)}{k_l}.

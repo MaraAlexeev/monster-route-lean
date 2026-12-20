@@ -1,0 +1,22 @@
+B and M equation 648601600 6102970029 683787320230809600
+S = 295303320 minus 297/15232 times F
+d = -5937375/32 plus 31075/17547264 times F
+Limit, modulus, residue 26635183 403975 332050
+After 66 tests: [1140000]
+BC on the two-step ball 0 0 9646899200 195747435 91238400 748500480 280708740
+Exterior coefficients 1140000 1539000 153900000
+Exterior orbit size 30434513446055706624
+Two-ball plus this orbit 97147891617174882000
+Coordinate 0 lower bounds at -1, 0, 1 12.03245 0.49551 11.57522
+Coordinate 1 lower bounds at -1, 0, 1 12.97197 0.50848 11.41476
+Coordinate 2 lower bounds at -1, 0, 1 13.1921 1.59779 32.41747
+Coordinate 3 lower bounds at -1, 0, 1 25.10203 2.29998 11.66052
+Coordinate 4 lower bounds at -1, 0, 1 14.25854 2.49387 8.94324
+Coordinate 5 lower bounds at -1, 0, 1 13.07899 2.54593 10.31807
+Upper and lower bounds 97239461142009186000 97239461142009186000
+Tail 91569524834304000
+AS and AE at f=0 21946140000 5197770000
+Coefficients of CM, CF, CS, CE 8299840 139786 170311 1139970
+Constant and slope 6960941288911080000 -65978730
+AF modulo 37 11
+AF after transitivity 143127000

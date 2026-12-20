@@ -4,7 +4,7 @@
 
 [Three steps suffice](ThreeSteps.md) · [The other path](FarFar.md) · [The count](NineRows.md)
 
-**Proposed lemma for review.** Every pair left over after [the eight known positions](EdgeSize.md) can be joined by a three-edge path with **two far turns**. This still allows paths with two sixes between the same endpoints.
+**Proposed lemma for review.** Every pair left over after [the eight known positions](EdgeSize.md) can be joined by a three-edge path with **two far turns**. This still allows paths with two sixes between the same endpoints. There is a second proof [using a congruence modulo 37](ElevenMod37.md).
 
 Here is the idea. If only sixes worked, two copies of the old geometry would overlap with opposite signs. At their boundary one copy draws 21 points on a frame of the other. Look at just five of the drawings, all on one line. Multiplication gives a switch with two incompatible signs.
 
