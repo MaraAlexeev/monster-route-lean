@@ -30,10 +30,7 @@ Indeed these eight switches generate $S_9$. Their adjacent-swap relations hold a
 
 1. Make a table by taking 220 such orbits, all from different copies of $K$. Assign them bijectively to the $\binom{12}{3}=220$ possible sets of missing symbols.
 2. In each orbit assign one element to one row omitting those three symbols. Every other assignment in that orbit follows by adjacent swaps. Use up all orbits in disjoint tables.
-3. Test the four fillings of each blank with the single move
-$$
-\rho=G B F .
-$$
+3. Test the four fillings of each blank with the single move $\rho=G B F$.
 
 Here $G,B,F$ are the three original switches, in order. They act on the chosen group elements. **We do not get to invent a new rule for $\rho$ on the rows.**
 
