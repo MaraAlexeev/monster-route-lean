@@ -6,6 +6,8 @@
 
 **Proposed computer-assisted proof for review.** Fix a far pair $s,p$. Exactly **10,444,800** neighbors $j$ of $p$ are in none of the [eight known positions](EdgeSize.md) relative to $s$. They form a single orbit under the stabilizer of $s,p$ and $sj$ has order three. By [One seven](OneSeven.md) this accounts for **every** residual pair. This number counts possible last edges after a given turn. To count actual endpoints we will still need to correct for paths with the same endpoint.
 
+A [shorter alternative](NineOpposites.md) uses the next two sections through the count of 6,336 permutations. It replaces the rest of this calculation with [two Fano planes](FanoPairs.md) and the propagation of nine lines. The proof here also gives the sizes of the two larger intersections.
+
 The useful object is the intersection of two fixed sets. Its size can only be 5,355, 1,323 or 819. In either larger intersection a commuting pair supplies a shortcut. In the smallest there is [a generalized hexagon](NineLines.md).
 
 ## One triangle, three choices
@@ -45,6 +47,8 @@ $$
  \frac{891\cdot512\cdot120}{135\cdot64}=6\,336
 $$
 distinct permutations for **each** vertex of the triangle. Since $6\,336\cdot64=405\,504$, equality holds throughout. Each frame permutation occurs with exactly 64 folded choices, accounted for by the 64 different corrections in $V$. The normalized action occurs just once. The three sets of frame permutations are disjoint, since agreeing there would give the same normalized action on $D/Z$. The same lower bound applies to the orbit of any one permutation under the visible group. So each set is transitive, and adjoining the red conjugations gives transitivity on the choices fixing $q$.
+
+**Where the two proofs separate.** Continue to [two Fano planes on one frame](FanoPairs.md) for the smaller calculation. It proves directly that the action on a fixed opposite pair is determined by its restriction to the first frame.
 
 **Why the replay may start anywhere.** For fixed $E,H$ the three sets account for $3\cdot120=360$ actions on frames. There are at most 360 possible Fano planes in $E$. Indeed there are $21\cdot20\cdot16\cdot9/24=2520$ quadrangles. Each determines its Fano plane by taking the three diagonal points, and each Fano plane contains seven quadrangles. Its seven dots are fixed and the other two dots on each of its lines are exchanged. Starting at $H$, the switches on $E$ then determine the images of all 512 opposites. Their intersection sizes distinguish all 891 frames, as checked in [the replay](paired_frames.py).
 

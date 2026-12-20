@@ -1,0 +1,14 @@
+Stable orbit sizes [1, 21, 42, 56]
+Toggle words 512
+Orbit 8 product order 3 points 0 lines 0 pencils [] opposites 8 total 9
+  At most 9 markable frames, orbit at least 960
+Orbit 8 product order 3 points 0 lines 0 pencils [] opposites 8 total 9
+  At most 9 markable frames, orbit at least 960
+Orbit 28 product order 3 points 4 lines 4 pencils [4, 4, 4, 8] opposites 16 total 45
+  At most 45 markable frames, orbit at least 336
+Orbit 28 product order 3 points 4 lines 4 pencils [4, 4, 4, 8] opposites 16 total 45
+  At most 45 markable frames, orbit at least 336
+Orbit 84 product order 6 points 2 lines 2 pencils [4, 4] opposites 8 total 21
+  At most 18 markable frames, orbit at least 5040
+Orbit 84 product order 6 points 2 lines 2 pencils [4, 4] opposites 8 total 21
+  At most 18 markable frames, orbit at least 5040
