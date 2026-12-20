@@ -4,6 +4,8 @@
 
 [The local model](FarFar.md#one-triangle-three-choices) · [Two Fano planes](FanoPairs.md) · [The resulting hexagon](NineLines.md) · [Count the endpoints](NineRows.md)
 
+**Two checks.** [Two disjoint Fano planes](TwoPlanes.md) gives an alternative to the 21-point computation. [Checking all 64 lifts](AllLifts.md) explains why the 819 count must precede simultaneous normalization.
+
 **Proposed shorter proof for review.** Fix a far turn $s,t,p$ in the eighteen-switch graph. Exactly $10\,444\,800$ last edges $p,j$ put $j$ outside the [eight known positions](EdgeSize.md) relative to $s$. The stabilizer of $s,p$ is transitive on these choices, and $sj$ has order three.
 
 The key distinction is whether two frames meet in **one dot**. If they do, two commuting switches give a shortcut. In the remaining case there are nine disjoint frames at a point. The same picture must recur at the next point. Following it for three steps accounts for every point.

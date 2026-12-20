@@ -430,6 +430,12 @@
 <p>The far pairs attain equality. Apply the same argument inside a smaller graph of 891 frames. Equality holds again. On one fixed frame, exactly seven points and seven lines are fixed. Each fixed line contains three of the seven points. This is the Fano plane. Its symmetries give the last bound needed to show that the 23,113,728 far positions form one orbit.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FarNeighbors.md">One in 57 ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FarOrbit.md">The seven fixed lines ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EdgeCommuting.md">One commuting turn ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/CommonC.md">Two commuting turns ↗</a></p>
 </details>
+<details id="fixed-partners"><summary>How 27 partners determine the image of a point</summary>
+<p>In this graph every moved point and its image have 27 common partners. All 27 are fixed. If you know the fixed set, look at the partners of a point outside it. The 27 fixed ones determine the image uniquely.</p>
+<p>Here is how to read them. Each partner records a frame and a choice between two versions. The 27 frames all contain the same visible dot. That identifies the dot. The choices carry six independent bits, which distinguish all 64 possibilities over that dot.</p>
+<p>Two switches exchange different pairs on the same triangle. If they fixed exactly the same set, the 27 partners would give them the same action throughout this smaller graph. The commutator calculation would then make them agree on the triangle. That contradiction turns a weak bound on the number of walks into a strict one.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Boundary.md">Why 27 and 270 ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SevenPlus.md">Seven plus signs ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NoFourthStep.md">The two exchanges ↗</a></p>
+</details>
 <p class="note"><strong>Three steps suffice.</strong> Suppose two vertices are four steps apart. Count the same walks in two ways, starting once at each end. At every possible midpoint one count is strictly greater than the other. That contradiction gives <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeSteps.md">diameter three</a>. A shortest path to any remaining vertex has two far fours or two sixes. <a href="#nine-positions">Both types reach every remaining vertex</a>.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EightTurns.md">Why eight ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Shortcuts.md">Exchanges and the counting argument ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/eight_turns.cpp">Replay code ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/eight_turns.txt">Results ↗</a></p>
 </div>
@@ -619,6 +625,152 @@
 <div class="copy">
 <h2>How big is the graph?</h2>
 <p>Take the even words in the <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md#1-the-rules">eighteen-switch diagram</a>. Choose one dot and look at the possible positions of a second. Two dots can be adjacent, two steps apart in five ways, or three steps apart in two ways. Including the starting dot makes <strong>nine positions</strong>. Within each position the symmetries fixing the first dot take any choice of the second to any other.</p>
+<p><strong>Two shortcuts in the count.</strong> In a single neighborhood, a linear operator recovers one set of neighbors from another. Applying it twice would give a negative intersection size if two commuting turns reached any unexpected position. For the order-five position, four divisibility conditions leave three possible counts. Only 77 accounts for every incidence.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/CrossSupport.md">The negative intersection ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SeventySeven.md">Why 77 circles ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/AllLifts.md">Checking all 64 choices ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneMinor.md">One determinant ↗</a></p>
+<details id="seventy-seven"><summary>Why 77 circles are forced</summary>
+<p>Fix the endpoints of an order-five pair. There are two lists of intermediate vertices. Each member of the first list is adjacent to exactly 10,395 members of the second. In the other direction each adjacency is represented by a circle. How many circles are there?</p>
+<p>Counting incidences in four ways leaves just three possible numbers of circles per vertex. They are 1, 77 and 374. The same divisibilities constrain how often each kind can occur. After dividing the count by the size of the first list, each kind contributes in multiples of 165, 10,395 and 8,415 respectively.</p>
+<figure class="plate">
+<svg viewBox="0 0 600 286" role="img" aria-labelledby="flag-title flag-desc">
+<title id="flag-title">Only the 77-circle contribution can give the required total</title>
+<desc id="flag-desc">Each square represents 165 incidences per member of the first list. A full rectangle has 63 squares. Without 77 circles the largest possible contributions cover only 51 plus four squares, leaving eight empty.</desc>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#162e38" font-size="17">
+<text x="150" y="24">Without 77 circles</text><text x="450" y="24">With 77 circles</text>
+<g stroke-width="1.3">
+<rect x="44" y="42" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="68" y="42" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="92" y="42" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="116" y="42" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="140" y="42" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="164" y="42" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="188" y="42" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="212" y="42" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="236" y="42" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="44" y="66" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="68" y="66" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="92" y="66" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="116" y="66" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="140" y="66" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="164" y="66" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="188" y="66" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="212" y="66" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="236" y="66" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="44" y="90" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="68" y="90" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="92" y="90" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="116" y="90" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="140" y="90" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="164" y="90" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="188" y="90" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="212" y="90" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="236" y="90" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="44" y="114" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="68" y="114" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="92" y="114" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="116" y="114" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="140" y="114" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="164" y="114" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="188" y="114" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="212" y="114" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="236" y="114" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="44" y="138" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="68" y="138" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="92" y="138" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="116" y="138" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="140" y="138" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="164" y="138" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="188" y="138" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="212" y="138" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="236" y="138" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="44" y="162" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="68" y="162" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="92" y="162" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="116" y="162" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="140" y="162" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="164" y="162" width="20" height="20" rx="3" fill="#496a84"/>
+<rect x="188" y="162" width="20" height="20" rx="3" fill="#aa4b29"/>
+<rect x="212" y="162" width="20" height="20" rx="3" fill="#aa4b29"/>
+<rect x="236" y="162" width="20" height="20" rx="3" fill="#aa4b29"/>
+<rect x="44" y="186" width="20" height="20" rx="3" fill="#aa4b29"/>
+<rect x="68" y="186" width="20" height="20" rx="3" fill="none" stroke="#807968" stroke-dasharray="3 2"/>
+<rect x="92" y="186" width="20" height="20" rx="3" fill="none" stroke="#807968" stroke-dasharray="3 2"/>
+<rect x="116" y="186" width="20" height="20" rx="3" fill="none" stroke="#807968" stroke-dasharray="3 2"/>
+<rect x="140" y="186" width="20" height="20" rx="3" fill="none" stroke="#807968" stroke-dasharray="3 2"/>
+<rect x="164" y="186" width="20" height="20" rx="3" fill="none" stroke="#807968" stroke-dasharray="3 2"/>
+<rect x="188" y="186" width="20" height="20" rx="3" fill="none" stroke="#807968" stroke-dasharray="3 2"/>
+<rect x="212" y="186" width="20" height="20" rx="3" fill="none" stroke="#807968" stroke-dasharray="3 2"/>
+<rect x="236" y="186" width="20" height="20" rx="3" fill="none" stroke="#807968" stroke-dasharray="3 2"/>
+<rect x="344" y="42" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="368" y="42" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="392" y="42" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="416" y="42" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="440" y="42" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="464" y="42" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="488" y="42" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="512" y="42" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="536" y="42" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="344" y="66" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="368" y="66" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="392" y="66" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="416" y="66" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="440" y="66" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="464" y="66" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="488" y="66" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="512" y="66" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="536" y="66" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="344" y="90" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="368" y="90" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="392" y="90" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="416" y="90" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="440" y="90" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="464" y="90" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="488" y="90" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="512" y="90" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="536" y="90" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="344" y="114" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="368" y="114" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="392" y="114" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="416" y="114" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="440" y="114" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="464" y="114" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="488" y="114" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="512" y="114" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="536" y="114" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="344" y="138" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="368" y="138" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="392" y="138" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="416" y="138" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="440" y="138" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="464" y="138" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="488" y="138" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="512" y="138" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="536" y="138" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="344" y="162" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="368" y="162" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="392" y="162" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="416" y="162" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="440" y="162" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="464" y="162" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="488" y="162" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="512" y="162" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="536" y="162" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="344" y="186" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="368" y="186" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="392" y="186" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="416" y="186" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="440" y="186" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="464" y="186" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="488" y="186" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="512" y="186" width="20" height="20" rx="3" fill="#12695d"/>
+<rect x="536" y="186" width="20" height="20" rx="3" fill="#12695d"/>
+</g><g font-family="Georgia,serif" font-size="23">
+<text x="150" y="236">51 + 4 = 55</text><text x="450" y="236">63 × 165 = 10,395</text></g>
+<text x="150" y="264" fill="#91401f">8 squares short</text><text x="450" y="264" fill="#12695d">Exact count</text>
+</g></svg>
+<figcaption>One square stands for 165 incidences per member of the first list. The total needs 63 squares. The 374-circle case supplies 51 at a time, so it fits at most once. The size of the commuting neighborhood allows at most four squares from the one-circle case. The 77-circle case fills the rectangle exactly.</figcaption>
+</figure>
+<p>Thus every vertex on the second list has 77 circles. The ratio of the two list sizes is 10,395 divided by 77, or <strong>135</strong>. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SeventySeven.md">Read the double count and its assumptions ↗</a></p>
+</details>
 <p>Why stop at three? Suppose a shortest path has four edges. Count the same walks from both ends and compare the contributions at each possible midpoint. One count must be greater, although the totals agree. This <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeSteps.md">rules out distance four</a>. The graph has finite degree and the group fixing a dot is finite. The same diameter bound <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood">forces simplicity</a> because every nontrivial quotient distinguishes the dots along paths of length at most three.</p>
 <p><strong>The last position.</strong> One class at distance three comes from <a href="#twelve-letters">pairing twelve letters</a>. For any remaining endpoint, we can find a path with two turns of a particular kind. Each turn has a unique middle and the two outer switches multiply to an element of order four. Call this a far turn. The reason this path exists comes down to <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneSeven.md">multiplying five switches on one line</a>. A second proof counts those paths <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ElevenMod37.md">modulo 37</a>. The remainder is 11, so the count cannot be zero.</p>
 <p><strong>Why nine lines?</strong> At the middle edge of the path each turn fixes 69,615 points in a smaller geometry. Choose a point fixed by both. There is always one. Compare <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FanoPairs.md">two Fano planes on 21 dots</a>. This gives 45, 21 or 9 lines through the chosen point. In either larger case two of the associated frames meet in just one dot. The corresponding switches commute, giving a shortcut back to a known position.</p>
@@ -1013,5 +1165,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-20 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, the two hexagons, nine vectors, local generators, marked pairs, triangles, two-step and seven-dot proofs, parity, the Fano plane, twelve letters, diameter three, the nine positions, multiplication, the test modulo 13, the five-dot computation, the nine-line argument, the fixed-space proof, two quartic tests, eleven pairs, nine binary choices, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-20 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, the two hexagons, nine vectors, local generators, marked pairs, triangles, two-step and seven-dot proofs, parity, the Fano plane, twelve letters, diameter three, the nine positions, multiplication, the test modulo 13, the five-dot computation, the nine-line argument, the fixed-space proof, two quartic tests, eleven pairs, nine binary choices, the 27 partners, the 77 circles, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

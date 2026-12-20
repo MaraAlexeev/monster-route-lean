@@ -4,6 +4,8 @@
 
 [What two steps determine](TwoStepsEnough.md) · [The first boundary count](FarNeighbors.md) · [The 891 frames](FiveFamilies.md) · [Arithmetic](far_orbit.py)
 
+For a geometric proof through the seven fixed lines, [count fixed partners directly](Boundary.md). This can be done before the [local order](SevenPlus.md) is known. The stabilizer estimate and orbit count below are still needed.
+
 **Proposed proof for review.** Consider the neighbors of $t$ in the eighteen-switch graph and fix one such neighbor $p$. Fold the signs. There are [23,113,728 positions](TwoStepsEnough.md#5-the-number-of-vertices) at distance three from the fold of $p$. We show that the stabilizer of $p$ within the seventeen-switch group $T$ is transitive on them.
 
 This gives another proof of the last orbit assertion in [Eight Turns](EightTurns.md). The first proof uses paths in the folded graph. Here the principal inputs are the local computations, including noncollapse, the [signed angle rule](TwoStepsEnough.md#7-what-a-switch-does-to-the-far-vertices) and the [partner graph](Neighborhoods.md#the-link-calculation). The orbit assertion is optional for [the order calculation](OneOrbit.md).

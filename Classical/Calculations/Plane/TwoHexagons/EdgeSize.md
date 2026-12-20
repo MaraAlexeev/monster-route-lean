@@ -4,6 +4,8 @@
 
 [Why twelve letters appear](TwelveLetters.md) · [Commuting witnesses](Exterior.md) · [The 77-point graph](BraidCross.md) · [Numerical replay](matching.txt)
 
+**Shorter inputs.** For the two exterior coefficients below, [one local operator](CrossSupport.md#why-this-also-determines-the-ratio) gives $27/20$ and [four divisibilities](SeventySeven.md) give 135. These arguments avoid the order-five trace and the matching calculation.
+
 **Proposed computer-assisted proof for review.** We count the exterior pairs reached by a braid followed by an edge. Their number from each starting vertex is **30,434,513,446,055,706,624**. The [nine-position argument](NineRows.md) counts the other exterior vertices. The same table [rules out distance four](ThreeSteps.md).
 
 There are two ways to make a product of order five visible in this graph. One uses a braid and an edge. The other uses two commuting turns. Count the paths in both orders. The equations leave a single unknown and a divisibility test at the prime 13 settles it. The substantial work lies in the preceding local arguments.

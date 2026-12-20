@@ -4,6 +4,8 @@
 
 [Eight known positions](EdgeSize.md) · [Commuting turns](EdgeCommuting.md) · [The 550 marked middles](Marked.md) · [The far fixed set](FarNeighbors.md)
 
+**Two shorter routes.** [One negative intersection count](CrossSupport.md) gives a one-sided comparison before the exact exterior coefficients are known. [The 27 fixed partners](NoFourthStep.md) give a direct proof of diameter even without knowing the full exterior support of $C^2$.
+
 **Proposed proof for review.** The eighteen-switch graph has diameter exactly three. Two counts of the same walks would give strictly different answers at distance four. The main work is to show which walks could reach that distance.
 
 Write $A,C,B,M,F,S$ for adjacency and the five kinds of turn at distance two in the order used in [the table](EdgeSize.md#two-products-of-rows). Write $E$ for the exterior orbit there. Call a pair **residual** if it is in none of those seven relations or the diagonal. We use the earlier local calculations, including the noncollapse input. We use the table **pointwise**, including the [single far orbit](FarOrbit.md). Averages alone would not suffice. All the matrices used here have finite rows and columns, so their products are associative entry by entry even before finiteness is proved. The argument uses no numerical input for the full order or the diameter.

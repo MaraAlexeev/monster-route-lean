@@ -4,6 +4,8 @@
 
 [The drawing](Completion.md#1-the-rules) · [Signed and folded vertices](EightTurns.md#two-graphs) · [Local arithmetic](projection.py) · [Output](projection.txt) · [The next count](NineRows.md)
 
+**Shorter ending.** After §3, [count the fixed partners](Boundary.md) and use [seven plus signs](SevenPlus.md) to obtain the dimension, the degree and the local spectrum. This replaces §4.
+
 **Proposed proof for review.** Draw a dot and all its neighbors. Associate a unit vector to each dot, and let $V_q$ be the span of the vectors of the neighbors of $q$. The switch at $q$ fixes these vectors. The key fact is that they span **every** direction it fixes.
 
 There are two uses for this observation. Seven commuting switches whose product is one cannot all negate a common direction. Their fixed spaces therefore span the entire space. This proves finiteness. And now to project onto a neighborhood we simply average a vector with its image under the switch. This counts **648** common neighbors for a marked pair.

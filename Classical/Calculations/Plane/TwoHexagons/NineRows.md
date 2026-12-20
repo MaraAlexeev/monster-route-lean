@@ -4,6 +4,8 @@
 
 [Draw the generators](Completion.md#1-the-rules) · [The stabilizer](OneDot.md) · [Eight positions](EdgeSize.md) · [The ninth](NineOpposites.md) · [Exact arithmetic](nine_rows.py) · [Output](nine_rows.txt)
 
+**Shorter options.** [The negative intersection count](CrossSupport.md) and [77 circles](SeventySeven.md) give the two exterior coefficients used by [the order-five argument](EdgeSize.md). [One determinant](OneMinor.md) selects the triangle counts before transitivity on the remaining positions has been established.
+
 **Proposed computer-assisted proof for human review.** The even subgroup $G$ of the eighteen-switch presentation is finite simple. Its order is
 $$
  2^{46}3^{20}5^9 7^6 11^2 13^3\cdot17\cdot19\cdot23\cdot29\cdot31\cdot41\cdot47\cdot59\cdot71 .

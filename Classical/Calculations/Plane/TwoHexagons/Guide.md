@@ -37,19 +37,21 @@ $$
 V_q^{p}=V_q\cap V_p,\qquad \dim V_q^p=915.
 $$
 
-Seven special switches in a frame have product one. On each simultaneous eigenvector in $V_q$ for any other frame member $q$, their signs multiply to one. At least one sign is positive. The eigenvector therefore belongs to one of the seven spaces. These spaces together span the sum for all 23 members. By the local generation argument, moving between frames sharing such a seven gives every local vector in the same finite-dimensional space. A finite basis covers finitely many coordinates, yet each dot contributes its own coordinate. Thus there are finitely many dots locally. The same identity turns averaging into orthogonal projection and gives **648** two-step paths between a marked pair after identifying opposites. The spectral calculation gives degree 27,143,910,000. Multiplying by the two-dot stabilizer order gives $|T_t|$.
+Seven special switches in a frame have product one. On each simultaneous eigenvector in $V_q$ for any other frame member $q$, their signs multiply to one. At least one sign is positive. The eigenvector therefore belongs to one of the seven spaces. These spaces together span the sum for all 23 members. By the local generation argument, moving between frames sharing such a seven gives every local vector in the same finite-dimensional space. A finite basis covers finitely many coordinates, yet each dot contributes its own coordinate. Thus there are finitely many dots locally. The same identity turns averaging into orthogonal projection and gives **648** two-step paths between a marked pair after identifying opposites. To get the degree, [27 fixed partners](Boundary.md) give a congruence on the dimension of the signed space. [Seven plus signs](SevenPlus.md) give an upper bound. The two conditions force dimension 4,371 and degree 27,143,910,000. Multiplying by the two-dot stabilizer order gives $|T_t|$.
 
-**No shortest path has four steps.** In the full graph let $A,C,B$ denote the matrices for adjacency, a commuting nonedge at distance two, and a braid at distance two. Finite row supports make products legitimate. The [pointwise tables][tables] make these matrices commute. For two vertices at distance four compare the two sides of
+**No shortest path has four steps.** In the full graph let $A,C,B$ denote adjacency, a commuting nonedge at distance two, and a braid at distance two. Moving one edge across a commuting turn gives $AC=CA$. The delicate part is controlling the endpoints. A [local calculation](CrossSupport.md#two-commuting-steps) shows that if two commuting turns reached an unexpected pair, two sets would have a **negative intersection size**.
+
+Balance the two kinds of turns by setting $X=C+(k_C/k_B)B$, where $k_i$ is the number of vertices in relation $i$ to a fixed vertex. Count walks between hypothetical endpoints four steps apart.
 $$
-(AC)(AB)=A^2(BC).
+ (AC)(AX)=A^2(CX).
 $$
-[Add both directions][three]. Geometric exclusions leave five possible intermediate types. All five contribute strictly more on the left. A shortest four-step path supplies at least one. This contradiction proves diameter at most three. Finite degree and finite stabilizer now give finiteness of $G$.
+Finite row sums make the products legitimate. At each possible intermediate vertex the first factor on the left is at least 3,510 times its counterpart on the right. The second loses strictly less than that factor by a [bound using the whole row sum](CrossSupport.md#a-short-diameter-proof). A shortest four-step path supplies a midpoint. This contradicts equality. Finite degree and a finite stabilizer now give finiteness of $G$.
 
 **Simplicity.** [Every nontrivial quotient][simple] is injective on $T_t$. Indeed $T_t$ is perfect, simple modulo its center $\langle t\rangle$ of order two, and $t$ normally generates $G$. Each dot and its neighbors have distinct labels in its stabilizer. As a result two distinct dots at distance at most two have distinct labels in the quotient. Equal projected labels at the ends of $x,u,v,y$ would make $u,y$ commute in the quotient, hence already in the stabilizer of $v$. [Such a path shortens][commute]. The kernel thus fixes every dot and is trivial.
 
 ## Count the dots and try a word
 
-The [nine positions][nine] comprise the starting dot, its neighbors, five kinds of two-step turn and two kinds of distance-three endpoint. For the last kind, [every endpoint][seven] admits two successive far turns, each an order-four position with a unique middle. There are [10,444,800 such finishes][far] per first far turn. Triangle counts and integrality give 143,127,000 such paths **per endpoint of this last type**. Divide out the repetitions, sum the nine rows and multiply by $|T_t|$ to get
+For the first exterior orbit, [counting flags](SeventySeven.md) forces exactly 77 circles. This is enough for the [walk table][tables] without comparing thousands of matchings. The [nine positions][nine] comprise the starting dot, its neighbors, five kinds of two-step turn and two kinds of distance-three endpoint. For the last kind, [every endpoint][seven] admits two successive far turns, each an order-four position with a unique middle. There are [10,444,800 such finishes][far] per first far turn. At the heart of this count are [two disjoint Fano planes](TwoPlanes.md) and [819 common points for each of 64 choices](AllLifts.md). Triangle counts and integrality give 143,127,000 such paths **per endpoint of this last type**. Divide out the repetitions, sum the nine rows and multiply by $|T_t|$ to get
 $$
 [G:T_t]=97,239,461,142,009,186,000,
 $$
@@ -70,7 +72,7 @@ It reports the odd central involution. Thus $(nwLJuT)^5=S$ in the quotient. Pari
 
 **Where the name enters.** The [change of generators][name] gives the full presentation $Y_{443}$. Ivanov’s theorem, cited there, identifies this with $C_2\times\mathbb M$. Its derived group is the Monster. By parity and the connected braid diagram, that subgroup is $G$. Finiteness, simplicity, order and computation above use no such identification.
 
-**Review priority.** The walk comparison needs the [single far orbit][orbit] and pointwise counts before finiteness. Averages would leave a gap. The [algebra][algebra] and the [two quartics][quartics] that recover its axes are a separate result.
+**Review priority.** The walk comparison needs the [single far orbit][orbit] and pointwise counts before finiteness. Averages would leave a gap. Check also the [alternative diameter proof](NoFourthStep.md) and the [two-by-two determinant](OneMinor.md) that determines the triangle counts even before the final orbit is established. The [algebra][algebra] and the [two quartics][quartics] that recover its axes are a separate result.
 
 [hex]: OneComparison.md
 [model]: Switches.md
@@ -83,7 +85,6 @@ It reports the odd central involution. Thus $(nwLJuT)^5=S$ in the quotient. Pari
 [two]: KeepBoth.md
 [local]: LocalCount.md
 [tables]: EdgeSize.md#two-products-of-rows
-[three]: ThreeSteps.md
 [simple]: OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood
 [commute]: EdgeCommuting.md
 [nine]: NineRows.md
