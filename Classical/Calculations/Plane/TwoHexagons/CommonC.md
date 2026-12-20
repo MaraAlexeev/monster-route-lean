@@ -18,7 +18,7 @@
 
 The last column gives the entries of $C^2$ on the two-step ball. First we look from a common middle and project the indicator of a set of 9,200 vertices onto five eigenspaces. The second is to count the marked pairs in the opposite order. We use the earlier local results and their noncollapse input. No global order or comparison table is used.
 
-**What remains.** The sum of the entries in each row outside this ball is $46\,838\,716\,193\,479\,732\,494\,336\,000$. The argument leaves their distribution open.
+**What remains.** The sum of the entries in each row outside this ball is $46\,838\,716\,193\,479\,732\,494\,336\,000$. Every one of those paths ends at distance **exactly three**. In four steps realizing two successive commuting turns, the [first three shorten to two](EdgeCommuting.md#no-room-for-a-third-step). The argument leaves open how the row sum is distributed among the vertices at distance three.
 
 ## Inputs
 

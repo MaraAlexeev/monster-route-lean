@@ -68,4 +68,4 @@ $$
 
 So $u-d/57$ is a left eigenvector with eigenvalue 243. Its line is spanned by $(1,243,1260,2592,-4096)$. The first entry of $u$ fixes the scale.
 
-This is a local conclusion. It holds for every far pair separately. It requires no assumption that all far pairs belong to one orbit and no count of the order of the full group.
+This is a local conclusion. It holds for every far pair separately. It requires no assumption that all far pairs belong to one orbit and no count of the order of the full group. Applying [the same bound a second time](FarOrbit.md) gives a proof that all far positions relative to one vertex form a single orbit. The count of 34,560 also enters the [two commuting turns](CommonC.md#3-the-far-fixed-set).
