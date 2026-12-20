@@ -6,6 +6,8 @@
 
 ## TLDR for experts
 
+**[Four squares at an edge](Classical/Calculations/Plane/TwoHexagons/FourSquares.md).** In a five-dimensional cube the four squares through an edge form a tetrahedron. The 40 ordinary cubes give an explicit local model for the last switch. [The orientation condition follows](Classical/Calculations/Plane/TwoHexagons/UnsignedFaces.md). The [five-dot argument](Classical/Calculations/Plane/TwoHexagons/FiveBlocks.md) reduces noncollapse to finding [an arrangement of nine entries from twelve symbols](Classical/Calculations/Plane/TwoHexagons/TwelveSymbols.md) in the fourteen-switch group. Constructing that arrangement independently remains open.
+
 **[Where can the eighteenth switch go?](Classical/Calculations/Plane/TwoHexagons/Eighteenth.md)** Mark three cells in a three-by-three square. If two share a row or column, the relations identify every switch. The six surviving placements are equivalent. A central involution explains why the eighteenth switch cannot be a word in the first seventeen. [A construction problem on tetrahedra](Classical/Calculations/Plane/TwoHexagons/Tetrahedra.md) isolates what we still need to replace the matrix example. [Two shorter counts](Classical/Calculations/Plane/TwoHexagons/AuditEighteen.md) address the diameter and the order.
 
 **[Read the short guide to eighteen switches and five marks](Classical/Calculations/Plane/TwoHexagons/Guide.md).** The definition fits on a page. The proposed proof is longer and computer-assisted. The guide separates the nonabelian example, the proof of finiteness and simplicity, the order calculation and the identification by name.

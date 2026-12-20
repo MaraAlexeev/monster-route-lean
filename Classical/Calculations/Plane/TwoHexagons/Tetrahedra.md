@@ -4,6 +4,8 @@
 
 [The grid test](Eighteenth.md) · [The old subgroup](OneDot.md) · [Arithmetic checks](eighteenth.py)
 
+**Follow-up.** [The five-dimensional cube](FourSquares.md) supplies all the triples for the local diagram. [The sign condition follows](UnsignedFaces.md) for a global unsigned partition. [Four ways to fill a blank](TwelveSymbols.md) gives an equivalent search using fourteen switches.
+
 **A construction problem for review.** A tetrahedron has twelve directed edges. At each vertex one can turn the three outgoing edges cyclically. One can also reverse any edge. With a consistent choice of turns, alternating these moves traces a triangular face.
 
 The [last three switches](Eighteenth.md#what-is-genuinely-new-at-eighteen) generate the symmetry group of a tetrahedron. The point of this note is to run that observation backwards. We give a sufficient recipe for a nonabelian example and show that the recipe occurs in the regular action of any surviving group after removing the odd central involution. **We do not yet know how to choose the triples directly from the seventeen switches.**
