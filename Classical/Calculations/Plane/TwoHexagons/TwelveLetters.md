@@ -6,7 +6,7 @@
 
 **Proposed computer-assisted proof for review.** Draw twelve letters, then pair them off. Each of the 10,395 drawings describes one possible step in a smaller graph inside the eighteen-switch construction. Overlay two drawings. The lengths of their alternating cycles decide whether the two destinations are adjacent.
 
-We work with the [two-step ball](OneDot.md#7-a-single-order-bound-suffices-for-simplicity) in the central quotient and the [injectivity of labels](OneDot.md#7-a-single-order-bound-suffices-for-simplicity) supplied by the [finite upper bound](EnoughPentagons.md). We use the previously established local counts, signed identifications and noncollapse input. We do not use the full group order, a named identification of the group or the large vector orbit.
+We work with the [two-step ball](OneDot.md#7-a-single-order-bound-suffices-for-simplicity) in the central quotient and [local injectivity of labels](OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood). A common neighbor and the signs in its link can be compared there. For the separation of all the endpoints in one two-step ball use [§6](OneDot.md#6-every-nontrivial-quotient-separates-the-ball-of-radius-two). We use the previously established local counts, signed identifications and noncollapse input. We do not use the full group order, a named identification of the group or the large vector orbit.
 
 ## A smaller counting problem
 

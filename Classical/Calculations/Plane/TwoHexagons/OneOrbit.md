@@ -10,7 +10,7 @@ $$
 2^{46}3^{20}5^9 7^6 11^2 13^3\cdot17\cdot19\cdot23\cdot29\cdot31\cdot41\cdot47\cdot59\cdot71.
 $$
 
-The [classical identification](Completion.md) names this group as the Monster. Our count uses neither the identification nor the order. It combines an upper bound from pentagons with a vector orbit in characteristic three. The local group calculations and the construction of the matrices are substantial parts of the proof.
+The [classical identification](Completion.md) names this group as the Monster. Our count uses neither the identification nor the order. It combines an upper bound from pentagons with a vector orbit in characteristic three. The local group calculations and the construction of the matrices are substantial parts of the proof. The [nine-position argument](NineRows.md) gives a second count that skips both the pentagon bound and the global vector orbit.
 
 ## Why there is room for exactly one copy
 

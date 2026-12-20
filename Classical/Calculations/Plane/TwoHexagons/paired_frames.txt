@@ -1,0 +1,16 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+Fano planes and sizes of two disjoint orbits 360 6336 6336
+Binary ranks 20 14 10
+Beta orbit and sizes of translation classes 336 [16, 16, 16, 16]
+Beta orbit and sizes of translation classes 5040 [64]
+Beta orbit and sizes of translation classes 960 [64]
+All 960 products have order three and nine pairwise opposite common frames
+Beta count, shifts, frames, commuting, four, braid, common fixed points
+336 48 45 272 960 0 1323
+336 16 45 336 2880 2048 5355
+960 64 9 0 288 512 819
+5040 64 21 96 672 512 1323
+Folded counts by intersection size [(819, 5222400), (1323, 17821440), (5355, 69888)]
+Signed continuations for 819 10444800

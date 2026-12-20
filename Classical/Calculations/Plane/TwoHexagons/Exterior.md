@@ -43,7 +43,7 @@ $$
 $$
 taking $t,g$ to $t_0,g_0$. The element $j$ acts on it as $j_0$ does, fixing $t$ and inverting $g$. Hence $j=j_0 z$ where $z$ centralizes this group and $z^2=1$, and $s=s_0 z$. Since $s_0t_0$ has order three, $(st)^3=z$. If $z\ne 1$, the six through $a$ forces $z=a$. But $z$ commutes with $j$ while $a$ does not. Thus $s,t$ braid with common middle $a$.
 
-The same reasoning applies to $ya$ with the same $t$. These two are commuting old dots of the braid chart, both far from $j$ in the link at $t$ since both products with $j$ square to $t$. This is precisely the incidence above. One quartet cannot give two $t$ since the square recovers $t$. Thus the counts of $R_s$ members in $F(j)$ and $M(j)$ are $2u$ and $2v$, with the very same $u$ as in (1), and
+The same reasoning applies to $ya$ with the same $t$. Indeed the two middles have the same square label and are both neighbors of $j$, so [local injectivity](OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood) suffices. These two are commuting old dots of the braid chart, both far from $j$ in the link at $t$ since both products with $j$ square to $t$. This is precisely the incidence above. One quartet cannot give two $t$ since the square recovers $t$. Thus the counts of $R_s$ members in $F(j)$ and $M(j)$ are $2u$ and $2v$, with the very same $u$ as in (1), and
 $$
  u+v\le2300. \tag{2}
 $$

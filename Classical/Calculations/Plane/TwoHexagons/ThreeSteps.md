@@ -6,7 +6,7 @@
 
 **Proposed proof for review.** The eighteen-switch graph has diameter exactly three. Two counts of the same walks would give strictly different answers at distance four. The main work is to show which walks could reach that distance.
 
-Write $A,C,B,M,F,S$ for adjacency and the five kinds of turn at distance two in the order used in [the table](EdgeSize.md#two-products-of-rows). Write $E$ for the exterior orbit there. Call a pair **residual** if it is in none of those seven relations or the diagonal. We use the earlier local calculations, including the noncollapse input. We use the table **pointwise**, including the [single far orbit](FarOrbit.md). Averages alone would not suffice. The argument uses no numerical input for the full order or the diameter.
+Write $A,C,B,M,F,S$ for adjacency and the five kinds of turn at distance two in the order used in [the table](EdgeSize.md#two-products-of-rows). Write $E$ for the exterior orbit there. Call a pair **residual** if it is in none of those seven relations or the diagonal. We use the earlier local calculations, including the noncollapse input. We use the table **pointwise**, including the [single far orbit](FarOrbit.md). Averages alone would not suffice. All the matrices used here have finite rows and columns, so their products are associative entry by entry even before finiteness is proved. The argument uses no numerical input for the full order or the diameter.
 
 ## A marked four and an edge
 
@@ -74,6 +74,8 @@ All five numbers are positive. Every other intermediate vertex contributes zero.
 
 A longer shortest path would contain a shortest path of length four. The exterior orbit $E$ is nonempty and lies at distance three, so the diameter is exactly three.
 
+The graph is locally finite, hence finite. Its vertex stabilizer is finite too. By [separation through distance three](OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood) the even group is simple and the stabilizer of a vertex is the full centralizer of its switch.
+
 ## A restriction on the remaining paths
 
 Every residual pair now has a shortest path of length three. The support results above show that each of its two turns is either a far four or a six. In fact **both turns have the same type**.
@@ -93,6 +95,6 @@ $$
 
 Every summand has nonpositive inner product with $e_j$. A positive score would give equality, adjacency or a braid to $j$, starting from a neighbor or a commuting nonneighbor of $s$. All these combinations have been excluded for residual pairs. Thus $\langle e_t,e_j\rangle=0$. A six would have score $-1/28$, so the second turn is far. Reversing the path excludes the other mixed case.
 
-This reduces the remaining count to paths with two far turns and paths with two sixes. It does not tell us whether these paths reach the same set of endpoints.
+This reduces the remaining count to paths with two far turns and paths with two sixes. [One seven](OneSeven.md) forces a path of the first kind for every residual pair. The [nine-position count](NineRows.md) then gives the number of paths of both kinds.
 
 [Check the arithmetic](diameter.py)

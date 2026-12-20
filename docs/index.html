@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
-<meta name="description" content="A single braid on the thirteen-point plane, a proposed count of the Monster using pentagons and one vector orbit.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds and the order)"><meta name="date" content="2026-12-19">
+<meta name="description" content="A single braid on the thirteen-point plane, a proposed order calculation from nine positions and the multiplication they determine.">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, nine positions and the product)"><meta name="date" content="2026-12-20">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -11,17 +11,17 @@
 <a class="skip" href="#tldr">Skip to the statement</a>
 <header class="mast shell">
 <a href="#top" class="brand">The route to the Monster</a>
-<nav aria-label="Main"><a href="#cubic">The cubic</a><a href="#faithful">Survival</a><a href="#one-orbit">The order</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
+<nav aria-label="Main"><a href="#cubic">The cubic</a><a href="#faithful">Survival</a><a href="#nine-positions">The order</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero shell" id="tldr">
 <div>
-<p class="tag">Finite groups &nbsp; / &nbsp; 19 December 2026</p>
+<p class="tag">Finite groups &nbsp; / &nbsp; 20 December 2026</p>
 <h1>Two lines and<br>the <em>Bimonster</em></h1>
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
-<p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. For the eighteen-switch diagram inside it, a proposed argument uses <strong>pentagons and one orbit of vectors</strong> to prove finiteness, simplicity and the exact order of the even subgroup.</p>
-<div class="actions"><a class="action" href="#one-orbit">How to count the Monster ↓</a><a href="#half">Why two steps from each end suffice</a><a href="#braid">The single braid</a><a href="#pentagons">Seven families of pentagons</a><a href="#five-steps">The five-step test</a><a href="#three-patterns">550 ways through a turn</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. For the eighteen-switch diagram inside it, a proposed proof uses <strong>nine positions of two vertices</strong> to derive finiteness, simplicity and the exact order of the even subgroup. The same nine positions lead to a multiplication in 196,884 dimensions.</p>
+<div class="actions"><a class="action" href="#nine-positions">How to count the Monster ↓</a><a href="#nine-scores">What fixes the multiplication?</a><a href="#one-orbit">A second count using one orbit</a><a href="#half">Why two steps from each end suffice</a><a href="#braid">The single braid</a><a href="#pentagons">Seven families of pentagons</a><a href="#five-steps">The five-step test</a><a href="#three-patterns">550 ways through a turn</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -391,7 +391,7 @@
 </figure>
 <p><strong>Count by moving.</strong> Follow a triangle. If the drawings at successive vertices agreed just by renaming letters, one square would turn into two under a permutation. That is impossible. The alternative rule is forced. Following it gives a table with twelve rows. Its weights add to <strong>1,140,000</strong>, the size of one connected component.</p>
 <p><strong>Count by staying put.</strong> Hold the endpoints fixed. Count the possible middles in two orders. A divisibility test at the prime 13 leaves exactly <strong>1,140,000</strong> vertices in the whole smaller graph. The agreement proves it is connected.</p>
-<p>Counting the paths and dividing by this number gives 30,434,513,446,055,706,624 choices for <i>j</i> from one <i>s</i>. This is one orbit outside the two-step ball. The remaining vertices still need a count by this route. Both arguments depend on earlier computer-assisted local calculations.</p>
+<p>Counting the paths and dividing by this number gives 30,434,513,446,055,706,624 choices for <i>j</i> from one <i>s</i>. This is one orbit outside the two-step ball. <a href="#nine-positions">Two far turns</a> give the remaining vertices. Both arguments depend on earlier computer-assisted local calculations.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwelveLetters.md">The 66 swaps ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ChartChange.md">The triangle ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Component.md">The twelve rows ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EdgeSize.md">The prime 13 ↗</a></p>
 </details>
 <details id="one-in-57"><summary>How a Fano plane appears in the last case</summary>
@@ -399,7 +399,7 @@
 <p>The far pairs attain equality. Apply the same argument inside a smaller graph of 891 frames. Equality holds again. On one fixed frame, exactly seven points and seven lines are fixed. Each fixed line contains three of the seven points. This is the Fano plane. Its symmetries give the last bound needed to show that the 23,113,728 far positions form one orbit.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FarNeighbors.md">One in 57 ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FarOrbit.md">The seven fixed lines ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EdgeCommuting.md">One commuting turn ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/CommonC.md">Two commuting turns ↗</a></p>
 </details>
-<p class="note"><strong>Three steps suffice.</strong> Suppose two vertices are four steps apart. Count the same walks in two ways, starting once at each end. At every possible midpoint one count is strictly greater than the other. That contradiction gives <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeSteps.md">diameter three</a>. To finish the count directly from the geometry, we need to understand the remaining three-step paths. Both turns must be far fours or both must be sixes. Do they reach the same destinations?</p>
+<p class="note"><strong>Three steps suffice.</strong> Suppose two vertices are four steps apart. Count the same walks in two ways, starting once at each end. At every possible midpoint one count is strictly greater than the other. That contradiction gives <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeSteps.md">diameter three</a>. A shortest path to any remaining vertex has two far fours or two sixes. <a href="#nine-positions">Both types reach every remaining vertex</a>.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EightTurns.md">Why eight ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Shortcuts.md">Exchanges and the counting argument ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/eight_turns.cpp">Replay code ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/eight_turns.txt">Results ↗</a></p>
 </div>
 </section>
@@ -583,6 +583,63 @@
 </div>
 </section>
 
+<section class="chapter" id="nine-positions">
+<aside><span class="tag">The order</span><p>Proposed geometric proof<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NineRows.md">The count in nine rows ↗</a></aside>
+<div class="copy">
+<h2>How big is the graph?</h2>
+<p>Take the even words in the <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md#1-the-rules">eighteen-switch diagram</a>. Choose one dot and look at the possible positions of a second. Two dots can be adjacent, two steps apart in five ways, or three steps apart in two ways. Including the starting dot makes <strong>nine positions</strong>. Within each position the symmetries fixing the first dot take any choice of the second to any other.</p>
+<p>Why stop at three? Suppose a shortest path has four edges. Count the same walks from both ends and compare the contributions at each possible midpoint. One count must be greater, although the totals agree. This <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeSteps.md">rules out distance four</a>. The graph has finite degree and the group fixing a dot is finite. The same diameter bound <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood">forces simplicity</a> because every nontrivial quotient distinguishes the dots along paths of length at most three.</p>
+<p><strong>The last position.</strong> One class at distance three comes from <a href="#twelve-letters">pairing twelve letters</a>. For any remaining endpoint, we can find a path with two turns of a particular kind. Each turn has a unique middle and the two outer switches multiply to an element of order four. Call this a far turn. The reason this path exists comes down to <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneSeven.md">multiplying five switches on one line</a>.</p>
+<p>Each far turn fixes 69,615 points in a smaller geometry at the middle edge. The two sets of fixed points have 5,355, 1,323 or 819 points in common. In either larger case a commuting pair puts the endpoint back in a known position. Look at what happens in the smallest case.</p>
+<figure class="plate">
+<svg viewBox="0 0 600 262" role="img" aria-labelledby="hx-count-title hx-count-desc">
+<title id="hx-count-title">Nine lines through one point of the 819-point hexagon</title>
+<desc id="hx-count-desc">The center lies on nine lines, with two more points on each. Each of these eighteen points leads to sixteen new ones. At the last step every endpoint is counted nine times.</desc>
+<g transform="translate(126 129)" fill="#146758" stroke="#faf8f3" stroke-width="1.4">
+<g transform="rotate(0)"><path d="M0 0V-104" stroke="#987d59" stroke-width="2.5"/><circle cy="-64" r="7"/><circle cy="-104" r="7"/></g>
+<g transform="rotate(40)"><path d="M0 0V-104" stroke="#987d59" stroke-width="2.5"/><circle cy="-64" r="7"/><circle cy="-104" r="7"/></g>
+<g transform="rotate(80)"><path d="M0 0V-104" stroke="#987d59" stroke-width="2.5"/><circle cy="-64" r="7"/><circle cy="-104" r="7"/></g>
+<g transform="rotate(120)"><path d="M0 0V-104" stroke="#987d59" stroke-width="2.5"/><circle cy="-64" r="7"/><circle cy="-104" r="7"/></g>
+<g transform="rotate(160)"><path d="M0 0V-104" stroke="#987d59" stroke-width="2.5"/><circle cy="-64" r="7"/><circle cy="-104" r="7"/></g>
+<g transform="rotate(200)"><path d="M0 0V-104" stroke="#987d59" stroke-width="2.5"/><circle cy="-64" r="7"/><circle cy="-104" r="7"/></g>
+<g transform="rotate(240)"><path d="M0 0V-104" stroke="#987d59" stroke-width="2.5"/><circle cy="-64" r="7"/><circle cy="-104" r="7"/></g>
+<g transform="rotate(280)"><path d="M0 0V-104" stroke="#987d59" stroke-width="2.5"/><circle cy="-64" r="7"/><circle cy="-104" r="7"/></g>
+<g transform="rotate(320)"><path d="M0 0V-104" stroke="#987d59" stroke-width="2.5"/><circle cy="-64" r="7"/><circle cy="-104" r="7"/></g>
+<circle r="11" fill="#a4482d"/>
+</g>
+<g fill="#253930" font-family="system-ui,sans-serif" font-size="17">
+<text x="271" y="29" font-weight="600">Count from the orange point</text>
+<path d="M271 43H580M271 186H580" stroke="#b4c6bd"/>
+<text x="271" y="73">Start</text><text x="271" y="105">9 lines × 2 more points</text>
+<text x="271" y="137">18 × 16</text><text x="271" y="169">288 × 16 ÷ 9</text>
+<g font-weight="600" fill="#146758" text-anchor="end" font-size="21">
+<text x="577" y="73">1</text><text x="577" y="105">18</text><text x="577" y="137">288</text><text x="577" y="169">512</text><text x="577" y="220">819</text></g>
+<text x="271" y="220" font-weight="600">Total points</text>
+</g>
+</svg>
+<figcaption>The first nine lines, drawn as spokes. The first two steps give distinct points. At the third step nine paths arrive at each new point. These incidence rules give a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NineLines.md">generalized hexagon of order (2, 8)</a>.</figcaption>
+</figure>
+<p>The smallest intersection gives <strong>10,444,800</strong> possible last edges after a far turn. Different paths can lead to the same endpoint. Counting triangles determines the repetition factor of <strong>143,127,000</strong>. Dividing the path count by that factor gives the last 91,569,524,834,304,000 dots.</p>
+<p class="note">Adding all nine positions gives <strong>97,239,461,142,009,186,000</strong> dots. Multiply by the order of the stabilizer of one dot to obtain the order of the Monster. The proposed count uses local calculations and a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/AffineWitness.md">nonabelian matrix example</a>. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md">classical identification</a> names the group. Neither the known order nor the global vector orbit is needed for the count.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FarFar.md">The three intersections ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NineRows.md">Why the division works ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/nine_rows.txt">Arithmetic ↗</a></p>
+</div>
+</section>
+<section class="chapter" id="nine-scores">
+<aside><span class="tag">The representation</span><p>Nine inner products<br>One multiplication</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NineSpectrum.md">Read the derivation ↗</a></aside>
+<div class="copy">
+<h2>Where the extra dimension comes from</h2>
+<p>Assign a number to each of the nine positions. Make the same assignment from each starting dot. Look for a list with this property. Adding up the numbers at the neighbors of any dot multiplies the number at that dot by a fixed factor.</p>
+<p>The constant list works. The next largest factor gives these nine numbers, in the order of <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NineRows.md">the counting table</a>.</p>
+<p style="text-align:center;font-size:1.18em;line-height:1.8;color:#146758"><strong>752 &nbsp; 80 &nbsp; −16 &nbsp; 23 &nbsp; 8 &nbsp; −4 &nbsp; −1 &nbsp; 2 &nbsp; −4</strong></p>
+<p>Read the lists as vectors, one for each starting dot. With the natural scaling the numbers are also their pairwise inner products. The vectors sum to zero. The dimension they span is the number of dots times 752², divided by the sum of the squares in one whole list. The answer is <strong>196,883</strong>.</p>
+<p>The most negative inner product is −16. Give every vector the same additional coordinate, 4. This adds 16 to every inner product, just enough to make all of them nonnegative. The new vectors share a common direction, their average. They span <strong>196,884</strong> dimensions.</p>
+<h3>What fixes the multiplication?</h3>
+<p>Square the inner products entry by entry. The rank of the resulting matrix is exactly 196,883 × 196,884 ÷ 2, the number of independent coefficients in a quadratic form on the original space. So the values of a quadratic form on the original vectors determine it everywhere.</p>
+<p>Choose the unit on the common line as in <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ForcedProduct.md">the calculation</a>. Require each lifted vector to square to itself. This fixes the square of every original vector and hence every product, by expanding the square of a sum. There is still an existence question. Projecting coordinatewise multiplication back onto the original space, with an explicit scaling, supplies the product.</p>
+<p class="note"><strong>The switches can be recovered.</strong> Multiply by one lifted vector. Reverse the directions where multiplication scales by 1/32 and leave the other directions fixed. This is exactly the switch we started with. The proof uses the specified graph and its vertices. The further question is whether the algebra alone distinguishes exactly those vertices.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NineSpectrum.md">Why the rank is exact ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ForcedProduct.md">Multiplication and the switches ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NortonFromFour.md">Norton’s inequality ↗</a></p>
+</div>
+</section>
 <section class="chapter" id="one-orbit">
 <aside><span class="tag">The order</span><p>Proposed proof<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneOrbit.md">Read the argument ↗</a></aside>
 <div class="copy">
@@ -847,5 +904,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-20 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, the two hexagons, nine vectors, local generators, marked pairs, triangles, two-step and seven-dot proofs, parity, the Fano plane, twelve letters, diameter three, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-20 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, the two hexagons, nine vectors, local generators, marked pairs, triangles, two-step and seven-dot proofs, parity, the Fano plane, twelve letters, diameter three, the nine positions, multiplication, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>
