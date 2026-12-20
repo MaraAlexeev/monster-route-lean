@@ -77,6 +77,8 @@ Those lines are $T,J,m$. The answer is yes **exactly for the four windows**. Thi
 
 Here is a proof from the diagram. Use $z^h=h^{-1}zh$. Below, we compare switches by conjugating both by the same word. Two switches braid if their product has order three. We exclude the collapsed action in which every switch is equal.
 
+For a [counterexample using a wider window](HexagonLimits.md#two-strips-with-identical-readings), the same first comparisons hold and all four returns change. A single extra probe at $e$ distinguishes the strips.
+
 ### The small hexagon
 
 Draw the six-cycle $B,F,u,n,v,G$. Compare
