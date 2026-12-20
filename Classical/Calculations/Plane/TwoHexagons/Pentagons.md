@@ -13,7 +13,7 @@ $$
 \end{aligned}
 $$
 
-The fraction is at least **68.2383%**, clearing the 68% target for the middle comparison in the five-step question. The two outer comparisons are open. We use the [local results and their noncollapse input](OneDot.md), including computer-assisted calculations. We never use the order, spectrum or global vertex count of the Monster.
+The fraction is at least **68.2383%**, clearing the 68% target for the middle comparison in the five-step question. The [two outer comparisons](Outside.md) exceed 66.19% in the proposed argument. For finiteness and simplicity, [three rows suffice](EnoughPentagons.md). We use the [local results and their noncollapse input](OneDot.md), including computer-assisted calculations. We never use the order, spectrum or global vertex count of the Monster.
 
 ## Why count pentagons?
 
@@ -82,7 +82,7 @@ All the vertices just identified are within two steps of $f$, including $p$ via 
 
 There are 195,747,435 frames, 23 choices of $f$, [1,024 choices](OldPairs.md) of $a$ and 22 of $c$. Divide by the 31,671 possible old dots $a$ to obtain 3,202,467,840 choices per fixed six. Different marked frames give different $j$ in the signed link. This proves the second row.
 
-## What remains
+## The outside comparisons
 
 Consider a shortest path of five steps with rigid outside turns, as in [Five Steps](FiveSteps.md). Use six-lists at the two central vertices and full two-step balls at the ends. Each outside comparison loses at most $r-K$ entries if its overlap is at least $K$. The middle comparison supplies at least the total above. It therefore suffices for **each** rigid type, six and far four, to prove
 
@@ -90,6 +90,6 @@ $$
 |B(x)\cap S(y)|\ \ge\ 42\,396\,700\,918\,897\,704\,961.
 $$
 
-This is just over 65.880848% of $r$. A first question is whether one can adapt the shared-seven construction by fixing a rigid pair instead of an edge. Count the six from $y$ first. Only one route of length at most two from $x$ to its endpoint is needed, however many such routes exist.
+This is just over 65.880848% of $r$. The [averaging proof](Outside.md) gives both comparisons with room to spare. Its [short version](EnoughPentagons.md) gives diameter at most four using just rows 1, 2 and 4 in the table above.
 
 Run `python3 -B pentagon_count.py` and `python3 -B check_lift.py` in this directory. The first checks the six-bead products, stabilizer ratios, total and threshold. The second replays the five-letter identities. The proofs of adjacency, disjointness and completeness of the local lists are mathematical inputs to these checks.

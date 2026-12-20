@@ -16,7 +16,7 @@ At each black dot list every vertex reachable in at most two steps, including th
 
 If so, each move loses less than a third of a list. At least one entry from the first list is still present at the end. The endpoints can each reach it in at most two steps. That replaces five steps by at most four.
 
-This would prove both finiteness and simplicity of the eighteen-switch group modulo its central involution, subject to the [local lemmas and their noncollapse input](OneDot.md). It would still leave the exact order of the full group to determine. The [pentagon count](Pentagons.md) now gives a proposed proof of the middle bound using six-lists. The two outside comparisons remain open. Calculations in the known Monster graph serve as a separate check of the target.
+This would prove both finiteness and simplicity of the eighteen-switch group modulo its central involution, subject to the [local lemmas and their noncollapse input](OneDot.md). It would still leave the exact order of the full group to determine. The [pentagon count](Pentagons.md) now gives a proposed proof of the middle bound using six-lists. [Both outside comparisons](Outside.md) exceed 66.19% in the proposed proof. A [shorter argument](EnoughPentagons.md) uses three pentagon families to obtain diameter at most four directly. Calculations in the known Monster graph serve as a separate check of the target.
 
 ## Why the drawing is enough
 
@@ -66,7 +66,7 @@ Different middles cannot duplicate an endpoint by uniqueness. This gives exactly
 
 There is a useful exclusion. If the first middle $a$ is adjacent to $j$, it is a common neighbor of $p,j$, so it has to be $b$. Likewise if $b$ is adjacent to $i$. Thus every further solution requires two distinct middles and neither cross-edge. The new constructions use pentagons with those diagonals absent.
 
-**What remains?** The proposed lower bound of 68.2383% for the central six-lists leaves two [precise outside targets](Pentagons.md#what-remains). Each compares a ball with a six-list. Here the outer side of the drawing can have many different middles. Count each endpoint once, using the six on the inner side.
+**The other two counts.** The proposed 68.2383% central bound gives [precise outside targets](Pentagons.md#the-outside-comparisons). Each compares a ball with a six-list. The [local averaging calculation](Outside.md#the-mixed-overlap) gives more than 66.19% in both cases.
 
 ## Comparison with the known Monster
 

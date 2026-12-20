@@ -8,7 +8,7 @@
 
 > If every two vertices can be joined in at most four steps, the group in this central quotient is finite and simple. A different sufficient condition is that the entire graph have fewer than twice as many vertices as one ball of radius two.
 
-The reason is that **every nontrivial quotient must distinguish all the vertices within two steps of any starting point**. This gives a concrete lower bound on what any quotient would have to preserve. Neither global hypothesis has been proved here.
+The reason is that **every nontrivial quotient must distinguish all the vertices within two steps of any starting point**. This gives a concrete lower bound on what any quotient would have to preserve. The [pentagon and averaging argument](EnoughPentagons.md) now supplies both global hypotheses, subject to these local results.
 
 We use the earlier local lemmas, including the separate [noncollapse witness](FiveSizes.md#noncollapse-and-a-single-class). The local numbers agree with the [ATLAS order of the Baby Monster](https://brauer.maths.qmul.ac.uk/Atlas/spor/B/) and [the published rank-eight action](https://www.math.rwth-aachen.de/homes/mfer/data/B/B_2.pdf). The deductions below use neither identification by name nor tables of the Monster.
 
@@ -129,4 +129,4 @@ $$
 [G:T]<2L=133\,426\,756\,342\,238\,350\,752.
 $$
 
-Indeed $[G:C_G(t)]\ge L$ forces $C_G(t)=T$. A proper nontrivial normal subgroup would leave a nontrivial quotient of order at most $|G|/2<L|T|$, impossible. The order estimate is sufficient and remains unproved. Knowing only that the third layer has fewer than $L$ vertices would not give this bound without control of more distant vertices. Exact order still requires the full index.
+Indeed $[G:C_G(t)]\ge L$ forces $C_G(t)=T$. A proper nontrivial normal subgroup would leave a nontrivial quotient of order at most $|G|/2<L|T|$, impossible. The [new index estimate](Outside.md#how-many-vertices-can-there-be) is stronger than this sufficient bound. Knowing only that the third layer has fewer than $L$ vertices would not give this bound without control of more distant vertices. Exact order still requires the full index.

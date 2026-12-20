@@ -17,6 +17,8 @@ The squares on the third frame through $L$ are $F_r B_r$. Conjugation by $st$ cy
 
 For two fixed old dots $u,v$ in a frame $D$, the line through the color swap $h_r$ in the long common link of $u,v$ contains $uvD_r,h_rD_r$. Thus either of these two partners is adjacent to $u h_r$ in the link at $u$. This is the partner rule in [Three Choices](ThreeChoices.md) with the sign rule of [Eight Turns](EightTurns.md). We use [One Dot](OneDot.md)’s separation of labels in a two-ball whenever comparing actual vertices from different descriptions.
 
+To see the two partners explicitly, the [square invariant](Shortcuts.md#two-further-squares) places $uvD_r$ in the long common link, after transporting the pair and its frame. For the other partner use the negative mark $h_ruD_r$ in the link of $h_r$. It is adjacent to $u$, so their short triangle gives a neighbor of $u$ labeled $h_rD_r$. Repeat with $v$ in place of $u$. Both answers are within two steps of $h_r$, so [local separation](OneDot.md) identifies them. It differs from $uv$ because the negative mark $h_ruD_r$ differs from the old dot $v$. The three labels have product $uv$, as required.
+
 ## Marks on the seven
 
 For $c\in L$ take $j=tcF_1$. This is the negative signed mark at $t$. It is also the short mate at $c$ of $tF_1$. With $g=ast$, we have $g^3=a$, $F_1^g=F_2B_2$ and $F_1^{g^2}=F_3$. Therefore
