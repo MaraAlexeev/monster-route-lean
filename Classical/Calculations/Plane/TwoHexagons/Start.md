@@ -31,6 +31,8 @@ These are proposed arguments for human review. Three independent AI reviews foun
 
 **What the graph alone tells us.** The two turns with a unique middle can be distinguished by [counting common neighbors after reversing one sign](EdgeCommuting.md). For the turn with 9,200 middles, 28 groups of four give a shorter proof that one additional step stays within distance two.
 
+**How much of the count follows locally.** [At most one point in 57](FarNeighbors.md) is fixed under a particular kind of symmetry. Every far pair realizes equality. This determines the missing contribution in [counting common commuting nonneighbors](CommonC.md) for all pairs up to distance two. The distribution beyond that distance remains open by this method.
+
 **Counting just the starting dots.** [A shorter test](TwoStepsBack.md) reduces the path problem to two questions about vertices three steps away. [Opposite signs](SignedCount.md) give the exact size of the target set from the local lemmas. [Counting ordered endings](Endings.md) and [550 ways through a marked turn](MarkedEndings.md) explain how much freedom the turns allow. Seven checks and the classical table settle the shorter test in the known Monster graph. Deriving it from the switches alone remains open.
 
 **Five steps and a test for simplicity.** [A marked turn](Marked.md) has exactly 550 middles. The 275 pairs give directions in 23 dimensions. [A commuting turn](Commuting.md) has 9,200 middles and [a braid](OneDot.md#4-the-braid-has-exactly-31671-middles) has 31,671. With the [braid count](BraidEnds.md) and [far-turn moves](FarTurns.md), these leave [two rigid patterns](ThreePatterns.md) in the three-step problem.
