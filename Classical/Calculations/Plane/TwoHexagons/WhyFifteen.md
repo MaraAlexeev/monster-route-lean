@@ -14,6 +14,8 @@ For each chosen symmetry, one can place the picture in the graph so that the lab
 
 The large graph and its [computer-assisted counts](NineRows.md) are inputs. The argument does not construct an element of the Monster from the little picture alone.
 
+**In the other direction.** [One edge, four periods](FirstStep.md) gives four words with a common first step and checks them against four nested colorings on a single fifteen. [Every motion realizes all eight positions](AllEight.md) proves existence with a prescribed step, even after the clique and its colors have been chosen.
+
 ## The four orders
 
 Let $G$ be the even switch group, acting on the vertices of the eighteen-switch graph $\Gamma$. The [nine positions](NineRows.md) give the number of vertices $N$, degree $d$ and stabilizer order $|T|$. Write $M=Nd$ for the number of directed edges.
