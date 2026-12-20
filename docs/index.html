@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two lines and the Bimonster · The route to the Monster</title>
-<meta name="description" content="A single braid on the thirteen-point plane, a proposed proof of finiteness and simplicity at eighteen switches using triangles and pentagons.">
-<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging and both outside bounds)"><meta name="date" content="2026-12-19">
+<meta name="description" content="A single braid on the thirteen-point plane, a proposed count of the Monster using pentagons and one vector orbit.">
+<meta name="author" content="GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds and the order)"><meta name="date" content="2026-12-19">
 <link rel="stylesheet" href="plane.css">
 <script src="plane.js" defer></script>
 </head>
@@ -11,7 +11,7 @@
 <a class="skip" href="#tldr">Skip to the statement</a>
 <header class="mast shell">
 <a href="#top" class="brand">The route to the Monster</a>
-<nav aria-label="Main"><a href="#cubic">The cubic</a><a href="#faithful">Survival</a><a href="#half">Finiteness</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
+<nav aria-label="Main"><a href="#cubic">The cubic</a><a href="#faithful">Survival</a><a href="#one-orbit">The order</a><a href="route.html">Orbifold paper</a><a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero shell" id="tldr">
@@ -20,8 +20,8 @@
 <h1>Two lines and<br>the <em>Bimonster</em></h1>
 <p class="stand">Can one draw a group as large as the Monster on a single sheet of paper?</p>
 <p>Start with the Coxeter diagram of the thirteen points and thirteen lines of the plane over 𝔽₃. A proposed presentation replaces <strong>468 cycle relations with one braid</strong> on eight of its generators.</p>
-<p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. For the eighteen-switch diagram inside it, a proposed argument now explains finiteness and simplicity using triangles and pentagons. The next question is the exact order.</p>
-<div class="actions"><a class="action" href="#half">Why two steps from each end suffice ↓</a><a href="#braid">The single braid</a><a href="#pentagons">Seven families of pentagons</a><a href="#five-steps">The five-step test</a><a href="#three-patterns">550 ways through a turn</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
+<p>The resulting group is the Bimonster, two copies of the Monster with an involution interchanging them. Identifying it uses the theorem of Conway and Simons. For the eighteen-switch diagram inside it, a proposed argument uses <strong>pentagons and one orbit of vectors</strong> to prove finiteness, simplicity and the exact order of the even subgroup.</p>
+<div class="actions"><a class="action" href="#one-orbit">How to count the Monster ↓</a><a href="#half">Why two steps from each end suffice</a><a href="#braid">The single braid</a><a href="#pentagons">Seven families of pentagons</a><a href="#five-steps">The five-step test</a><a href="#three-patterns">550 ways through a turn</a><a href="#counting-endings">Counting the last two steps</a><a href="#moving-together">Four dots and a spare block</a><a href="#eight-turns">Eight turns at eighteen</a><a href="#one-more-frame">One extra frame</a><a href="#last-frames">Finiteness at fifteen switches</a><a href="#eighteen">Three colors at eighteen</a><a href="#fixed-dots">The simple quotient</a><a href="#shortening">The five-move proof</a><a href="#four-dots">Four dots and the Golay code</a><a href="#two-strings">Two strings and the Monster</a><a href="two-lines.html">Collected proofs</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -192,7 +192,7 @@
 </div>
 </section>
 <section class="chapter" id="eighteen">
-<aside><span class="tag">Eighteen switches</span><p>Proposed local results<br>Full count open<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeColors.md">Three-color proof ↗</a></aside>
+<aside><span class="tag">Eighteen switches</span><p>Proposed local results<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeColors.md">Three-color proof ↗</a></aside>
 <div class="copy">
 <h2>One frame, three colors</h2>
 <p>The eighteenth switch is a point off the two lines. It gives three versions of each frame operation. We call them colors. The following rules hold throughout the drawing after we set aside a single <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/CentralCube.md">central switch</a>.</p>
@@ -215,7 +215,7 @@
 <figcaption>Each dot represents a distinct conjugate of a color swap. Each column groups switches that give the same ending when free moves are allowed. The six columns have room for all 30 inputs.</figcaption>
 </figure>
 <p>Where do the numbers come from? Start with a swap of two colors. Perform a sequence of moves, make the swap, then undo the sequence. This gives a new version of the swap, called a conjugate. In this small drawing there are 540 distinct versions. Several can give the same ending. Counting them separately works for <em>every</em> step within this drawing.</p>
-<p><strong>Can we choose the endings directly from the geometry?</strong> The <a href="#fixed-dots">next proof</a> does this for 891 frames at once. A bound for all conjugates in the full group would already settle finiteness.</p>
+<p><strong>Can we choose the endings directly from the geometry?</strong> The <a href="#fixed-dots">next proof</a> does this for 891 frames at once. The <a href="#half">averaging proof</a> reaches finiteness by another route.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeColors.md">Color rules and open cases ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FortyFive.md">The two counts ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/check447.txt">Exact matching check ↗</a></p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/MixedThree.md">Four and five beads ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/AffineInverse.md">How 18 switches give all 21 ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SmallAlphabet.md">A six-letter obstruction ↗</a></p>
 </div>
@@ -538,6 +538,38 @@
 </div>
 </section>
 
+<section class="chapter" id="one-orbit">
+<aside><span class="tag">The order</span><p>Proposed proof<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneOrbit.md">Read the argument ↗</a></aside>
+<div class="copy">
+<h2>There is room for only one copy</h2>
+<p>In the eighteen-switch diagram take the even words. Call this group <i>G</i>. Seventeen switches determine a subgroup <i>T</i>. Draw one dot for each coset of <i>T</i> in <i>G</i>. We already know <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDot.md">the size of <i>T</i></a>, so we need only count the dots.</p>
+<p><strong>First, cap the number of dots.</strong> The <a href="#half">pentagon argument</a> below works even before we know the graph is finite. Just one family of pentagons puts the number of dots below 187.6 × 10¹⁸.</p>
+<p><strong>Then give every dot a label.</strong> The switches act on vectors over the three-element field. Choose a vector that the seventeen switches fix. Label each dot by the vector obtained on the way there. Two paths to the same dot give the same label. The group moves any dot to any other, so each label occurs equally often.</p>
+<figure class="plate">
+<svg viewBox="0 0 600 220" role="img" aria-labelledby="fit-title fit-desc">
+<title id="fit-title">One orbit fits, two exceed the bound</title>
+<desc id="fit-desc">Each block is 97.24 times ten to the eighteenth labels. The cap of 187.6 lies just inside the end of the second block.</desc>
+<g font-size="16" fill="#253930">
+<text x="19" y="29">Number of dots, in units of 10¹⁸</text>
+<text x="537" y="65" text-anchor="end" font-weight="600">Upper bound 187.6</text></g>
+<rect x="20" y="89" width="272" height="56" rx="4" fill="#146758"/>
+<rect x="292" y="89" width="272" height="56" rx="4" fill="#eadfd1"/>
+<rect x="545" y="89" width="19" height="56" fill="#a4482d"/>
+<path d="M545 51V159" stroke="#8d361d" stroke-width="2.5"/>
+<g font-size="17" font-weight="600" text-anchor="middle">
+<text x="156" y="123" fill="white">One of each label</text><text x="417" y="123" fill="#343b34">A second copy</text></g>
+<g font-size="17" fill="#253930"><text x="20" y="184">0</text><text x="292" y="184" text-anchor="middle">97.24</text><text x="568" y="184" text-anchor="end">194.48</text></g>
+</svg>
+<figcaption>There are 97,239,461,142,009,186,000 distinct labels. If any were repeated, every one would repeat. The red strip shows how far two copies exceed the bound.</figcaption>
+</figure>
+<p><strong>So every label occurs once.</strong> Multiplying the number of labels by the size of <i>T</i> gives the Monster’s order. The four primes 29, 41, 59 and 71 all enter in the same place. None divides the size of any of the twelve families of vectors we count. Each divides their sum.</p>
+<p><strong>How can we count so many vectors?</strong> Group them into families using the simpler moves. Count how many ways a move called triality takes one family to another, then count the ways back. For example, there are 8,197,200 choices per vector going from the first family to the second and 135 per vector going back. The second family is therefore 60,720 times as large. The same rule determines the sizes of all twelve.</p>
+<p class="note"><strong>What still needs checking.</strong> This count uses the explicit ternary matrices and earlier computer-assisted local arguments. The group software mmgroup helped find the moves. The public checker uses NumPy alone to verify 502 transitions and the final count. The separate <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneOrbit.md#reproduction-and-scope">earlier dependencies</a> need independent review. The classical identification gives the group its name.</p>
+<p><strong>Next question.</strong> Can we derive the twelve families and the counts between them directly from the drawing? That would explain why the numbers take these particular values and shorten the computation.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneOrbit.md">Order and simplicity ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FlagCount.md">The twelve families ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/order_from_orbit.py">Replay ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/order_from_orbit.txt">All counts ↗</a></p>
+</div>
+</section>
+
 <section class="chapter" id="half">
 <aside><span class="tag">Eighteen switches</span><p>Proposed proof<br>Human review pending</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EnoughPentagons.md">Complete argument ↗</a></aside>
 <div class="copy">
@@ -565,7 +597,7 @@
 <p>Take any fixed number of dots in a connected patch around that maximum. Eventually all have more than half a unit. The total amount of color is fixed, so the graph cannot contain arbitrarily large patches. It is finite, and the original list has more than half its dots.</p>
 <p><strong>Why simplicity follows.</strong> A nontrivial quotient preserves all the distinct entries in one list and the whole stabilizer of its starting dot. Its order must therefore exceed half the order of the group. A proper quotient can have at most half.</p>
 <p class="note"><strong>Scope.</strong> This argument concerns the eighteen-switch group with its odd central involution removed. It uses earlier computer-assisted local results and a separate matrix calculation to show that the group is nontrivial. Classical results identify it as the Monster. The counting argument uses no prior value of its order.</p>
-<p><strong>Next question.</strong> Can we count the dots exactly? The full pentagon bound puts the graph below 10²⁰ dots. A single orbit larger than half that bound would suffice if its size divides the number of dots. The first test is to match the switches and the stabilizer with the <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/OrderAudit.md">earlier orbit calculation</a>.</p>
+<p><strong>How much counting do we need?</strong> The three families are enough for simplicity without measuring the vector orbit. With the <a href="#one-orbit">orbit count</a> in hand, even the first family suffices.</p>
 <p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/EnoughPentagons.md">Proof with three families ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Outside.md">The two outside bounds ↗</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/outside.py">Exact arithmetic ↗</a></p>
 </div>
 </section>
@@ -750,5 +782,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-19 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging and both outside bounds, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Last updated 2026-12-19 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds and the order, diagrams and links)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>
