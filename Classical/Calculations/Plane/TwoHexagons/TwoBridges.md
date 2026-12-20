@@ -23,7 +23,9 @@ T^{Z_m}=T^{Z_n},\qquad G^{Z_m}=G^{Z_n}
 \quad\Longrightarrow\quad Z_m=Z_n.
 $$
 
-One test is insufficient. Removing the third path's middle switch $L$ also breaks the implication. The [examples](HexagonLimits.md#why-the-two-tests-are-sharp) explain both qualifications.
+With just the pair rules, one test is insufficient. [What changes when we add the 30 short hexagon tests?](OneMoreComparison.md)
+
+Removing the third path's middle switch $L$ also breaks the implication. The [examples](HexagonLimits.md#why-the-two-tests-are-sharp) explain both qualifications.
 
 This is a proposed proof for human review. It uses the usual reflection representation of finite Coxeter groups. It needs no order calculation, enumeration of switches or assumption that the Monster exists.
 

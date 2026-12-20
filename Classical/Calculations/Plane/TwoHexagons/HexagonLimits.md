@@ -102,7 +102,7 @@ Within the two forks, $a,b$ pair to 1 with $A,u$ respectively and to zero with t
 
 The product $D=Z_m Z_n$ negates the span of the two forks, so it negates $v_T$ and commutes with its reflection. It fixes $e$, and it is not the identity. No other join passes. Indeed $D$ acts trivially modulo the fork span. To preserve the normal line of any other join it would therefore have to fix that vector. This contradicts its nonzero pairing with a negated endpoint. Commutation with a reflection preserves its normal line, the image of the reflection minus the identity.
 
-The [script](two_bridges.py) checks all 153 pairs in each example on eighteen switches. In the single-comparison example each of the four predicted powers still moves the vector at $m$. We have not established whether **one comparison together with all 30 hexagon tests** suffices.
+The [script](two_bridges.py) checks all 153 pairs in each example on eighteen switches. In the single-comparison example each of the four predicted powers still moves the vector at $m$. Whether one comparison together with all 30 hexagon tests suffices is [open, with a reduction to one word](OneMoreComparison.md). Already the comparison at $T$ and the test on $B,u,v$ [force every pair of change groups to intersect nontrivially](SharedMotions.md) in any nontrivial additive action.
 
 ## Two strips with identical readings
 
