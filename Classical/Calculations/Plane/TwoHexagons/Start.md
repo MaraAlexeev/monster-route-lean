@@ -23,7 +23,7 @@ These are proposed arguments for human review. Three independent AI reviews foun
 
 **Five steps and a test for simplicity.** [A marked turn](Marked.md) has exactly 550 middles. The 275 pairs give directions in 23 dimensions. [A commuting turn](Commuting.md) has 9,200 middles and [a braid](OneDot.md#4-the-braid-has-exactly-31671-middles) has 31,671. With the [braid count](BraidEnds.md) and [far-turn moves](FarTurns.md), these leave [two rigid patterns](ThreePatterns.md) in the three-step problem.
 
-Every nontrivial quotient must [preserve the entire ball of radius two](OneDot.md). So we can aim directly for diameter at most four. [Three overlap counts](FiveSteps.md) would suffice. The known Monster action passes the numerical test. Deriving the overlap from the drawing is the next question. A separate [four-sevenths criterion](Overlap.md) would settle finiteness alone.
+Every nontrivial quotient must [preserve the entire ball of radius two](OneDot.md). So we can aim directly for diameter at most four. [Three overlap counts](FiveSteps.md) would suffice. [Seven families of pentagons](Pentagons.md) give a proposed lower bound of 68.2383% for the middle comparison. The two outer comparisons remain open. A separate [four-sevenths criterion](Overlap.md) would settle finiteness alone.
 
 ## The drawing
 

@@ -4,7 +4,7 @@
 
 [The drawing](Start.md) · [Three-step moves](ThreePatterns.md) · [Why four steps suffice for simplicity](OneDot.md) · [Arithmetic](marked_arithmetic.py)
 
-**Proposed next problem.** Draw six dots in a row. If this is a shortest path, we can redraw it so the first and last pairs of steps are both rigid. Look at the four black dots below.
+**Proposed test.** Draw six dots in a row. If this is a shortest path, we can redraw it so the first and last pairs of steps are both rigid. Look at the four black dots below.
 
 ```text
       rigid           rigid
@@ -16,7 +16,7 @@ At each black dot list every vertex reachable in at most two steps, including th
 
 If so, each move loses less than a third of a list. At least one entry from the first list is still present at the end. The endpoints can each reach it in at most two steps. That replaces five steps by at most four.
 
-This would prove both finiteness and simplicity of the eighteen-switch group modulo its central involution, subject to the [local lemmas and their noncollapse input](OneDot.md). It would still leave the exact order of the full group to determine. The three overlap bounds are **open for the presentation**. Calculations in the known Monster graph serve as a separate check of the target.
+This would prove both finiteness and simplicity of the eighteen-switch group modulo its central involution, subject to the [local lemmas and their noncollapse input](OneDot.md). It would still leave the exact order of the full group to determine. The [pentagon count](Pentagons.md) now gives a proposed proof of the middle bound using six-lists. The two outside comparisons remain open. Calculations in the known Monster graph serve as a separate check of the target.
 
 ## Why the drawing is enough
 
@@ -38,7 +38,7 @@ $$
 
 Indeed the number of entries of $B(0)$ that survive all three comparisons is at least the left side minus $2L$. Subtract the entries lost at each jump, allowing repeated losses. A positive result rules out the chosen shortest path. Thus the diameter is at most four. Every nontrivial quotient separates vertices that close by [the radius-two argument](OneDot.md#6-every-nontrivial-quotient-separates-the-ball-of-radius-two). This is the step from a distance bound to simplicity.
 
-## The first experiment
+## The middle comparison
 
 Start with **one ordinary edge** and a smaller list $S(i)$, keeping only vertices reached from $i$ by a six. Each occurs by exactly one two-step path. Its size is
 
@@ -46,7 +46,7 @@ $$
  r=64\,353\,605\,265\,653\,760\,000.
 $$
 
-A shared entry across the edge $i,j$ is exactly a four-step walk $i$ — $a$ — $p$ — $b$ — $j$ with both outer pairs six. Different walks give different $p$ because both middles are unique. Thus a family of such walks can be counted without a multiplicity correction. A first target is more than $17r/25$ walks. The two analogous counts with $i,j$ a six or a far four would then need to exceed $33r/50$ each. These three bounds combine to exceed $2r$.
+A shared entry across the edge $i,j$ is exactly a four-step walk $i$ — $a$ — $p$ — $b$ — $j$ with both outer pairs six. Different walks give different $p$ because both middles are unique. Thus a family of such walks can be counted without a multiplicity correction. [Seven families of pentagons](Pentagons.md) give more than $17r/25$ walks. The two analogous counts with $i,j$ a six or a far four would then need to exceed $33r/50$ each. These three bounds combine to exceed $2r$.
 
 There is also a less restrictive version. Keep the small lists only at 2 and 3. It suffices to count $S(2)\cap S(3)$ across the central edge and $B(0)\cap S(2)$, $S(3)\cap B(5)$ on the two rigid pairs. Subtract the failures of the two outside tests from the central intersection. The threshold for the sum is still $2r$. On an outside test count the unique six first, then prove the other endpoint is within two steps by any method.
 
@@ -64,9 +64,9 @@ $$
 
 Different middles cannot duplicate an endpoint by uniqueness. This gives exactly **1,647,679,666,913,280** entries. Even this entire family accounts for only **0.00256%** of a six-list.
 
-There is a useful exclusion. If the first middle $a$ is adjacent to $j$, it is a common neighbor of $p,j$, so it has to be $b$. Likewise if $b$ is adjacent to $i$. Thus every further solution requires two distinct middles and neither cross-edge. The first search should concentrate on pentagons with those diagonals absent.
+There is a useful exclusion. If the first middle $a$ is adjacent to $j$, it is a common neighbor of $p,j$, so it has to be $b$. Likewise if $b$ is adjacent to $i$. Thus every further solution requires two distinct middles and neither cross-edge. The new constructions use pentagons with those diagonals absent.
 
-**What would count as progress?** Give a rule from the switches that constructs a set of shared entries for an ordinary edge, prove when two descriptions give the same entry, and bound the fraction covered. A small family closed under the edge stabilizer is a useful test of that rule. If the bound is too small, find which kinds of entries it excludes before extending it. This approach requires neither a classification of every three-step path nor a count of all vertices at distance three.
+**What remains?** The proposed lower bound of 68.2383% for the central six-lists leaves two [precise outside targets](Pentagons.md#what-remains). Each compares a ball with a six-list. Here the outer side of the drawing can have many different middles. Count each endpoint once, using the six on the inner side.
 
 ## Comparison with the known Monster
 
@@ -84,6 +84,6 @@ The entries below are proportions of the **inner** list, using O2, O9 and O7 for
 |:--|--:|--:|--:|--:|
 | Ball, ball | 70.775% | 68.581% | 68.503% | 207.781% |
 | Six, six | 68.677% | 66.150% | 66.058% | 200.793% |
-| Ball, six | 68.677% | 68.579% | 68.492% | 205.661% |
+| Ball, six outside and six, six centrally | 68.677% | 68.579% | 68.492% | 205.661% |
 
 All three sums exceed 200%. Run `python3 -B marked_arithmetic.py` for exact integers. The calculation also tests weighted orthogonality of the seven columns. It supplies **no lower bound** for the presentation. Two paths to the same point in an image might end at different cosets upstairs. Proving they meet is the substance of the problem.
