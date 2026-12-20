@@ -4,7 +4,7 @@
 
 [Why twelve letters appear](TwelveLetters.md) · [Commuting witnesses](Exterior.md) · [The 77-point graph](BraidCross.md) · [Numerical replay](matching.txt)
 
-**Shorter inputs.** For the two exterior coefficients below, [one local operator](CrossSupport.md#why-this-also-determines-the-ratio) gives $27/20$ and [four divisibilities](SeventySeven.md) give 135. These arguments avoid the order-five trace and the matching calculation.
+**Shorter inputs.** For the two exterior coefficients below, [one local operator](CrossSupport.md#why-this-also-determines-the-ratio) gives $27/20$ and [four divisibilities](SeventySeven.md) give 135. These arguments avoid the order-five trace and the matching calculation. A [count of 5,355 common points](FiveThousand.md) also supplies $q$ directly, as an alternative to the final test at 13.
 
 **Proposed computer-assisted proof for review.** We count the exterior pairs reached by a braid followed by an edge. Their number from each starting vertex is **30,434,513,446,055,706,624**. The [nine-position argument](NineRows.md) counts the other exterior vertices. The same table [rules out distance four](ThreeSteps.md).
 

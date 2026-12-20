@@ -90,7 +90,7 @@ Their fixed sets $X_s,X_y$ each have size 69,615 by [the boundary calculation](B
 
 If $X_s=X_y$, the two permutations therefore agree on $L$. They are the actions on a generating class of $D/Z(D)$, where $D$ fixes $t,p$ and $Z(D)=\langle t,p\rangle$. Indeed the stabilizers of $p$ and $tp$ in the stabilizer of $t$ coincide by centrality of $t$ there and injectivity in the link. The same holds at $p$. Thus both switches normalize $D$, and the two sign adjustments disappear in the quotient. The group $D$ is perfect since the quotient is [simple and nonabelian](FiveSizes.md#why-the-quotient-is-simple) and [the center lies in the derived group](KeepTheCenter.md#recover-the-old-dots). Two automorphisms agreeing modulo the center agree on all commutators. They would agree on $D$, contrary to the two different exchanges on the triangle.
 
-So for each $s,y,W$ we have **strictly fewer** than 69,615 choices for $j$. Count the triples $j,y,W$ at fixed $s$. The left count is $k_F(BC)_F$. The right count is strictly less than $k_B\cdot86\,316\,516\cdot69\,615$. Since $k_B\cdot86\,316\,516/k_F=139\,776$, this proves the bound.
+So for each $s,y,W$ we have **strictly fewer** than 69,615 choices for $j$. Count the triples $j,y,W$ at fixed $s$. The left count is $k_F(BC)_F$. The right count is strictly less than $k_B\cdot86\,316\,516\cdot69\,615$. Since $k_B\cdot86\,316\,516/k_F=139\,776$, this proves the bound. A [further geometric count](FiveThousand.md) gives the exact intersection size 5,355.
 
 ## What a fourth step would require
 
