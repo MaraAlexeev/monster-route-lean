@@ -6,6 +6,8 @@
 
 **Proposed geometric proof for human review.** Each neighborhood spans a space of dimension 1,939. Two adjacent dots have a common fixed space of dimension 915. A parity argument shows that the neighborhoods of seven suitably chosen dots together span the whole representation, which has dimension **4,371**.
 
+For a shorter way to compute the dimension and count the marked paths, use [the same fixed spaces and a finite spectral calculation](LocalCount.md). That argument uses the local matrix and the 915-dimensional intersection below.
+
 Here is the reason for seven. The seven switches commute and their product is the identity. In any common eigendirection at least one of the switches acts as $+1$, since seven minus signs would give $-1$. What makes this useful is a local calculation identifying exactly which directions that switch fixes.
 
 We work in the seventeen-switch subgroup $T$ of the eighteen-switch group modulo its odd central involution $\delta$. Write $t$ for the central switch of $T$ and $D$ for the two-dot subgroup. We use the signed and folded cosets of [Eight Turns](EightTurns.md#two-graphs) only through the classification of two steps, including the actual neighbor list and its underlying local checks. A long pair means folded adjacency. We will deduce that there are 27,143,910,000 signed vertices and their labels are distinct. This proof uses neither the diameter argument nor the positivity bound for 648.

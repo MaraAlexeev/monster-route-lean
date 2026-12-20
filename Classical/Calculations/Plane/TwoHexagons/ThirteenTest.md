@@ -10,6 +10,8 @@ Here an axis means a nonzero idempotent $a$ such that multiplication $L_a$ has i
 
 The argument concerns this specific algebra. It uses the local group and frame computations, the noncollapse witness, the nine-position count and six identities for pairs of axes. Dimension and multiplication identities alone would leave the construction of the graph to be justified.
 
+For another way to exclude extra axes, [compare differences at a neighbor](TwoQuartics.md). That proof uses the norm calculation below and avoids the fifth moment. The last section on automorphisms applies to either proof.
+
 ## A five-factor test
 
 Take any such axis $a$. Two facts proved below suffice.

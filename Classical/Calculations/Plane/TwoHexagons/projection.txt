@@ -1,0 +1,5 @@
+Centered frame scale 14040/7
+Link dimension, trace and fixed dimension 1939 -109 915
+Lifted eigenvalues and signed mixed entry -135 512 552825
+Unsigned mixed entries U and V/c 837135 1024
+Marked common neighbors 648

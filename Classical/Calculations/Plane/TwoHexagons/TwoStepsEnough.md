@@ -6,6 +6,8 @@
 
 **Proposed proof for human review.** What can one learn about a connected graph by drawing all paths of length at most two from a vertex? Here those paths determine the number of vertices, even before we know the graph is finite.
 
+[One fixed-space calculation](LocalCount.md) gives an alternative derivation of the mixed products, the number 648 and the far sign. It uses the two squares and the support arguments below, then resumes here at the finite calculation in §§4–6.
+
 Take the eighteen-switch presentation modulo its odd central involution. We study the neighbors of one vertex. They come in opposite pairs. Identify the two signs and keep the long edges. The resulting graph has degree $3\,968\,055$. There are two kinds of vertices at distance two. We know how many paths of length two end at a vertex of the first kind. Let $c$ be the corresponding number for the second kind.
 
 * Drawing enough distinct endpoints gives $c\le648$.
@@ -13,7 +15,7 @@ Take the eighteen-switch presentation modulo its odd central involution. We stud
 
 So the length vanishes. This gives a polynomial of degree five in the adjacency matrix. It bounds the diameter and gives the exact count of **13,571,955,000 opposite pairs**. No classification of paths of length three or four enters. The [earlier argument](EightTurns.md) also proves transitivity on the far positions, a stronger conclusion there.
 
-This argument still requires the preceding local proofs and finite checks. In particular it uses the [two-dot subgroup](KeepTheCenter.md), [its five local positions](FiveSizes.md) and [a nontrivial realization](AffineWitness.md). We do not use a character table, an identification of the group or its order.
+This argument still requires the preceding local proofs and finite checks. In particular it uses the [two-dot subgroup](KeepTheCenter.md), [its five local positions](FiveSizes.md) and [a nontrivial realization](Switches.md) or [the earlier witness](AffineWitness.md). We do not use a character table, an identification of the group or its order.
 
 ## 1. The data within two steps
 

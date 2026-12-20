@@ -1,0 +1,11 @@
+Two coordinates [(0, 256), (4, 4), (4, 32), (5, 13), (6, 6), (8, 0), (13, 13), (32, 256), (256, 256)]
+Global residues [0, 0, 0, 0, 0, 0, 0, 12, 3] sum 4
+Neighbor count if extra 27143991000
+All nine global sums unchanged by a nonnegative alternative with no self entry.
+Local adjacency, squared Gram eigenvalue, multiplicity
+3968055 3105000 1
+228735 162000/7 96255
+50895 58752/49 9458750
+1935 0 4275362520
+-945 0 9287037474
+Local absolute values without self [0, 1, 4] self residue 2

@@ -6,6 +6,8 @@
 
 **Proposed proof for review.** In the algebra constructed from the eighteen-switch graph, take *any* idempotent $a$ of squared length 768. Form the list of inner products with the original graph vectors $a_i$. The first five power sums of this list are independent of $a$. In particular the argument does not assume that $a$ is in the orbit of a graph vector. The [next step](ThirteenTest.md) uses [six identities for pairs of axes](PairValues.md) to recognize those vectors.
 
+[Two fourth-degree tests](TwoQuartics.md) give another proof of axis recognition. For general idempotents of the stated length, the fifth-moment identity here remains a separate conclusion.
+
 The useful observation is that one can certify a formula for a single moment by computing a squared length. There is no need here to determine all invariant polynomials of degree five. An [earlier project note](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/AxisMoments/AQuestionAboutAxes.md) tested moment formulas using prior suborbit data. Here the graph supplies the counts. For a different approach to invariants through degree five and their use in counting axes, see G. Höhn and M. Seysen, [*The Monster by Moments*, §§1–2](https://hexagonmath.org/pdf/2612.04198v1).
 
 ## Center the idempotents

@@ -10,7 +10,7 @@ $$
 $$
 No equivariance or multiplication eigenvalues are prescribed. Each generating switch is recovered from this product and its own vector. It negates exactly the space where multiplication by that vector has eigenvalue $1/32$. The algebra satisfies the Monster fusion rules.
 
-The input is the particular graph and the preceding geometric calculations. This argument starts with its vertices and switches. The [test modulo 13](ThirteenTest.md) recovers the vertices and the full automorphism group in this specific real algebra. These arguments do not establish existence of such axes in a competing algebra.
+The input is the particular graph and the preceding geometric calculations. This argument starts with its vertices and switches. Either [two fourth-degree tests](TwoQuartics.md) or [a five-factor test](ThirteenTest.md) recovers the vertices and the full automorphism group in this specific real algebra. These arguments do not establish existence of such axes in a competing algebra.
 
 ## The only possible product
 
