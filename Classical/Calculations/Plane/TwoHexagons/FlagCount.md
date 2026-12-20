@@ -4,6 +4,8 @@
 
 [Why the order follows](OneOrbit.md) · [Two triality directions](FrameDirections.md) · [Certificate](flag.json) · [Checker](flag_first.py) · [Full transcript](order_from_orbit.txt)
 
+**Alternative proof.** The [marked-pair calculation](ShortPairs.md) replaces all frame traversals and avoids computing the local group order. This page gives the original full enumeration as a comparison.
+
 Use the right action in [the flag model](../FromFlag.md). Put $H=\langle Q,U,X\rangle$ and $L=\langle Q,U,Y_e\rangle$ with $e$ running over the twelve basis rows. Since $Y_e=X^{-1}\widehat T_e X$, we have $H=\langle L,X\rangle$. We use two local results.
 
 1. Every binary orthogonal map preserving the short set lifts to $L$. Indeed [the upper bound](../Frames.md) for the **entire** binary group preserving the short set is attained by the [local generators](../Comparison.md#1-a-subgroup-obtained-without-an-external-group-package). This equality will justify the local actions in the certificate.

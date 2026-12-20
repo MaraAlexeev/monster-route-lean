@@ -8,11 +8,11 @@ from pathlib import Path
 import json
 import numpy as np
 import dual_affine as affine
-import flag_first as orbit
+import argparse
 from test_sign import pauli
 
 
-def connect(seed):
+def connect(seed, orbit):
     f = affine.f
     v = affine.positive_axis(f.point(2))
     U = f.act_u(f.lattice().astype(np.float32), f.spin())
@@ -27,7 +27,16 @@ def connect(seed):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions.")
-    cert = Path(__file__).with_name("flag.json")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--marked", action="store_true",
+                        help="use short pairs and explicit local words")
+    args = parser.parse_args()
+    if args.marked:
+        import short_pairs as orbit
+        cert = Path(__file__).with_name("marked.json")
+    else:
+        import flag_first as orbit
+        cert = Path(__file__).with_name("flag.json")
     affine.verify()
-    connect(json.loads(cert.read_text())['seed'])
+    connect(json.loads(cert.read_text())['seed'], orbit)
     affine.finish(orbit.check(cert))
