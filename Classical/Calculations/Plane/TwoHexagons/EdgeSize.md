@@ -68,6 +68,8 @@ Of the 66 positive integers through the bound in this progression, the only divi
 
 Dividing $R$ by $d$ proves the count. Adding this orbit to the two-step ball gives 97,147,891,617,174,882,000 distinct vertices. Run `python3 -B edge_size.py` for the arithmetic. The calculation uses no prior index or pentagon bound.
 
+[The matching graph](Component.md) gives the same number of witnesses, 1,140,000, in just one component. Thus the witness graph is connected.
+
 ### A geometric check on the divisibility
 
 In fact $139776\mid q$. For $s,y,j$ counted by $B(s,y), C(y,j), F(s,j)$ consider the vertex $s^j$. In the link of the unique middle $t=(sj)^2$ the far rule gives $s^j=st$, a neighbor of $s$. The switch $j$ fixes $y$ by the commuting rule, so $s^j$ braids with $y$ at distance two. Thus it is a positive circle in the braid chart of $s,y$. The map $(s,y,j)\mapsto (s,y,s^j)$ is equivariant, with transitive target. Each fiber has size

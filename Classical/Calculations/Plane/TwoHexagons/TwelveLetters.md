@@ -93,6 +93,10 @@ To check this, use the eleven transpositions at a fixed letter. The ten products
 
 The [full list](matching.txt) includes all 10,395 possibilities. Type $24$ actually gives **two** signatures, so checking only one example per partition without a parity argument would be unsafe. Among distinct drawings the only commuting signature present is $(27,192)$ by [Circle Products](CircleProducts.md). Its sign is positive. In the [representative](circle_pairs.txt) take the old dots $b=29178,c=29286$. Both braid with $S$ and they commute with each other. Conjugating $S,S^{bc}$ by $cS$ gives $c,b$, an actual long edge. [Transitivity on circle pairs](Circles.md) gives the claim. See also [Marked Endings](MarkedEndings.md).
 
+## Two ways to continue
+
+[Change charts along an edge](ChartChange.md) to count the component. Alternatively, [count commuting witnesses](Exterior.md) to obtain the size of the whole graph. [Comparing the results](Component.md) proves connectivity.
+
 ## Replay
 
 From this directory, with assertions enabled, run
