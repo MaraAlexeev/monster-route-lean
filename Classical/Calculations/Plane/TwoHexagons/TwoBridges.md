@@ -23,7 +23,7 @@ T^{Z_m}=T^{Z_n},\qquad G^{Z_m}=G^{Z_n}
 \quad\Longrightarrow\quad Z_m=Z_n.
 $$
 
-With just the pair rules, one test is insufficient. [What changes when we add the 30 short hexagon tests?](OneMoreComparison.md)
+With just the pair rules, one test is insufficient. Adding [one braid on a single hexagon](OneHexagon.md) to the comparison on $T$ gives the other test.
 
 Removing the third path's middle switch $L$ also breaks the implication. The [examples](HexagonLimits.md#why-the-two-tests-are-sharp) explain both qualifications.
 

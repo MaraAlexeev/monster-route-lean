@@ -4,7 +4,9 @@
 
 [Three paths](TwoBridges.md) · [The 30 tests](HexagonLimits.md#the-experiment) · [What every linear model must share](SharedMotions.md) · [Coordinate checks](one_more.py)
 
-**Open question.** In the eighteen-switch drawing, impose the pair rules and the 30 short hexagon tests. If the two end operations agree on $T$, must they agree on $G$?
+**[Update. One hexagon suffices.](OneHexagon.md)** The proposed computer-assisted proof gives the empty word for the replacement below. This earlier reduction remains useful when only the pair rules and the comparison on $T$ are given.
+
+**Original question.** In the eighteen-switch drawing, impose the pair rules and the 30 short hexagon tests. If the two end operations agree on $T$, must they agree on $G$?
 
 **A smaller target.** Focus on the middle switch $F$ in the drawing below. We give an explicit word with two occurrences of $F$. It suffices to express it using the other ten switches. Any such expression will do. The argument below proves that if the word can be so expressed, it is the identity.
 
@@ -35,7 +37,7 @@ $$
 t^{BF}=(ba)^F=F^b F^a.
 $$
 
-In the coordinate model, $a$ and $b$ are reflections in parallel mirrors. Both braid with $F$. Can the other hexagons remove $F$ from the resulting product? The proof below does not do this. A [separate obstruction](SharedMotions.md) rules out many possible counterexamples.
+In the coordinate model, $a$ and $b$ are reflections in parallel mirrors. Both braid with $F$. The [five-dot argument](OneHexagon.md#the-proof-in-five-dots) removes both copies of $F$ without any other hexagon. A [separate obstruction](SharedMotions.md) rules out many possible counterexamples.
 
 ## How the ten switches act
 
@@ -130,6 +132,6 @@ This proves $V=0$, so $t=1$ and $G^D=G$.
 
 ---
 
-**What to try next.** A derivation of $F^b F^a\in H$ may use any of the remaining switches. A counterexample has to move this product outside the entire ten-switch subgroup. The [additive obstruction](SharedMotions.md) rules out the simplest reflection models. Run `python3 -B one_more.py` here to [check the coordinates](one_more.py), the fork coefficients and the separate counterexamples. The script does not decide the missing membership.
+**Further reading.** The [direct proof](OneHexagon.md) avoids this membership criterion. The remaining challenge is a [hand proof for two forks](OneHexagon.md#can-the-table-be-replaced-by-a-drawing). The [additive obstruction](SharedMotions.md) rules out the simplest reflection models. Run `python3 -B one_more.py` here to [check the coordinates](one_more.py), the fork coefficients and the separate counterexamples. The finite deduction for the direct proof has a [separate verifier](eight_switches.cpp).
 
 *Proposed classical proof for independent review. No assumption about the Monster or the order of the presented group enters the argument.*

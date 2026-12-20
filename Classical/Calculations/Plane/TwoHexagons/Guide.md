@@ -20,7 +20,7 @@ Each of these eighteen switches, one per point or line, undoes itself. Incident 
 $$
 (mABC)^3=(nuvw)^3.
 $$
-Take the **even words**. This defines $G$. An [equivalent local test](TwoBridges.md) compares the two cubes by conjugation on the two joins $Au$ and $Bv$.
+Take the **even words**. This defines $G$. An [equivalent local test](TwoBridges.md) compares the two cubes by conjugation on the two joins $Au$ and $Bv$. One may also use the comparison on $Au$ and [one braid on the hexagon through B, u and v](OneHexagon.md).
 
 The [two hexagons][hex] show that the comparison can equivalently be written $(BmFG)^3=(wnJL)^3$. The [one-file check][model] verifies these rules on a 196,884-dimensional space over the field of three elements, distinguishing $m$ from $n$. This rules out abelian collapse, since the braid rule would identify every incident pair.
 

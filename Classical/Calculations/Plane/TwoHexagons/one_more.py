@@ -3,7 +3,7 @@
 """Exact checks for OneMoreComparison.md and SharedMotions.md. Python 3.9+.
 
 Run python3 -B one_more.py from this folder. No saved orbit data is used.
-These checks test the calculations, not the open membership assertion.
+These checks test the calculations, not the separate eight-switch deduction.
 """
 from fractions import Fraction as Q
 from itertools import combinations
