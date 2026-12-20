@@ -71,8 +71,8 @@
 <rect x="995" y="298" width="99" height="61" rx="7" fill="#e2edf6"/>
 <text x="1045" y="336" font-size="21" font-weight="bold" xml:space="preserve" fill="#80929b">–</text>
 <g text-anchor="start">
-<text x="46" y="389" fill="#9c3f16" font-weight="bold" font-size="23">15 × 19 = 285</text>
-<text x="46" y="419" font-size="21">Subtract 1², 7², 11² or 13². Divide by 4.</text>
+<text x="111" y="389" fill="#9c3f16" font-weight="bold" font-size="23">15 × 19 = 285</text>
+<text x="111" y="419" font-size="21">Subtract 1², 7², 11² or 13². Divide by 4.</text>
 <text x="644" y="420" font-size="21">A dash means no prime occurs.</text>
 <path d="M36 445H1104" stroke="#b6c4c9"/>
 <text x="39" y="481" font-size="20">Read each pair once. Exchanging the two numbers gives the same answers.</text>
