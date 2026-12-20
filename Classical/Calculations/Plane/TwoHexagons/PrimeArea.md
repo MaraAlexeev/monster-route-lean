@@ -27,7 +27,7 @@ The reason for the ellipse is easy to draw. A simple closed curve bounds a posit
 
 ![At 71 both terms fit inside the circle. At 73 and 37 the second term takes the sum past one.](PrimeArea.svg)
 
-Here $u=a/R$ and $v=\sqrt{2}\,b/R^{3/2}$. The bar segments show the contributions of $u^2$ and $v^2$. Percentages are rounded for illustration. At 73 the first subtraction fits easily. The second takes the total past 100%.
+Here $u=a/R$ and $v=\sqrt{2} b/R^{3/2}$. The bar segments show the contributions of $u^2$ and $v^2$. Percentages are rounded for illustration. At 73 the first subtraction fits easily. The second takes the total past 100%.
 
 ## Statement and scope
 
@@ -61,7 +61,7 @@ $$
 
 We take its constant term to be zero. Its coefficients are integers. A proof is in Appendix A.
 
-For the standard trace identity see [Duncan and Swisher, Lemma 2.9](https://arxiv.org/pdf/2602.09135#page=6). Here is the calculation. Take the trace to $X(1)$ from $X_0(p)$, pulling $T$ back from the quotient first. The cosets represented by $I$ and $\tau\mapsto -1/(\tau+r)$, $0\le r<p$, give
+For the standard trace identity see [Duncan and Swisher, Lemma 2.9](https://arxiv.org/pdf/2602.09135#page=6). Here is the calculation. Take the trace to $X(1)$ from $X_0(p)$, pulling $T$ back from the quotient first. The cosets represented by $I$ and $\tau\mapsto -1/(\tau+r)$, $0\le r < p$, give
 
 $$
 T(\tau)+\sum_{r=0}^{p-1} T((\tau+r)/p)=J(\tau).
@@ -76,12 +76,12 @@ $$
 The function $T(q)$ is injective on
 
 $$
-0<|q|<e^{-2\pi/\sqrt p}.
+0 < |q| < e^{-2\pi/\sqrt p}.
 $$
 
-Indeed in determinant-one matrices for $\Gamma_0(p)$ and its Fricke coset, every element other than a translation has lower left entry $c$ with $|c|\ge\sqrt p$. In the first case a nonzero $c$ is divisible by $p$. In the second $c=d\sqrt p$ for $d$ prime to $p$. At height $y>1/\sqrt p$ the transformed height is at most $1/(c^2 y)<1/\sqrt p$. Only translations identify two points above that line and $q$ has already identified them.
+Indeed in determinant-one matrices for $\Gamma_0(p)$ and its Fricke coset, every element other than a translation has lower left entry $c$ with $|c|\ge\sqrt p$. In the first case a nonzero $c$ is divisible by $p$. In the second $c=d\sqrt p$ for $d$ prime to $p$. At height $y>1/\sqrt p$ the transformed height is at most $1/(c^2 y) < 1/\sqrt p$. Only translations identify two points above that line and $q$ has already identified them.
 
-Apply [Grönwall’s area theorem](https://terrytao.wordpress.com/2018/05/02/246c-notes-3-univalent-functions-the-loewner-equation-and-the-bieberbach-conjecture/) in the following form. For $0<r<e^{-2\pi/\sqrt p}$ the simple loop $T(re^{it})$ runs clockwise. This holds near $0$ from the leading term and persists by injectivity. If $t_n$ is the coefficient of $q^n$, its enclosed area, computed by $-\frac{1}{2i}\oint \bar z\,dz$, is
+Apply [Grönwall’s area theorem](https://terrytao.wordpress.com/2018/05/02/246c-notes-3-univalent-functions-the-loewner-equation-and-the-bieberbach-conjecture/) in the following form. For $0 < r < e^{-2\pi/\sqrt p}$ the simple loop $T(re^{it})$ runs clockwise. This holds near $0$ from the leading term and persists by injectivity. If $t_n$ is the coefficient of $q^n$, its enclosed area, computed by $-\frac{1}{2i}\oint \overline{z} dz$, is
 
 $$
 \pi\left(r^{-2}-\sum_{n\ge1}n|t_n|^2r^{2n}\right)>0.
@@ -97,23 +97,23 @@ Now $a\le |A|$ and $b\le |B|$. This gives the test above.
 
 ## From the ellipse to the pair count
 
-All primes below 37 divide $P$ by the single check $\operatorname{lcm}(1,\ldots,36)\mid P$. For $p\ge37$ we have $R<8$. Hence $a\le7$ and $b\le15$. A multiple of $p$ lies among the 15 integers centered on $D$ and another lies among the 31 centered on $E$. The factorials $15!$ and $31!$ are prime to $p$. Consequently
+All primes below 37 divide $P$ by the single check $\mathrm{lcm}(1,\ldots,36)\mid P$. For $p\ge37$ we have $R < 8$. Hence $a\le7$ and $b\le15$. A multiple of $p$ lies among the 15 integers centered on $D$ and another lies among the 31 centered on $E$. The factorials $15!$ and $31!$ are prime to $p$. Consequently
 
 $$
 p\mid \gcd\left(\binom{D+7}{15},\binom{E+15}{31}\right)
 =1534638187654572\cdot73\cdot157.
 $$
 
-The first factor divides $P$. The other two primes give $(a,b)=(3,5)$ and $(6,11)$ respectively. At either prime $R<22/5$, so even the smaller point exceeds the limit,
+The first factor divides $P$. The other two primes give $(a,b)=(3,5)$ and $(6,11)$ respectively. At either prime $R < 22/5$, so even the smaller point exceeds the limit,
 
 $$
 \frac{9}{(22/5)^2}+\frac{50}{(22/5)^3}=\frac{1400}{1331}>1.
 $$
 
-This proves $p\mid P$. All numerical inequalities can be checked over the rationals. For $p\ge37$ and $p\ge73$ respectively, use $\pi<22/7$ to bound $4\pi/\sqrt p$ above by $207/100$ and $59/40$, then use
+This proves $p\mid P$. All numerical inequalities can be checked over the rationals. For $p\ge37$ and $p\ge73$ respectively, use $\pi < 22/7$ to bound $4\pi/\sqrt p$ above by $207/100$ and $59/40$, then use
 
 $$
-e^z\le 1+z+z^2/2+z^3/6+\frac{z^4}{24(1-z/5)}\qquad(0<z<5).
+e^z\le 1+z+z^2/2+z^3/6+\frac{z^4}{24(1-z/5)}\qquad(0 < z < 5).
 $$
 
 ## From the pair count back to the sphere
@@ -157,7 +157,7 @@ If the quotient has positive genus, [Mazur's theorem as quoted in Proposition 6.
 
 For the converse one can combine the published classifications of both sets of primes. Here is a uniform estimate that avoids looking up central values for the individual levels. Suppose the quotient is a sphere. We already know $p\le71$. If there are no weight-two cusp forms the Jacobian is zero. Otherwise $p\ge11$. There are no oldforms from level one. Every normalized weight-two newform $f$ of trivial character at this level has Fricke eigenvalue $-1$ because invariant differentials would descend to the sphere.
 
-Write $c_n$ for its real Fourier coefficients and $u=\exp(-2\pi/\sqrt p)<1/2$. The bound follows from $2\pi/\sqrt{71}>0.7$ and $e^{0.7}>2$. Split the Mellin integral at $1/\sqrt p$ and use the Fricke eigenvalue to double its upper half. This gives
+Write $c_n$ for its real Fourier coefficients and $u=\exp(-2\pi/\sqrt p) < 1/2$. The bound follows from $2\pi/\sqrt{71}>0.7$ and $e^{0.7}>2$. Split the Mellin integral at $1/\sqrt p$ and use the Fricke eigenvalue to double its upper half. This gives
 
 $$
 L(f,1)=2\sum_{n\ge1} c_n u^n/n.
@@ -170,11 +170,11 @@ $$
 -\frac9{10}u^4-\frac{2u^5}{1-u}\ge\frac1{160}.
 $$
 
-The right side decreases to its value at $1/2$, since its derivative is at most $-17/12+9/8<0$. Nonvanishing for every factor implies rank zero by [Kato or Kolyvagin–Logachev, as applied by Conrad, Edixhoven and Stein](https://math.stanford.edu/~conrad/papers/j1p.pdf#page=61). This uses no assumption of the full Birch and Swinnerton-Dyer conjecture.
+The right side decreases to its value at $1/2$, since its derivative is at most $-17/12+9/8 < 0$. Nonvanishing for every factor implies rank zero by [Kato or Kolyvagin–Logachev, as applied by Conrad, Edixhoven and Stein](https://math.stanford.edu/~conrad/papers/j1p.pdf#page=61). This uses no assumption of the full Birch and Swinnerton-Dyer conjecture.
 
 ## Appendix A. Integral coefficients
 
-One can avoid choosing an arithmetic model or an integral basis for modular forms. Use the $p+1$ cosets of the trace argument, with $T_i=T\circ\gamma_i$ and $f_i(\tau)=j(p\gamma_i\tau)$. Both families are permuted together under the level-one modular group. In particular $f_\infty=j(p\tau)$ and $f_r=j((\tau+r)/p)$ for $0\le r<p$. Each coefficient of
+One can avoid choosing an arithmetic model or an integral basis for modular forms. Use the $p+1$ cosets of the trace argument, with $T_i=T\circ\gamma_i$ and $f_i(\tau)=j(p\gamma_i\tau)$. Both families are permuted together under the level-one modular group. In particular $f_\infty=j(p\tau)$ and $f_r=j((\tau+r)/p)$ for $0\le r < p$. Each coefficient of
 
 $$
 Y(Z)=\sum_i T_i\prod_{j\ne i}(Z-f_j)
@@ -201,13 +201,13 @@ $$
 =\langle yw,xz\rangle-\langle xw,yz\rangle .
 $$
 
-This is symmetric in the pairs and satisfies the first Bianchi identity by commutativity. The form of $K^2$ is $-\tfrac12\operatorname{tr}([L_x,L_y][L_z,L_w])$, where the half comes from the Hilbert–Schmidt norm of the skew operator representing a unit bivector. Its cyclic sum vanishes by moving one bracket across the trace and applying Jacobi. [The Norton identity](NortonFromFour.md) identifies both forms on decomposable diagonal inputs up to the factor $47/2048$. Polarization of the difference gives zero on bivectors sharing a factor. This makes its four-tensor alternating, and Bianchi then forces it to vanish. Hence $K^2=(47/2048)K$.
+This is symmetric in the pairs and satisfies the first Bianchi identity by commutativity. The form of $K^2$ is $-\tfrac12\mathrm{tr}([L_x,L_y][L_z,L_w])$, where the half comes from the Hilbert–Schmidt norm of the skew operator representing a unit bivector. Its cyclic sum vanishes by moving one bracket across the trace and applying Jacobi. [The Norton identity](NortonFromFour.md) identifies both forms on decomposable diagonal inputs up to the factor $47/2048$. Polarization of the difference gives zero on bivectors sharing a factor. This makes its four-tensor alternating, and Bianchi then forces it to vanish. Hence $K^2=(47/2048)K$.
 
-Over the full algebra with orthonormal basis $e_i$ including the unit-length vector $e$ in the direction of the identity $192e$, the sum of squares is $(D/192)e$ by invariance and pairing with $e$. On $V=e^\perp$ one has $\operatorname{tr}(L_x^2)=(385/1024)\|x\|^2$ by [irreducibility](NineSpectrum.md). To fix the scalar, the trace of the square of multiplication by an axis is $1+4371/16+96256/1024=5891/16$, with the $4e$ term contributing $D/48^2$ and the remaining vector of squared norm 752. Therefore
+Over the full algebra with orthonormal basis $e_i$ including the unit-length vector $e$ in the direction of the identity $192e$, the sum of squares is $(D/192)e$ by invariance and pairing with $e$. On $V=e^\perp$ one has $\mathrm{tr}(L_x^2)=(385/1024)\Vert x\Vert ^2$ by [irreducibility](NineSpectrum.md). To fix the scalar, the trace of the square of multiplication by an axis is $1+4371/16+96256/1024=5891/16$, with the $4e$ term contributing $D/48^2$ and the remaining vector of squared norm 752. Therefore
 
 $$
-\operatorname{tr} K
-=\tfrac12\left(\left\|\sum_i e_i^2\right\|^2-\sum_i\operatorname{tr}(L_{e_i}^2)\right)
+\mathrm{tr} K
+=\tfrac12\left(\left\Vert \sum_i e_i^2\right\Vert ^2-\sum_i\mathrm{tr}(L_{e_i}^2)\right)
 =\frac{D-1}{2}\left(\frac D{192^2}-\frac{385}{1024}\right)
 =\frac{250238293}{512}.
 $$

@@ -13,7 +13,7 @@ Use the notation and local results of [the counting argument, §2](MarkedPrimes.
 Write $w$ for the vectors of [the graph representation](NineSpectrum.md). By [the quartet calculation](Marked.md) and [the signed-space normalization](ForcedProduct.md#the-four-spaces), the following differences give 2,300 lines spanning a 23-dimensional space.
 
 $$
-d_p=(w_p-w_{vp}-w_{up}+w_{bp})/48,\qquad D_p=\sqrt3\,d_p .
+d_p=(w_p-w_{vp}-w_{up}+w_{bp})/48,\qquad D_p=\sqrt3 d_p .
 $$
 
 Indeed $1344\cdot12/7=48^2$. The preimages $p,bp$ give the same $D_p$ and the other two members of their quartet give $-D_p$. For each $x$ in the exchange set, orient each quartet by the pair fixed by $x$. On these labels $p,bp$, the positions relative to $x$ are both A for a selected quartet and both C otherwise. Both $vp,up$ are M relative to $x$ because each conjugates $x$ to $bx$ in position C, and only M has this image in the conjugation table. Thus

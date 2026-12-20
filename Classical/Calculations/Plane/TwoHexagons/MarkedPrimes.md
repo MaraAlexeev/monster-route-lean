@@ -32,7 +32,7 @@ $$
 Its factorization is
 
 $$
-2^{16}3^{14}5^6 7^5\,11\,13^3\,17\,19\,23\,29\,31\,41\,47\,59\,71.
+2^{16}3^{14}5^6 7^5\cdot 11\cdot 13^3\cdot 17\cdot 19\cdot 23\cdot 29\cdot 31\cdot 41\cdot 47\cdot 59\cdot 71.
 $$
 
 The exponents differ from those of the group order. Counting unordered pairs halves all six numbers and preserves their prime supports. The uniqueness here is among **common-neighbor counts**. Allow the individual finer positions and $N k_S$ also has the same prime support.
@@ -42,7 +42,7 @@ The prime 23 has a short explanation within the graph. The [commuting](Commuting
 $$
 \frac{P_{550}}{P_{9200}}
 =\frac{22,348,085,760}{3,968,055}\frac{9200}{550}
-=5632\,\frac{9200}{550}=2^{12}\cdot23.
+=5632\cdot \frac{9200}{550}=2^{12}\cdot23.
 $$
 
 The first ratio compares the number of continuations of an edge. The second corrects for how many walks reach the same endpoint. The factor 23 comes from 9,200. This supplies the only prime missing from the 9,200 count.
@@ -52,7 +52,7 @@ The first ratio compares the number of continuations of an edge. The second corr
 Write $v,u$ for commuting nonadjacent points, viewed also as their involutions. Set $b=vu$ and use $a^x=x^{-1}ax$. Consider the set
 
 $$
-X=\{x:\ (v,x)\text{ has type }M,\ v^x=u\}.
+X=\lbrace x:\ (v,x)\text{ has type }M,\ v^x=u\rbrace.
 $$
 
 For any marked pair $(v,x)$, the pair $(v,v^x)$ has type $C$ by [One Dot §5](OneDot.md). This equivariant map has constant fiber size because $C$ is one orbit. Hence $|X|=k_M/k_C=94,208$. Each $x$ interchanges $v,u$, so it commutes with $b$ and $x^v=bx$. Conjugation by $v$ pairs the members of $X$ without fixed points.
@@ -69,13 +69,13 @@ are an orthogonal basis of the space negated by both $v$ and $u$.
 
 Both switches exchange the two terms. The pair $(x,bx)$ has type $C$ by the same marked rule with the endpoints reversed. Each difference has squared length $2(752+16)=1536$.
 
-Let $Q$ be the 9,200 common neighbors of $v,u$. They split into quartets $\{p,vp,up,bp\}$ by [Commuting](Commuting.md). For $x\in X$, exactly $550+4050=4600$ neighbors of $v$ commute with $x$, by row $M$ of the neighbor matrix. They belong to $Q$, since $x$ exchanges $v,u$. On each quartet at most two can be fixed by $x$. Fixing $p$ forces $bp$ fixed and $vp,up$ exchanged. Thus each quartet contributes exactly a fixed pair. Every $p\in Q$ satisfies $p^x=p$ or $p^x=bp$. Equivalently $x^p=x$ or $x^p=bx$. Therefore $p$ acts by a sign on the difference.
+Let $Q$ be the 9,200 common neighbors of $v,u$. They split into quartets $\lbrace p,vp,up,bp\rbrace$ by [Commuting](Commuting.md). For $x\in X$, exactly $550+4050=4600$ neighbors of $v$ commute with $x$, by row $M$ of the neighbor matrix. They belong to $Q$, since $x$ exchanges $v,u$. On each quartet at most two can be fixed by $x$. Fixing $p$ forces $bp$ fixed and $vp,up$ exchanged. Thus each quartet contributes exactly a fixed pair. Every $p\in Q$ satisfies $p^x=p$ or $p^x=bp$. Equivalently $x^p=x$ or $x^p=bx$. Therefore $p$ acts by a sign on the difference.
 
 Suppose two differences, indexed by $x,y$, have the same signs at every $p$. Then $xy$ fixes $v,u$ and every $p\in Q$ by conjugation. In the 4,371-dimensional signed representation at $v$, the vectors of $Q$ span the 2,323-dimensional fixed space of $u$. On its 2,048-dimensional negative space the switches in $Q$ generate eleven pairs of operators that anticommute within each pair and commute between pairs, as proved in [Commuting, the fixed-space calculation](Commuting.md#a-commuting-first-turn-always-supplies-a-shortcut-or-an-order-six-finish).
 
 Over the complex numbers choose a common eigenvector of the eleven first operators. Applying all subsets of the second operators produces $2^{11}$ distinct simultaneous eigenvalue lists. These fill the space with one-dimensional eigenspaces, transitively permuted by the second operators. Hence any operator commuting with all of them acts by a scalar. Here the scalar is real and orthogonal, so it is $+1$ or $-1$.
 
-Thus $xy$ acts as $1$ or $u$ on the signed space. Its action has kernel $\langle v\rangle$ by [One Dot §§2–3](OneDot.md) and the distinct signed vectors. Therefore $xy\in\{1,v,u,b\}$. The options $v,u$ would make $y$ a product of order four, since $x$ interchanges $v,u$. Only $y=x$ or $y=bx$ remains. Distinct pairs differ at some sign, which proves orthogonality.
+Thus $xy$ acts as $1$ or $u$ on the signed space. Its action has kernel $\langle v\rangle$ by [One Dot §§2–3](OneDot.md) and the distinct signed vectors. Therefore $xy\in\lbrace 1,v,u,b\rbrace$. The options $v,u$ would make $y$ a product of order four, since $x$ interchanges $v,u$. Only $y=x$ or $y=bx$ remains. Distinct pairs differ at some sign, which proves orthogonality.
 
 ### Dimension from the graph
 
@@ -89,8 +89,8 @@ The switch $u$ preserves the blocks. Its first two traces are $1$ and $2323-2048
 
 $$
 \begin{aligned}
-\operatorname{tr}(uM_v)&=\sum_{t\sim v}\langle w_t,w_{t^u}\rangle\\
-&=(9200+7286400)\,752-381542400\cdot16\\
+\mathrm{tr}(uM_v)&=\sum_{t\sim v}\langle w_t,w_{t^u}\rangle\\
+&=(9200+7286400)\cdot 752-381542400\cdot16\\
 &\quad+7461273600\cdot80+19293798400\cdot23\\
 &=1040040864000.
 \end{aligned}
@@ -106,15 +106,15 @@ Fix an ordered marked pair $(v,x)$ and put $u=v^x$, $b=vu$. A symmetry in $G$ fi
 
 Let $M_A$ be adjacency on the 275 selected quartets in that calculation. The raw Gram matrix $G_0=I+M_A/3$ is rational and the vectors span. Choosing any 23 independent ones gives rational action matrices by solving with the Gram inverse. The symmetric squares of all 275 vectors have Gram matrix $I+M_A/9=(2I+G_0)/3$, positive definite. They span a permutation representation of dimension 275 in the 276-dimensional symmetric square. An element of odd prime order acts trivially on the one-dimensional complement.
 
-Suppose an element of prime order $p\ge13$ acts nontrivially on the 23-space. The 23-space then contains one cyclotomic block of dimension $p-1$, so $p\le23$. The trace of the element and of its square is $s=23-p$. The trace on the symmetric square of a linear map $g$ is $((\operatorname{tr}g)^2+\operatorname{tr}(g^2))/2$. Subtracting the fixed line, the number of fixed selected vectors is
+Suppose an element of prime order $p\ge13$ acts nontrivially on the 23-space. The 23-space then contains one cyclotomic block of dimension $p-1$, so $p\le23$. The trace of the element and of its square is $s=23-p$. The trace on the symmetric square of a linear map $g$ is $((\mathrm{tr}(g))^2+\mathrm{tr}(g^2))/2$. Subtracting the fixed line, the number of fixed selected vectors is
 
 $$
 f=(s^2+s)/2-1 .
 $$
 
-For $p=13,17,19,23$ this gives $54,20,9,-1$. The last is impossible. Center and normalize the fixed vectors by $g_i=(\sqrt5d_i-H)/2$. Their off-diagonal inner products are $1/6$ and $-1/4$. Their Gram rank is at least $16f/(15+f)$ by $(\operatorname{tr} B)^2\le \operatorname{rank}(B)\operatorname{tr}(B^2)$ applied to their Gram matrix $B$. This exceeds the available $23-p$ fixed dimensions perpendicular to $H$ in the other three cases.
+For $p=13,17,19,23$ this gives $54,20,9,-1$. The last is impossible. Center and normalize the fixed vectors by $g_i=(\sqrt5d_i-H)/2$. Their off-diagonal inner products are $1/6$ and $-1/4$. Their Gram rank is at least $16f/(15+f)$ by $(\mathrm{tr} B)^2\le \mathrm{rank}(B)\mathrm{tr}(B^2)$ applied to their Gram matrix $B$. This exceeds the available $23-p$ fixed dimensions perpendicular to $H$ in the other three cases.
 
-Thus the element fixes the entire 23-space. Each of the 4,600 oriented vectors on the 2,300 quartet lines has precisely two preimages in the 9,200 common neighbors $Q$ of $v,u$, interchanged by multiplication by $b$. Odd order fixes each preimage. The scalar and kernel calculation in §2 now puts this element in $\{1,v,u,b\}$, impossible. This uses no group order. For $p=11$ a single cyclotomic block gives $s=12$, $f=77$ and rank at least $1232/92>12$, again impossible. Two blocks give $s=1$ and no fixed selected vector. Hence any element of order 11 fixing the pair acts freely on its 550 middles.
+Thus the element fixes the entire 23-space. Each of the 4,600 oriented vectors on the 2,300 quartet lines has precisely two preimages in the 9,200 common neighbors $Q$ of $v,u$, interchanged by multiplication by $b$. Odd order fixes each preimage. The scalar and kernel calculation in §2 now puts this element in $\lbrace 1,v,u,b\rbrace$, impossible. This uses no group order. For $p=11$ a single cyclotomic block gives $s=12$, $f=77$ and rank at least $1232/92>12$, again impossible. Two blocks give $s=1$ and no fixed selected vector. Hence any element of order 11 fixing the pair acts freely on its 550 middles.
 
 Thus an element of order $p\ge13$ partitions the marked pairs into cycles of length $p$, proving $p\mid P_{550}$. Conversely, transitivity on the marked pairs gives $P_{550}\mid |G|$, so every prime dividing the count occurs as an element order by Cauchy's theorem. The remaining primes $2,3,5,7,11$ divide the count directly. No value of $|G|$ is needed for this comparison.
 
@@ -146,4 +146,4 @@ Use every nonempty union of the eight off-diagonal orbitals. For each, consider 
 
 The last graph gives the same fifteen primes on endpoints but introduces 79 on paths, since $1223236=2^2\cdot7^2\cdot79^2$. These are sensitivity checks. If both unique and multiple middles are required in advance, only the original graph qualifies here. The counts above describe a finite family of dependent tests, with no sampling or probability model.
 
-For reproducibility, use the radial matrix $D$ in [nine_spectrum.txt](nine_spectrum.txt). Its columns represent multiplication by A on the orbital basis. Invert the matrix with columns $D^r e_I$ for $0\le r<9$ over the rationals. Column $i$ of the inverse gives the polynomial in A for relation $i$. Evaluate each polynomial on $D$ to get all products. The [script](marked_primes.py) checks integrality, symmetry, nonnegativity, row masses and detailed balance. For a union sum all products of its members, including each mixed term twice. This uses the association scheme as an input.
+For reproducibility, use the radial matrix $D$ in [nine_spectrum.txt](nine_spectrum.txt). Its columns represent multiplication by A on the orbital basis. Invert the matrix with columns $D^r e_I$ for $0\le r < 9$ over the rationals. Column $i$ of the inverse gives the polynomial in A for relation $i$. Evaluate each polynomial on $D$ to get all products. The [script](marked_primes.py) checks integrality, symmetry, nonnegativity, row masses and detailed balance. For a union sum all products of its members, including each mixed term twice. This uses the association scheme as an input.
