@@ -54,12 +54,12 @@ The nine columns $e_0,Be_0,\ldots,B^8e_0$ are independent over the rationals. Th
 
 ## 2. Keep the motion fixed
 
-Let $m_R(g)$ be the number of vertices $v$ with $(v,gv)$ in position $R$. For the permutation matrix $P_g$ this count is $\operatorname{tr}(A_R P_g)$, by reading off the diagonal.
+Let $m_R(g)$ be the number of vertices $v$ with $(v,gv)$ in position $R$. For the permutation matrix $P_g$ this count is $\mathrm{tr}(A_R P_g)$, by reading off the diagonal.
 
 The ordinary adjacency matrix has [nine distinct rational eigenvalues](NineSpectrum.md#how-to-find-the-scores). Its nine spectral projectors span the nine-dimensional space of invariant matrices. Thus $A_R$ acts by a scalar on each rational eigenspace $V_i$. Write this scalar as $\lambda_{iR}$. Then
 
 $$
- m_R(g)=\sum_{i=0}^8 \lambda_{iR}\operatorname{tr}(g|V_i).
+ m_R(g)=\sum_{i=0}^8 \lambda_{iR}\mathrm{tr}(g|V_i).
 $$
 
 On a rational space an element of order $p$ has characteristic polynomial a product of powers of $X-1$ and $1+X+\cdots+X^{p-1}$. Each nontrivial power of $g$ therefore has the same traces. Since $p$ divides the group order just once, all subgroups of order $p$ are conjugate by Sylow's theorem. Hence $m_R(g)$ is the same for all elements of order $p$.
@@ -118,7 +118,7 @@ To reproduce the denominator test, evaluate the projector polynomial $\prod_{j\n
 The paired traces add to zero. As $t_0=1$, only $x=t_1$ at 29 and 41 needs more work. The [symmetric square calculation](NineSpectrum.md#squaring-retains-every-quadratic-form) gives
 
 $$
- \operatorname{Sym}^2 V_1\simeq V_0\oplus V_1\oplus V_2\oplus V_3.
+ \mathrm{Sym}^2 V_1\simeq V_0\oplus V_1\oplus V_2\oplus V_3.
 $$
 
 The trace on the left is $(x^2+x)/2$ because $g^2$ has the same trace as $g$. On the right it is $1+x$ at 29 and $1$ at 41. The characteristic polynomial in Section 2 gives $x\equiv\dim V_1=196883\pmod p$, selecting 2 and 1 respectively.
