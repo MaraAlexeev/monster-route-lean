@@ -1,0 +1,5 @@
+18 switches, 153 pairs, two star positions and nine heading comparisons checked.
+g11 = p7^(g7 g2 p12 g10 p9 g5 p8 g8 p5 p3)
+g12 = p6^(g7 g10 p12 g2 p9 g5 p8 g6 p10 p1)
+p2 = g6^(p8 p3 g10 p6 g5 p11 g2 p1 g12 g7)
+Three 14-switch placements and all twelve star labels checked.

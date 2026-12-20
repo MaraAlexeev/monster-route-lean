@@ -22,7 +22,7 @@ $$
 
 We must find the number $N=[G:T]$ of vertices. We have two ways to measure it.
 
-**An upper bound.** Take the list of vertices reached by two steps for which the endpoint switches have product of order six. Each such path has a unique middle. A vertex has $n=27\,143\,910\,000$ neighbors and the list has $r=n\cdot 2\,370\,830\,336$ entries. The [shared-seven pentagons](SharedSeven.md) give an internal neighbor fraction at least $11\,208\,637\,440/n$. Thus the [triangle estimate and averaging argument](EnoughPentagons.md) give finiteness and
+**An upper bound.** Take the list of vertices reached by two steps for which the endpoint switches have product of order six. Each such path has a unique middle. A vertex has $n=27\,143\,910\,000$ neighbors and the list has $r=n\cdot 2\,370\,830\,336$ entries. The [nine-mark argument](NineMarks.md) for the [shared-seven pentagons](SharedSeven.md) gives an internal neighbor fraction at least $11\,208\,637\,440/n$. Thus the [triangle estimate and averaging argument](EnoughPentagons.md) give finiteness and
 
 $$
 N\le\left\lfloor r\frac{1-5/47}{11\,208\,637\,440/n-5/47}\right\rfloor
@@ -49,23 +49,43 @@ $$
 |G|=M|T|=808\,017\,424\,794\,512\,875\,886\,459\,904\,961\,710\,757\,005\,754\,368\,000\,000\,000.
 $$
 
-**Simplicity.** Since $M<2r$, any two lists intersect and the diameter is at most four. Every nontrivial quotient contains a copy of $T$ and separates the labels in each two-step ball by [local separation](OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood). Such a quotient has order at least $r|T|>|G|/2$, so it equals $G$. The representation is nontrivial and hence faithful. Alternatively one can prove finiteness and simplicity [using three pentagon families](EnoughPentagons.md) before counting a single vector orbit.
+## Simplicity needs just the order-six endpoints
+
+Let $t$ be the central switch label at the base vertex and let $\pi:G\to K$ be any nontrivial quotient. Its kernel meets $T$ trivially. Indeed a nonidentity normal subgroup of $T$ contains $t$, by [perfection, the order-two center and simplicity modulo the center](OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood). Killing $t$ would kill $G$ by normal generation. The same reasoning applies to every conjugate of $T$.
+
+Fix a vertex $v$ and write $\lambda(x)$ for the switch label of $x$. Write $S(v)$ for the order-six list at $v$ and $T_v$ for the stabilizer of $v$. For $x\in S(v)$ with middle $a$ the [local six rule](OneDot.md) gives
+
+$$
+ \lambda(a)=(\lambda(v)\lambda(x))^3.
+$$
+
+If $x,y\in S(v)$ have equal projected labels, the projected middle labels agree. They are labels of neighbors of $v$ in $T_v$. Injectivity on $T_v$ and local label injectivity give the same **vertex** $a$. Now $x,y$ are both neighbors of $a$, so the same two injectivities at $a$ give $x=y$. This proves separation on the one list.
+
+The labels are conjugates of $t$. The conjugacy class of $\pi(t)$ has size at least $r$, and its centralizer contains $\pi(T)$ of order $|T|$. Hence
+
+$$
+ |K|\ge r|T|>\tfrac12 M|T|=\tfrac12|G|.
+$$
+
+The kernel is trivial. This proves simplicity without a diameter argument, a computation of a global centralizer, or separation of the other two-step types. The nontrivial matrix representation of $G$ is now faithful.
+
+Since $M<2r$, any two order-six lists intersect and the diameter is at most four. Alternatively one can prove finiteness and simplicity [using three pentagon families](EnoughPentagons.md) before counting a single vector orbit.
 
 The remaining issue is to justify the label count for this particular graph. We must show that the switches reach the whole group used in the count and that the seventeen switches fix the chosen vector. Both verifications matter. Knowing only the order of a large matrix subgroup would not prove the divisibility above.
 
 ## The dual affine chart
 
-Use the [doubled switches](../SetLoop/Proof.md), [the comparisons from the loop relations](../TwoLines/Proof.md) and the [word equivalence of the eighteen- and twenty-one-switch presentations](AffineInverse.md). The only part of the loop argument used here is the matrix witness. Place the affine plane in the dual projective plane by deleting $P_0$ and its four incident lines. Its twelve lines are the $P_i$ for $i\ne0$, and its nine points are the $L_j$ for
+Use the [single-copy matrix witness](AffineWitness.md). In the dual plane delete $P_0$ and its four incident lines. The remaining twelve lines are $P_i$ for $i\ne0$, and the nine points are $L_j$ for
 $$
 j\in J=\{2,4,5,6,7,8,10,11,12\}.
 $$
-Incidence means $i+j\in\{0,1,3,9\}$ modulo thirteen. Every retained switch commutes with $S_{P_0}$, the bare interchange of the two copies. Multiply each by that interchange and take the action on the second copy. We get
+Incidence means $i+j\in\{0,1,3,9\}$ modulo thirteen. The assigned matrices are
 $$
 p_i\quad(i\ne0),\qquad p_{-j}X^{U^j}\quad(j\in J)
 $$
-using right actions and $g^h=h^{-1}gh$. Each projected generator is an involution. In the relations the two copies of the extra interchange cancel on every product of two switches. The comparison words are also even. On even words nothing has changed.
+using right actions and $g^h=h^{-1}gh$. The [two-hexagon calculation](OneComparison.md) yields the second orientation of the comparison. Three [explicit conjugations](AffineWitness.md#3-recover-all-21-from-the-eighteen-by-three-conjugations) show that the first eighteen matrices generate all twenty-one.
 
-Call the generated group $A$. All nine $X^{U^j}$ belong to $A$. Every surviving $L_j$ has all four incident points available. Omit one such point $P_i$. On the second copy the cube of the word formed from one of the remaining points, the line and the last two points gives the star $\sigma_i$ by [the star calculation](../Signs.md) and the checked rotation in [the flag construction](../FromFlag.md). The nine lines cover every $P_i$ for $i\ne0$. Thus $A$ contains all $p_i,\sigma_i$ for $1\le i\le12$ and hence the full signed bit group $Q$. Indeed the three infinity indices give translations and phases directly. The other indices give their phases and translations decorated by available phases. The central minus sign follows by a translation-phase commutator.
+Call the generated group $A$. All nine $X^{U^j}$ belong to $A$. Two star values and their rotations give every $\sigma_i$ for $i\ne0$, written $s_i$ in the witness. Thus $A$ contains all $p_i,\sigma_i$ for $1\le i\le12$ and hence the full signed bit group $Q$. Indeed the three infinity indices give translations and phases directly. The other indices give their phases and translations decorated by available phases. The central minus sign follows by a translation-phase commutator.
 
 ## Recovering $U$ on 24 bits
 
@@ -130,7 +150,7 @@ The first command checks the lower count on binary frames and coordinate permuta
 
 This short replay does not verify the whole project. The proof takes as inputs the following earlier arguments and their computations.
 
-- [The affine presentation](AffineInverse.md), [noncollapse and the switch relations](Witness.md), and the [matrix witness](../SetLoop/Proof.md).
+- [The affine presentation](AffineInverse.md), the [one-comparison calculation](OneComparison.md), and the [affine matrix witness](AffineWitness.md). The earlier [full-plane check](../SetLoop/Proof.md) supplies an alternative route.
 - [The one-dot stabilizer](OneDot.md) and the local counts used in [the pentagon bound](EnoughPentagons.md).
 - [The ternary construction](../FromFlag.md), [coherent signs](../SignLift.md), and the matching [upper](../Frames.md) and [lower](../Comparison.md) bounds for the local group.
 

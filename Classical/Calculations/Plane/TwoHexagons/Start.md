@@ -8,7 +8,7 @@
 
 **The construction.** [Counting possible endings](LastFrames.md) gives a direct finiteness proof at fifteen switches. [Two reversals](Reversal.md) explain why the sixteenth and seventeenth switches add nothing. [An exterior point](Completion.md) then extends the diagram to the classical Monster presentation with an extra factor of order two. The even words give the Monster. Identifying the group uses Ivanov’s theorem.
 
-Start with twelve switches. Two comparisons force a finite list of **1,080** conjugates. Adding one line enlarges the list to **31,671**. Adding the opposite line leaves the group unchanged. The numbers count individual switches obtainable by conjugation. For any one of the three remaining joins, an apparently unbounded translation returns after **four steps**.
+Start with twelve switches. [One comparison](OneComparison.md) forces a finite list of **1,080** conjugates. Adding one line enlarges the list to **31,671**. Adding the opposite line leaves the group unchanged. The numbers count individual switches obtainable by conjugation. For any one of the three remaining joins, an apparently unbounded translation returns after **four steps**.
 
 | Drawing | Key step | Proof |
 |---|---|---|
@@ -49,7 +49,7 @@ Draw these twelve switches. Each switch undoes itself. Unconnected switches comm
          G ─── v
 ```
 
-Add two rules. A parenthesis means press the four named switches in order. The cube means repeat the sequence three times.
+Choose **either** of these two rules. The [twelve-switch calculation](OneComparison.md) proves that each implies the other. A parenthesis means press the four named switches in order. The cube means repeat the sequence three times.
 
 $$
 (mABC)^3=(nuvw)^3,\qquad (BmFG)^3=(wnJL)^3.
@@ -64,6 +64,8 @@ abcda=(aba)(aca)(ada).
 $$
 
 That is three entries instead of five. Hence no shortest sequence has more than 1,080 entries. This is a bound on word length. Order the list. In the lexicographically first shortest word, any descending pair $ba$ could be replaced by $a b^a$. Thus the chosen word is strictly increasing. This gives an upper bound of $2^{1080}$ elements without having to know their exact number.
+
+[One short program](one_table.cpp) now checks the counts for twelve, thirteen and fourteen directly. The next argument explains the structure of the first count.
 
 ## Where the number comes from
 

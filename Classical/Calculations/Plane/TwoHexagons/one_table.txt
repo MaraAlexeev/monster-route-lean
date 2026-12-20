@@ -1,0 +1,13 @@
+12 switches. Pairs of (rows, blanks) after each round.
+(46,68) (78,124) (134,232) (236,484) (420,840) (724,1452) (1216,2560) (2098,4818) (1062,188) (1080,0)
+1080 distinct conjugates in the model.
+A B C m* u v w n*  ->  J F L m w* G n B*
+13 switches. Pairs of (rows, blanks) after each round.
+(54,94) (98,196) (186,424) (370,1008) (767,2216) (1591,4918) (3320,11021) (7215,26148) (10148,33405) (19625,67104) (16447,30345) (21403,29665) (25573,22289) (28404,13832) (30121,8323) (31119,4625) (31563,1144) (31661,130) (31671,0)
+31671 distinct conjugates in the model.
+A B C m* u v w n*  ->  J F L m w* G n B*
+14 switches. Pairs of (rows, blanks) after each round.
+(62,120) (118,272) (240,642) (516,1662) (1174,4102) (2690,10062) (6218,24816) (14894,64180) (9700,23068) (14004,29940) (18952,33306) (23590,28450) (27071,18892) (29318,12220) (30692,6986) (31401,2940) (31639,392) (31669,28) (31671,0)
+31671 distinct conjugates in the model.
+A B C m* u v w n*  ->  J F L m w* G n B*
+A^(TJwLuFBGvC) = S
