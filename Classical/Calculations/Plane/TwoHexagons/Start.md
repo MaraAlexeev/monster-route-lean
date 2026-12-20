@@ -8,6 +8,8 @@
 
 **The exact order.** [One orbit determines the order](OneOrbit.md). A finite upper bound from one pentagon family leaves room for only one copy of the [computed vector orbit](FlagCount.md). The proposed argument uses no prior order of the Monster. [Check the count](order_from_orbit.py) with NumPy.
 
+**Counting from the drawings.** [Pair twelve letters](TwelveLetters.md). Overlay two pairings and read the alternating cycles. A [commuting count](Exterior.md) and a [77-point graph](BraidCross.md) then lead to a [divisibility argument at 13](EdgeSize.md). Together they count 30,434,513,446,055,706,624 vertices beyond the two-step ball without the large vector orbit. This leaves a smaller part of the graph to count by the same method.
+
 **The shorter finiteness proof.** [Three families of pentagons and a triangle calculation](EnoughPentagons.md) give a proposed proof of finiteness and simplicity for the even group at eighteen switches. [Both outside bounds](Outside.md) in the five-step test follow from the same calculation with more pentagons. The proof uses earlier computer-assisted lemmas and a separate noncollapse input. Human review is pending.
 
 **The construction.** [Counting possible endings](LastFrames.md) gives a direct finiteness proof at fifteen switches. [Two reversals](Reversal.md) explain why the sixteenth and seventeenth switches add nothing. [An exterior point](Completion.md) then extends the diagram to the classical Monster presentation with an extra factor of order two. The even words give the Monster. Identifying the group uses Ivanov’s theorem.
