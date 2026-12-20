@@ -4,7 +4,7 @@
 
 [Draw the generators](Completion.md#1-the-rules) · [The stabilizer](OneDot.md) · [Eight positions](EdgeSize.md) · [The ninth](NineOpposites.md) · [Exact arithmetic](nine_rows.py) · [Output](nine_rows.txt)
 
-**The fifteen primes.** [Count pairs with 550 common neighbors](MarkedPrimes.md). Their number has exactly the same prime divisors as the order below. [An area argument](PrimeArea.md) relates them to modular Jacobians of rank zero. [A lattice construction](LeechSection.md) pairs the 550 neighbors into 275 shortest vectors.
+**The fifteen primes.** [Count pairs with 550 common neighbors](MarkedPrimes.md). Their number has exactly the same prime divisors as the order below. [Two rounds of counting](TwoRounds.md) distinguish every dot in the corresponding elliptic-curve graphs for primes above three. [An area argument](PrimeArea.md) relates the primes to modular Jacobians of rank zero. [A lattice construction](LeechSection.md) pairs the 550 neighbors into 275 shortest vectors.
 
 **Shorter options.** [The negative intersection count](CrossSupport.md) and [77 circles](SeventySeven.md) give the two exterior coefficients used by [the order-five argument](EdgeSize.md). [One determinant](OneMinor.md) selects the triangle counts before transitivity on the remaining positions has been established.
 
