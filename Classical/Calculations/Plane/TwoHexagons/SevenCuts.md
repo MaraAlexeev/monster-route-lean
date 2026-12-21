@@ -4,6 +4,8 @@
 
 [The two braids](TwoBraids.md) · [The 104,448 tables](BinaryTables.md) · [Check every intersection](seven_cuts.py)
 
+**Further results.** [Around one edge](AroundAnEdge.md) extends this drawing to every choice of the third dot. [Changing the base edge](TwoEdges.md) recovers the exact overlap. [The octahedron argument](Octahedron.md) explains what would suffice for a global construction.
+
 **Proposed local theorem for review.** Here is a part of the eighteen-switch geometry we can draw exactly. It also shows why recording just the switch at each position would give the wrong construction.
 
 ## Draw it on paper
@@ -122,7 +124,7 @@ The five-letter property of the [Witt designs](BinaryTables.md#why-five-letters-
 
 Equivalently, pick as many cut dots as possible with no edge between two chosen dots. Each dot is in twelve drawings, since each of its two halves contains six five-sets. Each drawing permits only one choice. Thus the maximum is $792/12=66$, attained in exactly the 5,040 ways counted in [the companion note](BinaryTables.md). This counting argument supplies no reason to prefer any particular design.
 
-A concrete next test is to carry the picture to a neighboring triangle, for example one with vertices $1,2$ and a cut in place of 3. Which positions must be shared, and do the two local prescriptions agree on their orderings? Any proposed answer must preserve the distinction between the 126 positions over each ordinary swap.
+Carrying this picture to a neighboring triangle with a cut in place of 3 gives [330 shared positions](AroundAnEdge.md#what-two-triangles-share). A consistent choice of tetrahedra from all their faces would have to pass [the matching tests](WittChoice.md). Those tests are additional requirements on a proposed construction.
 
 ### Check
 

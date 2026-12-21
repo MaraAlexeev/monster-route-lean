@@ -4,6 +4,8 @@
 
 [The eighteen switches](Guide.md) · [A triangle and seven cuts](SevenCuts.md) · [The binary group and the Witt designs](BinaryTables.md) · [Local checks](two_braids.py)
 
+[The octahedron argument](Octahedron.md) gives an equivalent graph existence question. It explains when the geometry itself supplies the missing permutation.
+
 **Proposed equivalence for review.** The [four fillings of a blank](TwelveSymbols.md) suggest using twelve letters throughout. We can build a large part of the group just by taking symmetric differences of sets. The remaining construction asks for one permutation $B$. It has to undo itself, respect the orderings within each table, and satisfy two braids.
 
 ## The drawing

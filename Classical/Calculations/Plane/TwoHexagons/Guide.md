@@ -4,6 +4,10 @@
 
 *A reading guide to the proposed computer-assisted proof. Independent review is still needed.*
 
+**[The octahedron that forces the extra symmetry](Octahedron.md).** A direct construction now has one precise target. Build any graph in which the neighbors of every vertex form two copies of the [twelve-letter table graph](AroundAnEdge.md), joined by matching corresponding tables. On its universal triangle cover the switches then follow from the geometry. Six dots explain why the construction of a symmetry is independent of the path taken. An independent construction of the graph remains open.
+
+**[How the drawings fit](TwoEdges.md).** At a fixed edge the picture has 24,336,385 positions. Move the base to an adjacent edge and the overlap is exactly the original 9,705. [The Witt design test](WittChoice.md) explains why choosing just one tetrahedron in each drawing runs into trouble. [Six exchanges](SixExchanges.md) gives a short contradiction for the five natural choices.
+
 **[Start with a triangle and seven cuts](SevenCuts.md).** Hold five letters fixed out of twelve. The seven choices of a sixth letter give seven dots. Add the three vertices of a triangle and use the 45 edges as positions. Repeating this for all 792 choices gives a local picture with 9,705 positions. Some 126 distinct positions carry the very same swap. [Two braids](TwoBraids.md) explain where the picture comes from, and [the small Witt designs](BinaryTables.md) select a tetrahedron in each drawing. Extending these local rules to a construction of the full action remains open.
 
 **[Four squares at an edge](FourSquares.md).** A five-dimensional cube gives a tetrahedron at each edge. This constructs the last switch locally at both ends of its marked join. [The signs follow from the unsigned drawing](UnsignedFaces.md). For a global construction we can go back to fourteen switches and ask for [four ways to fill a blank](TwelveSymbols.md). We have no independent construction of that arrangement yet.
