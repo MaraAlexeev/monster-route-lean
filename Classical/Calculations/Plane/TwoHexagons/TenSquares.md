@@ -4,6 +4,8 @@
 
 [Why this matters for the Monster](EdgesAsDots.md) · [Group calculation](TwoSwitches.md) · [Eight reflections](EightReflections.md) · [No smaller quotient](NoQuotient.md) · [Check the examples](ten_squares.py)
 
+**[An improvement](ReturnLabels.md).** Each prescribed square which returns to the starting vertex automatically restores the labels. The original proof below establishes the criterion with a label check.
+
 **Proposed theorem for review.** How much of a graph can you recover by looking at the neighbors of one dot at a time? In this example every neighborhood can be right while the whole graph is 1,024 times too big. The difference is measured by ten independent yes-or-no tests. Each test takes four steps and compares the final labeling with the starting one.
 
 ## A square you can draw

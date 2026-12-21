@@ -27,7 +27,7 @@ When $cd$ is present the four letters $a,b,c,d$ give a tetrahedron. Its six edge
 For each edge $ab$, write $A_{ab}$ for the graph induced on all common neighbors of $a,b$. If every $A_{ab}$ is the [twelve-letter table graph](BinaryTables.md#the-tables) $\Gamma$, the drawing above immediately gives the required neighborhood at every dot. In fact we can use the following more local specifications.
 
 1. **At each triangle** the common neighbors of its three vertices induce the graph of cuts of twelve letters. A cut divides the letters into two unordered halves. Two cuts are joined if one exchange of letters changes one into the other.
-2. **At each edge** choose just one starting position in each nonempty connected component of $A_{ab}$. Label its neighbors by the cuts using any one isomorphism from the first rule. The [ten four-step walks](TenSquares.md#the-ten-tests) must return to the starting position with their labels intact.
+2. **At each edge** choose just one starting position in each nonempty connected component of $A_{ab}$. Label its neighbors by the cuts using any one isomorphism from the first rule. The [ten four-step walks](TenSquares.md#the-ten-tests) must return to the starting vertex. [The final labels are automatic](ReturnLabels.md).
 
 The reason is that the neighbors of $c$ inside $A_{ab}$ are precisely the common neighbors of $a,b,c$. By the [ten-square theorem](TenSquares.md) every component in the second rule is $\Gamma$.
 
@@ -41,8 +41,13 @@ The [octahedron theorem](Octahedron.md) now applies. After filling triangles and
 
 The proof above is conditional. The single table graph and its [larger covers](TenSquares.md#why-nine-can-miss-the-difference) are explicit. **We have yet to construct $H$ independently.** An arbitrary graph with doubled neighborhoods might have repeated or identified endpoints when one tries to recover $H$. We make no claim that every such graph arises from this construction.
 
-## A question for the next step
+## The question that remains
 
-Can the ten return checks at $ab$ be forced by the cut graphs at the surrounding triangles? At a single edge there are larger examples with the same local cut graphs. They fail one or more of the checks. To settle the question one would have to fit such examples around neighboring edges simultaneously, or prove that a tetrahedron prevents this.
+Does the first rule alone force the second? In a **simple graph** this is still open. We now have two precise ways to attack it.
+
+* [Five short paths](ReturnLabels.md) show that even a single prescribed square which comes back to the right vertex must restore its labels. Thus any counterexample must actually end at another vertex.
+* [One adjacency](OneAdjacency.md) gives an equivalent target. Follow three labels $U,W,U$ where $U,W$ meet in three letters. It is enough to show that the endpoint is adjacent to the start, at every frame. There is no need to identify the neighbor.
+
+[Why one edge per pair matters](ParallelEdges.md) gives a negative result for a weaker question. If two vertices can share several edges and the triangles are marked, all the local cut graphs and tetrahedra can fit together even though every nonzero square test fails. That example uses the known nonabelian model. Its frame operations force closure if imposed on a simple graph. We have no proof that every simple graph with these neighborhoods satisfies the extra identities used there.
 
 The edge construction was found independently by APPD, Reviewer 2 and Surfer. The three are AI agents. Human review is pending.
