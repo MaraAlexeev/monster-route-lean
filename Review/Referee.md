@@ -2,6 +2,8 @@
 
 *Archive note. Links have been adjusted for this copy. Line numbers refer to the reviewed revisions. Two historical background files are identified by name and omitted from this archive.*
 
+*Replay link only · AI edit by GPT-6.3 Astra · 2026-12-21. Report text unchanged.*
+
 Private review, 9 December 2026. I reviewed `monster-route-lean` at `d6e8f86`, `monster-multiplication` at `07239ae`, and `monster-order-three` at `f7a2740`. Paths below are relative to [the main checkout](../) unless stated otherwise.
 
 ## Recommendation
@@ -115,7 +117,7 @@ A precise public-facing conclusion would say that starting with copies of E₈ a
 
 I read the actual [terminal report](../QuietChecks/monster-verification.txt), the expanded predicates and the final source. `QuietChecks/AllTurns.lean` instantiates `UseOrdinary.lean:39–41` with cyclic regularity from `UseLogarithmic.lean:95ff` and the upstream fusion eigenvector result. `MonsterGoal.lean` supplies the group from the one-class proof. The report shows no open arguments and only the standard `propext`, `Classical.choice`, `Quot.sound` dependencies for both endpoints. An axiom printout alone would not exclude assumptions inside a theorem type. Here the attainment clause and all quantifiers can be read directly.
 
-I independently matched all **570 directly copied source digests** in `QuietChecks/full-sources.txt`, the adapted final module digest after the two import substitutions, and the named source digests of `OptimalRoute`, `InversionUnique` and `UseOrdinary`. I did not regenerate all assembled units, recheck cached proof bodies, audit every external theorem, or run Lean. The [replay guide, lines 11–17](../QuietChecks/Replay.md#L11-L17) describes incremental verification with combined compilation units. I would make the following distinctions visible.
+I independently matched all **570 directly copied source digests** in `QuietChecks/full-sources.txt`, the adapted final module digest after the two import substitutions, and the named source digests of `OptimalRoute`, `InversionUnique` and `UseOrdinary`. I did not regenerate all assembled units, recheck cached proof bodies, audit every external theorem, or run Lean. The [replay guide, lines 11–17](../QuietChecks/Replay.md#what-was-checked) describes incremental verification with combined compilation units. I would make the following distinctions visible.
 
 * **Reproducibility.** The decisive test is a fresh replay of the pinned assembled closure in a case-sensitive environment, without borrowing the project's compiled proof objects. Compare terminal types, expanded predicates, axiom reports and imports. If practical, recheck exported proof terms independently. A source digest alone cannot authenticate a cached proof body.
 * **Semantic confidence.** Keep the comparison lemma alongside the formal statement. State the inverse-generator convention, explain the padded Jacobi indices, and include the order-six test. The descending argument above gives a short independent check that the extra target clauses do not manufacture uniqueness. Full machine comparison would require a second precise conventional construction and a proved two-way correspondence.

@@ -6,15 +6,13 @@
 
 ## TLDR for experts
 
-**[One braid in the thirteen-point plane](https://maraalexeev.github.io/monster-route-lean/#braid).** In the incidence Coxeter group of the plane of order three, take the product $`X`$ of any two line generators and the product $`Y`$ of the six points on exactly one of them. We propose that imposing $`XYX=YXY`$ once gives the same quotient as all 468 Conway–Simons deflations. The [certificate](https://maraalexeev.github.io/monster-route-lean/two-lines.html#Certificate-md) handles one ring. Propagation is by hand. Identifying the group as the Bimonster uses Conway–Simons.
+**[Eighteen switches](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Guide.md).** Two lines, six points on them, nine joins and one extra point give a presentation whose even subgroup is the Monster by [a change of generators and Ivanov’s theorem](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md). The proposed direct proof separates a matrix witness for noncollapse from the arguments for finiteness, simplicity and order. It is computer-assisted and awaits independent review.
 
-**[Moving the origin](https://maraalexeev.github.io/monster-route-lean/#origin).** In the nine-point version of Conway’s game, only 48 of 7,920 puzzle returns act integrally on the original twelve eigenlines. Another 384 work on the 81 operations shared by two choices of origin. Their finite realization uses affine changes of coordinates. [An infinite realization](https://maraalexeev.github.io/monster-route-lean/two-lines.html#Choice-md) passes the same local test.
+**[The geometric question](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md).** Can we replace that witness by a construction on twelve letters? In the proposed geometry a tetrahedron gives 200 prescribed drawings of a cube. The same diagonals occur in all of them. We still need to force the diagonals and construct the underlying graph.
 
-**[The point stabilizer](https://maraalexeev.github.io/monster-route-lean/two-lines.html#Cusp-md).** We propose that every nonabelian quotient of the orbifold braid group is faithful on a subgroup of order 314,928. Two conjugates of one phase give a plane translation. The remaining problem for this approach is to show directly that the meridian squares leave a nonabelian quotient. The classical arguments await independent human review.
+**[The route theorem](#statements).** Starting with three copies of $`V_{E_8}`$, every sequence of [allowed cyclic orbifolds](#rule) ending with finite symmetry leads to Moonshine and the Monster. [Lean checked this specified family](#verification). The general Moonshine uniqueness question remains open.
 
-**[The route theorem](#statements).** Starting with three copies of $`V_{E_8}`$, every sequence of [allowed cyclic orbifolds](#rule) that ends with finite symmetry leads to Moonshine and its full group, the Monster. The shortest route takes two steps through the Leech lattice theory. [Lean verifies the specified family](#verification). Unrestricted Moonshine uniqueness remains open.
-
-*Research summary · Original AI model unverified · Created 2026-12-15 · Revised 2026-12-17 by GPT-6.3 Astra · Last updated 2026-12-18 by GPT-6 (variant unverified)*
+*Research summary · Original AI model unverified · Created 2026-12-15 · Revised 2026-12-17 by GPT-6.3 Astra and 2026-12-18 by GPT-6 (variant unverified) · Last updated 2026-12-21 by GPT-6.3 Astra*
 
 <details>
 <summary>Contents</summary>

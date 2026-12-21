@@ -1,0 +1,85 @@
+# Do the two walks agree?
+
+[Draw the eighteen switches](Guide.md#draw-the-group) · [The cube argument](OppositeCorners.md) · [The exact comparison](OneCorner.md) · [Back to the project](../../../../README.md)
+
+**The goal is to explain why the switches can act differently.** If they all act alike, the presentation collapses and its even subgroup is trivial. The [existing computation](Switches.md) distinguishes two of them on 196,884 coordinates. A construction from small configurations would explain the distinction directly.
+
+## Make one drawing
+
+Take a simple graph containing a triangle. Impose one rule at **every** triangle. Its common neighbors must form the following graph. Split twelve letters into two unordered sets of six. There are 462 splits, called cuts. Two are joined when one exchange turns either into the other. This graph is the folded Johnson graph.
+
+Choose an ordered triangle and label its common neighbors by the cuts. To move one corner, replace it by the neighbor with the indicated label. Give the old corner the same label and keep the 36 labels common to both triangles. The [transport rule](TenSquares.md#carrying-the-labels) fixes the rest. Write just one side of each cut, using the alphabet `1234567890ab`.
+
+| Hold the first corner fixed | Follow these cuts from left to right |
+| --- | --- |
+| Move the third corner | `12390a` → `45690a` → `12390a` |
+| Move the second corner | `12390a` → `47890a` → `12390a` → `123478` |
+
+**Do both rows, then start over and reverse the order of the rows. Do the three vertices in order and every label agree?** Within each row, keep the steps in the same order. The question quantifies over every starting labeled triangle in every such graph.
+
+![One blue diagonal and its possible opposite partner in a cube. Three successes give an octahedron.](OppositeCorners.svg)
+
+## Why this question comes first
+
+For a fixed tetrahedron, the [200 prescribed cubes](OppositeCorners.md) give identical answers about which six orange diagonals are present. Agreement alone allows all six to be absent. The [one-corner argument](OneCorner.md) proposes that the two rows commuting everywhere is equivalent to all the required square walks closing in this setting.
+
+Here is what a positive answer would buy, subject to review of the reductions.
+
+1. In each component of the common neighbors of an edge, [ten independent squares](TenSquares.md) would identify the graph of 104,448 tables. On one component in isolation, [nine tests can miss a double cover](TenSquares.md#why-nine-can-miss-the-difference).
+2. [Use an edge and a component as a dot](EdgesAsDots.md). Its two endpoints supply two identical layers of neighbors, matched column by column.
+3. The [octahedron argument](Octahedron.md) would then give the required exchanges on the universal cover after filling triangles. These yield a nonabelian example of the [two-braid presentation](TwoBraids.md).
+
+**Existence is a second problem.** Even a proof of the comparison would still leave us to construct one such graph containing a triangle independently of the Monster. Conversely, a single construction with the needed square returns would suffice even if the universal statement fails.
+
+## First experiment · Try a braid on three entries
+
+[Boyd, Dougherty, McCammond, Morris-Wright, Postel-Vinay and Soergel](https://arxiv.org/abs/2612.30982) give an explicit formula for a pure braid acting on a tuple. The first version appeared on 18 December 2026. The application below is a project proposal. It uses only [Theorem A, page 5](https://arxiv.org/pdf/2612.30982#page=5), which applies to any group.
+
+In the [notation of the comparison](OneCorner.md#the-moves), let $B$ swap the last two corners, $r=r_{123456}$ be the three-step linear move, and $u=n_{12}$ the translation indexed by the pair of letters $1,2$. Here $u$ is an operator, unrelated to the point named $u$ in the eighteen-switch drawing. The reduction from the two walks uses relabeling and additivity. It gives the target
+
+$$
+[(Br)^2,u]=1.
+$$
+
+Write $x^y=y^{-1}xy$ and $[x,y]=x^{-1}y^{-1}xy$. We have $B^2=r^2=1$ and $[u,r]=1$ because the pair is internal to the cut. With $c=Br$ and $t=(B,u,r)$, the outer twist acts by
+
+$$
+T_{13}\cdot t=(B^c,u^{c^2},r^c).
+$$
+
+Thus the target asks whether the **middle entry** is unchanged. There is a useful way to ask it as a stabilizer question. The adjacent twist $T_{23}$ fixes a triple exactly when the last two entries commute. It already fixes $t$. After the outer twist its test becomes
+
+$$
+[u^{c^2},r^c]=1
+\ \Longleftrightarrow\ [u^c,r]=1
+\ \Longleftrightarrow\ [u^B,r]=1.
+$$
+
+The last condition is equivalent to the target, since $c^2=r^B r$ and $u$ commutes with $r$. With a left action, we therefore need $T_{13}^{-1}T_{23}T_{13}$ to fix $t$. Requiring $T_{13}$ itself to fix the triple would ask too much.
+
+**First deliverable.** Find a short derivation using the actual cut relations, or exhibit which extra relation a candidate derivation needs. Start with the two cuts used to make $r$ and two cut translations whose sum is $u$. For the latter use the cuts represented by $134567$ and $234567$. Record exactly which commutations, braids and relabelings justify each step. If using a longer tuple, prove that the proposed stabilizer word restricts to the required action on the three entries. A search that finds no word up to a chosen length is inconclusive.
+
+## How to try to break it
+
+* **Too few assumptions.** In the symmetric group take $B=(2\,3)$, $r=(1\,2)$ and $u=(3\,4)$. Initially $u$ commutes with $r$. After conjugating by $B$, the swap $(2\,4)$ does not. Any proof that only uses involutions and the initial commutation must fail.
+* **Too strong a conclusion.** Replace $u$ by $(4\,5)$. The comparison holds and the outer twist still moves the triple.
+* **Wrong geometry.** The [marked construction with parallel edges](ParallelEdges.md) passes the commutation test but fails the square returns. Pinpoint where one edge per pair of endpoints is used. [Unfolding that example](OneCorner.md#why-coverings-cannot-separate-the-edges) cannot remove the parallel edges.
+* **Wrong kind of counterexample.** A failed permutation test can refute a proposed algebraic shortcut. A counterexample to the geometric statement needs a simple graph with all its triangle neighborhoods checked and an explicit failing frame.
+
+If the twist search merely rewrites the original commutator, stop there. Try to extend a tetrahedron with one missing diagonal across its four faces, keeping the labels identified on every overlap. Reject an extension as soon as a pair of vertices is required to be both adjacent and nonadjacent. If both approaches stall, prioritize direct construction of one graph over longer word searches.
+
+## Reproduce the small checks
+
+From this directory, run the following with standard Python 3 and assertions enabled.
+
+~~~sh
+python3 -B ten_squares.py
+python3 -B return_labels.py
+python3 -B right_neighbor.py
+python3 -B one_corner.py
+python3 -B test_twist.py
+~~~
+
+The [last script](test_twist.py) builds the outer twist from adjacent exchanges. It checks the formula on all 13,824 triples in the symmetric group on four letters. On 720 triples satisfying the stated involution and commutation hypotheses, the three equivalent tests agree, including 120 failures. The counts check conventions and the two controls. None of these scripts establishes universal closure or constructs the graph.
+
+*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra*
