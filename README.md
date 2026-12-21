@@ -22,9 +22,11 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 [![Move one letter at each corner around a triangle. Four choices at each of three corners, in two directions, give 128 arrangements.](Classical/Calculations/Plane/TwoHexagons/Cycle.svg)](Classical/Calculations/Plane/TwoHexagons/ThreeRecords.md)
 
-[All 128 neighborhoods fit](Classical/Calculations/Plane/TwoHexagons/Spokes.md). Two routes then [force a pair of names to represent one vertex](Classical/Calculations/Plane/TwoHexagons/FiveCuts.md). The simplest repair we found uses a triangle. Give each arrangement a twin, then [break up one triple out of four](Classical/Calculations/Plane/TwoHexagons/ThreeRecords.md#one-rule-across-all-the-spokes) to keep the same names throughout the drawings at one anchor. The next step is to [check the remaining edge charts](Classical/Calculations/Plane/TwoHexagons/NextStep.md#what-to-try-next).
+[All 128 neighborhoods fit](Classical/Calculations/Plane/TwoHexagons/Spokes.md). Two routes then [force a pair of names to represent one vertex](Classical/Calculations/Plane/TwoHexagons/FiveCuts.md). The simplest repair we found uses a triangle. Give each arrangement a twin, then [break up one triple out of four](Classical/Calculations/Plane/TwoHexagons/ThreeRecords.md#one-rule-across-all-the-spokes) to keep the same names throughout the drawings at one anchor. The rule preserves [all 24,127,488 table edges](Classical/Calculations/Plane/TwoHexagons/FourEnds.md).
 
-[Illustrated argument](https://maraalexeev.github.io/monster-route-lean/#all-128) · [Verification transcript](Classical/Calculations/Plane/TwoHexagons/spoke-checks.txt) · [Earlier question about two walks](Classical/Calculations/Plane/TwoHexagons/OneCorner.md#the-drawing-to-try)
+**[Turn the two drawings in opposite directions](Classical/Calculations/Plane/TwoHexagons/ReverseTurn.md).** With the first 128 centers placed, each new center has 336 neighbors already drawn. Two different centers can share at most 36. That forces where each center goes. The revised construction adds 74,880 exterior spokes around one choice of vertex. The [next question](Classical/Calculations/Plane/TwoHexagons/NextStep.md#what-to-try-next) is whether every route to the same vertex gives it the same name.
+
+[Illustrated argument](https://maraalexeev.github.io/monster-route-lean/#table-edges) · [Verification transcript](Classical/Calculations/Plane/TwoHexagons/edge-checks.txt) · [Earlier question about two walks](Classical/Calculations/Plane/TwoHexagons/OneCorner.md#the-drawing-to-try)
 
 ## Read the mathematics
 

@@ -80,7 +80,7 @@ $$
 
 exhaust every such addition at $O$. Equivalently, in three given fours, select one letter per four to reconstruct the broken triple. The remaining letters form three triples. Each such arrangement has two labels, giving $4^3\cdot2=128$. Reanchoring proves that newly shared places have only eighteen-mark separations. The other intersection types stay unchanged. Each individual spoke keeps its old graph, and all comparisons on shared entries agree.
 
-**Scope.** This gives consistent names throughout the central chart and the spokes at one anchor. The new names change the support of the original vertex $Z$. The [two-copy result](OutsideSpokes.md) uses the earlier supports. To combine these results one must recheck the charts at edges between tables, then do the second-copy comparison again. The [next test](NextStep.md#what-to-try-next) starts with entries that occur in those charts and touch neither anchor.
+**Scope.** This gives consistent names throughout the central chart and the spokes at one anchor. The new names change the support of the original vertex $Z$. The [two-copy result](OutsideSpokes.md) uses the earlier supports. [Four ends](FourEnds.md) checks the revised names at every table edge. [Opposite turns](ReverseTurn.md) repeats the second-copy construction with those names and locates the next unresolved comparison.
 
 Run `python3 -B three_records.py`, `python3 -B twins.py`, `python3 -B cycle_letters.py` and `python3 -B five_records.py` with the [other scripts](Spokes.md#replay) in this directory.
 

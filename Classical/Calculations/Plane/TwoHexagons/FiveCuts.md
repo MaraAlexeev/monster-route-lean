@@ -62,7 +62,7 @@ Take the entry $t_{497}O$ in the first old spoke $H$. Read its record to get the
 
 There is a stronger check in the separate fan of spokes with one anchor. [Enumerating all cross-pairs](merge_pair.py) gives 1,097,728 comparisons of entries shared between such spokes, with multiplicity. The two candidates have identical mark counts against every shared entry. No new incidence with a central table inside a spoke arises, since there are no cross-edges. This verifies the single proposed merger on the anchor spokes in isolation.
 
-[The three-cycle](ThreeRecords.md) puts this pair into a symmetric triple. Whether that change can be made throughout a full construction remains open.
+[The three-cycle](ThreeRecords.md) puts this pair into a symmetric triple. With the revised names, [both routes agree](ReverseTurn.md#the-next-crossings). The general comparison across different starting spokes remains open.
 
 ## Replay
 
