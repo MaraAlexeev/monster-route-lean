@@ -12,6 +12,8 @@ The decisive fact is about **two sets of eight that miss each other**. A switch 
 
 This recovers the classical third-turn on **49,428 directions**, including the 276 tetrahedra and 759 blocks of 64 directions. The overlap conditions are new hypotheses in this argument. The [first drawing alone](ThreeRightAngles.md#attainment-and-the-extra-one) allows a turn fixing all 49,428 directions.
 
+**A way to derive these assumptions.** [Where can the fourth mark go?](FourthMark.md) begins with three independently placed copies and an optimization over right angles. It derives the turn and the mirror conditions at equality.
+
 ## The drawing in one minute
 
 Use the 24 vertices in [the six-tetrahedron construction](SixthAxis.md#from-six-tetrahedra-to-24-vertices). A legal eight-set is called an *octad*. In a suitable partition into six tetrahedra, it is the union of two of them. Use just the even shortest rows, identifying a row and its negative.

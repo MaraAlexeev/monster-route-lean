@@ -6,7 +6,9 @@
 
 ## The next overlap
 
-[Two mirrors and a third-turn](TwoMirrors.md) gives a conditional answer to the two-coordinate question. At the [minimum of 196,884](ThreeRightAngles.md), the mirror and shared switches determine the turn on all 49,428 common directions, up to ordering each pair of marks. One quartet suffices to test that the two systems of switches really connect the two rays. A correct turn on every quartet by itself still [permits an infinite group](TwoMirrors.md#how-much-is-needed).
+[Where can the fourth mark go?](FourthMark.md) recovers the three [mirror conditions](TwoMirrors.md#the-rule-on-one-sheet) from an optimum. Three independent copies share their edge quartets. Any two octad rows on the same support in different copies admit a perpendicular choice. The largest guaranteed number of edges available for a fourth perpendicular mark is 16. At equality, one alignment of coordinate signs gives the classical third-turn on the 49,428 common directions.
+
+**Try to eliminate the optimization.** Impose only the shared quartets and the two-row condition, then compare two arrangements of tetrahedra related by one of the original row changes. Can agreement on their common marks force every successful triangle to have 16 completions? [Uniformity alone permits 12, and a strict majority permits 15](FourthMark.md#why-a-majority-or-a-constant-count-is-insufficient). A first control is the [four-pair alternative](SixteenProof.md#a-local-competitor-really-exists), which ties on one octad and fails globally. A second is to swap two octad difference labels in just one view while fixing every midpoint and quartet. This retains the absolute values of the entries in its cross matrices. Any proposed argument must explain which comparison detects the swap.
 
 **The next test is simultaneous.** A row change takes a pair ray to an octad ray, and another takes that ray to an odd ray. On odd rays a third-turn goes outside the original marked span. Can the same geometric comparison determine the action of the row changes there? The first target is a single pair of different routes to the same odd ray.
 
