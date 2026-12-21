@@ -24,6 +24,8 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 **Fix one corner of a triangle. Move a second corner three steps and the third four steps. Does reversing the order give exactly the same labeled triangle?** [Try the two walks](Classical/Calculations/Plane/TwoHexagons/OneCorner.md#the-drawing-to-try) or [read the plan and its failure tests](Classical/Calculations/Plane/TwoHexagons/NextStep.md).
 
+The [braid rules allow one extra bit](Classical/Calculations/Plane/TwoHexagons/OneBit.md) that changes the answer. A construction using the actual incidences gives a more promising lead. In [The missing octahedron](Classical/Calculations/Plane/TwoHexagons/EdgePatch.md), a square and a four-dimensional cube tell us when to use the same vertex in different neighborhoods. All the original edge neighborhoods agree. Extending the construction to the new edges is open.
+
 ## Read the mathematics
 
 | Question | Start here | Check the argument |

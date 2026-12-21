@@ -4,6 +4,12 @@
 
 **The goal is to explain why the switches can act differently.** If they all act alike, the presentation collapses and its even subgroup is trivial. The [existing computation](Switches.md) distinguishes two of them on 196,884 coordinates. A construction from small configurations would explain the distinction directly.
 
+## What to try next
+
+**[Fit four stars into a single graph](EdgePatch.md#where-the-argument-stops).** A construction on twelve letters now gives the required links at every edge inside the following set of vertices. Take both ends of one edge and all 104,448 of their common neighbors. A square and a four-dimensional cube repair two failures at the boundary. At a cube corner, four old neighbors each prescribe a center and its 462 neighbors. Every pair gives the right eighteen shared positions. Can we label all four stars simultaneously, preserving both edges and nonedges?
+
+The original question below is still open. [One extra bit](OneBit.md) gives a counterexample to the proposed derivation from the abstract braid rules. Any further proof along that route needs an additional fact about the actual incidences. A construction of one complete example would suffice for the group application.
+
 ## Make one drawing
 
 Take a simple graph containing a triangle. Impose one rule at **every** triangle. Its common neighbors must form the following graph. Split twelve letters into two unordered sets of six. There are 462 splits, called cuts. Two are joined when one exchange turns either into the other. This graph is the folded Johnson graph.
@@ -57,7 +63,7 @@ $$
 
 The last condition is equivalent to the target, since $c^2=r^B r$ and $u$ commutes with $r$. With a left action, we therefore need $T_{13}^{-1}T_{23}T_{13}$ to fix $t$. Requiring $T_{13}$ itself to fix the triple would ask too much.
 
-**First deliverable.** Find a short derivation using the actual cut relations, or exhibit which extra relation a candidate derivation needs. Start with the two cuts used to make $r$ and two cut translations whose sum is $u$. For the latter use the cuts represented by $134567$ and $234567$. Record exactly which commutations, braids and relabelings justify each step. If using a longer tuple, prove that the proposed stabilizer word restricts to the required action on the three entries. A search that finds no word up to a chosen length is inconclusive.
+**Outcome.** The [extra-bit example](OneBit.md) satisfies the affine rules, ordinary relabelings, corner braid and all 462 cut braids. The stabilizer test fails, even though the twist formula holds. This excludes a proof from those relations alone, including on a longer tuple.
 
 ## How to try to break it
 
@@ -80,6 +86,12 @@ $$
 
 A possible alternative is to draw one vertex for each **fully labeled frame**, with edges for individual generator moves. Before attempting to glue even two pieces, test for odd cycles and for a gate in each overlap. Two distinct closest vertices to one outside vertex already disprove gatedness. A pass would still require proving that the pieces are of the specified Coxeter type and that forgetting the labels produces a simple graph with the required links.
 
+**The natural overlap fails the gate test.** Take the eleven adjacent letter swaps and the single cut step at $F=123456$. Let the overlap consist of all orderings of one triangle with its corners fixed. Within that overlap it takes 36 swaps to exchange the two blocks of six while preserving their internal orders. Every cross pair changes order. The exchange commutes with the cut step because $F$ and its complement label the same cut.
+
+Take the cut step, then do the first 18 swaps of that block exchange, bringing $7,8,9$ in front of the first six letters. This intermediate frame is at most 19 steps from each of the original and final orderings. Yet it is at least two steps from the overlap. Its new corner must be removed, and the label of the missing old corner is no longer $F$.
+
+A gated overlap would contain every shortest path between its vertices. Otherwise applying the gate condition at a point outside on such a path would add twice its positive distance to the overlap. The two orderings would therefore be 36 apart even in the larger graph. Routing through the gate of the intermediate frame would require the sum of its distances to them to be at least $36+2+2=40$. We just saw that it is at most 38. This excludes this particular overlap. The [construction by tables](EdgePatch.md) uses no gate.
+
 ## Reproduce the small checks
 
 From this directory, run the following with standard Python 3 and assertions enabled.
@@ -92,6 +104,8 @@ python3 -B one_corner.py
 python3 -B test_twist.py
 ~~~
 
-The [last script](test_twist.py) builds the outer twist from adjacent exchanges. It checks the formula on all 13,824 triples in the symmetric group on four letters. On 720 triples satisfying the stated involution and commutation hypotheses, the three equivalent tests agree, including 120 failures. The counts check conventions and the two controls. None of these scripts establishes universal closure or constructs the graph.
+Two more checks reproduce the new findings. Run `python3 -B bit_test.py` for the algebraic counterexample and `python3 -B edge_patch.py` for the finite construction and boundary tests. The [combined transcript](patch-checks.txt) lists the counts.
+
+The [twist script](test_twist.py) builds the outer twist from adjacent exchanges. It checks the formula on all 13,824 triples in the symmetric group on four letters. On 720 triples satisfying the stated involution and commutation hypotheses, the three equivalent tests agree, including 120 failures. The counts check conventions and the two controls. None of these scripts establishes universal closure or constructs the graph.
 
 *AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra*

@@ -11,6 +11,8 @@ The immediate goal is a geometric witness that two switches act differently. The
 | [Ten square returns](Classical/Calculations/Plane/TwoHexagons/TenSquares.md) recognize the table graph. [Labels return automatically](Classical/Calculations/Plane/TwoHexagons/ReturnLabels.md). | Must the walks close at all? A component considered by itself can pass nine tests and fail the tenth. |
 | [The same diagonal pattern occurs in 200 drawings](Classical/Calculations/Plane/TwoHexagons/OppositeCorners.md). | Which diagonals are present? Try [the two orders of a seven-step walk](Classical/Calculations/Plane/TwoHexagons/OneCorner.md#the-drawing-to-try). |
 | [A matching of two layers](Classical/Calculations/Plane/TwoHexagons/EdgesAsDots.md) gives the required exchanges under explicit hypotheses. | Construct a simple graph meeting those hypotheses. [Parallel edges](Classical/Calculations/Plane/TwoHexagons/ParallelEdges.md) change the problem. |
+| [One extra bit](Classical/Calculations/Plane/TwoHexagons/OneBit.md) defeats the seven-step comparison in the abstract switch action. | Seek an argument using actual vertices. Longer braid words alone cannot fix this. |
+| [The missing octahedron](Classical/Calculations/Plane/TwoHexagons/EdgePatch.md) gives a partial construction satisfying all 24,336,385 core links. | [Match four stars at a cube corner](Classical/Calculations/Plane/TwoHexagons/EdgePatch.md#where-the-argument-stops). Test all overlaps and cross edges before extending the graph. |
 
 A counterexample to the universal walk claim would leave the construction of a single example worthwhile. Keep these problems separate. [Replay the small checks](Classical/Calculations/Plane/TwoHexagons/NextStep.md#reproduce-the-small-checks) before enlarging a search.
 

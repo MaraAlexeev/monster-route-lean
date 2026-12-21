@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="464" viewBox="0 0 1152 464" role="img" aria-labelledby="title desc">
+<title id="title">Six shared labels complete an octahedron</title>
+<desc id="desc">The cells J and V lie in different rows and columns. All four edges of the square carry one common table T. Repeating the identification six times supplies the third octahedron.</desc>
+<rect width="1152" height="464" fill="#fcfaf3"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<path d="M369 32L369 388" stroke="#d4dad3" stroke-width="1.5" />
+<path d="M716 32L716 388" stroke="#d4dad3" stroke-width="1.5" />
+<text x="183" y="53" fill="#193848" font-size="24" font-weight="700">1    Choose two cells</text>
+<text x="543" y="53" fill="#193848" font-size="24" font-weight="700">2    Share one label</text>
+<text x="934" y="53" fill="#193848" font-size="24" font-weight="700">3    Recover six vertices</text>
+<text x="66" y="138" fill="#5d7077" font-size="18" font-weight="400">1</text>
+<text x="119" y="97" fill="#5d7077" font-size="18" font-weight="400">4</text>
+<text x="66" y="186" fill="#5d7077" font-size="18" font-weight="400">2</text>
+<text x="167" y="97" fill="#5d7077" font-size="18" font-weight="400">5</text>
+<text x="66" y="234" fill="#5d7077" font-size="18" font-weight="400">3</text>
+<text x="215" y="97" fill="#5d7077" font-size="18" font-weight="400">6</text>
+<text x="66" y="282" fill="#5d7077" font-size="18" font-weight="400">8</text>
+<text x="263" y="97" fill="#5d7077" font-size="18" font-weight="400">7</text>
+<rect x="98" y="111" rx="5" width="42" height="42" fill="#b4472e"/>
+<text x="119" y="139" fill="white" font-size="22" font-weight="700">J</text>
+<rect x="146" y="111" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="194" y="111" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="242" y="111" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="98" y="159" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="146" y="159" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="194" y="159" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="242" y="159" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="98" y="207" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="146" y="207" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="194" y="207" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="242" y="207" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="98" y="255" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="146" y="255" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="194" y="255" rx="5" width="42" height="42" fill="#e2ebe7"/>
+<rect x="242" y="255" rx="5" width="42" height="42" fill="#b4472e"/>
+<text x="263" y="283" fill="white" font-size="22" font-weight="700">V</text>
+<path d="M458 122L628 122" stroke="#193848" stroke-width="3" />
+<text x="543" y="156" fill="#067468" font-size="23" font-weight="700">T</text>
+<path d="M628 122L628 282" stroke="#193848" stroke-width="3" />
+<text x="605" y="208" fill="#067468" font-size="23" font-weight="700">T</text>
+<path d="M628 282L458 282" stroke="#193848" stroke-width="3" />
+<text x="543" y="260" fill="#067468" font-size="23" font-weight="700">T</text>
+<path d="M458 282L458 122" stroke="#193848" stroke-width="3" />
+<text x="481" y="208" fill="#067468" font-size="23" font-weight="700">T</text>
+<circle cx="458" cy="122" r="10" fill="#193848"/>
+<text x="434" y="129" fill="#193848" font-size="22" font-weight="700">O</text>
+<circle cx="628" cy="122" r="10" fill="#b4472e"/>
+<text x="652" y="129" fill="#b4472e" font-size="22" font-weight="700">V</text>
+<circle cx="628" cy="282" r="10" fill="#193848"/>
+<text x="652" y="289" fill="#193848" font-size="22" font-weight="700">K</text>
+<circle cx="458" cy="282" r="10" fill="#b4472e"/>
+<text x="434" y="289" fill="#b4472e" font-size="22" font-weight="700">J</text>
+<path d="M798 122L798 176" stroke="#193848" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M798 176L798 278" stroke="#193848" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M798 176L745 200" stroke="#193848" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M798 176L851 200" stroke="#193848" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M798 122L745 200" stroke="#193848" stroke-width="2.3" />
+<path d="M798 122L798 224" stroke="#193848" stroke-width="2.3" />
+<path d="M798 122L851 200" stroke="#193848" stroke-width="2.3" />
+<path d="M745 200L798 224" stroke="#193848" stroke-width="2.3" />
+<path d="M798 224L851 200" stroke="#193848" stroke-width="2.3" />
+<path d="M745 200L798 278" stroke="#193848" stroke-width="2.3" />
+<path d="M798 224L798 278" stroke="#193848" stroke-width="2.3" />
+<path d="M851 200L798 278" stroke="#193848" stroke-width="2.3" />
+<circle cx="798" cy="122" r="6" fill="#193848"/>
+<circle cx="745" cy="200" r="6" fill="#193848"/>
+<circle cx="798" cy="224" r="6" fill="#193848"/>
+<circle cx="851" cy="200" r="6" fill="#193848"/>
+<circle cx="798" cy="176" r="6" fill="#193848"/>
+<circle cx="798" cy="278" r="6" fill="#193848"/>
+<text x="798" y="308" fill="#193848" font-size="21" font-weight="700">6</text>
+<path d="M932 122L932 176" stroke="#193848" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M932 176L932 278" stroke="#193848" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M932 176L879 200" stroke="#193848" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M932 176L985 200" stroke="#193848" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M932 122L879 200" stroke="#193848" stroke-width="2.3" />
+<path d="M932 122L932 224" stroke="#193848" stroke-width="2.3" />
+<path d="M932 122L985 200" stroke="#193848" stroke-width="2.3" />
+<path d="M879 200L932 224" stroke="#193848" stroke-width="2.3" />
+<path d="M932 224L985 200" stroke="#193848" stroke-width="2.3" />
+<path d="M879 200L932 278" stroke="#193848" stroke-width="2.3" />
+<path d="M932 224L932 278" stroke="#193848" stroke-width="2.3" />
+<path d="M985 200L932 278" stroke="#193848" stroke-width="2.3" />
+<circle cx="932" cy="122" r="6" fill="#193848"/>
+<circle cx="879" cy="200" r="6" fill="#193848"/>
+<circle cx="932" cy="224" r="6" fill="#193848"/>
+<circle cx="985" cy="200" r="6" fill="#193848"/>
+<circle cx="932" cy="176" r="6" fill="#193848"/>
+<circle cx="932" cy="278" r="6" fill="#193848"/>
+<text x="932" y="308" fill="#193848" font-size="21" font-weight="700">6</text>
+<path d="M1066 122L1066 176" stroke="#067468" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M1066 176L1066 278" stroke="#067468" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M1066 176L1013 200" stroke="#067468" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M1066 176L1119 200" stroke="#067468" stroke-width="2.3" stroke-dasharray="4 5" opacity="0.55"/>
+<path d="M1066 122L1013 200" stroke="#067468" stroke-width="2.3" />
+<path d="M1066 122L1066 224" stroke="#067468" stroke-width="2.3" />
+<path d="M1066 122L1119 200" stroke="#067468" stroke-width="2.3" />
+<path d="M1013 200L1066 224" stroke="#067468" stroke-width="2.3" />
+<path d="M1066 224L1119 200" stroke="#067468" stroke-width="2.3" />
+<path d="M1013 200L1066 278" stroke="#067468" stroke-width="2.3" />
+<path d="M1066 224L1066 278" stroke="#067468" stroke-width="2.3" />
+<path d="M1119 200L1066 278" stroke="#067468" stroke-width="2.3" />
+<circle cx="1066" cy="122" r="6" fill="#067468"/>
+<circle cx="1013" cy="200" r="6" fill="#067468"/>
+<circle cx="1066" cy="224" r="6" fill="#067468"/>
+<circle cx="1119" cy="200" r="6" fill="#067468"/>
+<circle cx="1066" cy="176" r="6" fill="#067468"/>
+<circle cx="1066" cy="278" r="6" fill="#067468"/>
+<text x="1066" y="308" fill="#067468" font-size="21" font-weight="700">6</text>
+<text x="865" y="308" fill="#193848" font-size="21" font-weight="400">+</text>
+<text x="999" y="308" fill="#193848" font-size="21" font-weight="400">+</text>
+<text x="183" y="353" fill="#193848" font-size="19" font-weight="400">Different rows and columns</text>
+<text x="543" y="353" fill="#193848" font-size="19" font-weight="400">The same T on all four edges</text>
+<text x="934" y="353" fill="#193848" font-size="19" font-weight="400">Two octahedra become three</text>
+<path d="M36 407L1116 407" stroke="#d4dad3" stroke-width="1" />
+<text x="576" y="440" fill="#5d7077" font-size="15" font-weight="400">AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra</text>
+</g>
+</svg>
