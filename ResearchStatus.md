@@ -6,6 +6,8 @@
 
 The immediate goal is a geometric witness that two switches act differently. The group already has a [matrix witness](Classical/Calculations/Plane/TwoHexagons/Switches.md). Reproducing that calculation checks the presentation. To replace it, we need a construction that starts independently of the Monster.
 
+**Shorter order proof.** [One path and 255 partners](Classical/Calculations/Plane/TwoHexagons/OneIn256.md) gives a new route from the first eight positions to the full order and the ninth orbit. [Replay the arithmetic](Classical/Calculations/Plane/TwoHexagons/one_in_256.py). For review, check the reverse path construction and the use of averages before transitivity. This removes a geometric count from the order argument. It still assumes the nonabelian witness.
+
 | Use this result | What it leaves open |
 | --- | --- |
 | [Ten square returns](Classical/Calculations/Plane/TwoHexagons/TenSquares.md) recognize the table graph. [Labels return automatically](Classical/Calculations/Plane/TwoHexagons/ReturnLabels.md). | Must the walks close at all? A component considered by itself can pass nine tests and fail the tenth. |

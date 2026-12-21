@@ -1,0 +1,33 @@
+B and M equation 648601600 6102970029 683787320230809600
+S = 295303320 minus 297/15232 times F
+d = -5937375/32 plus 31075/17547264 times F
+Limit, modulus, residue 26635183 403975 332050
+After 66 tests: [1140000]
+BC on the two-step ball 0 0 9646899200 195747435 91238400 748500480 280708740
+Exterior coefficients 1140000 1539000 153900000
+Exterior orbit size 30434513446055706624
+Two-ball plus this orbit 97147891617174882000
+Eight bits: 1 fixed origin, 255 choices, 128 labels moved by each transvection
+Double-far continuations before separation 46227456
+B, S, remaining 139776 35642880 10444800
+Coordinate ranges [(-3, 3), (-2, 4), (-2, 7), (-8, 2), (-4, 2), (-5, 1)]
+Nonnegative 78 passing the determinant [(0, 0, 0, 0, 0, 0)]
+Upper and lower bounds agree at 97239461142009186000
+Remaining endpoints 91569524834304000
+Even group order 808017424794512875886459904961710757005754368000000000
+Slopes -3 55575 2598885
+Sum of squared deviations has coefficient -3096377280
+Both mean products 774766663090578963755871295733562330440496000000
+Therefore the last row is constant [0, 0, 0, 0, 0, 143127000, 21373632000, 5484024000, 143127000]
+R - dI modulo seven
+5 4 0 0 0 0 0 0 0
+1 6 0 0 0 2 0 0 0
+0 2 0 0 1 4 2 0 0
+0 3 0 4 4 6 4 2 0
+0 4 4 2 6 1 2 4 0
+0 1 0 0 0 6 0 0 2
+0 1 3 6 6 1 3 5 5
+0 0 0 1 4 3 4 5 6
+0 0 0 0 0 2 0 0 0
+Determinant and two orbit sizes mod 7 6 0 1
+Nine spectral dimensions 1 196883 842609326 18538750076 36173193327999 1109944460516150 251098487132187500 47377503606648784400 49609712911192813665
