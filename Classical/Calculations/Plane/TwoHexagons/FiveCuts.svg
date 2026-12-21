@@ -1,146 +1,146 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="390" viewBox="0 0 1100 390" role="img" aria-labelledby="title desc"><title id="title">Five cuts on twelve letters</title><desc id="desc">Two five-row arrays. The first column at left and second at right have the same color pattern. All patterns match uniquely.</desc><rect width="100%" height="100%" fill="#fcfaf4"/><g text-anchor="middle" font-family="Arial,Helvetica,sans-serif">
-<text x="550" y="46" font-size="30" font-weight="700">Five divisions of the same twelve letters</text>
+<text x="550" y="46" font-size="30" fill="#113649" font-weight="700">Five divisions of the same twelve letters</text>
 <rect x="42" y="76" width="32" height="213" rx="10" fill="#f6dac6"/>
-<text x="58" y="103" font-size="20" font-weight="700">1</text>
+<text x="58" y="103" font-size="20" fill="#aa421e" font-weight="700">1</text>
 <circle cx="58" cy="132" r="11.8" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="58" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="58" cy="200" r="11.8" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="58" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="58" cy="268" r="11.8" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
-<text x="96" y="103" font-size="20" font-weight="700">2</text>
+<text x="96" y="103" font-size="20" fill="#113649" font-weight="700">2</text>
 <circle cx="96" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="96" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="96" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="96" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="96" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="134" y="103" font-size="20" font-weight="700">3</text>
+<text x="134" y="103" font-size="20" fill="#113649" font-weight="700">3</text>
 <circle cx="134" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="134" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="134" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="134" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="134" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="172" y="103" font-size="20" font-weight="700">4</text>
+<text x="172" y="103" font-size="20" fill="#113649" font-weight="700">4</text>
 <circle cx="172" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="172" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="172" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="172" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="172" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="210" y="103" font-size="20" font-weight="700">5</text>
+<text x="210" y="103" font-size="20" fill="#113649" font-weight="700">5</text>
 <circle cx="210" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="210" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="210" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="210" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="210" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="248" y="103" font-size="20" font-weight="700">6</text>
+<text x="248" y="103" font-size="20" fill="#113649" font-weight="700">6</text>
 <circle cx="248" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="248" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="248" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="248" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="248" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="286" y="103" font-size="20" font-weight="700">7</text>
+<text x="286" y="103" font-size="20" fill="#113649" font-weight="700">7</text>
 <circle cx="286" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="286" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="286" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="286" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="286" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="324" y="103" font-size="20" font-weight="700">8</text>
+<text x="324" y="103" font-size="20" fill="#113649" font-weight="700">8</text>
 <circle cx="324" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="324" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="324" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="324" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="324" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="362" y="103" font-size="20" font-weight="700">9</text>
+<text x="362" y="103" font-size="20" fill="#113649" font-weight="700">9</text>
 <circle cx="362" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="362" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="362" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="362" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="362" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="400" y="103" font-size="20" font-weight="700">0</text>
+<text x="400" y="103" font-size="20" fill="#113649" font-weight="700">0</text>
 <circle cx="400" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="400" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="400" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="400" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="400" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="438" y="103" font-size="20" font-weight="700">a</text>
+<text x="438" y="103" font-size="20" fill="#113649" font-weight="700">a</text>
 <circle cx="438" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="438" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="438" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="438" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="438" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="476" y="103" font-size="20" font-weight="700">b</text>
+<text x="476" y="103" font-size="20" fill="#113649" font-weight="700">b</text>
 <circle cx="476" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="476" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="476" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="476" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="476" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <rect x="648" y="76" width="32" height="213" rx="10" fill="#f6dac6"/>
-<text x="626" y="103" font-size="20" font-weight="700">1</text>
+<text x="626" y="103" font-size="20" fill="#113649" font-weight="700">1</text>
 <circle cx="626" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="626" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="626" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="626" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="626" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="664" y="103" font-size="20" font-weight="700">2</text>
+<text x="664" y="103" font-size="20" fill="#aa421e" font-weight="700">2</text>
 <circle cx="664" cy="132" r="11.8" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="664" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="664" cy="200" r="11.8" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="664" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="664" cy="268" r="11.8" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
-<text x="702" y="103" font-size="20" font-weight="700">3</text>
+<text x="702" y="103" font-size="20" fill="#113649" font-weight="700">3</text>
 <circle cx="702" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="702" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="702" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="702" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="702" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="740" y="103" font-size="20" font-weight="700">4</text>
+<text x="740" y="103" font-size="20" fill="#113649" font-weight="700">4</text>
 <circle cx="740" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="740" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="740" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="740" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="740" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="778" y="103" font-size="20" font-weight="700">5</text>
+<text x="778" y="103" font-size="20" fill="#113649" font-weight="700">5</text>
 <circle cx="778" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="778" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="778" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="778" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="778" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="816" y="103" font-size="20" font-weight="700">6</text>
+<text x="816" y="103" font-size="20" fill="#113649" font-weight="700">6</text>
 <circle cx="816" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="816" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="816" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="816" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="816" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="854" y="103" font-size="20" font-weight="700">7</text>
+<text x="854" y="103" font-size="20" fill="#113649" font-weight="700">7</text>
 <circle cx="854" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="854" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="854" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="854" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="854" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="892" y="103" font-size="20" font-weight="700">8</text>
+<text x="892" y="103" font-size="20" fill="#113649" font-weight="700">8</text>
 <circle cx="892" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="892" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="892" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="892" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="892" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="930" y="103" font-size="20" font-weight="700">9</text>
+<text x="930" y="103" font-size="20" fill="#113649" font-weight="700">9</text>
 <circle cx="930" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="930" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="930" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="930" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="930" cy="268" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
-<text x="968" y="103" font-size="20" font-weight="700">0</text>
+<text x="968" y="103" font-size="20" fill="#113649" font-weight="700">0</text>
 <circle cx="968" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="968" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="968" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="968" cy="234" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="968" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="1006" y="103" font-size="20" font-weight="700">a</text>
+<text x="1006" y="103" font-size="20" fill="#113649" font-weight="700">a</text>
 <circle cx="1006" cy="132" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="1006" cy="166" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="1006" cy="200" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="1006" cy="234" r="11.8" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="1006" cy="268" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
-<text x="1044" y="103" font-size="20" font-weight="700">b</text>
+<text x="1044" y="103" font-size="20" fill="#113649" font-weight="700">b</text>
 <circle cx="1044" cy="132" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="1044" cy="166" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
 <circle cx="1044" cy="200" r="11.8" fill="#d1dcd8" stroke="#fcfaf4" stroke-width="2"/>
@@ -149,7 +149,7 @@
 <line x1="513" y1="196" x2="585" y2="196" stroke="#113649" stroke-linecap="round" stroke-width="4"/>
 <line x1="573" y1="186" x2="585" y2="196" stroke="#113649" stroke-linecap="round" stroke-width="4"/>
 <line x1="573" y1="206" x2="585" y2="196" stroke="#113649" stroke-linecap="round" stroke-width="4"/>
-<text x="550" y="322" font-size="22" font-weight="700">Read down each column. Letter 1 on the left matches letter 2 on the right.</text>
-<text x="550" y="351" font-size="20" font-weight="400">Each row may be reversed as a whole. Only one choice matches all twelve columns.</text>
-<text x="550" y="380" font-size="13" font-weight="400">AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra</text>
+<text x="550" y="322" font-size="22" fill="#113649" font-weight="700">Read down each column. Letter 1 on the left matches letter 2 on the right.</text>
+<text x="550" y="351" font-size="20" fill="#516b71" font-weight="400">Each row may be reversed as a whole. Only one choice matches all twelve columns.</text>
+<text x="550" y="380" font-size="13" fill="#516b71" font-weight="400">AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra</text>
 </g></svg>
