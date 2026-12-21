@@ -1,0 +1,5 @@
+Axes, hubs, G, seven translations and fixed-point control passed.
+All renamings transport all moves.
+All 30 reversal identities passed.
+Closed all 378 lifted normal lines modulo ordinary translations.
+Linear order 9170703360 extension order 20056328248320

@@ -1,0 +1,2 @@
+q 0 base 728 variables 982 rank 920 free 62 connected color origins 63
+q 1 base 756 variables 957 rank 895 free 62 connected color origins 63

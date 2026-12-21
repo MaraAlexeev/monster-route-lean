@@ -1,0 +1,6 @@
+All 30 symbolic pole tests force the triangle sums.
+125 word comparisons on all 728 rows. Origin changes and turns passed.
+Fixed positions for the two products 780 294
+Among positions fixed by the turn at cube 3: 240 78
+81 words. Six, fifteen and sixty pass 0, 6 and 3 tests respectively.
+Arbitrary hub color permutations: 3640 signs, rank 3638 over F2. Both remaining signs only change pole labels.
