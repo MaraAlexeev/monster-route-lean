@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="422" viewBox="0 0 1100 422" role="img" aria-labelledby="title desc">
+<title id="title">Four swaps relate two directions</title><desc id="desc">Two cuts take different pairs in the first block. In each of the other two blocks swap the two letters inside both pairs.</desc>
+<rect width="100%" height="100%" fill="#fcfaf4"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<text x="552" y="42" fill="#113649" font-size="28" font-weight="700">Choose one pair in each block</text>
+<text x="96" y="136" fill="#113649" font-size="24" font-weight="700">Cut x</text>
+<text x="96" y="200" fill="#113649" font-size="24" font-weight="700">Cut y</text>
+<text x="96" y="302" fill="#113649" font-size="22" font-weight="700">Relabel</text>
+<text x="298" y="83" fill="#60757c" font-size="22" font-weight="700">A</text>
+<rect x="190" y="104" width="100" height="48" rx="10" fill="#aa421e" stroke="#aa421e" stroke-width="2"/>
+<text x="240" y="137" fill="#ffffff" font-size="26" font-weight="700">1  2</text>
+<rect x="306" y="104" width="100" height="48" rx="10" fill="#fcfaf4" stroke="#c6d0cc" stroke-width="2"/>
+<text x="356" y="137" fill="#60757c" font-size="26" font-weight="400">3  4</text>
+<rect x="190" y="168" width="100" height="48" rx="10" fill="#fcfaf4" stroke="#c6d0cc" stroke-width="2"/>
+<text x="240" y="201" fill="#60757c" font-size="26" font-weight="400">1  2</text>
+<rect x="306" y="168" width="100" height="48" rx="10" fill="#aa421e" stroke="#aa421e" stroke-width="2"/>
+<text x="356" y="201" fill="#ffffff" font-size="26" font-weight="700">3  4</text>
+<path d="M188 242 L408 242" stroke="#d1dad4" stroke-linecap="round" stroke-width="2"/>
+<text x="298" y="301" fill="#113649" font-size="23" font-weight="700">Keep all four</text>
+<text x="298" y="358" fill="#aa421e" font-size="21" font-weight="700">Different pairs</text>
+<text x="598" y="83" fill="#60757c" font-size="22" font-weight="700">B</text>
+<rect x="490" y="104" width="100" height="48" rx="10" fill="#006b61" stroke="#006b61" stroke-width="2"/>
+<text x="540" y="137" fill="#ffffff" font-size="26" font-weight="700">5  6</text>
+<rect x="606" y="104" width="100" height="48" rx="10" fill="#fcfaf4" stroke="#c6d0cc" stroke-width="2"/>
+<text x="656" y="137" fill="#60757c" font-size="26" font-weight="400">7  8</text>
+<rect x="490" y="168" width="100" height="48" rx="10" fill="#006b61" stroke="#006b61" stroke-width="2"/>
+<text x="540" y="201" fill="#ffffff" font-size="26" font-weight="700">5  6</text>
+<rect x="606" y="168" width="100" height="48" rx="10" fill="#fcfaf4" stroke="#c6d0cc" stroke-width="2"/>
+<text x="656" y="201" fill="#60757c" font-size="26" font-weight="400">7  8</text>
+<path d="M488 242 L708 242" stroke="#d1dad4" stroke-linecap="round" stroke-width="2"/>
+<text x="503" y="300" fill="#113649" font-size="25" font-weight="700">5</text>
+<text x="573" y="300" fill="#113649" font-size="25" font-weight="700">6</text>
+<path d="M519 287 L557 287" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M557 287 L550 293" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M519 297 L557 297" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M519 297 L526 291" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<text x="623" y="300" fill="#113649" font-size="25" font-weight="700">7</text>
+<text x="693" y="300" fill="#113649" font-size="25" font-weight="700">8</text>
+<path d="M639 287 L677 287" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M677 287 L670 293" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M639 297 L677 297" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M639 297 L646 291" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<text x="598" y="358" fill="#006b61" font-size="21" font-weight="700">Two swaps</text>
+<text x="898" y="83" fill="#60757c" font-size="22" font-weight="700">C</text>
+<rect x="790" y="104" width="100" height="48" rx="10" fill="#006b61" stroke="#006b61" stroke-width="2"/>
+<text x="840" y="137" fill="#ffffff" font-size="26" font-weight="700">9  0</text>
+<rect x="906" y="104" width="100" height="48" rx="10" fill="#fcfaf4" stroke="#c6d0cc" stroke-width="2"/>
+<text x="956" y="137" fill="#60757c" font-size="26" font-weight="400">a  b</text>
+<rect x="790" y="168" width="100" height="48" rx="10" fill="#006b61" stroke="#006b61" stroke-width="2"/>
+<text x="840" y="201" fill="#ffffff" font-size="26" font-weight="700">9  0</text>
+<rect x="906" y="168" width="100" height="48" rx="10" fill="#fcfaf4" stroke="#c6d0cc" stroke-width="2"/>
+<text x="956" y="201" fill="#60757c" font-size="26" font-weight="400">a  b</text>
+<path d="M788 242 L1008 242" stroke="#d1dad4" stroke-linecap="round" stroke-width="2"/>
+<text x="803" y="300" fill="#113649" font-size="25" font-weight="700">9</text>
+<text x="873" y="300" fill="#113649" font-size="25" font-weight="700">0</text>
+<path d="M819 287 L857 287" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M857 287 L850 293" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M819 297 L857 297" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M819 297 L826 291" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<text x="923" y="300" fill="#113649" font-size="25" font-weight="700">a</text>
+<text x="993" y="300" fill="#113649" font-size="25" font-weight="700">b</text>
+<path d="M939 287 L977 287" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M977 287 L970 293" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M939 297 L977 297" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<path d="M939 297 L946 291" stroke="#006b61" stroke-linecap="round" stroke-width="3"/>
+<text x="898" y="358" fill="#006b61" font-size="21" font-weight="700">Two swaps</text>
+<text x="550" y="411" fill="#60757c" font-size="13" font-weight="400">AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra</text>
+</g>
+</svg>

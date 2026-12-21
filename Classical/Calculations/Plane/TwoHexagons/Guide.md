@@ -80,7 +80,7 @@ It reports the odd central involution. Thus $(nwLJuT)^5=S$ in the quotient. Pari
 
 [Research plan](NextStep.md) · [One comparison](OneCorner.md#the-drawing-to-try) · [Hypotheses for a construction](EdgesAsDots.md#what-would-suffice)
 
-**[The missing octahedron](EdgePatch.md).** A square and a four-dimensional cube give two rules for identifying records of the same vertex. The construction supplies every table link in the core. The next test asks whether four neighborhoods at a cube corner fit in one copy of the table graph. [An extra bit](OneBit.md) shows why the braid relations alone cannot establish the comparison below.
+**[The missing octahedron](EdgePatch.md).** A square and a four-dimensional cube give two rules for identifying records of the same vertex. The construction supplies every table link in the core. [Four swaps](FourSwaps.md) align the corner drawings. [A second copy](TwoCopies.md) completes 33 links around one cube. A schedule of [five rounds on six dots](SixPairs.md) repairs the overlaps across its diagonals. [A triangular face](ThreeIntermediates.md) forces the new labels under additional local hypotheses. [An extra bit](OneBit.md) shows why the braid relations alone cannot establish the comparison below.
 
 **[A tetrahedron and 200 cubes](OppositeCorners.md).** Put the four original vertices on alternate corners of a cube. The six remaining face diagonals give the same answers in 200 drawings. [A three-step theorem](RightNeighbor.md) explains why. What would force the diagonals to be present? [One comparison around a corner](OneCorner.md#the-drawing-to-try) is a precise target. It also explains why unfolding a construction with parallel edges fails.
 

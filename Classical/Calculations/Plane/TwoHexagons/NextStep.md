@@ -6,7 +6,13 @@
 
 ## What to try next
 
-**[Fit four stars into a single graph](EdgePatch.md#where-the-argument-stops).** A construction on twelve letters now gives the required links at every edge inside the following set of vertices. Take both ends of one edge and all 104,448 of their common neighbors. A square and a four-dimensional cube repair two failures at the boundary. At a cube corner, four old neighbors each prescribe a center and its 462 neighbors. Every pair gives the right eighteen shared positions. Can we label all four stars simultaneously, preserving both edges and nonedges?
+**Can the 128 neighborhoods around a single new vertex be assembled without changing earlier decisions?** The [four swaps](FourSwaps.md) work at all sixteen corners. [Two copies](TwoCopies.md) complete 33 links around one cube. A [six-pair rule](SixPairs.md) repairs the diagonal intersections. [Three intermediate vertices](ThreeIntermediates.md) explain when that rule is forced.
+
+1. Use a side vertex $Z$ whose support has 128 tables. Its chart at the anchor must contain 128 stars with fixed relative coordinates. [The frame calculation](three_intermediates.py) checks all cycles and 63,360 common positions counted with multiplicity. Reuse these coordinates.
+2. Compare a position of one star with a position of another, including pairs that are never in the same star. Locate **every** earlier chart containing both. Test every prescribed edge and nonedge. First try the two lifts of a three-split word, which have identical neighbors within the 128 positions. A single conflict should be recorded with its two labels and the charts making the conflicting decisions.
+3. If there is no conflict, fill this link and test two cubes sharing an edge. Check that no new vertex enters a completed link and that a single name is used throughout each chain of identifications. Only then seek a general rule for adjoining another copy.
+
+Passing the first comparison would settle a specific compatibility question. It would still leave existence of the full graph open.
 
 The original question below is still open. [One extra bit](OneBit.md) gives a counterexample to the proposed derivation from the abstract braid rules. Any further proof along that route needs an additional fact about the actual incidences. A construction of one complete example would suffice for the group application.
 
