@@ -1,0 +1,7 @@
+Exact two-board and three-board contrast contractions passed.
+Global sign choices 16 offset counts by oriented twist Counter({0: 81, 1: 81, 2: 81})
+Physical nonzero h = {(0, 3): 2, (0, 4): 1, (1, 3): 1, (1, 4): 2}
+Pair 01, third cubes (2, 3, 4) route shifts [0, 1, 2] bead totals [0, 1, 2]
+Axis relabeling stabilizer 3 x 120 = 360
+Control (number of agreeing preferred shared sums, removable twist) Counter({(4, False): 20, (6, True): 10, (10, False): 2})
+Balanced cubic identity passed at all 27 cells.

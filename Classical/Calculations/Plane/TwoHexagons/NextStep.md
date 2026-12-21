@@ -8,6 +8,10 @@
 
 [Six beads](SixBeads.md#one-remaining-commutation) reduces the two-braid presentation to combining two explicit groups. The [binary group](CubeGraph.md) and [seven-coordinate group](Triple.md) must agree on the 36 switches of a triple and the last switch. Seek an action in which cycling the third cube also commutes with the first hub. The six-bead action does this on their shared moves. Proving that the full groups survive the comparison is the test. Matching the projective point sets of triples cannot work, by the [fixed-point obstruction](SixBeads.md#why-the-fixed-positions-matter).
 
+**The new local model.** The [six face pairs](SixFaces.md) give an explicit chain. An actual rotation of the solid permutes both triples of face pairs and cannot be the end-color increment. Treat a change of the reference triple and the rotation of face labels separately.
+
+**Test simultaneous agreement.** The [character calculation](BeadCharacters.md#what-is-left-after-the-character-calculation) supplies three modules with separate comparisons. One way to test them further is to keep all three unused slots of the bead subgroup. Their three axis groups commute with that subgroup, while the corrected change of third cube permutes those groups cyclically. Compare the traces on each triple of axis representation types. A nonconstant triple is moved by the cycle and contributes zero trace on the rotating elements. Use this before attempting to solve for the changes of basis.
+
 ## What to try next
 
 **Construct the switch that changes the anchor.** The [three-color construction](Anchor/README.md) supplies the whole graph around a fixed point. It recovers [all the earlier names](Anchor/Records.md), including the 29,184 intermediate spokes. Another neighborhood count around the same point will not settle the remaining question.

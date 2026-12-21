@@ -1,0 +1,16 @@
+15 half-turn axes, 10 matchings. Actual rotation (ABC)(DFE).
+A 01 02 13 24 34
+B 01 03 14 23 24
+C 01 04 12 23 34
+D 02 03 12 14 34
+E 02 04 13 14 23
+F 03 04 12 13 24
+No equalities A 02220
+No equalities B 22100
+No equalities C 01010
+No equalities D 11200
+No equalities E 10110
+No equalities F 20020
+243 bead words recovered from 10 sums. Board scores 0, 3, 6 occur 6, 60, 15 times.
+Path DAFCEB
+All 120 orders and all 243 words passed the local commutations.

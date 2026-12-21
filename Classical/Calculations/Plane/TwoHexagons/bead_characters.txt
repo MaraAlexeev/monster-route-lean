@@ -1,0 +1,14 @@
+Five digit directions and the two extra turn identities verified.
+All 36x36 conjugations and 108 hub pairings verified. 40 drawings.
+All 162 non-null reversals checked, including the central sign.
+All 81x81 pairs of null gaps have at least 72 shortenings.
+A5 path reversal on six places checked.
+364 null lines. Stabilizer orbits of sizes 1, 120, 243.
+Five shared switches fix 4 or 1 null lines for equal or unequal offsets.
+A and J match on all 50 classes of F.
+All 58320 shared actions agree on all 7 generator steps modulo constant colors.
+J and six beads match on all 33 classes of H.
+A and six beads match on all 54 classes of the order-432 overlap.
+Dimension 196884 with scalar sign in the kernel of J.
+Three separate identifications only. No simultaneous identification certified.
+Endomorphism dimensions for F, H, K, U: 453528 840774 90999198 272950932

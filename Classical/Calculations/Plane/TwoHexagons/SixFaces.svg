@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 404" width="1080" height="404" role="img" aria-labelledby="title desc">
+<title id="title">Six places on the dodecahedron</title>
+<desc id="desc">Opposite face pairs give A through F. Two matchings form the six-cycle D A F C E B. Open BD, subtract one at each end, and swap A with F in either order.</desc>
+<rect width="1080" height="404" fill="#fffaf0" rx="16"/>
+<g font-family="Helvetica,Arial,sans-serif" text-anchor="middle" fill="#163044">
+<text x="167.0" y="41.0" font-size="23" font-weight="700" fill="#163044">Opposite faces</text>
+<text x="510.0" y="41.0" font-size="23" font-weight="700" fill="#163044">Two triples</text>
+<text x="880.0" y="41.0" font-size="23" font-weight="700" fill="#163044">Open the hexagon</text>
+<path d="M336.0 22.0 L336.0 356.0" stroke="#d1c8b6" stroke-width="1" />
+<path d="M683.0 22.0 L683.0 356.0" stroke="#d1c8b6" stroke-width="1" />
+<polygon points="134.67,145.50 104.11,103.44 167.00,55.00 229.89,103.44 199.33,145.50" fill="#d8ebe4" stroke="#163044" stroke-width="2" stroke-linejoin="round"/>
+<text x="167.0" y="115.0" font-size="21" font-weight="700" fill="#163044">A</text>
+<polygon points="199.33,145.50 229.89,103.44 295.39,148.28 268.76,223.06 219.31,207.00" fill="#f3f1e7" stroke="#163044" stroke-width="2" stroke-linejoin="round"/>
+<text x="245.0" y="171.7" font-size="21" font-weight="700" fill="#163044">C</text>
+<polygon points="219.31,207.00 268.76,223.06 246.35,299.22 167.00,297.00 167.00,245.00" fill="#d8ebe4" stroke="#163044" stroke-width="2" stroke-linejoin="round"/>
+<text x="215.2" y="263.3" font-size="21" font-weight="700" fill="#163044">F</text>
+<polygon points="167.00,245.00 167.00,297.00 87.65,299.22 65.24,223.06 114.69,207.00" fill="#fae4a4" stroke="#163044" stroke-width="2" stroke-linejoin="round"/>
+<text x="118.8" y="263.3" font-size="21" font-weight="700" fill="#163044">B</text>
+<polygon points="114.69,207.00 65.24,223.06 38.61,148.28 104.11,103.44 134.67,145.50" fill="#d8ebe4" stroke="#163044" stroke-width="2" stroke-linejoin="round"/>
+<text x="89.0" y="171.7" font-size="21" font-weight="700" fill="#163044">E</text>
+<polygon points="134.67,145.50 199.33,145.50 219.31,207.00 167.00,245.00 114.69,207.00" fill="#fae4a4" stroke="#163044" stroke-width="2" stroke-linejoin="round"/>
+<text x="167.0" y="198.0" font-size="21" font-weight="700" fill="#163044">D</text>
+<text x="167.0" y="349.0" font-size="17" font-weight="500" fill="#163044">One face of each pair is visible.</text>
+<path d="M454.5 89.9 L399.0 186.0" stroke="#af452b" stroke-width="5" />
+<path d="M399.0 186.0 L454.5 282.1" stroke="#11665f" stroke-width="5" />
+<path d="M454.5 282.1 L565.5 282.1" stroke="#af452b" stroke-width="5" />
+<path d="M565.5 282.1 L621.0 186.0" stroke="#11665f" stroke-width="5" />
+<path d="M621.0 186.0 L565.5 89.9" stroke="#af452b" stroke-width="5" />
+<path d="M565.5 89.9 L454.5 89.9" stroke="#11665f" stroke-width="5" stroke-dasharray="7 5"/>
+<circle cx="454.5" cy="89.9" r="18" fill="#fae4a4" stroke="#163044" stroke-width="2"/>
+<text x="454.5" y="95.9" font-size="18" font-weight="700" fill="#163044">D</text>
+<circle cx="399.0" cy="186.0" r="18" fill="#fffdf7" stroke="#163044" stroke-width="2"/>
+<text x="399.0" y="192.0" font-size="18" font-weight="700" fill="#163044">A</text>
+<circle cx="454.5" cy="282.1" r="18" fill="#fffdf7" stroke="#163044" stroke-width="2"/>
+<text x="454.5" y="288.1" font-size="18" font-weight="700" fill="#163044">F</text>
+<circle cx="565.5" cy="282.1" r="18" fill="#fffdf7" stroke="#163044" stroke-width="2"/>
+<text x="565.5" y="288.1" font-size="18" font-weight="700" fill="#163044">C</text>
+<circle cx="621.0" cy="186.0" r="18" fill="#fffdf7" stroke="#163044" stroke-width="2"/>
+<text x="621.0" y="192.0" font-size="18" font-weight="700" fill="#163044">E</text>
+<circle cx="565.5" cy="89.9" r="18" fill="#fae4a4" stroke="#163044" stroke-width="2"/>
+<text x="565.5" y="95.9" font-size="18" font-weight="700" fill="#163044">B</text>
+<text x="510.0" y="185.0" font-size="18" font-weight="700" fill="#11665f">cut BD</text>
+<path d="M510.0 163.0 L510.0 103.0" stroke="#11665f" stroke-width="2" />
+<path d="M421.0 342.0 L453.0 342.0" stroke="#11665f" stroke-width="5" />
+<text x="481.0" y="349.0" font-size="18" font-weight="700" fill="#11665f">012</text>
+<path d="M533.0 342.0 L565.0 342.0" stroke="#af452b" stroke-width="5" />
+<text x="593.0" y="349.0" font-size="18" font-weight="700" fill="#af452b">013</text>
+<path d="M733.0 173.0 L792.0 173.0" stroke="#af452b" stroke-width="5" />
+<path d="M792.0 173.0 L851.0 173.0" stroke="#11665f" stroke-width="5" />
+<path d="M851.0 173.0 L910.0 173.0" stroke="#af452b" stroke-width="5" />
+<path d="M910.0 173.0 L969.0 173.0" stroke="#11665f" stroke-width="5" />
+<path d="M969.0 173.0 L1028.0 173.0" stroke="#af452b" stroke-width="5" />
+<circle cx="733.0" cy="173.0" r="18" fill="#fae4a4" stroke="#163044" stroke-width="2"/>
+<text x="733.0" y="179.0" font-size="18" font-weight="700" fill="#163044">D</text>
+<circle cx="792.0" cy="173.0" r="18" fill="#fffdf7" stroke="#163044" stroke-width="2"/>
+<text x="792.0" y="179.0" font-size="18" font-weight="700" fill="#163044">A</text>
+<circle cx="851.0" cy="173.0" r="18" fill="#fffdf7" stroke="#163044" stroke-width="2"/>
+<text x="851.0" y="179.0" font-size="18" font-weight="700" fill="#163044">F</text>
+<circle cx="910.0" cy="173.0" r="18" fill="#fffdf7" stroke="#163044" stroke-width="2"/>
+<text x="910.0" y="179.0" font-size="18" font-weight="700" fill="#163044">C</text>
+<circle cx="969.0" cy="173.0" r="18" fill="#fffdf7" stroke="#163044" stroke-width="2"/>
+<text x="969.0" y="179.0" font-size="18" font-weight="700" fill="#163044">E</text>
+<circle cx="1028.0" cy="173.0" r="18" fill="#fae4a4" stroke="#163044" stroke-width="2"/>
+<text x="1028.0" y="179.0" font-size="18" font-weight="700" fill="#163044">B</text>
+<text x="733.0" y="131.0" font-size="23" font-weight="700" fill="#af452b">−1</text>
+<text x="1028.0" y="131.0" font-size="23" font-weight="700" fill="#af452b">−1</text>
+<text x="821.5" y="225.0" font-size="18" font-weight="700" fill="#11665f">swap A and F</text>
+<path d="M792.0 196.0 L792.0 205.0" stroke="#11665f" stroke-width="2" />
+<path d="M851.0 196.0 L851.0 205.0" stroke="#11665f" stroke-width="2" />
+<text x="880.0" y="310.0" font-size="18" font-weight="500" fill="#163044">The swap and the end changes</text>
+<text x="880.0" y="335.0" font-size="18" font-weight="500" fill="#163044">use different positions.</text>
+<text x="540.0" y="388.0" font-size="12" font-weight="500" fill="#504d45">AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra</text>
+</g></svg>
