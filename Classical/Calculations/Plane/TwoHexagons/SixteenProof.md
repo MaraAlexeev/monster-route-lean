@@ -97,8 +97,8 @@ Let $X_h,Y_h,Z_h$ be the three operators acting diagonally by the same character
 
 $$
 \mathbb E[F\chi_h(t)]
-=\frac{8^3}{64^3}\operatorname{tr}(X_hY_hZ_h)
-=\frac{\operatorname{tr}(X_hY_hZ_h)}{512}.
+=\frac{8^3}{64^3}\mathrm{tr}(X_hY_hZ_h)
+=\frac{\mathrm{tr}(X_hY_hZ_h)}{512}.
 $$
 
 For example the trace is the sum of the three character factors times $\langle d_x^0,d_y^1\rangle\langle d_y^1,d_z^2\rangle\langle d_z^2,d_x^0\rangle$. For an edge $p$, the character has mean zero and $\Pr(F=-1)=7/16$. Therefore
@@ -106,7 +106,7 @@ For example the trace is the sum of the three character factors times $\langle d
 $$
 \mathbb E[N\mid F=-1]
 =14-\frac{1}{14\cdot64}
- \sum_{p\subset O}\kappa_p\operatorname{tr}(X_pY_pZ_p)
+ \sum_{p\subset O}\kappa_p\mathrm{tr}(X_pY_pZ_p)
 \le 16.
 $$
 

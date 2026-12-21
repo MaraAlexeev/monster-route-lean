@@ -47,10 +47,10 @@ Both possibilities occur on a single octad, with the same score of 16. Here is t
 
 Suppose $i,j,k$ make a negative triangle. In any octad containing them, $i$ has exactly one mate $l$. We can recognize this mate using just edge signs. Both $ijl$ and $ikl$ must be positive. The mate of $j$ fails the second test, the mate of $k$ fails the first, and members of the fourth pair fail both.
 
-There are 21 octads containing $i,j,k$. Each supplies exactly one mate. Yet any vertex $l$ that passes the two tests must serve as the mate in **all five** octads containing $i,j,k,l$. Counting the same choices two ways would give
+There are 21 octads containing $i,j,k$. Each supplies exactly one mate. Yet any vertex $l$ that passes the two tests must serve as the mate in **all five** octads containing $i,j,k,l$. If there were $m$ possible mates for $i$, counting the same choices two ways would give
 
 $$
-21=5\cdot\#\{\text{possible mates of }i\}.
+21=5m.
 $$
 
 So there is no negative triangle. This is the point where overlapping tetrahedra decide between two equally good local answers.
