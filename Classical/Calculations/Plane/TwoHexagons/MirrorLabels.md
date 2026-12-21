@@ -59,7 +59,7 @@ $$
 H_{ij}(e,f)=\delta_{ij}(e)+\delta_{\pi_f(i),\pi_f(j)}(e).
 $$
 
-This follows by reading the switch on a pair before and after the permutation. Both ray signs on this support give the same bit. By the preceding argument, $H_{ij}$ is an alternating bilinear form. As $f$ varies, the number of distinct functionals $H_{ij}(-,f)$ equals the size of the orbit of $ij$. But it also equals $2^{\operatorname{rank}H_{ij}}$. Alternating forms have even rank, since one can split off a nonsingular plane whenever the form is nonzero. **Every pair orbit has square size.**
+This follows by reading the switch on a pair before and after the permutation. Both ray signs on this support give the same bit. By the preceding argument, $H_{ij}$ is an alternating bilinear form. As $f$ varies, the number of distinct functionals $H_{ij}(-,f)$ equals the size of the orbit of $ij$. But it also equals $2^{\mathrm{rank}H_{ij}}$. Alternating forms have even rank, since one can split off a nonsingular plane whenever the form is nonzero. **Every pair orbit has square size.**
 
 ### A vertex cannot have four or more images
 
