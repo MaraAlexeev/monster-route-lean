@@ -4,6 +4,8 @@
 
 *A reading guide to the proposed computer-assisted proof. Independent review is still needed.*
 
+**[Start with a triangle and seven cuts](SevenCuts.md).** Hold five letters fixed out of twelve. The seven choices of a sixth letter give seven dots. Add the three vertices of a triangle and use the 45 edges as positions. Repeating this for all 792 choices gives a local picture with 9,705 positions. Some 126 distinct positions carry the very same swap. [Two braids](TwoBraids.md) explain where the picture comes from, and [the small Witt designs](BinaryTables.md) select a tetrahedron in each drawing. Extending these local rules to a construction of the full action remains open.
+
 **[Four squares at an edge](FourSquares.md).** A five-dimensional cube gives a tetrahedron at each edge. This constructs the last switch locally at both ends of its marked join. [The signs follow from the unsigned drawing](UnsignedFaces.md). For a global construction we can go back to fourteen switches and ask for [four ways to fill a blank](TwelveSymbols.md). We have no independent construction of that arrangement yet.
 
 **[Why the eighteenth switch goes here](Eighteenth.md).** Of 84 triples of cells, 78 would identify every switch. Cover one cell and count the marks on its four arms. The surviving six choices are equivalent. The [tetrahedron problem](Tetrahedra.md) asks for a direct construction of the new switch. [Two shorter counts](AuditEighteen.md) give alternatives at the diameter and order steps.

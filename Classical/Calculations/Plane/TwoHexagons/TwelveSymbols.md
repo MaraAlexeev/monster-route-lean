@@ -6,6 +6,8 @@
 
 **A proposed equivalent form of the noncollapse problem.** Start with the group on fourteen switches. There is just one move to check once its elements have been arranged. The question is how to make the arrangement using the old group alone. We give the reduction and rule out a natural first attempt.
 
+**Another use of the twelve letters.** [Twelve letters and two braids](TwoBraids.md) starts from the action on pairs and cuts. It gives [a drawing of 9,705 positions](SevenCuts.md) and [a way to see the small Witt designs](BinaryTables.md).
+
 ## The drawing
 
 Write nine distinct symbols from a set of twelve. Erase the first one.
