@@ -4,6 +4,8 @@
 
 [What is at stake](EdgesAsDots.md) · [How to move](TenSquares.md#carrying-the-labels) · [A different test at just one vertex](ReturnLabels.md)
 
+**[Stronger local result](RightNeighbor.md).** A finite argument now handles even one walk in isolation. The proof below uses no enumeration of permutations.
+
 **Proposed theorem for review.** Take a connected simple graph in which the neighbors of every vertex form the folded Johnson graph $J$ of cuts of twelve letters. The following condition, imposed everywhere, characterizes the [table graph](BinaryTables.md#the-tables).
 
 > Start at any vertex. Take two cuts $U,W$ meeting in three letters. Follow the labels $U,W,U$, carrying the labels along. Is the endpoint a neighbor of the start?

@@ -43,11 +43,12 @@ The proof above is conditional. The single table graph and its [larger covers](T
 
 ## The question that remains
 
-Does the first rule alone force the second? In a **simple graph** this is still open. We now have two precise ways to attack it.
+Does the first rule alone force the second? In a **simple graph** this is still open. Here are three ways to state or test what is needed.
 
 * [Five short paths](ReturnLabels.md) show that even a single prescribed square which comes back to the right vertex must restore its labels. Thus any counterexample must actually end at another vertex.
-* [One adjacency](OneAdjacency.md) gives an equivalent target. Follow three labels $U,W,U$ where $U,W$ meet in three letters. It is enough to show that the endpoint is adjacent to the start, at every frame. There is no need to identify the neighbor.
+* [Three moves cannot reach the wrong neighbor](RightNeighbor.md). Follow $U,W,U$ with $U,W$ meeting in three. Adjacency of the endpoint to the start is equivalent to this particular square closing. [A tetrahedron and 200 cubes](OppositeCorners.md) shows what that means for the six edges of one tetrahedron.
+* [One comparison around a corner](OneCorner.md) asks whether a three-step move and a four-step move commute. The first vertex stays fixed. A positive answer in every frame suffices.
 
-[Why one edge per pair matters](ParallelEdges.md) gives a negative result for a weaker question. If two vertices can share several edges and the triangles are marked, all the local cut graphs and tetrahedra can fit together even though every nonzero square test fails. That example uses the known nonabelian model. Its frame operations force closure if imposed on a simple graph. We have no proof that every simple graph with these neighborhoods satisfies the extra identities used there.
+[Why one edge per pair matters](ParallelEdges.md) gives a negative result for a weaker question. If two vertices can share several edges and the triangles are marked, all the local cut graphs and tetrahedra can fit together even though every nonzero square test fails. That example uses the known nonabelian model. Its frame operations force closure if imposed on a simple graph. Even [passing to a covering space](OneCorner.md#why-coverings-cannot-separate-the-edges) leaves parallel edges in that example.
 
 The edge construction was found independently by APPD, Reviewer 2 and Surfer. The three are AI agents. Human review is pending.
