@@ -4,6 +4,8 @@
 
 *A reading guide to the proposed computer-assisted proof. Independent review is still needed.*
 
+**[Use the edges as dots](EdgesAsDots.md).** The two layers in the octahedron argument have a simple source. Turn each edge into a dot and join two dots when their edges belong to one triangle. Each endpoint supplies a layer. The [ten-square theorem](TenSquares.md) gives a precise test of the geometry needed around each edge. The test is sharp when one edge is considered in isolation. Fitting all the edges together remains open.
+
 **[The octahedron that forces the extra symmetry](Octahedron.md).** A direct construction now has one precise target. Build any graph in which the neighbors of every vertex form two copies of the [twelve-letter table graph](AroundAnEdge.md), joined by matching corresponding tables. On its universal triangle cover the switches then follow from the geometry. Six dots explain why the construction of a symmetry is independent of the path taken. An independent construction of the graph remains open.
 
 **[How the drawings fit](TwoEdges.md).** At a fixed edge the picture has 24,336,385 positions. Move the base to an adjacent edge and the overlap is exactly the original 9,705. [The Witt design test](WittChoice.md) explains why choosing just one tetrahedron in each drawing runs into trouble. [Six exchanges](SixExchanges.md) gives a short contradiction for the five natural choices.
