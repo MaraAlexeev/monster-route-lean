@@ -2,6 +2,8 @@
 
 [How the five solids fit](SolidAxes.md) · [Twelve letters and two braids](TwoBraids.md#the-drawing) · [Replay](five_solids.py) · [Larger check](five_anchor.py) · [Output](five_solids.txt)
 
+[Follow-up on the overlaps](SixBeads.md) · [40 drawings from one board](Forty.md) · [Reconstruct the binary group](CubeGraph.md) · [The 364-point action](Triple.md)
+
 **Start with a dodecahedron.** Five different cubes fit inside it. Every two share a long diagonal. In each cube, color four alternate corners to make a tetrahedron. Try to use every corner of the dodecahedron exactly once.
 
 ![Cube in a dodecahedron, alternate tetrahedron, and an octahedron inscribed in an icosahedron. Two axes cycle through three angles.](FiveSolids.svg)
@@ -188,7 +190,7 @@ $$
 B_i w B_i w^{-1}=(r_i z)^b .
 $$
 
-Conjugate by the selected axis at $i$, which fixes $t,z$ and inverts $r_i$. Comparing gives that $t$ commutes with $r_i$, impossible since $r_i$ moves its mark. This proves the formula.
+Conjugate by the axis at $i$ in the new special mark defining $t$, which fixes $t,z$ and inverts $r_i$. Comparing gives that $t$ commutes with $r_i$, impossible since $r_i$ moves its mark. This proves the formula.
 
 ### A drawing with 513 neighbors
 
@@ -206,7 +208,9 @@ $$
 
 Only three-slot changes are needed to connect the drawings in this orbit. In fact the fifteen axes and one mark on each of $012,013,014$ generate all binary switches. Rotate the occupied axes freely. Two triples sharing two slots can agree at one shared slot and disagree at the other. Their sum is a new triple, obtained by conjugating one switch by the other. This gives all triples. Two triples meeting in one slot with different axes there then give a five-slot mark.
 
-**Try the first closed walk.** Choose two three-slot marks $m,n$ with the same support, different at every slot. Then $t_m t_n t_m=t_{m+n}$, so three changes and a direct change reach the same drawing. Can one define the missing actions on this little diagram using the triangle labels alone? Any proposal must explain how to compare all seven directions, since only two are shared across each edge. Merely making the binary drawings agree cannot settle this.
+**What is now known.** [The 40-point drawing](Forty.md#what-comes-back-around-a-loop) gives the returns of the three active cubes. The [364-point model](Triple.md) realizes every such drawing on a triple. Moving between triples leads to [one remaining comparison](SixBeads.md#one-remaining-commutation).
+
+**The original test.** Choose two three-slot marks $m,n$ with the same support, different at every slot. Then $t_m t_n t_m=t_{m+n}$, so three changes and a direct change reach the same drawing. Can one define the missing actions on this little diagram using the triangle labels alone? Any proposal must explain how to compare all seven directions, since only two are shared across each edge. Merely making the binary drawings agree cannot settle this.
 
 ### Checks and scope
 

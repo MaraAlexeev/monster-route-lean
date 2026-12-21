@@ -1,0 +1,7 @@
+012 offsets (0, 0), total 0, 81 states, 1 simultaneous fixed states
+013 offsets (2, 1), total 1, 81 states, 0 simultaneous fixed states
+014 offsets (1, 2), total 2, 81 states, 0 simultaneous fixed states
+All 243 six-bead words, 1215 swaps, and the rotations and reversal checked.
+Effective permutations: 720 translations: 81
+Common subgroup: 58320 with changes of third slot: 349920
+Pair edges from three six-letter sets: 39 after closure: 66

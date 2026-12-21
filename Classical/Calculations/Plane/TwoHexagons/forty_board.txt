@@ -1,0 +1,12 @@
+Marks and reflection products 36 1296 points 40 neighbors 27
+Intersections at u Counter({(True, 3, 18): 27, (False, 0, 18): 12})
+Triangles, permutation of slots versus lift on singular vector Counter({((0, 1, 2), 1): 162, ((1, 0, 2), -1): 108, ((2, 1, 0), -1): 108, ((0, 2, 1), -1): 108})
+Triangle profiles Counter({(2, -1): 324, (1, 1): 162})
+Example (((0, 0, 0, 1, 0), (0, 0, 0, 0, 1), (0, 1, 1, 1, 1), (0, 0, 0, 1, 0)), [(1, 1, 1), (1, 2, 2), (1, 3, 3)], ((1, 0, 2), -1))
+Example (((0, 0, 0, 1, 0), (0, 0, 0, 0, 1), (1, 0, 0, 2, 1), (0, 0, 0, 1, 0)), [(1, 1, 1), (2, 0, 0), (3, 1, 1)], ((0, 1, 2), 1))
+Twelve distinct Latin squares, projection and line sums verified.
+Board: adjacent and nonadjacent pairs by number of common board neighbors Counter({(True, 11): 162, (False, 12): 108, (True, 13): 81})
+540 edges, 36 switches. Six fixed tips of type 13 at every edge.
+All triangle signs and exact slot permutations at the center checked.
+Control: both graphs have 40 points, 27 neighbors and 18 common neighbors per pair.
+Control link Counter({(True, 12): 216, (False, 12): 108, (True, 9): 27})
