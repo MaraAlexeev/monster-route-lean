@@ -97,7 +97,7 @@ $$
 \boxed{98,280+2\cdot49,152+300=196,884}
 $$
 
-dimensions, and that equality is possible. A single right-angle test then determines every angle between the marks. The question for the Monster is which third-turn to use on the rest of the space.
+dimensions, and that equality is possible. A single right-angle test then determines every angle between the marks. The [two-mirror comparison](TwoMirrors.md) now determines the third-turn on the 49,428 common directions under additional overlap conditions. The simultaneous action of changes of tetrahedra remains open.
 
 **A separate test using the original switches.** Without a display tetrahedron, [186 local comparisons](CubeDimension.md) force 196,879 moving dimensions in the indicated range. The [last four](CubeDimension.md#the-last-four-dimensions-from-six-edges) follow using earlier global counts. These are different problems. No inference from the local comparisons to the display rule has been established.
 

@@ -105,7 +105,7 @@ These are the familiar axes associated with the short pairs in the Griess algebr
 
 **The remaining freedom is substantial.** Our example fixes the midpoint space under the third-turn. The classical operation mixes off-diagonal matrices with differences. Even changing the example by an order-three rotation in a plane of the common fixed space of the half-turns gives another extension with a different trace. In particular the minimum determines the marked configuration, while leaving open the action that would generate the Monster.
 
-A concrete next test is to use the same two coordinates $i,j$ in two different sextets. Can a rule independent of the remaining twenty-two coordinates force the third-turn to cycle the off-diagonal matrix direction with the sum and difference of the two corresponding color directions? This is the first line of the classical dictionary that the elementary example fails.
+[Two mirrors and a third-turn](TwoMirrors.md) gives an additional geometric test that excludes this example. The proof recovers all 276 pair cycles and all 759 signed Fourier blocks from shared switches, a reversal and a change of midpoint span. [The next question](NextStep.md#the-next-overlap) concerns the action of row changes on the two remaining copies of the odd directions.
 
 *The row symmetry argument incorporates AI-generated work by GPT-6 (variant unverified), 2026-12-21.*
 

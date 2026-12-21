@@ -4,11 +4,17 @@
 
 **The goal is to explain why the switches can act differently.** If they all act alike, the presentation collapses and its even subgroup is trivial. The [existing computation](Switches.md) distinguishes two of them on 196,884 coordinates. A construction from small configurations would explain the distinction directly.
 
-## A third-turn on two coordinates
+## The next overlap
 
-[The sixth tetrahedron](SixthAxis.md) and [the perpendicular triple](ThreeRightAngles.md) recover the short-axis configuration at a sharp geometric minimum. Here is the first test distinguishing a trivial extension of the rotation from the classical one. For a fixed pair of coordinates, the classical third-turn cycles three directions. One is the off-diagonal symmetric matrix. The others are the sum and difference of the color directions on the two rays supported on this pair. See [Seysen, equation (8.1.2)](https://arxiv.org/pdf/2002.10921#page=20).
+[Two mirrors and a third-turn](TwoMirrors.md) gives a conditional answer to the two-coordinate question. At the [minimum of 196,884](ThreeRightAngles.md), the mirror and shared switches determine the turn on all 49,428 common directions, up to ordering each pair of marks. One quartet suffices to test that the two systems of switches really connect the two rays. A correct turn on every quartet by itself still [permits an infinite group](TwoMirrors.md#how-much-is-needed).
 
-Find a geometric comparison between different partitions into tetrahedra that forces this cycle. The [example fixing every midpoint](ThreeRightAngles.md#attainment-and-the-extra-one) must fail the comparison for an identifiable reason. Then check the sign choices on overlapping pairs. The [local dimension test](CubeDimension.md) is independent of this construction.
+**The next test is simultaneous.** A row change takes a pair ray to an octad ray, and another takes that ray to an odd ray. On odd rays a third-turn goes outside the original marked span. Can the same geometric comparison determine the action of the row changes there? The first target is a single pair of different routes to the same odd ray.
+
+1. Choose two changes of sextet that take an even ray to the same odd ray. Transport the two mirror drawings along both routes. Specify which actual marks coincide, keeping the order of their sheets free.
+2. Compute the possible return operations on the two unmarked copies of the odd differences, after fixing the original marked span. Test a single closed path first. A free rotation surviving all allowed comparisons is a counterexample worth keeping.
+3. If these returns are forced, propagate by changing the sextet. Compare the resulting maps with [the explicit construction](../SignLift.md) only after deriving them. The goal is one simultaneous choice of bases for all moves.
+
+The old row rules on their own allow arbitrary extensions on the unmarked space. Merely selecting the same matrix formula for each drawing would assume the compatibility we need to explain.
 
 ## A new construction target
 
