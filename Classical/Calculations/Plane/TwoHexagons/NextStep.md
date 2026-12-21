@@ -33,7 +33,7 @@ Here is what a positive answer would buy, subject to review of the reductions.
 
 ## First experiment · Try a braid on three entries
 
-[Boyd, Dougherty, McCammond, Morris-Wright, Postel-Vinay and Soergel](https://arxiv.org/abs/2612.30982) give an explicit formula for a pure braid acting on a tuple. The first version appeared on 18 December 2026. The application below is a project proposal. It uses only [Theorem A, page 5](https://arxiv.org/pdf/2612.30982#page=5), which applies to any group.
+[Boyd, Dougherty, McCammond, Morris-Wright, Postel-Vinay and Soergel](https://arxiv.org/abs/2612.30982) give an explicit formula for a pure braid acting on a tuple. The first version appeared on 18 December 2026 and was [listed on X on 21 December](https://x.com/mathGRbot/status/2134887552775602675). The application below is a project proposal. It uses only [Theorem A, page 5](https://arxiv.org/pdf/2612.30982#page=5), which applies to any group.
 
 In the [notation of the comparison](OneCorner.md#the-moves), let $B$ swap the last two corners, $r=r_{123456}$ be the three-step linear move, and $u=n_{12}$ the translation indexed by the pair of letters $1,2$. Here $u$ is an operator, unrelated to the point named $u$ in the eighteen-switch drawing. The reduction from the two walks uses relabeling and additivity. It gives the target
 
@@ -67,6 +67,18 @@ The last condition is equivalent to the target, since $c^2=r^B r$ and $u$ commut
 * **Wrong kind of counterexample.** A failed permutation test can refute a proposed algebraic shortcut. A counterexample to the geometric statement needs a simple graph with all its triangle neighborhoods checked and an explicit failing frame.
 
 If the twist search merely rewrites the original commutator, stop there. Try to extend a tetrahedron with one missing diagonal across its four faces, keeping the labels identified on every overlap. Reject an extension as soon as a pair of vertices is required to be both adjacent and nonadjacent. If both approaches stall, prioritize direct construction of one graph over longer word searches.
+
+## A second lead for constructing an example
+
+A [19 December post](https://x.com/MCombinatorics/status/2134481121316380843) points to Tilen Marc’s [*Fibers of oriented matroids, gated amalgams, and Coxeter groups*](https://arxiv.org/abs/2612.26393), submitted on 16 December. It studies how to glue Cayley graphs of finite Coxeter groups along subgraphs with a stringent distance property. A subgraph is gated if for every vertex $x$ there is a vertex $g$ in the subgraph such that for every $y$ in it,
+
+$$
+d(x,y)=d(x,g)+d(g,y).
+$$
+
+**A quick exclusion.** Our graph contains a triangle. A Coxeter Cayley graph on the standard generators is bipartite, since multiplying by any generator changes word parity. Every subgraph of it is bipartite too. We cannot apply this theorem directly to the proposed simple graph or to the graph of 104,448 tables, which also contains triangles.
+
+A possible alternative is to draw one vertex for each **fully labeled frame**, with edges for individual generator moves. Before attempting to glue even two pieces, test for odd cycles and for a gate in each overlap. Two distinct closest vertices to one outside vertex already disprove gatedness. A pass would still require proving that the pieces are of the specified Coxeter type and that forgetting the labels produces a simple graph with the required links.
 
 ## Reproduce the small checks
 
