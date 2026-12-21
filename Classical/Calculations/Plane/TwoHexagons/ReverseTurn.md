@@ -116,7 +116,7 @@ The weighted count is 67,070,011,392, including repetitions. The script runs the
 
 ## The next crossings
 
-The $29{,}184$ second spokes at $S\setminus M$ remain to be assembled. They have inherited endpoints. An old table $H$ in that region and a second table at $V$ give a crossing if $V\in\operatorname{dom} q_H\setminus M$. The two descriptions of the triangle through $a$ give 462 cuts around $q_V(H)$ and $q_H(V)$. A completion keeping the proposed spoke coordinates must pair these cuts.
+The [construction at one point](Anchor/Records.md#opposite-turns-and-the-intermediate-spokes) now assembles all $29{,}184$ second spokes at $S\setminus M$. The tests below specify the comparisons it has to realize. They have inherited endpoints. An old table $H$ in that region and a second table at $V$ give a crossing if $V\in\operatorname{dom} q_H\setminus M$. The two descriptions of the triangle through $a$ give 462 cuts around $q_V(H)$ and $q_H(V)$. A completion keeping the proposed spoke coordinates must pair these cuts.
 
 [The check](more_crossings.py) starts only with the positions already shared via $M$. Each of the three types of $H$ has one representative by paired symmetry. For each $V$ it verifies membership and injectivity, finds [five paired cuts](FiveCuts.md#five-suffice-and-four-cannot) determining a unique permutation of the twelve letters, and checks that permutation on every already paired position.
 
@@ -140,7 +140,7 @@ In the last row every label in the test gets at least two predictions. Some get 
 
 **Return to the original counterexample.** [Replay both routes](revisit_routes.py) starting with the cuts 63 and 111. In both triangles the original 36-place grid and its distinguished cut survive, so the forced maps on the 462 cuts are unchanged. Regenerate the complete revised record from each occurrence. Both starting positions give the same 384-place source record and both images give the same 384-place destination record. More specifically, the source already appears on sixteen of the common spokes. Transporting those sixteen entries by $e,F$ gives exactly the sixteen corresponding occurrences of the destination. This explains why these particular paths now agree.
 
-**Limit.** The repeat check fixes one old spoke at a time. Distinct labels could still acquire one name on combining predictions. A name can occur in different old spokes. Do their predictions agree when the name occurs on none of the 384 common spokes? Can the resulting identifications preserve every earlier incidence and nonedge? [These are the next questions](NextStep.md#what-to-try-next). We have not completed the intermediate spokes, proved that the proposed naming choices are the only ones, or constructed a global graph.
+**Limit of this repeat check.** It fixes one old spoke at a time. The [coset construction](Anchor/README.md) gives a single name across all starting spokes. Changing the anchor remains the [open step](NextStep.md#what-to-try-next).
 
 ## Replay
 

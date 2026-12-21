@@ -1,0 +1,8 @@
+seed 0, orbit 1, negative 0, dimension 1
+seed 1, orbit 8292375, negative 4145152, dimension 16582679
+seed 3, orbit 98280, negative 49152, dimension 196584
+partners 4600, compatible ordered pairs 4103200, needed 16756742
+seed 4097, orbit 8386560, negative 4194304, dimension 16775168
+orbits 4
+72 flags
+component 72 sees 9 points

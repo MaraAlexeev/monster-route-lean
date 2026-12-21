@@ -1,4 +1,4 @@
-# Do the two walks agree?
+# Can we change the anchor?
 
 [Draw the eighteen switches](Guide.md#draw-the-group) · [The cube argument](OppositeCorners.md) · [The exact comparison](OneCorner.md) · [Back to the project](../../../../README.md)
 
@@ -6,15 +6,17 @@
 
 ## What to try next
 
-**Can the same vertex get two answers when we change the starting spoke?** The [revised names](ThreeRecords.md) preserve [every core link](FourEnds.md). With one choice of $Z$, [opposite turns](ReverseTurn.md) give the new central link and 74,880 exterior spokes. Each crossing involving the 29,184 intermediate spokes has a unique candidate map. With one old spoke fixed, repeated predictions for one label agree. The [original disagreement between different spokes](FiveCuts.md#two-triangles-suffice) is repaired. General agreement across different starting spokes remains open.
+**Construct the switch that changes the anchor.** The [three-color construction](Anchor/README.md) supplies the whole graph around a fixed point. It recovers [all the earlier names](Anchor/Records.md), including the 29,184 intermediate spokes. Another neighborhood count around the same point will not settle the remaining question.
 
-1. **Start with a name that misses all 384 centers.** If a side name already occurs at a shared center, the [six comparisons](ReverseTurn.md#six-checks-for-the-names) prescribe its second name and each crossing checks that prescription. For an unseen one, list all starting spokes $H$ in its record. For each $H$, keep every crossing that actually sees the position. Start with a six-place support. A failure needs just two starting spokes, the two forced cut permutations and the two distinct destination records.
-2. **Check the reverse direction too.** Use the symmetry exchanging the copies. If every source has a single destination in both directions, two different source names cannot be assigned to one destination. Check this on the full records, including matches that enter an exterior spoke. Do the same for inherited tables. Test against the original [two-route example](revisit_routes.py) with and without the naming repair.
-3. **Check membership before counting more links.** Recompute which vertices touch each endpoint. Only then compare the induced graphs, including nonedges, in every affected chart. If the comparison fails, retain a minimal witness and say whether it requires another identification or would put two labels at one position in the same chart.
+The [two-braid presentation](TwoBraids.md#the-drawing) asks for an involution $G$ commuting with the twelve-letter group $L$ and satisfying $BGB=GBG$. We have $L$ and $B$ acting explicitly. Can we adjoin $G$ while retaining the order-three color rotation $D$?
 
-The broader problem is to construct even one complete graph with the required local geometry. The [two-link calculation](SharedStars.md) illustrates why private completion of each chart is insufficient.
+1. **Start with two rotations.** Write $E=GDG$. Every even word in $L$ must commute with both, and every odd word must invert both. The [odd central word](Anchor/Directions.md) forces their cyclic subgroups to differ. Separate the possibilities that $D,E$ commute or fail to commute. Look for a consequence of the relations that eliminates one case, or a construction realizing a case. The original two braids alone have yet to force the extra relations of our particular colored model.
+2. **Test one triangle before building a graph.** The third rotation $BEB$ must lie outside $\langle D,E\rangle$. Its cyclic subgroup must have exactly the 104,448 tables as its orbit under $L$. Test its stabilizer and the forced conjugations by $B,G$. A failure here rejects the proposed rule. Adding more [copies of the label set](Anchor/Lift.md#why-the-next-switch-must-leave-even-the-lifted-copies) cannot help.
+3. **Prove that the rule extends.** A nonabelian action satisfying both braids would suffice directly. Alternatively, construct a graph whose common neighbors at every edge form the table graph, so that [the edge construction](EdgesAsDots.md) supplies the switches. For a proposed coset graph one must exclude extra common neighbors **and** extra edges between the prescribed ones. A list of necessary triangles alone proves neither.
 
-The original question below is still open. [One extra bit](OneBit.md) gives a counterexample to the proposed derivation from the abstract braid rules. Any further proof along that route needs an additional fact about the actual incidences. A construction of one complete example would suffice for the group application.
+**When to change course.** If the colored group cannot extend without killing $D$, record the shortest forcing relation and return to the uncolored graph or a different realization of the first braid. The [size bounds](Witness/README.md) concern actions, not the length of a construction. Seek a simple rule even if it acts on a large set.
+
+The earlier question about seven steps remains open as a universal statement. [One extra bit](OneBit.md) defeats a proof from the abstract braid rules alone. Any further proof along that route needs an additional fact about incidences. One complete example would suffice for our existence question.
 
 ## Make one drawing
 

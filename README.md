@@ -10,7 +10,7 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 **[Eighteen switches](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Guide.md).** Two lines, six points on them, nine joins and one extra point give a presentation whose even subgroup is the Monster by [a change of generators and Ivanov’s theorem](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md). The proposed direct proof separates a matrix witness for noncollapse from the arguments for finiteness, simplicity and order. It is computer-assisted and awaits independent review.
 
-**[The geometric question](https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md).** Can we replace that witness by a construction on twelve letters? In the proposed geometry a tetrahedron gives 200 prescribed drawings of a cube. The same diagonals occur in all of them. We still need to force the diagonals and construct the underlying graph.
+**[Every edge through one point](Classical/Calculations/Plane/TwoHexagons/Anchor/README.md).** The first of two braid relations now has an explicit solution on twelve-letter objects. A three-color lift produces a graph in which every vertex has the required table neighborhood. That gives the required common neighbors at all edges through a fixed point of a larger graph. [Changing that point](Classical/Calculations/Plane/TwoHexagons/Anchor/Directions.md) is the remaining construction problem.
 
 **[The route theorem](Illustrated/Paper.md#statements).** Starting with three copies of $V_{E_8}$, every sequence of [allowed cyclic orbifolds](Illustrated/Paper.md#rule) ending with finite symmetry leads to Moonshine and the Monster. [Lean checked this specified family](Illustrated/Paper.md#verification). The general Moonshine uniqueness question remains open.
 
@@ -18,15 +18,15 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 <!-- end expert summary -->
 
-## Can a triangle replace the matrix example?
+## Why three colors matter
 
-[![Move one letter at each corner around a triangle. Four choices at each of three corners, in two directions, give 128 arrangements.](Classical/Calculations/Plane/TwoHexagons/Cycle.svg)](Classical/Calculations/Plane/TwoHexagons/ThreeRecords.md)
+[![Reversing two moves gives one uncolored destination but two different colored destinations.](Classical/Calculations/Plane/TwoHexagons/Anchor/ThreeColors.svg)](Classical/Calculations/Plane/TwoHexagons/Anchor/README.md)
 
-[All 128 neighborhoods fit](Classical/Calculations/Plane/TwoHexagons/Spokes.md). Two routes then [force a pair of names to represent one vertex](Classical/Calculations/Plane/TwoHexagons/FiveCuts.md). The simplest repair we found uses a triangle. Give each arrangement a twin, then [break up one triple out of four](Classical/Calculations/Plane/TwoHexagons/ThreeRecords.md#one-rule-across-all-the-spokes) to keep the same names throughout the drawings at one anchor. The rule preserves [all 24,127,488 table edges](Classical/Calculations/Plane/TwoHexagons/FourEnds.md).
+Do two moves in either order at tables sharing no marks. The paths seem to meet. Going out along one and back along the other reveals the difference. It turns three colors by one step. [Keeping track of this turn](Classical/Calculations/Plane/TwoHexagons/Anchor/Lift.md) preserves every earlier name and settles [all 29,184 intermediate drawings](Classical/Calculations/Plane/TwoHexagons/Anchor/Records.md) at once.
 
-**[Turn the two drawings in opposite directions](Classical/Calculations/Plane/TwoHexagons/ReverseTurn.md).** With the first 128 centers placed, each new center has 336 neighbors already drawn. Two different centers can share at most 36. That forces where each center goes. The revised construction adds 74,880 exterior spokes around one choice of vertex. The [next question](Classical/Calculations/Plane/TwoHexagons/NextStep.md#what-to-try-next) is whether every route to the same vertex gives it the same name.
+**[What would move the fixed point?](Classical/Calculations/Plane/TwoHexagons/NextStep.md#what-to-try-next)** An odd central word forces the new switch to carry this rotation to a different cyclic subgroup. The next target is a construction of two such rotations that also allows [a third one for each table](Classical/Calculations/Plane/TwoHexagons/Anchor/Directions.md). The evidence and the limits of this approach are open for review.
 
-[Illustrated argument](https://maraalexeev.github.io/monster-route-lean/#table-edges) · [Verification transcript](Classical/Calculations/Plane/TwoHexagons/edge-checks.txt) · [Earlier question about two walks](Classical/Calculations/Plane/TwoHexagons/OneCorner.md#the-drawing-to-try)
+[Illustrated argument](https://maraalexeev.github.io/monster-route-lean/#one-anchor) · [Verification transcript](Classical/Calculations/Plane/TwoHexagons/Anchor/checks.txt) · [How small can an example be?](Classical/Calculations/Plane/TwoHexagons/Witness/README.md) · [Earlier triangle construction](Classical/Calculations/Plane/TwoHexagons/ThreeRecords.md)
 
 ## Read the mathematics
 
