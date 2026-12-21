@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="370" viewBox="0 0 1100 370" role="img" aria-labelledby="title desc"><title id="title">The three possible overlaps</title><desc id="desc">Three four-way choices and a twin give 128 entries. Other overlaps consist of all joins between two triples, or six isolated dots.</desc><rect width="100%" height="100%" fill="#fcfaf4"/><g text-anchor="middle" font-family="Arial,Helvetica,sans-serif">
+<line x1="429" y1="40" x2="429" y2="312" stroke="#d7ddd6" stroke-linecap="round" stroke-width="2"/>
+<line x1="783" y1="40" x2="783" y2="312" stroke="#d7ddd6" stroke-linecap="round" stroke-width="2"/>
+<text x="210" y="64" font-size="24" font-weight="700">Three choices and a twin</text>
+<text x="604" y="64" font-size="24" font-weight="700">Two triples</text>
+<text x="935" y="64" font-size="24" font-weight="700">Six isolated dots</text>
+<text x="93" y="105" font-size="19" font-weight="700">A</text>
+<rect x="53" y="116" width="80" height="30" rx="7" fill="#e6eeea"/>
+<text x="93" y="137" font-size="17" font-weight="400">–</text>
+<rect x="53" y="151" width="80" height="30" rx="7" fill="#e6eeea"/>
+<text x="93" y="172" font-size="17" font-weight="400">12 | 34</text>
+<rect x="53" y="186" width="80" height="30" rx="7" fill="#006b61"/>
+<text x="93" y="207" font-size="17" font-weight="700">13 | 24</text>
+<rect x="53" y="221" width="80" height="30" rx="7" fill="#e6eeea"/>
+<text x="93" y="242" font-size="17" font-weight="400">14 | 23</text>
+<line x1="524" y1="132" x2="524" y2="231" stroke="#516b71" stroke-linecap="round" stroke-width="2.9"/>
+<line x1="524" y1="132" x2="604" y2="231" stroke="#516b71" stroke-linecap="round" stroke-width="2.9"/>
+<line x1="524" y1="132" x2="684" y2="231" stroke="#516b71" stroke-linecap="round" stroke-width="2.9"/>
+<text x="183" y="105" font-size="19" font-weight="700">B</text>
+<rect x="143" y="116" width="80" height="30" rx="7" fill="#006b61"/>
+<text x="183" y="137" font-size="17" font-weight="700">–</text>
+<rect x="143" y="151" width="80" height="30" rx="7" fill="#e6eeea"/>
+<text x="183" y="172" font-size="17" font-weight="400">12 | 34</text>
+<rect x="143" y="186" width="80" height="30" rx="7" fill="#e6eeea"/>
+<text x="183" y="207" font-size="17" font-weight="400">13 | 24</text>
+<rect x="143" y="221" width="80" height="30" rx="7" fill="#e6eeea"/>
+<text x="183" y="242" font-size="17" font-weight="400">14 | 23</text>
+<line x1="604" y1="132" x2="524" y2="231" stroke="#516b71" stroke-linecap="round" stroke-width="2.9"/>
+<line x1="604" y1="132" x2="604" y2="231" stroke="#516b71" stroke-linecap="round" stroke-width="2.9"/>
+<line x1="604" y1="132" x2="684" y2="231" stroke="#516b71" stroke-linecap="round" stroke-width="2.9"/>
+<text x="273" y="105" font-size="19" font-weight="700">C</text>
+<rect x="233" y="116" width="80" height="30" rx="7" fill="#e6eeea"/>
+<text x="273" y="137" font-size="17" font-weight="400">–</text>
+<rect x="233" y="151" width="80" height="30" rx="7" fill="#e6eeea"/>
+<text x="273" y="172" font-size="17" font-weight="400">12 | 34</text>
+<rect x="233" y="186" width="80" height="30" rx="7" fill="#e6eeea"/>
+<text x="273" y="207" font-size="17" font-weight="400">13 | 24</text>
+<rect x="233" y="221" width="80" height="30" rx="7" fill="#006b61"/>
+<text x="273" y="242" font-size="17" font-weight="700">14 | 23</text>
+<line x1="684" y1="132" x2="524" y2="231" stroke="#516b71" stroke-linecap="round" stroke-width="2.9"/>
+<line x1="684" y1="132" x2="604" y2="231" stroke="#516b71" stroke-linecap="round" stroke-width="2.9"/>
+<line x1="684" y1="132" x2="684" y2="231" stroke="#516b71" stroke-linecap="round" stroke-width="2.9"/>
+<circle cx="524" cy="132" r="13" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="524" cy="231" r="13" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="855" cy="132" r="13" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="855" cy="231" r="13" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="604" cy="132" r="13" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="604" cy="231" r="13" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="935" cy="132" r="13" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="935" cy="231" r="13" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="684" cy="132" r="13" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="684" cy="231" r="13" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="1015" cy="132" r="13" fill="#006b61" stroke="#fcfaf4" stroke-width="2"/>
+<circle cx="1015" cy="231" r="13" fill="#aa421e" stroke="#fcfaf4" stroke-width="2"/>
+<text x="354" y="186" font-size="27" font-weight="700">× 2</text>
+<text x="210" y="291" font-size="23" font-weight="700">128 positions</text>
+<text x="604" y="291" font-size="23" font-weight="700">6 positions</text>
+<text x="935" y="291" font-size="23" font-weight="700">6 positions</text>
+<text x="210" y="320" font-size="20" font-weight="400">1,152 edges</text>
+<text x="604" y="320" font-size="20" font-weight="400">9 edges</text>
+<text x="935" y="320" font-size="20" font-weight="400">0 edges</text>
+<text x="550" y="360" font-size="13" font-weight="400">AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra</text>
+</g></svg>

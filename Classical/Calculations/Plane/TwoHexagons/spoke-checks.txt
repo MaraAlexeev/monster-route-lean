@@ -1,0 +1,139 @@
+python3 -B spoke_cases.py
+Block occupancies and common marks
+Counter({((1, 2, 3), 12): 288, ((2, 2, 2), 6): 108, ((0, 3, 3), 18): 48, ((0, 2, 4), 30): 18})
+Star type 18 number 384 inside 16 outside 112
+Spoke type 18 number 384 old 16 other 112 overlap edges 1152
+Star type 12 number 18432 inside 2 outside 4
+Spoke type 12 number 18432 old 2 other 4 overlap edges 9
+Star type 6 number 3456 inside 4 outside 2
+Spoke type 6 number 3456 old 4 other 2 overlap edges 0
+All 123648 outside occurrences accounted for. Positions 22400 unfilled 82048
+
+python3 -B star_mirror.py
+18 paired moves. 128 consistent frames. 22400 positions in the union of the stars.
+Type 18 row 128 R-entries 16 edges 1152 H of this type 384
+Type 12 row 6 R-entries 2 edges 9 H of this type 18432
+Type 6 row 6 R-entries 4 edges 0 H of this type 3456
+
+python3 -B spoke_check.py
+One spoke by common mark count: [(6, 108), (12, 288), (18, 48)]
+Types (marks, total spokes, inside): [((6, 6, 4), 3456), ((12, 6, 2), 18432), ((18, 128, 16), 384)]
+Occupancy outside: [(2, 3456), (4, 18432), (112, 384)]
+Pair checks Counter({'inside': 12588288, (False, False): 2077056, (True, True): 423936})
+First type 6 new edges Counter({6: 18})
+Times checked: [(4, 12), (36, 6)]
+First type 12 new edges Counter({12: 105})
+Times checked: [(2, 12), (6, 27), (10, 60), (18, 6)]
+First type 18 new edges Counter()
+Adjacent links: 322 inherited names and 140 unique signatures [(24, 108), (30, 32)]
+Of 82048 unoccupied places, 71424 see none of the 384 centers. Positive counts: [(4, 10368), (48, 256)]
+
+python3 -B spoke_support.py
+18 paired moves. 128 consistent frames. 22400 positions in the union of the stars.
+marks 0 total 1 origin types Counter({66: 1})
+marks 6 total 6 origin types Counter({18: 5, 66: 1})
+marks 12 total 6 origin types Counter({30: 3, 12: 2, 66: 1})
+marks 18 total 128 origin types Counter({18: 55, 6: 54, 30: 18, 66: 1})
+marks 30 total 462 origin types Counter({18: 225, 12: 200, 30: 36, 66: 1})
+record size 18 128
+record size 12 6
+record size 6 6
+predicted sides 30 {18: 225, 12: 200, 6: 0}
+predicted sides 18 {18: 55, 12: 0, 6: 54}
+predicted sides 12 {18: 0, 12: 2, 6: 0}
+predicted sides 6 {18: 5, 12: 0, 6: 0}
+predicted sides 0 {18: 0, 12: 0, 6: 0}
+common lists complete modulo ordinary relabeling
+
+python3 -B outside_spokes.py
+18 paired moves. 128 consistent frames. 22400 positions in the union of the stars.
+33 outer types. 103540 positions per spoke, 12598448 vertices.
+384 old charts. Representative has 6517 shared positions and 1738784 comparisons.
+18432 old charts. Representative has 2426 shared positions and 140738 comparisons.
+3456 old charts. Representative has 2291 shared positions and 47124 comparisons.
+256 old charts. Representative has 5425 shared positions and 2936768 comparisons.
+10368 old charts. Representative has 1799 shared positions and 109040 comparisons.
+55296 old charts. Representative has 794 shared positions and 8636 comparisons.
+6912 old charts. Representative has 449 shared positions and 5696 comparisons.
+9216 old charts. Representative has 381 shared positions and 2976 comparisons.
+Total comparisons with multiplicity: 5851309568
+
+python3 -B crossing_cuts.py
+18 paired moves. 128 consistent frames. 22400 positions in the union of the stars.
+Type 6 five-cut witnesses by occupied size [(106, 2)] ordered repeats checked 36
+Type 12 five-cut witnesses by occupied size [(104, 2), (135, 2)] ordered repeats checked 300
+Type 18 five-cut witnesses by occupied size [(104, 96), (275, 16)] ordered repeats checked 163296
+
+python3 -B compare_routes.py
+18 paired moves. 128 consistent frames. 22400 positions in the union of the stars.
+Prescribed 104 images. The queried entry is among the remaining 358
+Prescribed 104 images. The queried entry is among the remaining 358
+One old record. Two forced records with disjoint supports of size 128.
+Cross intersections: [(12, 8192), (18, 8192)]
+Switches u, i, j, r: 63 1841 1806 2046 and 36 grid entries
+Switches u, i, j, r: 111 1182 1198 1118 and 36 grid entries
+One old record requires two disjoint new records of 128 positions each.
+Cross pairs by number of common marks: [(12, 8192), (18, 8192)]
+The cut and grid checks give identical records.
+
+python3 -B merge_pair.py
+18 paired moves. 128 consistent frames. 22400 positions in the union of the stars.
+Switches u, i, j, r: 63 1841 1806 2046 and 36 grid entries
+Switches u, i, j, r: 111 1182 1198 1118 and 36 grid entries
+One old record requires two disjoint new records of 128 positions each.
+Cross pairs by number of common marks: [(12, 8192), (18, 8192)]
+Shared entries across the two supports: 1097728
+Shared marks of centers and both comparisons: [((12, 18, 18), 49152), ((18, 12, 12), 524288), ((18, 18, 18), 524288)]
+
+python3 -B three_records.py
+18 paired moves. 128 consistent frames. 22400 positions in the union of the stars.
+Switches u, i, j, r: 63 1841 1806 2046 and 36 grid entries
+Switches u, i, j, r: 111 1182 1198 1118 and 36 grid entries
+One old record requires two disjoint new records of 128 positions each.
+Cross pairs by number of common marks: [(12, 8192), (18, 8192)]
+Three disjoint records. A turn cycles them. The original stabilizers preserve the union.
+The crossing witness is repaired by this rule.
+Type 12 old 6 added 24 degrees [(3, 30)]
+Type 18 old 128 added 128 degrees [(9, 128), (18, 128)]
+
+python3 -B twins.py
+18 paired moves. 128 consistent frames. 22400 positions in the union of the stars.
+Switches u, i, j, r: 63 1841 1806 2046 and 36 grid entries
+Switches u, i, j, r: 111 1182 1198 1118 and 36 grid entries
+One old record requires two disjoint new records of 128 positions each.
+Cross pairs by number of common marks: [(12, 8192), (18, 8192)]
+Three disjoint records. A turn cycles them. The original stabilizers preserve the union.
+The crossing witness is repaired by this rule.
+Type 12 old 6 added 24 degrees [(3, 30)]
+Type 18 old 128 added 128 degrees [(9, 128), (18, 128)]
+The added positions form two disjoint three-letter word graphs on four symbols each.
+384 positions, all degrees 18. All 73536 pairwise mark counts agree.
+Exactly 128 unused positions see nine of these entries, one twin per word.
+Cyclic letter rule exact. Of 117 candidates, 9 see two old neighbors and 108 see none.
+
+python3 -B cycle_letters.py
+same 0 66 18
+same 1 30 30
+same 2 18 18
+same 3 6 6
+opposite 0 12 18
+opposite 1 18 12
+opposite 2 12 18
+opposite 3 18 12
+Counter({0: 108, 2: 9})
+
+python3 -B five_records.py
+18 paired moves. 128 consistent frames. 22400 positions in the union of the stars.
+Switches u, i, j, r: 63 1841 1806 2046 and 36 grid entries
+Switches u, i, j, r: 111 1182 1198 1118 and 36 grid entries
+One old record requires two disjoint new records of 128 positions each.
+Cross pairs by number of common marks: [(12, 8192), (18, 8192)]
+Three disjoint records. A turn cycles them. The original stabilizers preserve the union.
+The crossing witness is repaired by this rule.
+Type 12 old 6 added 24 degrees [(3, 30)]
+Type 18 old 128 added 128 degrees [(9, 128), (18, 128)]
+30 positions, five disjoint six-records, no cross edges. All changes of origin agree.
+384 entries at type 18, all degrees 18. Every pair intersection preserved.
+
+All assertions passed with Python 3.12.16.
+AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra

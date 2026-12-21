@@ -18,13 +18,13 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 <!-- end expert summary -->
 
-## Proposed next experiment
+## Can a triangle replace the matrix example?
 
-[![Blue and orange vertices alternate around a cube. Is the orange diagonal opposite a blue edge present? Three successful tests give an octahedron.](Classical/Calculations/Plane/TwoHexagons/OppositeCorners.svg)](Classical/Calculations/Plane/TwoHexagons/OppositeCorners.md)
+[![Move one letter at each corner around a triangle. Four choices at each of three corners, in two directions, give 128 arrangements.](Classical/Calculations/Plane/TwoHexagons/Cycle.svg)](Classical/Calculations/Plane/TwoHexagons/ThreeRecords.md)
 
-**Fix one corner of a triangle. Move a second corner three steps and the third four steps. Does reversing the order give exactly the same labeled triangle?** [Try the two walks](Classical/Calculations/Plane/TwoHexagons/OneCorner.md#the-drawing-to-try) or [read the plan and its failure tests](Classical/Calculations/Plane/TwoHexagons/NextStep.md).
+[All 128 neighborhoods fit](Classical/Calculations/Plane/TwoHexagons/Spokes.md). Two routes then [force a pair of names to represent one vertex](Classical/Calculations/Plane/TwoHexagons/FiveCuts.md). The simplest repair we found uses a triangle. Give each arrangement a twin, then [break up one triple out of four](Classical/Calculations/Plane/TwoHexagons/ThreeRecords.md#one-rule-across-all-the-spokes) to keep the same names throughout the drawings at one anchor. The next step is to [check the remaining edge charts](Classical/Calculations/Plane/TwoHexagons/NextStep.md#what-to-try-next).
 
-The [braid rules allow one extra bit](Classical/Calculations/Plane/TwoHexagons/OneBit.md) that changes the answer. An alternative starts with twelve letters. [Four swaps](Classical/Calculations/Plane/TwoHexagons/FourSwaps.md) align all sixteen corners of a cube, and [a second copy](Classical/Calculations/Plane/TwoHexagons/TwoCopies.md) completes 33 more edge neighborhoods. A [five-round schedule on six dots](Classical/Calculations/Plane/TwoHexagons/SixPairs.md) explains the next identification. Can we extend this construction to the whole graph?
+[Illustrated argument](https://maraalexeev.github.io/monster-route-lean/#all-128) · [Verification transcript](Classical/Calculations/Plane/TwoHexagons/spoke-checks.txt) · [Earlier question about two walks](Classical/Calculations/Plane/TwoHexagons/OneCorner.md#the-drawing-to-try)
 
 ## Read the mathematics
 
