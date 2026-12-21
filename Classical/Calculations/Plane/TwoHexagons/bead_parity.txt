@@ -1,0 +1,4 @@
+Checked 3840 ordered readings.
+Number of failed pairs -> number of choices: {0: 2, 4: 10, 6: 20}
+Survivors: [(1, 1, 1, 1, 1), (-1, -1, -1, -1, -1)]
+All four end choices have one shift each. Reversal keeps the two opposite steps.

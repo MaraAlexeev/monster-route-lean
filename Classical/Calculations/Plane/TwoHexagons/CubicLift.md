@@ -6,6 +6,8 @@
 
 **Scope.** We construct a single action of the local moves. The uniqueness claim requires exact reversal and transport of the names of the switches. It does not deduce those requirements from incidence alone. In fact the [shared subgroup alone](SixBeads.md#one-remaining-commutation) cannot force the last commutation between the two full groups.
 
+[Follow-up on the larger representation](TwoTriangles.md) · [Why the two ends must agree](TwoTriangles.md#why-the-two-ends-must-agree)
+
 ## The rule on paper
 
 Draw a square. Write the cube names $0,4,1,3$ around it. Leave cube 2 aside. Mark opposite edges with the same sign.

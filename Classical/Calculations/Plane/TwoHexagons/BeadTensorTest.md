@@ -68,7 +68,7 @@ $$
 
 The [checker](bead_orbits.py) keeps the same allocation for all 33 classes of $H$. When the class of a ternary matrix is ambiguous, it allows every assignment consistent with the fixed-point and power tests, discarding nonintegral projections. It requires a single assignment at each class to work for all 27 triples and all the way around its cycle. The reversed cyclic labeling gives the same two possibilities.
 
-**Limit.** This is a necessary test. Separate cycles can still admit incompatible identifications of ternary character columns. It also tests traces, leaving the actual simultaneous changes of basis open. The next check is whether the matrix representatives realize a single consistent assignment across all cycles, up to the common outer automorphism.
+**Follow-up.** The cycle test alone leaves possible inconsistencies between classes. The [matrix and class calculation](BeadOrientation.md) resolves them for every row used here. The [two-triangle argument](TwoTriangles.md) explains why the two lists describe the same trace data after changing all the labels together. Matching the full groups remains open.
 
 Run `python3 -B bead_orbits.py /path/to/ctbllib-1.3.11.tar.gz` with the files above. The [transcript](bead_orbits.txt) includes the earlier candidate as a negative control.
 
