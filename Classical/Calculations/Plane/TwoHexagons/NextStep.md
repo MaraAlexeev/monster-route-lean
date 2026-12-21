@@ -18,6 +18,10 @@ The [two-braid presentation](TwoBraids.md#the-drawing) asks for an involution $G
 
 The earlier question about seven steps remains open as a universal statement. [One extra bit](OneBit.md) defeats a proof from the abstract braid rules alone. Any further proof along that route needs an additional fact about incidences. One complete example would suffice for our existence question.
 
+## Another local test
+
+[Five cubes](FiveSolids.md) give an order-three element which is different from the color shift $D$. Assuming both braids and an embedded binary group, each drawing supplies seven independent turns. A three-slot change preserves only two of them in common. Try [the first closed walk](FiveSolids.md#what-to-try-next) before proposing a global construction. A single affine space of seven digits cannot carry the three-slot change faithfully.
+
 ## Make one drawing
 
 Take a simple graph containing a triangle. Impose one rule at **every** triangle. Its common neighbors must form the following graph. Split twelve letters into two unordered sets of six. There are 462 splits, called cuts. Two are joined when one exchange turns either into the other. This graph is the folded Johnson graph.

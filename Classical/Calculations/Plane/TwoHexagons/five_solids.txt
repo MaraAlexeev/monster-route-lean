@@ -1,0 +1,14 @@
+528 marks. Five pair tables of size 66. Every two share 18 marks.
+Fifteen single axes and one mark on each of 012, 013, 014 reach all 528.
+Distinct changed plane sets [(3, 270), (5, 243)] with all projection tests.
+All 60 ordered triples carry the specified pair table to the next one.
+All affine swaps, six-press translations and the three-shift sum checked.
+On 2187 points, all local braids and commutations pass. Seven unit shifts.
+Linear orbits (norm, size) [(0, 1), (0, 728), (1, 756), (2, 702)]
+Cube 0 agrees. Reversing the cycle gives the inverse.
+Cube 1 agrees. Reversing the cycle gives the inverse.
+Cube 2 agrees. Reversing the cycle gives the inverse.
+Cube 3 agrees. Reversing the cycle gives the inverse.
+Cube 4 agrees. Reversing the cycle gives the inverse.
+Base labels 306936 colored positions 920808
+Fixed labels 1485 fixed colored positions 4455

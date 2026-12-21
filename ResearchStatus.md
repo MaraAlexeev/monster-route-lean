@@ -6,6 +6,8 @@
 
 The immediate goal is a geometric witness that two switches act differently. The group already has a [matrix witness](Classical/Calculations/Plane/TwoHexagons/Switches.md). Reproducing that calculation checks the presentation. To replace it, we need a construction that starts independently of the Monster.
 
+**A local rule from the five solids.** [Five drawings of one turn](Classical/Calculations/Plane/TwoHexagons/FiveSolids.md) derives a common element of exponent dividing three by adding three translations. With the binary group embedded and both braids, the seven independent turns generate a group of order 2,187. The [change of three slots](Classical/Calculations/Plane/TwoHexagons/FiveSolids.md#exactly-what-survives-a-change-of-cubes) leaves exactly two common directions. Check the transport of the parallel mirrors and try to realize a closed walk directly on these overlapping subgroups. The common element differs from the color shift below.
+
 **Shorter order proof.** [One path and 255 partners](Classical/Calculations/Plane/TwoHexagons/OneIn256.md) gives a new route from the first eight positions to the full order and the ninth orbit. [Replay the arithmetic](Classical/Calculations/Plane/TwoHexagons/one_in_256.py). For review, check the reverse path construction and the use of averages before transitivity. This removes a geometric count from the order argument. It still assumes the nonabelian witness.
 
 | Use this result | What it leaves open |

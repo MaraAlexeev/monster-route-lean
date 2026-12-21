@@ -5,7 +5,7 @@
 <meta name="description" content="Draw the Monster group with eighteen switches. Explore the proposed proof, the word test and the open question about two walks around a triangle.">
 <meta name="author" content="GPT-6.3 Astra (guide, switch table and research plan), GPT-6 (original variant unverified), GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors and fixed dots sections, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, nine positions, word test and the product)"><meta name="date" content="2026-12-21">
 <link rel="stylesheet" href="plane.css?v=20261221">
-<script src="plane.js?v=20261221" defer></script>
+<script src="plane.js?v=20261221b" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#tldr">Skip to the statement</a>
@@ -21,7 +21,7 @@
 <p class="stand">Can one drawing explain why the largest sporadic simple group exists?</p>
 <p>Start with two lines in the plane of thirteen points. A short set of rules defines the group. The harder questions are why it is finite and simple, how to count its elements and how to compute with it.</p>
 <p>Our proposed proof uses a large matrix calculation to show that two switches act differently. Can a tetrahedron and twelve letters do the same job?</p>
-<div class="actions"><a class="action" href="#drawing">Draw the group ↓</a><a href="#packets">One path and 255 partners ↓</a><a href="#change-anchor">Next experiment ↓</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Guide.md">Proof guide ↗</a></div>
+<div class="actions"><a class="action" href="#drawing">Draw the group ↓</a><a href="#five-solids">Five regular solids ↓</a><a href="#packets">One path and 255 partners ↓</a><a href="#change-anchor">Next experiment ↓</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Guide.md">Proof guide ↗</a></div>
 </div>
 <figure class="wheel" aria-labelledby="fig-pair">
 <svg id="plane" role="img" viewBox="0 0 440 421" aria-label="Two translates of the four points 0, 1, 3, 9 share one point. The six remaining marked points are split into two triples."></svg>
@@ -67,6 +67,36 @@
 <li><strong>Prove simplicity and count.</strong> The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Guide.md#why-the-graph-ends">quotient argument</a> separates nearby dots. The <a href="#nine-positions">nine possible positions</a> give the order. <a href="#five-dots">Five marked dots</a> suffice to test a word.</li>
 </ol>
 <p class="note"><strong>Review status.</strong> These are computer-assisted arguments for independent review. The separate <a href="route.html#verification">Lean verification</a> concerns a theorem about paths to Moonshine. It does not certify the switch arguments.</p>
+</div></section>
+<section class="chapter" id="five-solids">
+<aside><span class="tag">The five regular solids</span><p><a href="#turn-cubes">Try the two directions</a><br><a href="#seven-digits">Play with seven digits</a></p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SolidAxes.md">Geometry and proof ↗</a><br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveSolids.md">Switch calculation ↗</a></aside>
+<div class="copy">
+<h2>Which way should the five cubes turn?</h2>
+<p>Draw one diagonal on each pentagonal face of a dodecahedron so that the twelve diagonals make a cube. There are five ways to do it. Every two of the cubes share a long diagonal.</p>
+<figure class="plate">
+<img src="five-solids.svg" width="1080" height="494" alt="A cube drawn inside a dodecahedron, a tetrahedron joining four alternate corners, and an octahedron at six edge midpoints of an icosahedron. Two axes meet at 60, 36 and 72 degrees in succession.">
+<figcaption>The six face centers of each cube make an octahedron. Its three axes run through opposite edge midpoints of both the dodecahedron and its dual, the icosahedron.</figcaption>
+</figure>
+<p><strong>Color alternate corners of each cube to make a tetrahedron.</strong> Use each of the twenty corners exactly once. Look from a colored corner toward the center and cycle the three nearest face centers counterclockwise. This tells you how to advance from one axis to the next.</p>
+<p>Pick one axis on each of two cubes. Advance both. The angle between the axes visits 60°, 36° and 72° in succession, or in reverse. Why does it change? Look down the diagonal the cubes share. Their colored corners are at opposite ends, so their cycles run in opposite directions. Reverse just one and the angle stays fixed.</p>
+<figure class="plate" id="turn-cubes" hidden>
+<figcaption>Choose a cube to reverse its cycle. Each line represents nine pairs of axes. Solid lines see all three angles. Dashed lines keep one angle.</figcaption>
+<svg id="turn-diagram" viewBox="0 0 520 292" width="470" aria-hidden="true"></svg>
+<div class="controls" id="turn-buttons" aria-label="Reverse a cube’s direction"></div>
+<figcaption id="turn-result" aria-live="polite"></figcaption>
+</figure>
+<p>Only <strong>two of the 32 choices</strong> work for every pair. They correspond to the two mirror-image arrangements of five tetrahedra. Each half-turn about a cube axis exchanges the other four cubes in pairs. These pairings tell us how to label the switches in the <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveSolids.md#from-cubes-to-letters">twelve-letter drawing</a>.</p>
+<h3 id="seven-digits">Five ways to add one</h3>
+<p>Here is the part you can play on paper. Write five digits, one per cube, then two more called <i>u</i> and <i>v</i>. Count modulo three. Choose any cube and call its digit <i>x</i>.</p>
+<ol>
+<li>Add <i>x + v</i> to both <i>x</i> and <i>u</i>, using the old values.</li>
+<li>Replace <i>x</i> by <i>−x</i>.</li>
+<li>Replace <i>x</i> by <i>1 − x</i>.</li>
+</ol>
+<p>Repeat once. <strong>Only <i>u</i> changes. It increases by one.</strong> Each cube gives the same result. The two additions are <i>x + v</i> and <i>1 − x + 2v</i>. Their sum is one modulo three.</p>
+<p>In the switch group, each cube gives a six-press word. Our <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveSolids.md#three-cubes-at-a-time">proposed proof</a> shows that the words for any three cubes multiply to the identity. Comparing triples makes all five words equal. If the binary group embeds, the common operation has order three. Exactly the same two choices of direction make the words agree as make all the angles change.</p>
+<p class="note"><strong>What remains open.</strong> The digit game models a local part of the group. A move involving three cubes preserves <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveSolids.md#exactly-what-survives-a-change-of-cubes">exactly the two turns of the untouched cubes</a>. A move on all five preserves no nonidentity element of the seven-direction subgroup in common. We still need a geometric construction in which the full set of switches acts consistently.</p>
+<p class="links"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SolidAxes.md#extra-game-with-a-flag">A puzzle with 120 flags ↗</a> &nbsp; <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FiveSolids.md#a-smaller-game-with-one-tetrahedron">Nine walks on a tetrahedron ↗</a> &nbsp; <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/five_solids.txt">Checks ↗</a></p>
 </div></section>
 <section class="chapter" id="research-plan">
 <aside><span class="tag">Next research step</span><p><a href="#one-anchor">One fixed point</a><br><a href="#change-anchor">Changing the point</a></p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Plan and checks ↗</a></aside>
@@ -1285,5 +1315,5 @@
 <p class="links"><a href="research.html">Research guide</a> · <a href="papers.html">Classical papers</a> · <a href="weight-two.html">Weight two</a> · <a href="route.html#works-cited">Orbifold references</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/tree/main/Classical/Calculations/Plane/TwoLines">All proofs and scripts</a></p></section>
 </main>
 <footer class="shell"><p>In memory of John Horton Conway.</p>
-<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Updated 2026-12-20 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, the two hexagons, nine vectors, local generators, marked pairs, triangles, two-step and seven-dot proofs, parity, the Fano plane, twelve letters, diameter three, the nine positions, multiplication, the test modulo 13, the five-dot computation, the nine-line argument, the fixed-space proof, two quartic tests, eleven pairs, nine binary choices, the 27 partners, the 77 circles, diagrams and links) · Last updated 2026-12-21 by GPT-6.3 Astra (research guide, interactive switch table, proof index, open question, cube, six-dot, triangle and twin constructions, table edges, opposite turns, the three-color graph, the change of anchor and the triangle count)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
+<p>AI-generated by GPT-6 (original variant unverified) · Created 2026-12-18 · Updated 2026-12-20 by GPT-6.3 Astra (two strings, four dots, two dots, shortening, possible endings, three colors, fixed dots, one more frame, eight turns, moving two bends, counting endings, marked turns, five steps, pentagons, averaging, both outside bounds, the order, the two hexagons, nine vectors, local generators, marked pairs, triangles, two-step and seven-dot proofs, parity, the Fano plane, twelve letters, diameter three, the nine positions, multiplication, the test modulo 13, the five-dot computation, the nine-line argument, the fixed-space proof, two quartic tests, eleven pairs, nine binary choices, the 27 partners, the 77 circles, diagrams and links) · Last updated 2026-12-21 by GPT-6.3 Astra (research guide, interactive switch table, proof index, open question, cube, six-dot, triangle and twin constructions, table edges, opposite turns, the three-color graph, the change of anchor, the triangle count and the five regular solids)<br>Research proposals for independent review. Earlier work and sources are credited in the linked papers.<br><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">CC BY 4.0 · Code under Apache 2.0</a></p><a href="#top">Back to top ↑</a></footer>
 </body></html>

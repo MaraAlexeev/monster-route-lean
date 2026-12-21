@@ -1,0 +1,17 @@
+20 vertices, 30 edges, 12 dual vertices. 10 tetrahedra in 2 compounds, 5 cubes, 5 octahedra.
+All 15 half-turns checked. Each is exactly a pairing of the four other cubes.
+Edge word parities after naming: Counter({1: 30})
+Face walks given edge (a,b) to (c,d), with a,b,c,d,e indexed 0,1,2,3,4: Counter({(4, 1, 3, 0, 2): 60, (4, 0, 2, 1, 3): 60})
+120 flags give 60 color words twice each. Antipodal flags coincide.
+120 distinct flag names. Position changes for vertex, edge, face, antipode (positions 1 to 5):
+Even 43125 21534 21345 12435
+Odd 34215 21453 21345 12435
+Pair order orbit under common turn Counter({(3, 5, 5): 30, (5, 5, 3): 30, (5, 3, 5): 30})
+Angular cycle Counter({('60', '36', '72'): 30, ('36', '72', '60'): 30, ('72', '60', '36'): 30})
+Tetrahedron readings, + means counterclockwise: [1, 1, 1, 1, 1] [-1, -1, -1, -1, -1]
+How many of 90 pairs see all three angles? Counter({36: 20, 54: 10, 90: 2})
+Cube 0 12|34 -> 13|24 -> 14|23
+Cube 1 02|34 -> 04|23 -> 03|24
+Cube 2 01|34 -> 03|14 -> 04|13
+Cube 3 01|24 -> 04|12 -> 02|14
+Cube 4 01|23 -> 02|13 -> 03|12
