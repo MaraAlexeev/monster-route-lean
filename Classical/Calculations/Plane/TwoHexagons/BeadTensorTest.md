@@ -2,7 +2,7 @@
 
 [The sign obstruction](BeadSignTest.md) · [Exact check](bead_tensor_test.py) · [Transcript](bead_tensor_test.txt)
 
-Keep the [binary and repaired ternary modules](BeadCharacters.md) fixed. These two representations force at least **26 copies of the bead sign** in any compatible bead representation. The previous choice had zero. A new candidate with 30 passes the three pairwise tests and a stronger test on equal spectator types. On unequal types a separate necessary test leaves [two allocations out of 96](#the-unequal-types). Simultaneous compatibility remains open.
+**This replacement cannot extend.** The [order-three trace test](BeadObstruction.md) rules it out. Keep the binary and repaired ternary modules fixed for the calculation below. Their restrictions require at least 26 copies of the bead sign. The original choice had zero. The replacement with 30 passes the three pairwise tests and a stronger test on equal spectator types. None of these comparisons alone guarantees extension.
 
 ## What the three unused cubes contribute
 

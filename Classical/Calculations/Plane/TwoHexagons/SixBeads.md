@@ -4,7 +4,7 @@
 
 **A proposed reduction for review.** Three overlapping arrangements fit together in a small way. Color six beads with three colors. Interchange adjacent beads. To change the third cube, move the colors of the two end beads back one step. This commutes with the three middle interchanges. One of those commutations is exactly the relation needed to combine two larger, independently constructed groups. The unanswered question is whether that commutation can be realized on the larger objects while retaining their symmetries.
 
-**Which way to turn?** [Two triangles](TwoTriangles.md) show why reversal forces the two ends to take opposite steps and how the two surviving character lists are related. The projected group comparison leaves [one switch on three axes](TwoTriangles.md#the-remaining-comparison).
+**Which way to turn?** [Two triangles](TwoTriangles.md) show why reversal forces the two ends to take opposite steps and how the two surviving character lists are related. [Two order-three moves](BeadObstruction.md) rule out the specific complex character used in that proposal.
 
 **Where do the six places come from?** [Two triples of cubes draw a hexagon](SixFaces.md). The [overlapping boards](BoardRoutes.md) explain the three color totals. [Four edges](CubicLift.md) give all ten local bead groups at once and an obstruction to the next switch. A [separate character test](BeadSignTest.md) explains why pairwise agreement is insufficient.
 

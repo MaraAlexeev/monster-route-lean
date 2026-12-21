@@ -2,7 +2,7 @@
 
 [The six beads](SixBeads.md) · [The triple](Triple.md) · [Exact check](bead_characters.py) · [Output](bead_characters.txt) · [Extra comparisons](bead_spectators.txt)
 
-**Update.** The pairwise checks below are valid. The [84-dimensional sign test](BeadSignTest.md) rules out simultaneous agreement for this choice, even after the repair at the unused cubes. A [replacement](BeadTensorTest.md) passes stronger necessary tests. Whether it works simultaneously is open.
+**Update.** The [sign test](BeadSignTest.md) rules out the first bead character. The [replacement](BeadTensorTest.md) passes stronger tests but fails the [order-three comparison](BeadObstruction.md). The local pairwise checks below remain valid.
 
 **Proposed compatibility calculation.** Take three independently defined groups. One acts on the binary drawing. One acts on the 364 points of a triple. One acts on six beads. We found complex representations of dimension 196,884 in which every two groups agree, after a change of basis, on the entire specified overlap. In particular the bead group implements the exact change of third cube while commuting with the middle three switches.
 

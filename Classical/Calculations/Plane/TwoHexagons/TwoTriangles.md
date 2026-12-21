@@ -2,7 +2,7 @@
 
 [Six beads](SixBeads.md) · [The two surviving lists](BeadTensorTest.md#the-unequal-types) · [Class calculation](BeadOrientation.md) · [Replay](bead_orientation.py) · [Transcript](bead_orientation.txt)
 
-**The two lists give one answer up to a simultaneous change of names.** There is a geometric choice of which color to call positive. Once we make that choice and fix the table convention, only one list works. We can now construct the change of third cube on the whole proposed ternary representation, with the correct action on the shared bead and axis groups. Matching one more switch to the binary representation remains open.
+**Correction.** The [order-three obstruction](BeadObstruction.md) rules out the proposed complex representation as a route to the Monster. The local results here still give one answer up to a simultaneous change of names. The two geometric readings, the trace comparison on the shared groups and the local cycle construction remain useful.
 
 ## A rule you can draw
 
@@ -142,6 +142,8 @@ where the $V_i$ are the three irreducibles of $S_3$ and the multiplicity space $
 In both cases cycle the three tensor factors. This gives $p^3=1$ and the required conjugations. On $H$ we have the original ternary character. On $pH$ only the equal types contribute, with coefficients $\dim V_i$ from the trace of the cyclic tensor permutation. This is exactly the checked bead character. For the binary comparison, agreement on $U\times R$ follows from the old comparison over $F$ with cubes 3 and 4 included. On $p(U\times R)$ the same tensor trace gives the character of the product of the three spectator permutations. These are precisely the [equal-type tests](BeadTensorTest.md#a-candidate-passing-the-equal-type-tests). The remaining cosets follow by inversion.
 
 ## The remaining comparison
+
+**The answer for the published bead multiplicities is no.** The [two trace values](BeadObstruction.md) are invariant under every change of basis. The following criterion explains what a replacement would have to accomplish.
 
 Color the first axis on each of cubes 0, 1 and 2 red. There is one switch $M$ with all three red axes. In the [ternary model](Triple.md#the-binary-dictionary) it is the reflection with normal $d+h$.
 

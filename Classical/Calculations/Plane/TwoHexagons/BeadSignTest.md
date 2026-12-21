@@ -2,7 +2,7 @@
 
 [Local representations](BeadCharacters.md) · [Exact check](bead_sign_test.py) · [Transcript](bead_sign_test.txt)
 
-**The three particular representations cannot fit together.** The problem lies in the chosen six-bead representation. This rules out the proposed simultaneous choice of bases for these modules. The [stronger tensor test and replacement](BeadTensorTest.md) give a new candidate. The group construction remains open.
+**The three particular representations cannot fit together.** This rules out the proposed simultaneous choice of bases for these modules. A [second candidate](BeadTensorTest.md) passes this test but fails the [order-three comparison](BeadObstruction.md).
 
 Take the three cubes $2,3,4$ outside the two common cubes. Each gives a group $S_3$ permuting its axes. These three groups commute with each other and with $H$. The operation $p$ cycles the groups. On the six beads it adds a color vector, so it normalizes $H$ and preserves its permutation sign. Write $\epsilon$ for this sign on $H$, extended to $C$ by $\epsilon(p)=1$.
 

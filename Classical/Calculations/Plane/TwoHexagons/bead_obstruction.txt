@@ -1,0 +1,5 @@
+Monster table: 194 degrees, sum of squares checked. Smallest [1, 196883, 21296876]
+Allowed traces on elements whose cube is 1, degree 196884: [196884, 783, 54, 0]
+Cycles [(0, 1, 2), (3,), (4,), (5,)] shift (0, 0, 0, 0, 0, 1) equal-type traces [12, 6, 0] total 18
+Cycles [(0, 1, 2), (3, 4, 5)] shift (2, 0, 0, 2, 0, 0) equal-type traces [0, 0, -18] total -36
+This particular complex bead module cannot extend to the proposed Monster action.
