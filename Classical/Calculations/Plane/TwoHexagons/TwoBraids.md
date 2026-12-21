@@ -94,7 +94,7 @@ $$
 \boxed{\displaystyle\prod_{P\ne I} d_P\,d_{I\cup P}=1.}
 $$
 
-All eight factors commute. To see why, take $I=12$ and the successive pairs $34,56,78,\{9,10\}$. The four swaps are $F,n,L,S$. The four other switches are $T$ conjugated respectively by
+All eight factors commute. To see why, take $I=12$ and the successive pairs $34,56,78,\lbrace 9,10\rbrace{}$. The four swaps are $F,n,L,S$. The four other switches are $T$ conjugated respectively by
 
 ~~~text
 (empty)     unFu     unwLFunw     unwLCSFunwLC
@@ -104,7 +104,7 @@ These words use neither $B$ nor $G$. Back on the **twelve letters**, the eight m
 
 $$
 p,\quad p+r\qquad
-(p=56,78,\{9,10\},\{11,12\}),\qquad r=1234,
+(p=56,78,\lbrace 9,10\rbrace{},\lbrace 11,12\rbrace{}),\qquad r=1234,
 $$
 
 where addition means symmetric difference modulo complements. They have pairwise even overlap. Write $b(z,p)$ for the parity of intersection. The sum of the four $p$ is $r$ modulo complements. Thus the total change to any mark $z$ is
@@ -129,8 +129,9 @@ This proves the rule for all 255 labels.
 ### Recovering the missing letters
 
 Take
+
 $$
-m=d_{\{1,2,9,10\}},\quad J=d_{\{7,8,9,10\}},\quad
+m=d_{\lbrace 1,2,9,10\rbrace{}},\quad J=d_{\lbrace 7,8,9,10\rbrace{}},\quad
 p=JT\,wLCuFBGS,\quad v=A^p .
 $$
 
@@ -152,7 +153,7 @@ For the extra comparison, expand a fork with commuting leaves by $(sabc)^3=s^{ab
 (wnJL)³    5690     56   7890 78
 ~~~
 
-These are exactly the eight factors above with $I=\{9,10\}$. Hence the two cubes agree. [One comparison](OneComparison.md) gives the required $(mABC)^3=(nuvw)^3$.
+These are exactly the eight factors above with $I=\lbrace 9,10\rbrace{}$. Hence the two cubes agree. [One comparison](OneComparison.md) gives the required $(mABC)^3=(nuvw)^3$.
 
 Finally [the reversal argument](Reversal.md#the-seventeenth-switch) restores $P,R$ as conjugates of $Q$ by old fourteen-switch words. This gives their required relations, including the braids with $e$ since those words commute with $e$. All eighteen rules now hold.
 
@@ -173,9 +174,11 @@ and three remaining joins $F,P,m$ between opposite points of the ring. For every
 ### Why the substitutions undo each other
 
 On the original fourteen switches the [old table](FiveBlocks.md#why-there-is-only-one-switch-left-to-check) and [word check](binary_tables.cpp) give
+
 $$
 m=T^{uFnuwnLwCLSC},\quad J=m^{BGFBuFnuwnLw},\quad v=A^{JTwLCuFBGS}.
 $$
+
 The first two words transport the four-sets to precisely the labels used above. The forced restorations of $P,R$ therefore recover the originals. In the other direction only $H$ needs checking. The first adjacent swap commutes with the seventeen switches other than $e$ and braids with $e$. It therefore braids also with $U,W$, which are conjugates of $e$ by words in those seventeen. The [opposite-corner construction of the missing line](AffineInverse.md#the-missing-line) forces this very switch. The maps are inverse on generators. Each generator maps to an odd word in the indicated switches.
 
 ## Scope and checks

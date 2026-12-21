@@ -32,10 +32,12 @@ The drawing itself exists without any group hypothesis. The assertion about posi
 ## Counting the edges
 
 A cut is a division of the twelve letters into two sixes. Two cuts occur together among the seven completions exactly when we can write them as
+
 $$
-I\cup\{a\},\qquad I\cup\{b\}
+I\cup\lbrace a\rbrace{},\qquad I\cup\lbrace b\rbrace{}
 $$
-for some five-set $I$. Their other halves then share the other five-set $J$ outside $\{a,b\}$. These are the only two ways to draw the same edge between cuts. Its endpoints determine the pair $a,b$ by symmetric difference up to complements.
+
+for some five-set $I$. Their other halves then share the other five-set $J$ outside $\lbrace a,b\rbrace{}$. These are the only two ways to draw the same edge between cuts. Its endpoints determine the pair $a,b$ by symmetric difference up to complements.
 
 This gives the count directly.
 
@@ -51,16 +53,18 @@ Two distinct five-sets sharing four letters give just one common cut, from their
 ## Why this works in the group
 
 Use the notation of [Twelve letters and two braids](TwoBraids.md). A *packet* is a coset $gM$, where $M=\mathcal L\times\langle G\rangle$. Packets are the positions. Left multiplication moves packets. Each packet has a switch as a label,
+
 $$
 gM\longmapsto gGg^{-1},
 $$
+
 well defined since $G$ commutes with $M$. Distinct labels certify distinct packets. Repeated labels need more care.
 
 ### One drawing gives 45 packets
 
 For the first five letters the path in the drawing generates $S_{10}$. The adjacent swap relations hold by the two braids. The ordinary swaps at the right remain distinct, ruling out every proper quotient of $S_{10}$. Permute the twelve original letters to obtain the same construction for any fixed five.
 
-The stabilizer of the starting packet $M$ in this $S_{10}$ is exactly the stabilizer of the pair $\{1,2\}$. Indeed $M$ centralizes $G=(1\,2)$ and contains $G$ and the full symmetric group on places 3 through 10. Its orbit is therefore the 45 unordered pairs. Within this drawing each packet's label is just the transposition of its two ends.
+The stabilizer of the starting packet $M$ in this $S_{10}$ is exactly the stabilizer of the pair $\lbrace 1,2\rbrace{}$. Indeed $M$ centralizes $G=(1\,2)$ and contains $G$ and the full symmetric group on places 3 through 10. Its orbit is therefore the 45 unordered pairs. Within this drawing each packet's label is just the transposition of its two ends.
 
 A cut obtained by adding $a$ to the fixed five acts as the interchange of vertex 3 and the dot for that cut, by relabeling the relation for $F$. Thus any shared cut gives exactly the same moves on the common four dots. Two shared cuts do the same on the common five dots. In each case the common swaps generate the entire symmetric group on the common dots. Starting with the same packet $M$ gives the same packet at every common edge.
 
@@ -85,12 +89,15 @@ The ordinary permutations of the other ten letters act transitively on the 126 s
 It suffices to find **one** swap between the two parts that moves one packet.
 
 Fix letters 1 through 5, and use the edge for adding letters 7 and 8. These additions are dots 5 and 6 in the ten-place path. The starting packet is $12$. Let
+
 $$
 w=(1\,5)(2\,6)
 $$
+
 on the ten dots. Our packet is $wM$. Exchange original letters 5 and 6 by the ordinary switch $T$. This exchanges one letter of each five-set and fixes the original letters 7 and 8.
 
 If $T$ fixed $wM$, then $w^{-1}Tw$ would lie in $M$. Apply the [ten-place rule](TwoBraids.md#the-ten-place-rule). In these coordinates $T$ is the four-set $1234$, so its conjugate is $3456$. Within $M$ we may swap dots 3 and 7. We would therefore have
+
 $$
 d_{4567}\in M .
 $$
@@ -98,9 +105,11 @@ $$
 This four-set commutes with $B=(2\,3)$. By the [intersection formula](TwoBraids.md#what-the-missing-permutation-has-to-do) it would have to be an ordinary permutation of the twelve letters.
 
 Now consider the last seven original letters, represented by dots 4 through 10. The four-set commutes with all their swaps internal to the two parts
+
 $$
-\{4,5,6,7\}\quad\text{and}\quad\{8,9,10\}.
+\lbrace 4,5,6,7\rbrace{}\quad\text{and}\quad\lbrace 8,9,10\rbrace{}.
 $$
+
 An ordinary permutation commuting with those two symmetric groups fixes all seven letters individually. It would commute with the swap of dots 7 and 8. Yet the four-set **braids** with that crossing swap. It cannot equal the crossing swap either, since the latter fails to commute with the internal swap of 6 and 7. This contradiction proves that $T$ moves the packet.
 
 Thus all 126 positions with the same swap label are distinct. The only identifications anywhere among the 792 drawings are exactly those prescribed by the common edges.

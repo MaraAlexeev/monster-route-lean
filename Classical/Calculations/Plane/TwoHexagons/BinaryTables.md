@@ -15,15 +15,19 @@ The first part of the note explains the count and the five-letter property. The 
 ## The tables
 
 The even subsets of twelve letters, added by symmetric difference and identified with their complements, form a ten-dimensional vector space $V$ over the two-element field. The form
+
 $$
 q(X)=|X|/2\bmod 2,\qquad b(X,Y)=|X\cap Y|\bmod 2
 $$
+
 is well defined, with $b$ the polar form of $q$. Only the empty and full sets pair evenly with every pair before passing to complements. Thus $b$ is nondegenerate on $V$.
 
 The 528 vectors with $q=1$ are exactly the pair and cut marks. For each such $a$, the map
+
 $$
 t_a(z)=z+b(z,a)a
 $$
+
 is an involution preserving $q$. These maps generate $\mathcal L$. Conjugating one by another just moves its label. The marks span $V$, so their permutations determine these linear maps.
 
 A table is any image of the initial set of 66 pairs under $\mathcal L$. Ordinary permutations preserve the initial table and conjugate cuts to cuts. Thus sequences of cuts alone suffice. The stabilizer is precisely $S_{12}$. Indeed, on the original pairs one can recover the letters as stars of eleven mutually intersecting pairs. Any three pairwise intersecting edges either have a common end or form a triangle, which cannot be enlarged. Once a permutation of the letters has been accounted for, fixing the pairs fixes the whole space.
@@ -44,34 +48,42 @@ For right actions the table indexed by $xS_{12}$ is the initial set acted on by 
 ## Why five letters force the sixth
 
 Take a table with no pairs. Suppose two of its six-sets shared five letters. Their overlap would be odd. Conjugating one mark by the other would put their symmetric difference, a **pair**, back in the same table. That is impossible. Since
+
 $$
 132\binom65=\binom{12}5=792,
 $$
+
 every five-set occurs exactly once. This is the defining property of the small Witt design, also written $S(5,6,12)$.
 
 ### Why none are missing
 
 Here is an upper bound requiring no classification of designs. Call the six-sets blocks. In any such design, counting the five-sets through a fixed $j$-set gives
+
 $$
 \lambda_j=\binom{12-j}{5-j}/(6-j),\qquad
 (\lambda_0,\ldots,\lambda_5)=(132,66,30,12,4,1).
 $$
+
 Fix one block $X$. Inclusion-exclusion gives exactly one disjoint block,
+
 $$
 132-6\cdot66+15\cdot30-20\cdot12+15\cdot4-6+1=1.
 $$
+
 Thus complements are blocks. Write $Y=X^c$.
 
 **Omit two letters.** For each pair $i,j$ of $X$, the four letters left over lie in three blocks besides $X$. The pairs these three blocks use from $Y$ form a perfect matching $M_{ij}$ on $Y$, by uniqueness on five letters. For fixed $i$, the five matchings as $j$ varies share no edge, again by uniqueness on five letters. Thus they partition the fifteen edges on $Y$. There are six such partitions. One can check this by listing the fifteen perfect matchings and taking the five-element subcollections covering all fifteen edges, as in [the short check](two_braids.py). So there are at most $6\cdot5!=720$ ways to start.
 
-**Omit three letters.** For any $i,j,k$ the triple $X\setminus\{i,j,k\}$ lies in twelve blocks. One is $X$. Nine come from $M_{ij},M_{ik},M_{jk}$. The two remaining blocks use triples of $Y$. Their triangles cover the six unused edges of $Y$ exactly once, since each edge extends the fixed triple to a five-set. Each vertex has unused degree two, so the triangles are disjoint.
+**Omit three letters.** For any $i,j,k$ the triple $X\setminus\lbrace i,j,k\rbrace{}$ lies in twelve blocks. One is $X$. Nine come from $M_{ij},M_{ik},M_{jk}$. The two remaining blocks use triples of $Y$. Their triangles cover the six unused edges of $Y$ exactly once, since each edge extends the fixed triple to a five-set. Each vertex has unused degree two, so the triangles are disjoint.
 
 Consequently the three matchings together form the complete bipartite graph between those triangles. The first two form a six-cycle, which determines the bipartition by alternating around the cycle. This forces the third matching and both triangles.
 
 Fixing $i$ and varying $j,k$ therefore determines all remaining matchings from the first five. The triangles give every block meeting $X$ in three letters. Complements give all the others. Counting incidences with a complementary pair of blocks gives at most
+
 $$
 \frac{462\cdot720}{66}=5040
 $$
+
 designs. Our 5,040 tables give distinct designs since the blocks recover the table by pairing complements. This proves exhaustion. As a check, the enumeration also tests all 792 five-sets in every one of the 5,040 tables.
 
 For related classical constructions see [Elkies on six letters and synthemes](https://people.math.harvard.edu/~elkies/M165.24/notes.html) and [Havlicek and Lenz on the small Witt design from the thirteen-point plane](https://www.geometrie.tuwien.ac.at/havlicek/pub/anothersimple.pdf). This count by itself gives no prescription for the missing switch $B$.
@@ -86,7 +98,7 @@ Conjugation gives a surjection $\widehat{\mathcal L}\to\mathcal L$. We will prov
 
 ### 1. An eight-dimensional part is faithful
 
-Let $x=\{1,2\}$ and $y=\{2,3\}$. Put $W=\langle x,y\rangle^\perp$. Its vectors are represented uniquely by even subsets of the last nine letters. Its 120 marks comprise 36 pairs and 84 six-sets. Let $P$ be generated by the corresponding switches. The last nine letters are permuted by the path $A,T,u,n,w,L,C,S$, and $F$ is represented by the last six letters. These nine switches generate $P$.
+Let $x=\lbrace 1,2\rbrace{}$ and $y=\lbrace 2,3\rbrace{}$. Put $W=\langle x,y\rangle^\perp$. Its vectors are represented uniquely by even subsets of the last nine letters. Its 120 marks comprise 36 pairs and 84 six-sets. Let $P$ be generated by the corresponding switches. The last nine letters are permuted by the path $A,T,u,n,w,L,C,S$, and $F$ is represented by the last six letters. These nine switches generate $P$.
 
 The required fact is that a word in them acting trivially on the 120 marks is the identity. We first prove this in the original fourteen-switch group $K$ of [Five blocks](FiveBlocks.md#which-game-do-we-start-with), so the result survives every further quotient. We use the [conjugation table](OneComparison.md) and the [odd center calculation](Chain.md#an-exact-center).
 
@@ -99,6 +111,7 @@ A word fixing the 120 marks therefore centralizes the generating swaps and $F$. 
 Thus identity on $W$ requires an even word. The only nonidentity central element of $K$ is odd, proving the assertion. The same parity argument on $V$ supplies the map to the order-two group if the entire old presentation is abelian.
 
 As a numerical check, the eight adjacent pairs are a basis of $W$. For each next basis vector the program lists the marks outside the preceding span with the required pairings to the preceding vectors. It reaches every candidate using switches perpendicular to all the preceding vectors. These matching upper and lower bounds give
+
 $$
 |P|=120\cdot56\cdot27\cdot16\cdot10\cdot6\cdot2\cdot1=348\,364\,800 .
 $$
@@ -119,26 +132,32 @@ We can now transport from $x$ to each far vertex via any parent. The triangles m
 ### 3. Eliminating the possible central error
 
 Besides the marks of $W$, the marks perpendicular to $x$ are $x+u$ with $u\in W$ and $q(u)=0$. Set
+
 $$
 r_u=\hat t_x\hat t_{x+u}.
 $$
+
 The two factors commute. The group $P$ permutes these $r_u$ by conjugation, and $\hat t_x$ commutes with them all. We reduce any product of two $r$'s to at most one.
 
 If $b(u,v)=1$, the conjugation rule gives
+
 $$
 r_u r_v=\hat t_{u+v}\,\hat t_x r_u .
 $$
 
 If $u,v$ are independent and perpendicular, choose a mark $w$ of $W$ perpendicular to both, as specified below. Then
+
 $$
 r_u r_v r_{u+v}
 =\hat t_w\hat t_{w+u}\hat t_{w+v}\hat t_{w+u+v}\in P .
 $$
 
 Here is the point where checking only the linear actions would leave a gap. The left side is the analogous four-switch product based at $x$. For either base, expanding the four commuting operations gives the same linear map
+
 $$
 z\longmapsto z+b(z,u)v+b(z,v)u .
 $$
+
 To deduce equality of words, put **both** products inside a conjugate of the faithful group in Step 1.
 
 In $W$ the perpendicular of $\langle u,v\rangle$ has dimension six, with radical $\langle u,v\rangle$. In a nondegenerate four-dimensional complement choose marks $x',y'$ pairing to one. Such a pair always exists. Choose a vector of $q=1$ and a partner pairing to one. If the partner has $q=0$, add a vector of $q=1$ from the perpendicular of their plane. A nondegenerate plane has such a vector since its polar form is nonzero. Choose $w$ of $q=1$ perpendicular to $x',y'$ in the same four-dimensional complement.
@@ -146,6 +165,7 @@ In $W$ the perpendicular of $\langle u,v\rangle$ has dimension six, with radical
 All eight marks in the claimed identity are perpendicular to $x',y'$. The [finite check](binary_tables.cpp) reaches all $528\cdot272=143\,616$ ordered pairs with pairing one from $x,y$. Thus their common perpendicular carries a conjugate of the faithful group $P$. This proves the identity upstairs. For dependent $u,v$ one has $r_0=1$ and $r_u^2=1$.
 
 Every element stabilizing $x$ now has the form $p\hat t_x^\epsilon r_u$ with $p\in P$. This sends $y$ to $y+\epsilon x+u$. Hence the simultaneous stabilizer of $x,y$ is precisely $P$. The kernel lies in $P$ and Step 1 makes it trivial. As a check,
+
 $$
 528\cdot272\cdot348\,364\,800=50\,030\,759\,116\,800 .
 $$
