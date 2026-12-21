@@ -4,6 +4,12 @@
 
 **The goal is to explain why the switches can act differently.** If they all act alike, the presentation collapses and its even subgroup is trivial. The [existing computation](Switches.md) distinguishes two of them on 196,884 coordinates. A construction from small configurations would explain the distinction directly.
 
+## A third-turn on two coordinates
+
+[The sixth tetrahedron](SixthAxis.md) and [the perpendicular triple](ThreeRightAngles.md) recover the short-axis configuration at a sharp geometric minimum. Here is the first test distinguishing a trivial extension of the rotation from the classical one. For a fixed pair of coordinates, the classical third-turn cycles three directions. One is the off-diagonal symmetric matrix. The others are the sum and difference of the color directions on the two rays supported on this pair. See [Seysen, equation (8.1.2)](https://arxiv.org/pdf/2002.10921#page=20).
+
+Find a geometric comparison between different partitions into tetrahedra that forces this cycle. The [example fixing every midpoint](ThreeRightAngles.md#attainment-and-the-extra-one) must fail the comparison for an identifiable reason. Then check the sign choices on overlapping pairs. The [local dimension test](CubeDimension.md) is independent of this construction.
+
 ## A new construction target
 
 [Six beads](SixBeads.md#one-remaining-commutation) reduces the two-braid presentation to combining two explicit groups. The [binary group](CubeGraph.md) and [seven-coordinate group](Triple.md) must agree on the 36 switches of a triple and the last switch. Seek an action in which cycling the third cube also commutes with the first hub. The six-bead action does this on their shared moves. Proving that the full groups survive the comparison is the test. Matching the projective point sets of triples cannot work, by the [fixed-point obstruction](SixBeads.md#why-the-fixed-positions-matter).

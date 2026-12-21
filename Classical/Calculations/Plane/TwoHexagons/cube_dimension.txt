@@ -1,0 +1,16 @@
+AI-generated verification script · GPT-6 (variant unverified) · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra
+Ordinary table O10-(2).2 with 164 irreducibles.
+Including both G signs: 172 rows of degree at most 200000
+Exact ternary conjugations: 19 ordinary and 24 with spectator interchange.
+Binary comparisons: 186
+Equations, pivots, free columns: 186 113 58
+Free labels below degree 80000: [(27, 10692), (28, 10692), (33, 15147), (34, 15147), (35, 15708), (-38, 22848), (39, 22848), (-48, 39270)]
+Solution 196879 [(-1, 1), (2, 1), (-2, 1), (5, 2), (-5, 1), (6, 1), (-6, 1), (7, 1), (9, 3), (-9, 2), (10, 1), (11, 1), (-12, 1), (13, 2), (-13, 1), (-16, 1), (17, 1), (-17, 1), (19, 1), (23, 1), (37, 1), (47, 1), (-47, 1), (-48, 1)]
+Free multisets tested: 119146 and nonzero solutions: 1
+Reduced traces at identity, null, norm one, norm two: [196879, 49, 778, 778]
+Negative dimension of a switch: 96256
+Reduced Fourier multiplicities at zero, null, norm one, norm two: [625, 90, 81, 99]
+Trace deficits, single / two disjoint / three disjoint / braid: [192512, 192512, 196608, 196101]
+Nine input orbit lengths mod 23: [1, 0, 1, 4, 0, 0, 0, 0, 0]
+Admissible residues: [3]
+First degree still possible: 196883
