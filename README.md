@@ -2,7 +2,7 @@
 
 *In memory of John Horton Conway.*
 
-**[Explore the drawings](https://maraalexeev.github.io/monster-route-lean/)** · [Next research question](Classical/Calculations/Plane/TwoHexagons/NextStep.md) · [Proof guide](Classical/Calculations/Plane/TwoHexagons/Guide.md) · [Reading list](ReadingList.md) · [Illustrated paper](https://maraalexeev.github.io/monster-route-lean/route.html) · [Lean release](https://github.com/MaraAlexeev/monster-route-lean/releases/tag/lean-proof-v1)
+**[Research highlights](https://maraalexeev.github.io/monster-route-lean/)** · [What failed and why](https://maraalexeev.github.io/monster-route-lean/#counterexamples) · [Interactive switch guide](https://maraalexeev.github.io/monster-route-lean/switches.html) · [Next research question](Classical/Calculations/Plane/TwoHexagons/NextStep.md) · [Proof guide](Classical/Calculations/Plane/TwoHexagons/Guide.md) · [Reading list](ReadingList.md) · [Illustrated paper](https://maraalexeev.github.io/monster-route-lean/route.html) · [Lean release](https://github.com/MaraAlexeev/monster-route-lean/releases/tag/lean-proof-v1)
 
 Can a drawing small enough to fit on one sheet explain why the largest sporadic simple group exists? We want to compute with the drawing, see why the group is finite and simple, and count its elements.
 
