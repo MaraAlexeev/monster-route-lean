@@ -1,6 +1,6 @@
 # Sixteen completions force the turn
 
-[Illustrated statement](FourthMark.md) · [The earlier mirror theorem](TwoMirrors.md) · [Finite checks](fourth_mark.txt)
+[Illustrated statement](FourthMark.md) · [Proof without optimizing](ThirdSide.md) · [The earlier mirror theorem](TwoMirrors.md) · [Finite checks](fourth_mark.txt)
 
 **Proposed classical theorem.** Glue three copies of the even drawing along the unordered quartets on every edge. Require a perpendicular choice of marks for every two rows supported on the same octad in different copies. Among all mutually perpendicular triples on one octad, one mark from each copy, the largest attainable minimum number of internal edges supplying a fourth perpendicular mark is 16. At equality the three drawings have a common span and admit an order-three isometry cycling them after one legal sign relabeling. The arrangement is unique up to the equivalences below.
 

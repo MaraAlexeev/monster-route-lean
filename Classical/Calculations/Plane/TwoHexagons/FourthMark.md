@@ -10,6 +10,8 @@ This gives the classical Monster rotation on the 49,428-dimensional part common 
 
 The picture shows an outcome of the optimization. Neither the two exceptional columns nor the number 16 appears in the question.
 
+**Update.** [The third side forces sixteen](ThirdSide.md) gives a geometric alternative to choosing a maximum. Keep the two angles and test whether the equilateral triangles of the first drawing still admit a third mark compatible with all the new perpendiculars. This already selects one arrangement on eight vertices.
+
 ## The question
 
 Start with the [24 vertices of six tetrahedra](SixthAxis.md#from-six-tetrahedra-to-24-vertices). Certain sets of eight vertices, called octads, are the unions of two tetrahedra in one of the allowed partitions. Every five vertices belong to exactly one octad.
