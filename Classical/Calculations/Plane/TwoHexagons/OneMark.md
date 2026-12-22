@@ -46,14 +46,14 @@ $$
 The length equation gives
 
 $$
-\sum_r(1/64-b_r^2)=\|C\|^2+\tfrac14\mathrm{tr}(C).
+\sum_r(1/64-b_r^2)=\Vert C\Vert^2+\tfrac14\mathrm{tr}(C).
 $$
 
 On edge rays the lower bound by squares sums to
 
 $$
-\sum_{i<j}\left((C_{ii}+C_{jj})^2/2+2C_{ij}^2\right)
-=\|C\|^2+2\sum_i C_{ii}^2+\tfrac12(\mathrm{tr}(C))^2.
+\sum_{i\lt j}\left((C_{ii}+C_{jj})^2/2+2C_{ij}^2\right)
+=\Vert C\Vert^2+2\sum_i C_{ii}^2+\tfrac12(\mathrm{tr}(C))^2.
 $$
 
 On row rays the sum of $c_r$ is $8\mathrm{tr}(C)$ by sign cancellation. Their lower bound by absolute values is therefore at least $|\mathrm{tr}(C)|$. Comparing with the length equation forces zero trace and zero diagonal. Equality then forces every row $c_r$ to vanish. The 28 relative sign functions $s_i s_j$ on even rows are mutually orthogonal, so every off-diagonal entry is zero too. Each $b_r$ must have magnitude $1/8$, as claimed.
