@@ -2,6 +2,8 @@
 
 [What was being optimized?](FourthMark.md) · [Other tests](OtherTests.md) · [Exact checks](third_side.txt) · [Next question](NextStep.md#the-next-overlap)
 
+**Why this rule arises.** [One extra mark](OneMark.md) constructs both additional sets of marks from the switches in a single drawing. [The global argument](OneReturn.md) explains the remaining condition when moving between octads.
+
 Draw two unit segments at $60^\circ$ from the same point. Join their tips. Anything perpendicular to both segments is perpendicular to the third side.
 
 Here each direction carries two marks. In a single drawing either mark on the third side works. When we add two more drawings, we ask that **one choice still work for every new perpendicular at once**.
