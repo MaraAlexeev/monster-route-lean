@@ -1,0 +1,10 @@
+24 positions from 1 + 8 + 4 + 8 + 3: 0 2 4 7 16 32 56 128 219 256 365 448 1024 1108 1185 1290 2048 2146 2188 2321 3145 3519 3575 3582
+Direct construction: 98280 short + 4096 x 24 tensor + 300 symmetric.
+Spatial split 8 + 16. Affine relations on 24 positions passed.
+Origin switch: odd and zero braids, and commutation with H, passed.
+Direct check of all four braids on 759 blocks and all four fork signs.
+Six independent signs. Largest group: 5140
+Commutation passed on 5140 probes covering 196884 dimensions.
+One coefficient: R[7,0]/8 = -1/64 - 1/64 = -1/32 (card labels).
+Control: reversing one dot still passes the affine test but changes 32 entries on label 58.
+Calculator example over F3: m and n differ, the two cubes agree on e(0,0).

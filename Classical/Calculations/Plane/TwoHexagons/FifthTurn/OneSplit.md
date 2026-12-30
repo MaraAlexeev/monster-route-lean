@@ -1,6 +1,6 @@
 # One split suffices
 
-[Two turns](TwoTurns.md) · [Local tests](Economy.md) · [Affine completion](../AffineInverse.md) · [The sign calculation](../Witness/Affine.md#the-affine-calculation) · [Next experiment](ThreeStrings.md)
+[Two turns](TwoTurns.md) · [Local tests](Economy.md) · [Affine completion](../AffineInverse.md) · [The sign calculation](../Witness/Affine.md#the-affine-calculation) · [Three strings on one space](FromThreeStrings.md)
 
 **Which restriction really matters?** Start with the nine points and twelve lines of the affine plane of order three. On two parallel lines, join their points alternately in a hexagon. The point and line switches around it act as neighboring exchanges on twelve beads. The six line switches divide the beads into six pairs. Call these the line pairs.
 

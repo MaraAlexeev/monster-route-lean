@@ -1,0 +1,8 @@
+24 positions 0 2 4 7 16 32 56 128 219 256 365 448 1024 1108 1185 1290 2048 2146 2188 2321 3145 3519 3575 3582
+2048 translates, 276 different pair sums, 49152 four-way sign agreements
+Even negative readings with a minus 23552
+Octad signs [(-1, 253), (1, 506)]
+276 triples and 24 fixed diagonal coordinates
+All 24 signed outside blocks and H preserve the exchange
+All six centered products and their four stars agree
+One point on 196884 dimensions

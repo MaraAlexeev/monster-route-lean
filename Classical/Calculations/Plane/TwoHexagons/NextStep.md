@@ -1,12 +1,12 @@
-# Can we change the anchor?
+# Can we prove the neighboring switches commute by hand?
 
 [Draw the eighteen switches](Guide.md#draw-the-group) · [The cube argument](OppositeCorners.md) · [The exact comparison](OneCorner.md) · [Back to the project](../../../../README.md)
 
-**The goal is to explain why the switches can act differently.** If they all act alike, the presentation collapses and its even subgroup is trivial. The [existing computation](Switches.md) distinguishes two of them on 196,884 coordinates. A construction from small configurations would explain the distinction directly.
+**The three strings now have a common action.** The [nine-point recipe](FifthTurn/FromThreeStrings.md) gives an alternative to the [older witness](Switches.md). The calculation distinguishes the horizontal switches on a single vector. Its most expensive step is proving that the neighboring points commute.
 
-[Current question · Three short strings](#the-next-experiment) · [Four octahedra](FifthTurn/Overlaps.md) · [Midpoint triangles](FifthTurn/Cuboctahedron.md)
+[Current question · Six lines](#the-next-experiment) · [The small cube](FifthTurn/Latin.md) · [Direct calculator](FifthTurn/ThreeStringAction.py)
 
-## The next overlap
+## Earlier work on overlapping drawings
 
 [Where can the fourth mark go?](FourthMark.md) recovers the three [mirror conditions](TwoMirrors.md#the-rule-on-one-sheet) from an optimum. Three independent copies share their edge quartets. Any two octad rows on the same support in different copies admit a perpendicular choice. The largest guaranteed number of edges available for a fourth perpendicular mark is 16. At equality, one alignment of coordinate signs gives the classical third-turn on the 49,428 common directions.
 
@@ -24,13 +24,13 @@ The [change on 56 directions](FullSwitches/README.md) comes from an existing hal
 
 ### The next experiment
 
-**Construct one point exchange on a common space.** The [two-turn generation proof](FifthTurn/TwoTurns.md) uses two kinds of bead pairing. [One split](FifthTurn/OneSplit.md) explains why a search confined to line pairs must stall. Every such movement fixes the same involution. A point switch changes it. An action on a common object is still missing from this proposed construction.
+**Prove the neighboring-point comparison by cancellation.** Keep the [specified formulas](FifthTurn/FromThreeStrings.md#change-the-origin-using-six-lines) fixed. Write T for the translation and V for the origin switch. The goal is to explain why V and its translate commute, using the six lines that change status. The three-string experiment has already given an action on all the coordinates. Another exhaustive replay alone would leave the question open.
 
-1. **Check the old moves first.** Use the [three-string criterion](FifthTurn/ThreeStrings.md) with twelve line operators, the three block exchanges, and 72 coordinate symmetries. Check the comparison between the two commutators before seeking a point operator. Reject an action that fails the three double-transposition trace tests.
-2. **Start where the signs change.** The [binary calculation](FifthTurn/ThreeStrings.txt) reduces 4,096 readings to five orbits. At a representative of the orbit of 2,048, compare the stabilizer actions on the two proposed spaces of dimension 24. A discrepancy rules out that candidate. Otherwise construct an intertwiner, verify independence of transport, and use it to constrain the remaining blocks.
-3. **Demand the whole action.** Check the square, braid, commutation with the order-eight stabilizer, and agreement across all three strings. A successful example with distinct outer switches proves noncollapse. Another description of the known pair-preserving subgroup alone would leave the central problem untouched.
+1. **Start with a failure.** Reverse the blank coordinate on entry to and exit from the 24-dimensional translation, holding V fixed. The affine relations survive. On short label 58 the two orders now disagree in 32 entries. The [worked coefficient](FifthTurn/FromThreeStrings.md#one-coefficient-selects-the-sign) reduces one entry to two contributions of −1/64 versus one of −1/32. Describe the entire family of inputs with this pattern before tackling longer sums.
+2. **Use the geometry.** The six lines form two triples. Eight cards miss them, and sixteen give a parity matrix. Write a matrix coefficient of the commutator as a sum over intermediate labels. Pair equal terms of opposite signs using the two triples. Start with an odd reading, where V acts by a signed swap.
+3. **Check the scope.** A rule on the short labels alone leaves open the tensor and symmetric coordinates. Use the [107 representatives](FifthTurn/ThreeStringAction.txt) as a coverage check. A successful rule should also explain the zero and eight-card cases. If terms fail to pair, keep the smallest explicit obstruction.
 
-This plan follows a strategic and adversarial review. The construction should explain why the original eighteen switches can act differently. The [existing large witness](Switches.md) remains an independent benchmark.
+This targets the largest comparison in the new witness. The orbit count, other block checks, and the [small presentation lemma](OneComparison.md) are separate places where computation remains. The purpose is to see how the construction works before asking whether its choices are forced.
 
 ### Earlier question about a third pairing
 

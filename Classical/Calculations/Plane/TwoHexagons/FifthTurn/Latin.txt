@@ -1,0 +1,3 @@
+Four leaves, braid masks, fork cube, commutator: [1, 2, 4, 8] -I -I
+Latin squares, cyclic: 576 18
+At B, minus ranks on S-minus: 0 4

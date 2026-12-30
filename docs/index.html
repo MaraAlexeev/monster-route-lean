@@ -22,6 +22,8 @@
 <script defer src="four-rings.js"></script>
 <link rel="stylesheet" href="three-pairs.css">
 <script defer src="three-pairs.js"></script>
+<link rel="stylesheet" href="three-strings.css">
+<script defer src="three-strings.js"></script>
 <link rel="stylesheet" href="two-turns.css">
 <script defer src="two-turns.js"></script>
 </head>
@@ -40,7 +42,7 @@
       <p class="label">Finite groups <span>·</span> Conway’s crayon test</p>
       <h1 id="question">Why does the<br><em>Monster</em> exist?</h1>
       <p class="lead">Can a drawing that fits on one sheet explain the largest sporadic simple group?</p>
-      <p>The drawing should let us compute with the group, see why it is finite and simple, and count its elements. Eighteen switches fit on the sheet. We still need a large calculation to show that two of them act differently.</p>
+      <p>The drawing should let us compute with the group, see why it is finite and simple, and count its elements. Eighteen switches fit on the sheet. A construction from nine points now separates the switches. Its hardest step still takes a large calculation.</p>
       <div class="actions"><a class="button" href="#tldr">See the findings <span>↓</span></a><a href="switches.html#drawing">Try the switches <span>↗</span></a></div>
     </div>
     <figure class="exhibit">
@@ -70,9 +72,9 @@
     <div class="wrap">
       <div class="section-head"><h2>What stands out</h2><p>Expert summary <span>·</span> 30 December 2026</p></div>
       <div class="shortlist">
-        <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
+        <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. The group argument uses a change of generators and an identification theorem.</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#two-turns"><span class="eyebrow">03 &nbsp; Latest result</span><strong>Two turns, 18 switches</strong><span>Pair the beads by lines on one string and by points on the other. The same move on each recovers the full set of switches.</span></a>
+        <a href="#three-strings"><span class="eyebrow">03 &nbsp; Latest result</span><strong>Three strings of beads</strong><span>Mark 24 sets of lines in a nine-point plane. A rule on six changing lines gives an action distinguishing the switches.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -88,7 +90,7 @@
         <p>Pressing a switch twice does nothing. A point and a line through it obey <i>aba = bab</i>. All other pairs commute. Add the equality shown here and keep the words of even length.</p>
         <p><strong>Why call it the Monster?</strong> A <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md">change of generators</a> puts this presentation in the form covered by Ivanov’s theorem. The proposed direct argument addresses a different question. What can we deduce by counting from the drawing itself?</p>
         <p>The key step bounds distances in a graph of cosets. A shortest four-step path would give contradictory counts of the ways to reach its middle. Once every pair is at most three steps apart, a finite neighborhood and a finite stabilizer give finiteness. The same graph gives a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Guide.md#why-the-graph-ends">simplicity argument</a> and a <a href="switches.html#nine-positions">count of the group order</a>.</p>
-        <p><strong>Where the computer enters.</strong> Even if we let <i>e</i> braid with any three joins, 78 of the 84 choices force every switch to act alike. For the remaining six, a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Switches.md">matrix example</a> separates <i>m</i> from <i>n</i>. Can geometry do that work?</p>
+        <p><strong>Where the computer enters.</strong> Even if we let <i>e</i> braid with any three joins, 78 of the 84 choices force every switch to act alike. For the remaining six, a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Switches.md">matrix example</a> separates <i>m</i> from <i>n</i>. The <a href="#three-strings">three-string construction</a> now gives a second way to separate them.</p>
         <div class="refs"><a href="switches.html#drawing">Interactive construction</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Guide.md">Proof guide</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/AuditEighteen.md">Counting audit</a></div>
       </div>
       <aside class="side">
@@ -227,16 +229,72 @@
       </aside>
     </article>
 
+    <article class="chapter" id="three-strings">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> A direct construction</p>
+        <h2>Three strings on one space</h2>
+        <p>Put four beads on a string and label the three gaps. A press exchanges the beads beside its gap. Make three such strings. Can we carry out all nine exchanges on the same object and still add the switches elsewhere in the plane?</p>
+        <p><strong>A small cube almost works.</strong> Give each string one axis of a 4 × 4 × 4 cube. The common line can select one cell in every row in 576 ways. All fail at the next point. Two planes that would have to cut out equally many cells cut out zero and four.</p>
+        <p><strong>Keep the twelve lines together.</strong> Draw nine points in three rows of three, with arithmetic modulo three. Mark sets of lines on 24 cards. There’s one blank, eight single lines missing the origin, four parallel classes, eight bundles through other points, and three ways to pair the four lines through the origin.</p>
+        <p>When the origin moves one place, six lines change status. The rule for moving the 24 coordinates depends on how the cards meet those six lines. Eight coordinates move together by a reflection. The other sixteen combine with signs given by the parity of the overlap.</p>
+        <p><strong>The result.</strong> The construction gives all eighteen switches on 196,884 dimensions without assuming that the Monster exists. Two exact checks verify that neighboring point switches commute. Showing why this works by hand is still open. The identification with the Monster uses the separate group argument.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/FromThreeStrings.md">Read the construction <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreeStringAction.py">Compute with the switches ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Latin.md">Why the cube fails</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreeStringFull.txt">Full check</a><a href="#two-turns">How two turns generate all eighteen</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="bead-comparison" aria-label="Compare three strings on a common line">
+          <p class="eyebrow">Move the origin one place</p>
+          <div class="string-options" role="group" aria-label="Choose a pair of points">
+            <button type="button" aria-pressed="true">v → u</button>
+            <button type="button" aria-pressed="false">u → w</button>
+            <button type="button" aria-pressed="false">w → v</button>
+          </div>
+          <svg viewBox="0 0 366 260" role="img" aria-label="The gaps on the three strings read S v G, F u T, and J w L. The extra lines are Q, R, and P. All three points share line n.">
+            <text class="head" x="124" y="18">Three gaps</text>
+            <text class="head" x="304" y="18">Extra line</text>
+            <g class="bead-set" data-state="from" transform="translate(0,69)">
+              <rect x="2" y="-32" rx="9" width="362" height="64"/>
+              <path d="M24 8H225" stroke-width="2.5"/>
+              <circle cx="24" cy="8" r="9"/><circle cx="91" cy="8" r="9"/><circle cx="158" cy="8" r="9"/><circle cx="225" cy="8" r="9"/>
+              <text x="57" y="0">S</text><text x="124" y="0" class="center-gap">v</text><text x="191" y="0">G</text>
+              <text x="304" y="8">Q</text>
+            </g>
+            <g class="bead-set" data-state="to" transform="translate(0,143)">
+              <rect x="2" y="-32" rx="9" width="362" height="64"/>
+              <path d="M24 8H225" stroke-width="2.5"/>
+              <circle cx="24" cy="8" r="9"/><circle cx="91" cy="8" r="9"/><circle cx="158" cy="8" r="9"/><circle cx="225" cy="8" r="9"/>
+              <text x="57" y="0">F</text><text x="124" y="0" class="center-gap">u</text><text x="191" y="0">T</text>
+              <text x="304" y="8">R</text>
+            </g>
+            <g class="bead-set" data-state="away" transform="translate(0,217)">
+              <rect x="2" y="-32" rx="9" width="362" height="64"/>
+              <path d="M24 8H225" stroke-width="2.5"/>
+              <circle cx="24" cy="8" r="9"/><circle cx="91" cy="8" r="9"/><circle cx="158" cy="8" r="9"/><circle cx="225" cy="8" r="9"/>
+              <text x="57" y="0">J</text><text x="124" y="0" class="center-gap">w</text><text x="191" y="0">L</text>
+              <text x="304" y="8">P</text>
+            </g>
+          </svg>
+          <figcaption aria-live="polite" aria-atomic="true">
+            <div class="string-summary"><span id="bead-from">Leave v</span><b id="bead-out">S G Q</b></div>
+            <div class="string-summary"><span id="bead-to">Arrive at u</span><b id="bead-in">F T R</b></div>
+            <div class="string-summary"><span>Shared line</span><b>n</b></div>
+            <p id="bead-explanation">The lines through v are S, G, Q, and n. At u only n remains. Three lines leave and three enter.</p>
+          </figcaption>
+        </figure>
+        <p class="side-note">Each lowercase gap names a point. Read its two outside gaps, add the extra line on the right, and include <i>n</i> to get all four lines through that point. The extra line is not a fourth gap.</p>
+      </aside>
+    </article>
+
     <article class="chapter" id="two-turns">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> Generation</p>
+        <p class="label">Two generators <span>/</span> Hand calculation and ring lemma</p>
         <h2>Two turns, eighteen switches</h2>
         <p>Draw two strings of twelve beads. Put a letter in each gap. A switch exchanges the two beads beside its letter. A letter on both strings names the same switch.</p>
         <p><strong>Use one rule twice.</strong> Flip the orange pair in place. Cycle the five green pairs without reversing them. On the top string each pair stands for a line. On the bottom each pair stands for a point.</p>
         <p>Five turns of the top string give the single swap <i>L</i>. Five turns of the bottom give <i>u</i>. Follow <i>u</i> on the top string to find <i>v</i>. Follow <i>v</i> on the bottom to find <i>C</i>. Now there are enough exchanges to connect every bead on the top string, and then every bead on the bottom one.</p>
         <p>That gives sixteen switches. The earlier <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneComparison.md#what-the-calculation-proves">ring calculation</a> supplies <i>F</i> and <i>R</i>. Each of our two turns takes 17 presses. Together they generate the full switch group. Projecting to the Monster factor gives two generators there.</p>
         <p><strong>Why change the pairs?</strong> All the moves that keep line pairs intact, even on all the affine rings together, preserve one common symmetry. Every point switch changes it. A plain rotation on the bottom string would preserve the line pairs too. It could never give <i>u</i> in combination with the top turn.</p>
-        <p>This proves a way to recover the switches. It still works formally if every switch acts alike. The <a href="#next-test">next problem</a> is to construct an action in which they differ.</p>
+        <p>This proves a way to recover the switches. It still works formally if every switch acts alike. The <a href="#three-strings">three strings</a> supply an action in which they differ.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/TwoTurns.md">Read the proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/OneSplit.md">Why one split suffices ↗</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/TwoTurns.py">Translate a word ↗</a></div>
       </div>
       <aside class="side">
@@ -721,11 +779,11 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Can three short strings distinguish two switches?</h2>
-    <p>Take three four-bead strings. Label their gaps S v G, F u T, and J w L. The outside switches exchange beads inside pairs. Each middle switch separates a pair.</p>
-    <p>Can we construct those middle switches on a common space using the symmetries of nine points? A group of 72 coordinate changes would carry the three strings to every point and line comparison we need. The first check groups 4,096 possible sign readings into five cases. One case requires an exchange between two 24-dimensional spaces.</p>
-    <p>Construct that exchange and check that it is independent of how we reach it. A failure would rule out the proposed action early. Success would leave the other cases and the common switch relations to check.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreeStrings.md">The proposed test <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Research plan ↗</a></div>
+    <h2>Why do the two orders agree?</h2>
+    <p>Choose two neighboring points. Press their switches in either order. The results agree on all 196,884 basis directions. Symmetry reduces the calculation to 107 cases. A second check uses just six shared signs to separate the answers.</p>
+    <p>One sign choice shows how much still needs explaining. Reverse the blank card on the way into the translation and on the way out, keeping the point rule fixed. The coordinate symmetries still work. Now the point switches disagree in 32 entries on a single input. In <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/FromThreeStrings.md#one-coefficient-selects-the-sign">one worked example</a>, two contributions of −1/64 must match one of −1/32. The change gives +1/32 instead.</p>
+    <p>The next goal is a short argument on the six lines that explains the cancellation for every input and pinpoints why that one change spoils it.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/FromThreeStrings.md#the-decisive-comparison">The comparison <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Research plan ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>
