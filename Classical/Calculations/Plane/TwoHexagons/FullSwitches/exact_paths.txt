@@ -1,0 +1,11 @@
+Initial relative switch in the ordered ray basis: 0xd782f7
+Initial intersection size and trace TU: (16, 0)
+Corrected intersection size and trace TU: (16, 256)
+Corrected paths agree. Signs on fixed classes vanish for all six moves.
+Full change v: (0, 0, 4, 0, 2, 2, 0, 0, 4, 0, 0, 0, 0, -2, 0, -2, -2, 0, -2, 0, 0, 0, -2, -2) central bit 1 square bit 0
+Disagreements on the original octad: 56 including the edge 1-5.
+Turned support: (5, 6, 14, 16, 17, 19, 23, 24) spin constant 0
+Turn polar identity and all 3 x 49,152 odd/spin entries checked.
+Direct sparse product U T equals D S D on spin. Nonzero labels: 256
+Raw intertwining pairs checked: 98304
+Conjugator label 4(e1+e2) recovered from parity using A T AT TA ATA

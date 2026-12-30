@@ -28,7 +28,7 @@ The turn must use the same ordering of marks as the starting drawings. Requiring
 
 On the marked space there is a useful distinction. Write $V$ for the ordinary switches, and suppose they are already available as operations. Replacing each generator $g$ by $g v_g$ with $v_g\in V$ gives exactly the same generated group **on this space**. One inclusion follows by multiplication. For the reverse, recover $g$ by multiplying by $v_g^{-1}$. The example with 56 changed signs has exactly this form.
 
-This suggests a more economical target than selecting a preferred name for every mark. **Can the same correction be made simultaneously on the two remaining spaces of dimension 49,152?** On the old marked span the correction is an actual switch. On the other spaces we still have to construct its action, prove agreement with the turn, and check the relations of the eighteen named generators. Equality of generated subgroups on one space does not prove any of these statements. In particular, this work does not yet replace the [matrix witness for noncollapse](../Switches.md).
+**[The correction extends to all 196,884 dimensions](../FullSwitches/README.md).** Conjugate each affected instruction by the same available half-turn. The two word lists still generate the same group. A separate [two-return argument](../FullSwitches/TwoTests.md) determines the third-turn up to an existing half-turn under additional assumptions about the signed action and comparisons on mixed triangles. Neither result verifies all eighteen named generators.
 
 ## How to check the claims
 

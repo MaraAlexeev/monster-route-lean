@@ -56,7 +56,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#two-marks"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>One triangle</strong><span>Two sign rules pass every ordinary return. A tetrahedral turn separates them under one extra angle condition.</span></a>
+        <a href="#full-switches"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>Two returns</strong><span>In a specified model, two paths checked on mixed triangles determine the turn up to an existing half-turn.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -155,12 +155,12 @@
     </article>
     <article class="chapter" id="two-marks">
       <div class="copy">
-        <p class="label">New result for review <span>/</span> 29 December</p>
+        <p class="label">Two sign rules <span>/</span> 29 December</p>
         <h2>Which mark moves where?</h2>
         <p>Each direction carries two marks. Suppose you know all the distances and can follow every path back to the starting drawing. Is that enough to tell which mark moves where?</p>
         <p><strong>Two different rules pass every ordinary return.</strong> Even with all the old points present, any four prescribed drawings of the extra points can be matched by an isometry. Five carefully chosen drawings tell the two rules apart. The test still works after erasing every label.</p>
         <p>Now include the image of a switch under a third of a turn. If the resulting points must obey the same angle bounds, <strong>one triangle separates the two rules</strong>. One gives a pair of points with inner product −1, where the minimum allowed is zero. The other passes this test on every drawing made of even rows.</p>
-        <p>There is still freedom. One change to the moves alters 56 out of 120 signs while preserving every triangle product. Can the existing switches absorb that change throughout the construction?</p>
+        <p>There is still freedom. One change to the moves alters 56 out of 120 signs while preserving every triangle product. An existing half-turn <a href="#full-switches">absorbs that change</a> throughout the construction.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/README.md">Read the argument <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/Erased.md">Why five drawings? ↗</a></div>
         <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/MinusOne.md">Count the 96 disagreements</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/OrderedMarks.md">The 56-sign ambiguity</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/replay.py">Replay the checks</a></div>
       </div>
@@ -170,6 +170,25 @@
           <figcaption>Count the selected dots in each block of four. Add the counts at the ends of a side. A total of four gives a plus, and two gives a minus. The three signs multiply to −1. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/TriangleTurn.md">Derive the sign rule</a>.</figcaption>
         </figure>
         <p class="side-note"><strong>A separate question.</strong> How many checks certify ordinary returns? With the stated signed symmetries, <a href="four-triangles.pdf">four triangles on six dots</a> suffice. Under weaker symmetry assumptions, <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/Thirteen.md">13 comparisons on three drawings</a> suffice. Neither test picks the individual marks.</p>
+      </aside>
+    </article>
+    <article class="chapter" id="full-switches">
+      <div class="copy">
+        <p class="label">Proposed proof <span>/</span> 29 December</p>
+        <h2>Two returns determine the turn</h2>
+        <p>There’s a short way to make the <a href="#two-marks">56 sign changes</a>. Apply a half-turn of the tetrahedron, make the move, and apply the same half-turn again. Repeat the replacement to recover the original move. <strong>The two lists generate the same group on all 196,884 dimensions.</strong> A particular pair of paths can still end at different points.</p>
+        <p>The harder question is how to match the 49,152 odd directions to two new sets of the same size. We know how to cycle the three sets. What would force that choice?</p>
+        <p>Start with a specified action of the switches and a mirror. Follow two return paths. Each must preserve the original pairs of marks and reverse an even number of signs on every triangle of the kind shown here. Overlapping triangles tie the odd signs together. Repeat one operation four times. The result reads the parity of just four places. Cycling those places distinguishes all 2,048 labels. A second comparison separates the 24 positions for each label.</p>
+        <p><strong>Exactly two turns pass.</strong> One is the other conjugated by a half-turn already in the group. One return of this form always leaves more freedom. The open question is what geometry forces the signed operations used in these tests.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/TwoTests.md">Read the proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/README.md">All results and checks ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/Angles.md">A test using angles</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/ExactPaths.md">The exact sign calculation</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/HalfTurn.md">Why 4,096 copies?</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet">
+          <img src="two-returns.svg" width="540" height="350" style="display:block;width:100%;height:auto" alt="If the base stays fixed, the two odd sides must both stay fixed or both change signs."/>
+          <figcaption>Odd and even refer to the entries of the rows representing the directions. The base is the difference of two odd rows, so it is even. The return fixes the base. Changing just one other side would give a negative product.</figcaption>
+        </figure>
+        <p class="side-note"><strong>What to check.</strong> Each of the two paths must pass many triangle tests. The proof <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/TwoTests.md#specify-the-experiment">specifies the lifts</a> used in each path. It leaves the relations of the eighteen named generators to be verified in this construction.</p>
       </aside>
     </article>
     <aside class="feature" aria-labelledby="five-title-new">
@@ -198,6 +217,7 @@
     <h2>What the local tests miss</h2>
     <p class="deck">A construction can get every neighborhood right and still give the wrong object. These examples give quick tests for the next attempt.</p>
     <div class="rows">
+      <article><h3>Two positions can spoil finiteness</h3><div><p>Rotate just positions 5 and 6 by the same amount in each of 4,096 copies. Every mirror reversal and the worked path comparison still pass. A different path has a rational trace that is not an integer, so its powers can never return to the identity.</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/Strong.md">See the rotation and its trace ↗</a></div></article>
       <article><h3>Ten squares matter</h3><div><p>Every neighborhood can look right in a graph 1,024 times too large. In the twelve-letter construction, ten independent four-step returns suffice to identify the 104,448-vertex graph. Even nine can miss a double cover.</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TenSquares.md">The extra record</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ReturnLabels.md">Why endpoints suffice</a></div></article>
       <article><h3>The wrong traces</h3><div><p>The six-bead model passes its local color tests. But two moves of order three have traces 18 and −36. Neither value is possible in a complex Monster representation of dimension 196,884. No change of basis repairs this candidate.</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/BeadObstruction.md">The character calculation</a> · <a href="switches.html#six-beads">Try the beads</a></div></article>
       <article><h3>59 pairs, 84 moves</h3><div><p>A <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreePiles.md">three-color counting rule</a> recovers the fifteen prime divisors of the Monster’s order. Four switch sequences even have prime periods equal to their pair counts. But two examples have 59 differently colored pairs and 59 independent readings. One repeats after 59 plays, the other after 84.</p><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/PairProbes.md">Why counting alone fails</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Window.md">The four periods</a></div></article>
@@ -237,10 +257,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Can the same correction work everywhere?</h2>
-    <p>Suppose two choices for a move differ by a switch that is already available. On the space of the original marks, either choice generates the same group together with the switches. This makes the remaining ambiguity less alarming.</p>
-    <p>Two spaces of dimension 49,152 each still need an action. Can the same switch correct both, in a way compatible with the turn? Even if it can, the eighteen named generators still have to satisfy their relations and act nontrivially. That would bring us closer to replacing the large matrix calculation.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/README.md#how-to-check-the-claims">What has been checked ↗</a></div>
+    <h2>What forces the action on 24 positions?</h2>
+    <p>Under two conditions on the half-turns, the switches divide the new space into 4,096 equal parts. Each has dimension 24. In the construction we let the original 24-coordinate moves act on each copy. We still need a geometric reason for that choice.</p>
+    <p>First find a rule on the old drawings that rules out <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/Strong.md">the rotation of two positions</a>. Then try to recover the signed operations for the two returns. This would bring the proof closer to distinguishing the eighteen switches without starting from the large matrices.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/README.md#reproduce-the-checks">What has been checked ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>

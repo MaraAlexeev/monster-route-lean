@@ -1,0 +1,5 @@
+Filter rank 11. All 2047 nonzero outputs span its image under the cycle.
+Filtered pair 1,2: [8, 9, 11, 12, 13, 16, 18, 19, 21, 22, 23, 24] has rank 23 under both permutations.
+AS block, columns written as rows at scale 4: [[3, 0], [-1, 0]] trace 37/2
+Order 23 linear correction 0x0 all 49,152 turn triples checked.
+Order 2 linear correction 0x0 all 49,152 turn triples checked.

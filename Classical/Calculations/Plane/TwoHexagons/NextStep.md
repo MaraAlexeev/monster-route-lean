@@ -16,13 +16,17 @@
 
 [Five drawings](TwoMarks/Erased.md) separate two explicit consistent rules even after erasing all the point labels. A [single triangle](TwoMarks/TriangleTurn.md) separates them if the turned switch must preserve the same angle bounds. The positive rule fails with [one negative inner product](TwoMarks/MinusOne.md). The bilinear rule survives this test on every even drawing. Neither the geometry of the original points nor consistency of ordinary returns alone implies the extra comparison.
 
+### What now works on both new spaces
+
+The [change on 56 directions](FullSwitches/README.md) comes from an existing half-turn. In the [worked example](FullSwitches/ExactPaths.md) we choose compatible signs on the two paths, compute their relative change on all three copies of dimension 49,152, and check it against the turn. The [two-return argument](FullSwitches/TwoTests.md) then determines the turn up to an existing half-turn, assuming the specified signed lifts, the mirror, and a family of mixed-triangle comparisons. There is also an [angle formulation](FullSwitches/Angles.md).
+
 ### The next experiment
 
-**Can we absorb the ambiguity using the switches already present?** A change of a generator by an existing switch does not change the subgroup they generate together on the old marked space. It can change relations among the named generators. The first example changes 56 of 120 signs while preserving every triangle product.
+**Can the smaller geometry determine the action on the last 24 coordinates?** The starting representation here has 4,096 sign spaces with 24 dimensions in each. We know how to use the ordinary 24-coordinate row action on those dimensions. What forces that choice?
 
-1. Use the [two words on the same edge](TwoMarks/OrderedMarks.md) to track the difference between two lifts of the bilinear rule. The count of 56 is a relative change. The absolute difference for the bilinear rule must be calculated separately.
-2. On each of the two remaining 49,152-dimensional spaces, construct the action of the correcting switch. Test whether conjugation by the turn gives the same correction along both paths. A failure on one odd direction would locate the first missing condition.
-3. Only after finding simultaneous lifts, check the named relations and exhibit two distinct switches. Compare with [the explicit matrix model](../SignLift.md) after the construction.
+1. Work from the [two hypotheses on half-turns](FullSwitches/HalfTurn.md). Identify the 24-dimensional spaces along the switches. Determine whether the geometric returns exclude the extra central signs exhibited there.
+2. Find a condition on the original drawings that both the prescribed lifts pass and [the rotation on positions 5 and 6](FullSwitches/Strong.md) fails. That rotation passes the two-path example and all switch conjugation tests that ignore the coordinate factor. Use this counterexample before trying a larger calculation.
+3. Recover the signed permutations and reversals in [the two tests](FullSwitches/TwoTests.md#specify-the-experiment) from that condition. Prove the returns preserve the indicated marks and triangle products, or prove the [two angle bounds](FullSwitches/Angles.md). Only then test the named relations and exhibit two distinct switches. The [existing matrix witness](Switches.md) supplies an independent comparison.
 
 [Reduction of the 11-move comparisons](TwoMarks/Tests.md) · [Counterexample to using just one opening](TwoMarks/Balanced.md) · [Why different drawings meet the angle bounds](TwoMarks/MixedBounds.md)
 
