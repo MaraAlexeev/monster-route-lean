@@ -10,7 +10,7 @@ $$
 \frac{6}{8}=\frac34,\qquad \frac{2-4}{8}=-\frac14 .
 $$
 
-Below we derive why these six edges occur and why vertices on different tetrahedra give the same off-diagonal answer. This proves uniqueness **within the specified construction**. [The forward computation](Forward.md) checks that the resulting switches do commute. A short hand proof of that entire implication is open.
+Below we derive why these six edges occur and why vertices on different tetrahedra give the same off-diagonal answer. This proves uniqueness **within the specified construction**. The [forward computation](Forward.md) and the [four-dot argument](Cancellation.md) establish commutation with different final checks. A short hand proof of that entire implication is open.
 
 ## One coefficient per pair of cards
 

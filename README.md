@@ -8,6 +8,12 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 ## TLDR for experts
 
+**[Four dots and the two orders](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Cancellation.md) · 30 December.** Divide four dots into pairs in two different ways. The sign patterns agree twice and disagree twice. In binary projective three-space the three pairings are the three lines through a point in a plane. This accounts for cancellation when a corner of a rectangle is missing. A second use of the same count explains how three paths can equal one. Together with matching and Fourier arguments, this replaces the ten final comparisons below. The proof still uses computer checks of local coordinates and symmetries.
+
+**[What fixes the signs?](Classical/Calculations/Plane/TwoHexagons/FifthTurn/SignProof.md)** Fix the labels, affine action, and the other local blocks. Of 49,428 exchange signs, none gives an independent choice up to changes of basis if the origin respects its eightfold symmetry and neighboring points commute. The graph calculation gives exactly $2^{34}$ assignments, all equivalent by coordinate reversals.
+
+[Try four dots](https://maraalexeev.github.io/monster-route-lean/#four-dot-rule) · [The three lines](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Wedge.md) · [Count the signs](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Joint.md) · [Local checks](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Cancellation.txt)
+
 **[A rook board and two tetrahedra](Classical/Calculations/Plane/TwoHexagons/FifthTurn/TwoDrawings.md) · 30 December.** Fix the point formula, the signed action on short labels, and the six binary Fourier transforms. Commutation of adjacent point switches then determines the entire 24-by-24 card matrix. One horizontal line recovers the signed transform on sixteen cards. All three parallels recover the reflection on eight. In the forward direction a braid reduces the final check from 107 inputs to 27. A reflection argument and a Fourier calculation, together with additional local checks, leave ten. The full proof is still computer-assisted.
 
 [Try the edge count](https://maraalexeev.github.io/monster-route-lean/#two-drawings) · [Ten-case proof](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Forward.md) · [Exact replay](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Forward.txt) · [Sign counterexample](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Forward.md#a-sign-the-six-lines-cannot-choose-alone)
