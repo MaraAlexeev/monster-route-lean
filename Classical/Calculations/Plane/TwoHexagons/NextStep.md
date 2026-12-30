@@ -4,7 +4,7 @@
 
 **The goal is to explain why the switches can act differently.** If they all act alike, the presentation collapses and its even subgroup is trivial. The [existing computation](Switches.md) distinguishes two of them on 196,884 coordinates. A construction from small configurations would explain the distinction directly.
 
-[Current question · Why a partial return?](#the-next-experiment) · [Four octahedra](FifthTurn/Overlaps.md) · [Midpoint triangles](FifthTurn/Cuboctahedron.md)
+[Current question · Why a third pairing?](#the-next-experiment) · [Four octahedra](FifthTurn/Overlaps.md) · [Midpoint triangles](FifthTurn/Cuboctahedron.md)
 
 ## The next overlap
 
@@ -23,6 +23,14 @@
 The [change on 56 directions](FullSwitches/README.md) comes from an existing half-turn. In the [worked example](FullSwitches/ExactPaths.md) we choose compatible signs on the two paths, compute their relative change on all three copies of dimension 49,152, and check it against the turn. The [two-return argument](FullSwitches/TwoTests.md) then determines the turn up to an existing half-turn, assuming the specified signed lifts, the mirror, and a family of mixed-triangle comparisons. There is also an [angle formulation](FullSwitches/Angles.md).
 
 ### The next experiment
+
+**Can a third pairing be forced?** [Three pairs](FifthTurn/ThreePairs.md) derives the partial return on one drawing from the face and pairing rules. Under the earlier overlap tests, [two neighbors suffice](FifthTurn/ShortTests.md#two-neighbors-suffice) with no face rule. The two pairings have a literal meaning in the old switch group. A turn that sends one line switch to the other and then to a third conjugate takes the two rows of sides to successive pairings.
+
+1. Identify a collection of candidate turns using only the original switches. Ask why a turn should carry one old line to the other and also permit a single switch to be generated using rigid motions of the ring. A rigid rotation transfers the lines but cannot give an individual swap. Explain both requirements independently of knowing the answer.
+2. Seek a geometric reason that the two beads at each corner should stay on one of the six middle faces as they move. Alternatively try to derive the two overlap tests. Do not impose both sets of assumptions when one would suffice.
+3. Test the [cube alternative](FifthTurn/SquareFlip.md). The smallest nonempty change of the edge arrows reverses a square. A half-turn of the input preserves the new pairing but changes the side period. Any lift argument has to distinguish them.
+
+### Earlier question about partial return
 
 **What forces a partial return?** [Four octahedra](FifthTurn/Overlaps.md) answers the previous selection question conditionally. Take the first and last positive steps before the sides return. Require disjoint observations within each drawing and one common observation at every point across each neighboring pair. Of 786 compatible squares, just two have even one stationary side anywhere. These are also exactly the squares that restore some but not all corners in one drawing. The [six-case argument](FifthTurn/Overlaps.md#what-forces-the-fifth-turn) explains why the inner reversals disappear.
 

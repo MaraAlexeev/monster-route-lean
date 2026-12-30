@@ -8,6 +8,10 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 ## TLDR for experts
 
+**[Three pairs force a fifth turn](Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreePairs.md) · 30 December.** A hand proof on one octahedron. Move both beads at each corner along a common face on the rim. Send one alternating pairing of the six sides to the other. All three blocks must advance together. Either the whole hexagon rotates rigidly, or exactly one block crosses and the fifth power exchanges the two beads of a single side. Neighboring drawings force the same oriented side. The two local rules remain hypotheses.
+
+[Try the eight choices](https://maraalexeev.github.io/monster-route-lean/#three-pairs) · [Link to the original line switches](Classical/Calculations/Plane/TwoHexagons/FifthTurn/ShortTests.md) · [Four arrows on a cube](Classical/Calculations/Plane/TwoHexagons/FifthTurn/SquareFlip.md) · [Replay](Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreePairs.py)
+
 **[Four octahedra and one surviving swap](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.md) · 30 December.** Independently rearrange the six rim sides in each drawing, allowing any pair of beads to reverse. Disjointness and agreement on shared paths leave 786 arrangements. If one drawing restores some corners but changes others when the sides first return, exactly two survive. The common side stays in place, its beads exchange ends, and the other five sides cycle without reversals. The second solution reverses all four turns. This is a finite selection theorem. The original switch relations have yet to supply its hypotheses.
 
 [Try three returns](https://maraalexeev.github.io/monster-route-lean/#four-rings) · [The six cases](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.md#what-forces-the-fifth-turn) · [Midpoint triangles](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Cuboctahedron.md) · [Checks](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.py)

@@ -1,0 +1,23 @@
+Face rule. Counts by number of rows sent across [(0, 62), (1, 12), (2, 2)]
+Local turns 023451/100000 051234/100000 123405/000001 123540/000010 124350/000100 132450/001000 213450/010000 401235/000001 501243/000010 501324/000100 502134/001000 510234/010000
+vBuAwC locally disjoint 5880 within paths 724
+vBwAuC locally disjoint 5880 within paths 724
+Compatible horizontal pairs in the hand proof
+023451/100000 023451/100000
+051234/100000 051234/100000
+123405/000001 123405/000001
+124350/000100 502134/001000
+132450/001000 501324/000100
+401235/000001 401235/000001
+501324/000100 132450/001000
+502134/001000 124350/000100
+Allowing rigid rotations: 16 all-rigid and 2 nonrigid arrangements
+Complete squares, selected squares 786 2
+One-way row transfer somewhere: 98
+One-way row transfer in a specified adjacent pair: 2, opposite pair: 18
+36 local turns in full squares, 2 pass each alternative test
+Odd and connected, odd and transferring, mutual neighbors, or one triangle
+One-neighbor control 135024/001100 triangle count 4
+123405/000001 123405/000001 123405/000001 123405/000001
+401235/000001 401235/000001 401235/000001 401235/000001
+Valid cube orientations by number of arrows changed [(0, 1), (4, 6), (6, 16), (8, 9)]
