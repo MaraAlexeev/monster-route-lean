@@ -1,0 +1,8 @@
+Spokes/Named.py passed. mmgroup 1.0.8 NumPy 2.3.5
+Fifth powers of alpha and z alpha are 1 and z.
+Readings of alpha, G, H, and corrected braid lift (0, 0)
+Readings of beta (0, 1) order 4
+Turn order 5 switch M<x_10e1h*d_0e7bh> readings (1, 1) orbit rank 23
+Turn order 10 switch M<x_10e1h*d_0e7bh> readings (1, 1) orbit rank 23
+Another order-ten turn, fifth power M<d_0a00h> readings (1, 1)
+All checks passed.

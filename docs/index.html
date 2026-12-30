@@ -14,6 +14,8 @@
 <script defer src="pentagon.js"></script>
 <link rel="stylesheet" href="marking.css">
 <script defer src="marking.js"></script>
+<link rel="stylesheet" href="fifth.css">
+<script defer src="fifth.js"></script>
 </head>
 <body id="top">
 <a href="#tldr" class="skip">Skip to the results</a>
@@ -62,7 +64,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#shared-marking"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>One shared marking or all 64</strong><span>Follow two dots across a single arrow. If both miss, the two moves can take any marking to any other.</span></a>
+        <a href="#fifth-turn"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>Five turns leave one swap</strong><span>Cycle five pairs on a string of twelve beads. Move every bead in the fewest steps. Only the ends stay exchanged after five turns.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -214,6 +216,46 @@
           <figcaption>A slice through the possible returns. The direction from the origin to the midpoint is perpendicular to this picture. The conclusion holds in every dimension.</figcaption>
         </figure>
         <p class="side-note"><strong>What is still assumed?</strong> The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/Partners.md#the-only-additional-test">partner rule</a> and <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/Descent.md#the-coordinate-test">eight-position test</a> apply to whole families of paths. The <a href="#one-drawing">grid argument</a> bounds their lengths. Only the final transfer takes two comparisons. The argument identifies the generated group up to a change of coordinates. We still need the individual relations among the eighteen switches.</p>
+      </aside>
+    </article>
+
+    <article class="chapter" id="fifth-turn">
+      <div class="copy">
+        <p class="label">New argument for review <span>/</span> 30 December</p>
+        <h2>Why five turns can leave one swap</h2>
+        <p>Thread twelve numbered beads on a string. Pair up the ten in the middle, leaving one loose bead at each end. <strong>Move the five pairs in a cycle. Move every bead. Use as few adjacent swaps as possible.</strong></p>
+        <p>Where can the two loose beads go? The pairs occupy all ten inside positions, so the ends must trade places. Each passes ten inner beads. They also pass each other once. That takes <strong>21 crossings</strong>.</p>
+        <p>Cycling five pairs costs at least four crossings of pairs. Each time two pairs pass, each bead in the first passes both beads in the second. That adds <strong>16 crossings</strong>. We can do it in exactly 37, leaving no room to reverse a pair.</p>
+        <p>After five turns every inner bead is home. The loose beads have changed ends five times. <strong>Only the end swap remains.</strong></p>
+        <p>In the <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneComparison.md#what-the-calculation-proves">earlier ring calculation</a>, the end swap is the original switch S. Two ways of matching this string to the <a href="#shared-marking">six tetrahedra</a> also select S if the fold must be uniquely determined in each. We still have to explain why the geometry should require either rule.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/README.md">Read the bead proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Alignment.md">Why two views help</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Counterexample.md">A counterexample</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="bead-demo">
+          <div class="bead-panel"><strong>Follow beads 2 and 3</strong><span id="bead-count">Turn 0 of 5</span></div>
+          <svg id="bead-graphic" viewBox="0 0 340 283" role="img" aria-label="Five pairs around the rim, with the two ends shown in the middle.">
+            <defs><marker id="bead-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#55756e"/></marker></defs>
+            <g fill="none" stroke="#55756e" stroke-width="2.5" stroke-linecap="round" marker-end="url(#bead-tip)">
+              <path d="M120 37 Q70 48 55 77"/><path d="M48 143 Q53 185 78 213"/>
+              <path d="M138 246 H202"/><path d="M262 213 Q287 185 292 143"/>
+              <path d="M285 77 Q270 48 220 37"/>
+            </g>
+            <text x="170" y="103" text-anchor="middle" font-weight="600" font-size="16" fill="#8a351c">Two ends</text>
+            <g id="bead-positions"></g>
+            <text id="bead-arrow" x="170" y="146" font-size="22" fill="#91351e" text-anchor="middle">↔</text>
+          </svg>
+          <div class="bead-actions">
+            <button type="button" id="bead-step">Turn once</button>
+            <button type="button" id="bead-five">Show turn 5</button>
+            <button type="button" id="bead-start">Reset</button>
+          </div>
+          <figcaption id="bead-result" aria-live="polite" aria-atomic="true">The highlighted pair starts at the top. Each turn moves it one place to the left around the rim.</figcaption>
+          <div class="bead-options">
+            <label><input type="checkbox" id="bead-ends" checked> Exchange the ends each turn</label>
+            <label><input type="checkbox" id="bead-flip"> Reverse the pair arriving at the top</label>
+          </div>
+        </figure>
+        <p class="side-note">The five pairs appear in string order, clockwise from the top. The two ends are shown in the middle for comparison. Change either rule at turn five to see what it does.</p>
       </aside>
     </article>
 
@@ -539,10 +581,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>What changes on the fifth turn?</h2>
-    <p>Five turns put every vertex back in place. In our model they also apply an original switch, S. That extra action prevents the swap from satisfying the same three-step equality with both neighbors. A sixth turn gives the same drawing as the first, with a different action on the full space.</p>
-    <p>Can a short rule on the thirteen-point plane distinguish these two ways to turn? First try to recover S from the drawing of the switches, independently of the large matrices. Then check that the rule predicts what changes when we remove S.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Spokes/README.md#reproduce-the-checks">What has been checked ↗</a></div>
+    <h2>Why must the two ends participate?</h2>
+    <p>On the twelve-bead path, a single meeting of two edges forces the ends to trade places. In the tetrahedron model, two ways to align the same path both require the end swap if each must determine the fold independently.</p>
+    <p>Can the original incidences of points and lines justify either requirement? A useful control is the shorter turn that fixes both ends. It gives the same movement on the 24 vertices, and <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Counterexample.md">changing the exchange</a> can even make it a decisive test of the fold.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/README.md#replay">Reproduce the checks ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>

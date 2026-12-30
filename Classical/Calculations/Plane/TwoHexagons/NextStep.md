@@ -22,11 +22,13 @@ The [change on 56 directions](FullSwitches/README.md) comes from an existing hal
 
 ### The next experiment
 
-**Which turn does the incidence geometry select?** The [two exchanges](Spokes/Words.md) occur in the same model. One has a shared marking and the other gives [every translation](Spokes/Freedom.md). Five spoke operations give a shared marking from either. We can stop requiring every choice of exchange to start with one.
+**Why require the meeting at the ends?** The [twelve-bead argument](FifthTurn/README.md) gives the end swap after five turns under a closing condition and a minimum-length rule. The [two-alignment proof](FifthTurn/Alignment.md) recovers the same return in the known model under a different assumption. Neither premise yet follows from the original incidence rules.
 
-1. Draw the turn as a path of incident points and lines. Give a rule for choosing the path that can be stated before computing any large matrices. Compare it with the [31-letter witness](Spokes/Named.txt).
-2. Predict what remains after five turns. The original word has fifth power S. Its sixth power acts the same way on the 24 positions, but has fifth power 1. A test that sees only the permutation cannot distinguish them.
-3. Use [the octad obstruction](Spokes/Braid.md) as a control. The first turn cannot support both adjacent braids. For the second, a [specific correction](Spokes/Words.md#two-lifts-of-the-turn) gives all ten. The goal is to derive this distinction from the original incidence rules and identify the operation that moves the remaining central involution.
+1. Try to derive just one contact. For the displayed cycle on the five inside pairs, transport the edge C by a proposed turn. Does it meet the edge v in one bead? The 16-swap and 37-swap words have opposite answers. A rule about the inside pairs alone cannot work.
+2. Seek a reason for preserving the gaps between the pairs, or for minimizing crossings. The 37-swap movement followed by a reversal in one pair still passes the contact test. Its fifth power reverses all five pairs and exchanges the ends.
+3. Test whether the two frames associated to a [central edge](FifthTurn/Edge.md) come from two equivalent incidence drawings. Specify what must stay fixed in the identification. If the exchange can change, [the extra action can move to it](FifthTurn/Counterexample.md).
+
+[Earlier question about the markings](Spokes/README.md) · [Exact switch words](Spokes/Words.md) · [Full-space limitation](Spokes/Braid.md)
 
 The [earlier proof](Overlap/README.md) gives eleven grid comparisons for a generated subgroup. The [39-move bound](OneDrawing/README.md) and this count apply to different lists. A [reflection](Overlap/Limits.md) rules out extending the check to untouched independent folds. The [1,920 successful and 128 failing masks](Overlap/Masks.md) refer to the earlier two pentagons, with a different sign convention.
 

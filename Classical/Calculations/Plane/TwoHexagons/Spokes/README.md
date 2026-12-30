@@ -2,6 +2,8 @@
 
 [Try the drawing](https://maraalexeev.github.io/monster-route-lean/#shared-marking) · [Proof of the count](Freedom.md) · [The original words](Words.md) · [Full-space test](CubeTest.md) · [An obstruction](Braid.md)
 
+**[Follow-up · The fifth turn](../FifthTurn/README.md).** A rule on twelve beads yields the earlier turn up to a change of coordinates. It explains why one swap can remain after five turns.
+
 **Proposed classical argument for review.** Arrange five tetrahedra around a sixth. Turn the rim one step. Separately, exchange the middle tetrahedron with a corner. Each of the four tetrahedra that stay in place has two stationary vertices and two that trade places.
 
 Can we mark one vertex on each tetrahedron so that both movements preserve the six marks as a set? We use the [64 allowed markings](../Selection/Minimum.md#why-there-are-two-arrangements). Any three choices determine the other three.

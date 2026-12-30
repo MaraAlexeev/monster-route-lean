@@ -1,0 +1,6 @@
+16 swaps BGFBuFTuATJAwJLw (1, 4, 5, 6, 7, 8, 9, 10, 11, 2, 3, 12)
+37 swaps vGBFuTAJwLCGvBGFBuFTuATJAwJLwJATuFBGv (12, 4, 5, 6, 7, 8, 9, 10, 11, 2, 3, 1)
+Fifth power of the long word (12, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1)
+1536 turns, 384 for each pair of parities. All closing and fifth-power tests passed.
+8 shortest with closing at length 37, 8 without closing at length 16.
+4 rotations with closing preserve the five gap edges. All give the end swap.

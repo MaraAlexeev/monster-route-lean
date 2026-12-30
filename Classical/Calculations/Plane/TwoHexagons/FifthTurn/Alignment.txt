@@ -1,0 +1,16 @@
+Named and bead tests passed. mmgroup 1.0.8
+W has order 5. U has order 10. The end comparison has orders 2 and 3 respectively.
+Central edge 2,3. Second frame label 0x900
+Alignment 1 M<y_1a1h*x_0fe9h*d_468h*p_31532737*l_1*p_2640000*l_1*p_43592118>
+  W -> R^6, S -> S, U -> R
+  Readings on G F T J L S: (0, 1) (0, 1) (0, 1) (0, 1) (0, 1) (0, 1)
+Alignment 2 M<y_55ch*x_17bch*d_549h*p_37188489*l_2*p_960*l_1*p_1152*l_1*p_3888000>
+  W -> R^6, S -> S, U -> R
+  Readings on G F T J L S: (0, 0) (0, 0) (0, 0) (0, 0) (0, 0) (0, 1)
+64 distinct switch labels, four parity classes.
+Inner, end, readings, count: 0 0 ((0, 0), (0, 0)) 16
+Inner, end, readings, count: 0 1 ((0, 1), (0, 1)) 16
+Inner, end, readings, count: 1 0 ((0, 1), (0, 0)) 16
+Inner, end, readings, count: 1 1 ((0, 0), (0, 1)) 16
+16 turns have both readings 01. Every one has fifth power S.
+512 switches over fixed labels. For each of A B u w e only 1 and S commute.
