@@ -1,0 +1,5 @@
+s fixed dimensions without and with distinguished row 16 10
+psppsppsp fixed dimensions without and with distinguished row 3 2
+psqspsqspsq fixed dimensions without and with distinguished row 2 1
+Partition fixed space spanned by m, Sm = 3 13
+Also fixed by S: 0 and m+Sm = 14

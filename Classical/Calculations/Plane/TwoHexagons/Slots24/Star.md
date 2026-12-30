@@ -1,0 +1,57 @@
+# Twenty-three spokes and one extra edge
+
+Here is a sufficient **extra incidence rule** for the 24 coordinate positions. It uses only perpendiculars between sums or differences of two turned arrows. It allows arbitrary orthogonal row lifts on the missing space. It does not presume a cubic, a switch action there, or finiteness.
+
+## Draw one star
+
+Use the equality case of *HalfTurn* and the ordering of old pairs in *ExactPaths*. Let $u(j,d)$ be the unit difference arrow over the odd row $(-1)^d(\mathbf1-4e_j)$, with $d$ a legal set avoiding 1. Let $T$ cycle the three odd spaces in order. In the two new spaces draw these 4,096 orthogonal frames of 24 arrows each,
+
+$$
+J_{0,d}e_j=(-1)^{d_j}Tu(j,d),\qquad J_{1,d}e_j=T^2u(j,d).
+$$
+
+The signs in the first frame follow the coordinate signs of the row before its exceptional entry is changed. The second frame uses the original arrow order. These are conventions on the labeled drawing. Either frame may be reversed as a whole.
+
+For a coordinate direction $x$ let $D(x)$ be the span of the 4,096 arrows $J_s x$, one in each frame. Draw 23 spokes $e_{10}-e_j$ for $j\ne10$ and one extra spoke $e_{10}+e_1$. For a single sextet move or signed coordinate permutation $g$ with orthogonal lift $G$ require
+
+$$
+G D(x)\perp D(y)\quad\text{for each spoke }x\text{ and each edge }y=e_i\pm e_k\text{ perpendicular to }gx.
+$$
+
+This compares every source frame with every target frame. It makes no demand on a nonzero angle.
+
+## Why it works
+
+A sextet move turns an edge into an edge or an eight-place vector of equal absolute entries. This follows by subtracting half the block sum in each tetrad. For either result $a=gx$, the perpendicular edges span $a^\perp$. Join the first occupied position to every other occupied position, choosing the sign to cancel. On the unused positions take the differences from one position to every other and add one plus edge. These are 23 independent perpendiculars.
+
+Consequently $G D(x)=D(gx)$ by equal dimensions. Identify $J_s x$ with $x\otimes e_s$. On each spoke we now have
+
+$$
+G(x\otimes v)=gx\otimes S_xv
+$$
+
+for an orthogonal $S_x$. Taking inner products for any two nonperpendicular spokes gives $S_x^* S_y=I$. All 23 differences meet one another, and the plus spoke meets 22 of them. Thus there is just one $S$. The differences span the sum-zero hyperplane and the plus spoke completes a basis. **On the entire missing space $G=g\otimes S$.** Conversely this formula gives every indicated right angle. The precise $S$ remains free. Applying the rule to generators suffices, since products of the resulting actions have the same form.
+
+Twenty-four source lines are minimal for tests of this form on one arbitrary lift. On a proper span of source lines and on its orthogonal complement one can use different orthogonal matrices in place of $S$.
+
+One can instead keep the single spoke $e_{10}-e_1$ and test more paths. Use $H$ lifting any power of the 23-cycle in *HalfTurn* or the sign change on $1,\ldots,8$. Test that spoke for $H$ and $GH$ against the corresponding coordinate images. The images under the 24 choices of $H$ are exactly the star, so these tests imply the preceding ones.
+
+## A consequence for the invisible switches
+
+If all row generators pass and the hypotheses of *HalfTurn* hold, its invisible kernel $K$ is exactly $\langle z\rangle$. Indeed the parity half-turn acts as $I\otimes P$ with $P$ the sign of the frame half. All its row conjugates, hence their group $H$, act on the second factor alone. The 4,096 simultaneous sign spaces of the edge switches in *HalfTurn* therefore give 4,096 **lines** in this factor. Every element of $K$ commutes with $H$, so it gives a sign on each line. The action of $H$ on the lines is transitive, making the signs equal. Both signs occur by the commutator formula.
+
+## Two checks on the scope
+
+In *ExactPaths* the two frames differ from the raw frames only by the whole-frame signs $(-1)^{\beta(p,\nu_d)}$ and $(-1)^{|d|/4}$. Hence the explicit model passes. The changed turn in *Strong* fails. Write $B$ for its rotation in positions 5 and 6, and let $g$ be the move distinguished by $1,2,3,4$. In the changed frames the slot action is $B^{-1}gB$. With $x=e_{10}-e_5$ and $y=e_5+e_6$ we have
+
+$$
+\langle gx,y\rangle=0,\qquad \langle B^{-1}gBx,y\rangle=-4/25.
+$$
+
+Some frame coefficient of the orthogonal spin matrix is nonzero, so some required perpendicular fails. Thus the new rule adds information even to all the unchanged row relations and mirror reversals.
+
+If independent work has already given $G=A\otimes S$ with both factors orthogonal, **a single pair of frames with nonzero block suffices**. Its block is a nonzero multiple of $A$. The same tests give $Ax=\pm gx$ on the star with one common sign, which is absorbed in $S$. Without that prior factorization, a single block cannot control the other frames.
+
+[Arithmetic check](Star.py) · [Output](Star.txt)
+
+*AI-generated by GPT-6 (variant unverified) · Created 2026-12-29 · Last updated 2026-12-29*

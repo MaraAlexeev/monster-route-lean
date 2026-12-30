@@ -22,11 +22,11 @@ The [change on 56 directions](FullSwitches/README.md) comes from an existing hal
 
 ### The next experiment
 
-**Can the smaller geometry determine the action on the last 24 coordinates?** The starting representation here has 4,096 sign spaces with 24 dimensions in each. We know how to use the ordinary 24-coordinate row action on those dimensions. What forces that choice?
+**How local can the partner rule be?** The [24-position argument](Slots24/README.md) recovers the action on the two unmarked spaces from the old drawings, the prescribed common turn, the half-turns, and comparisons on paths. The [last step needs only two returns](Slots24/TwoGenerators.md). The earlier [kernel test](Slots24/KernelExchange.md#a-finite-hypothesis) could still involve an enormous number of paths.
 
-1. Work from the [two hypotheses on half-turns](FullSwitches/HalfTurn.md). Identify the 24-dimensional spaces along the switches. Determine whether the geometric returns exclude the extra central signs exhibited there.
-2. Find a condition on the original drawings that both the prescribed lifts pass and [the rotation on positions 5 and 6](FullSwitches/Strong.md) fails. That rotation passes the two-path example and all switch conjugation tests that ignore the coordinate factor. Use this counterexample before trying a larger calculation.
-3. Recover the signed permutations and reversals in [the two tests](FullSwitches/TwoTests.md#specify-the-experiment) from that condition. Prove the returns preserve the indicated marks and triangle products, or prove the [two angle bounds](FullSwitches/Angles.md). Only then test the named relations and exhibit two distinct switches. The [existing matrix witness](Switches.md) supplies an independent comparison.
+1. Begin with one mirror return. Replace the full kernel list by short loops inside one partition and between two different partitions whose distinguished blocks meet in three positions. Prove that the loops and their conjugates generate every word acting trivially on the old marks, or exhibit a word they miss. A bound from enumerating all old group elements is already available.
+2. Keep the [eight-position comparison](Slots24/Descent.md) separate. Test every proposal against [the single reversed pair](Slots24/Control.md) and [the rotation of two positions](FullSwitches/Strong.md). Failure on either rules out the proposed shortcut.
+3. For a surviving rule, choose specific lifts of the eighteen named switches. Verify their relations and exhibit two distinct switches. Conjugacy of the entire group does not prove a relation for the chosen words. Use the [matrix witness](Switches.md) as an independent control.
 
 [Reduction of the 11-move comparisons](TwoMarks/Tests.md) · [Counterexample to using just one opening](TwoMarks/Balanced.md) · [Why different drawings meet the angle bounds](TwoMarks/MixedBounds.md)
 

@@ -1,0 +1,4 @@
+Star rank 24. The extra edge meets 22 of the 23 ordinary spokes.
+All 552 signed edges of a standard sextet checked.
+72 edge images and 480 eight-place images, each with 23 independent perpendiculars.
+Ordinary and rotated readings: 0 -4/25

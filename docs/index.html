@@ -56,7 +56,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#full-switches"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>Two returns</strong><span>In a specified model, two paths checked on mixed triangles determine the turn up to an existing half-turn.</span></a>
+        <a href="#positions"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>Why 24 again?</strong><span>Two marks share a midpoint. Ruling out a third helps recover the original 24-coordinate motion throughout 98,304 new dimensions.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -179,7 +179,7 @@
         <p>There’s a short way to make the <a href="#two-marks">56 sign changes</a>. Apply a half-turn of the tetrahedron, make the move, and apply the same half-turn again. Repeat the replacement to recover the original move. <strong>The two lists generate the same group on all 196,884 dimensions.</strong> A particular pair of paths can still end at different points.</p>
         <p>The harder question is how to match the 49,152 odd directions to two new sets of the same size. We know how to cycle the three sets. What would force that choice?</p>
         <p>Start with a specified action of the switches and a mirror. Follow two return paths. Each must preserve the original pairs of marks and reverse an even number of signs on every triangle of the kind shown here. Overlapping triangles tie the odd signs together. Repeat one operation four times. The result reads the parity of just four places. Cycling those places distinguishes all 2,048 labels. A second comparison separates the 24 positions for each label.</p>
-        <p><strong>Exactly two turns pass.</strong> One is the other conjugated by a half-turn already in the group. One return of this form always leaves more freedom. The open question is what geometry forces the signed operations used in these tests.</p>
+        <p><strong>Exactly two turns pass.</strong> One is the other conjugated by a half-turn already in the group. One return of this form always leaves more freedom. The <a href="#positions">partner argument</a> recovers the missing action under a different set of geometric assumptions.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/TwoTests.md">Read the proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/README.md">All results and checks ↗</a></div>
         <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/Angles.md">A test using angles</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/ExactPaths.md">The exact sign calculation</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/HalfTurn.md">Why 4,096 copies?</a></div>
       </div>
@@ -191,6 +191,26 @@
         <p class="side-note"><strong>What to check.</strong> Each of the two paths must pass many triangle tests. The proof <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/TwoTests.md#specify-the-experiment">specifies the lifts</a> used in each path. It leaves the relations of the eighteen named generators to be verified in this construction.</p>
       </aside>
     </article>
+    <article class="chapter" id="positions">
+      <div class="copy">
+        <p class="label">Proposed proof <span>/</span> 29 December</p>
+        <h2>Why do the 24 positions move together?</h2>
+        <p>Start with 24 positions. Each move rearranges pairs of marks in the original drawing. Leave open which mark goes first, and allow any orthogonal motion on the 98,304 new dimensions. How much freedom remains?</p>
+        <p><strong>Look at one pair.</strong> Its midpoint lies a unit distance from the origin. If a move fixes that midpoint, the inner products of a returned point with the two original marks add to two. One is at least one. If distinct points must have inner product below one, the point has to land on one of those two marks.</p>
+        <p>One more point has a component along each of 64 such pairs. It can land on itself or its partner only if all 64 choices agree. Overlapping drawings spread that agreement to 49,152 directions.</p>
+        <p>Apply this rule after two turns whenever the common drawing returns pointwise. Also check arrivals on sets of eight positions. With the starting geometry and the turn on the common part fixed, <strong>the original motion on 24 positions must recur in 4,096 copies.</strong> A move may mix copies, but every block between them is a scalar multiple of the original matrix.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/README.md">Read the argument <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/TwoGenerators.md">The final two comparisons ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/Star.md">A star with one extra edge</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/SlotRigidity.md">Why 276 pairs suffice</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/Control.md">One reversal that escapes</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet">
+          <img src="partners.svg" width="540" height="350" style="display:block;width:100%;height:auto" alt="A and B are partners. A possible third mark X lies above their midpoint. Its inner products with A and B add to two."/>
+          <figcaption>A slice through the possible returns. The direction from the origin to the midpoint is perpendicular to this picture. The conclusion holds in every dimension.</figcaption>
+        </figure>
+        <p class="side-note"><strong>What is still assumed?</strong> The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/Partners.md#the-only-additional-test">partner rule</a> and <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/Descent.md#the-coordinate-test">eight-position test</a> apply to whole families of paths. Only the final transfer takes two comparisons. The argument identifies the generated group up to a change of coordinates. We still need the individual relations among the eighteen switches.</p>
+      </aside>
+    </article>
+
     <aside class="feature" aria-labelledby="five-title-new">
       <div>
         <p class="label">A short obstruction</p>
@@ -257,10 +277,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>What forces the action on 24 positions?</h2>
-    <p>Under two conditions on the half-turns, the switches divide the new space into 4,096 equal parts. Each has dimension 24. In the construction we let the original 24-coordinate moves act on each copy. We still need a geometric reason for that choice.</p>
-    <p>First find a rule on the old drawings that rules out <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/Strong.md">the rotation of two positions</a>. Then try to recover the signed operations for the two returns. This would bring the proof closer to distinguishing the eighteen switches without starting from the large matrices.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/README.md#reproduce-the-checks">What has been checked ↗</a></div>
+    <h2>Can one small drawing enforce the return rule?</h2>
+    <p>The partner argument still tests paths of unrestricted length. The next target is a short list of local comparisons that detects every change invisible on the original marks except the one allowed half-turn.</p>
+    <p>Any proposed rule should first catch two known errors. A <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/Strong.md">rotation of two positions</a> escapes the switch tests. A <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/Control.md">single reversed pair</a> escapes the partner tests. Then try to derive the two geometric requirements and check the eighteen switches individually.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/README.md#reproduce-the-checks">What has been checked ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>

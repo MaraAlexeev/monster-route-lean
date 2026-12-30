@@ -1,0 +1,7 @@
+Fixed (16, 20) remaining orbit 22
+Fixed (16, 17, 20) remaining orbit 21
+Fixed (13, 15, 17, 18) remaining orbit 20
+Blocks (0,) order 2 cumulative rank 8
+Blocks (1, 8, 8) order 3 cumulative rank 18
+Blocks (1, 5, 4) order 5 cumulative rank 22
+Trace on odd rays 2048. Candidate character orbits 1, 276, 1771.

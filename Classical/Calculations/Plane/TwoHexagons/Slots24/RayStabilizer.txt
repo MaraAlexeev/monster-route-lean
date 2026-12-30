@@ -1,0 +1,6 @@
+Distinct readings for positions 9–24 16
+Intersection sizes in lexicographic permutation order [16, 1, 1, 16, 16, 1]
+All code permutations [24, 23, 22, 21, 20, 3, 1, 16] 244823040
+Pair stabilizer [2, 22, 21, 20, 3, 1, 16] 887040
+Rank of commutator masks 10
+Number of perpendicular rays 46575
