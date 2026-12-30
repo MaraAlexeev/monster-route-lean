@@ -1,0 +1,12 @@
+Corner correction verified. Rotation then vSGvS gives the forward turn.
+vBuAwC locally disjoint 5880 within paths 724
+vBwAuC locally disjoint 5880 within paths 724
+Lower bounds on presses, by local turn [(17, 2), (18, 18), (20, 4), (24, 2), (28, 2), (29, 4), (31, 2), (32, 2)]
+Nonempty intersections with both transported lines
+123405/000001 BC
+234150/000100 BuC
+341250/000000 BAC
+401235/000001 vw
+523014/000000 vuw
+530124/010000 vAw
+Six rings, nine adjacencies, four rings per side.

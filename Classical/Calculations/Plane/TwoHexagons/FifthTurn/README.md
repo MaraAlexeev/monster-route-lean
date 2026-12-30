@@ -2,6 +2,8 @@
 
 [Try the beads](https://maraalexeev.github.io/monster-route-lean/#fifth-turn) · [Two ways to test the fold](Alignment.md) · [A central edge](Edge.md) · [Counterexample](Counterexample.md) · [Earlier marking problem](../Spokes/README.md)
 
+**[Two turns recover all eighteen switches](TwoTurns.md)** by changing from line pairs to point pairs. [One split](OneSplit.md) explains the obstruction to staying with line pairs. The [17-press argument](Economy.md) distinguishes the crossing from a rigid rotation. [Three strings](ThreeStrings.md) gives the next experiment.
+
 **[Three pairs force a fifth turn](ThreePairs.md)** derives the partial return using a rule about faces and a rule about the two original pairings. [The switch calculation](ShortTests.md) connects the pairings to the old lines. [The cube](SquareFlip.md) describes the same change by reversing four arrows.
 
 **[Four octahedra and one surviving swap](Overlaps.md)** lets each drawing choose any side permutation. Under two overlap tests, a single stationary side anywhere selects the face turn up to reversal. [Half the edges and one triangle](Cuboctahedron.md) gives a separate proof on one octahedron.

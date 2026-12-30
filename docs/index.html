@@ -22,6 +22,8 @@
 <script defer src="four-rings.js"></script>
 <link rel="stylesheet" href="three-pairs.css">
 <script defer src="three-pairs.js"></script>
+<link rel="stylesheet" href="two-turns.css">
+<script defer src="two-turns.js"></script>
 </head>
 <body id="top">
 <a href="#tldr" class="skip">Skip to the results</a>
@@ -70,7 +72,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#three-pairs"><span class="eyebrow">03 &nbsp; Latest result</span><strong>Why five sides move</strong><span>Two rules about the first step force a five-cycle and one swap. Try the eight ways to move three pairs.</span></a>
+        <a href="#two-turns"><span class="eyebrow">03 &nbsp; Latest result</span><strong>Two turns, 18 switches</strong><span>Pair the beads by lines on one string and by points on the other. The same move on each recovers the full set of switches.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -225,9 +227,36 @@
       </aside>
     </article>
 
+    <article class="chapter" id="two-turns">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> Generation</p>
+        <h2>Two turns, eighteen switches</h2>
+        <p>Draw two strings of twelve beads. Put a letter in each gap. A switch exchanges the two beads beside its letter. A letter on both strings names the same switch.</p>
+        <p><strong>Use one rule twice.</strong> Flip the orange pair in place. Cycle the five green pairs without reversing them. On the top string each pair stands for a line. On the bottom each pair stands for a point.</p>
+        <p>Five turns of the top string give the single swap <i>L</i>. Five turns of the bottom give <i>u</i>. Follow <i>u</i> on the top string to find <i>v</i>. Follow <i>v</i> on the bottom to find <i>C</i>. Now there are enough exchanges to connect every bead on the top string, and then every bead on the bottom one.</p>
+        <p>That gives sixteen switches. The earlier <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneComparison.md#what-the-calculation-proves">ring calculation</a> supplies <i>F</i> and <i>R</i>. Each of our two turns takes 17 presses. Together they generate the full switch group. Projecting to the Monster factor gives two generators there.</p>
+        <p><strong>Why change the pairs?</strong> All the moves that keep line pairs intact, even on all the affine rings together, preserve one common symmetry. Every point switch changes it. A plain rotation on the bottom string would preserve the line pairs too. It could never give <i>u</i> in combination with the top turn.</p>
+        <p>This proves a way to recover the switches. It still works formally if every switch acts alike. The <a href="#next-test">next problem</a> is to construct an action in which they differ.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/TwoTurns.md">Read the proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/OneSplit.md">Why one split suffices ↗</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/TwoTurns.py">Translate a word ↗</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="turn-walk" aria-label="Trace the two bead turns">
+          <div class="turn-row"><strong>Top string · x</strong><span>Lines inside pairs</span></div>
+          <svg class="turn-pic" id="turn-top" viewBox="0 0 395 148" role="img" aria-label="Top string"></svg>
+          <div class="turn-row"><strong>Bottom string · y</strong><span>Points inside pairs</span></div>
+          <svg class="turn-pic" id="turn-bottom" viewBox="0 0 395 148" role="img" aria-label="Bottom string"></svg>
+          <div class="turn-key"><span>Cycle five pairs</span><span>Flip one pair</span></div>
+          <figcaption aria-live="polite" aria-atomic="true"><h3 id="turn-title">Read the gaps</h3><span id="turn-detail">The two strings share switch labels. Each turn moves five pairs and flips one.</span></figcaption>
+          <div class="turn-status"><button type="button" id="turn-back" disabled>Back</button><span id="turn-index">1 of 7</span><button type="button" id="turn-next">Next step</button></div>
+          <noscript><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/TwoTurns.md">See the strings and all seven steps in the proof</a></noscript>
+        </figure>
+        <p class="side-note">The drawing shows how to recover the switches by conjugation. Each string is a separate calculation on twelve beads. The two turns do not act together on one set of twelve beads.</p>
+      </aside>
+    </article>
+
     <article class="chapter" id="three-pairs">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> Hand proof for review</p>
+        <p class="label">The local rule <span>/</span> Hand proof for review</p>
         <h2>Why five sides move</h2>
         <p>Number the sides of a hexagon from 0 to 5. Put a bead at each end of each side. Join alternate corners to form two triangles. The six other faces of this octahedron each contain three consecutive corners.</p>
         <p><strong>Give the turn two rules.</strong> Keep the beads on each side together as it travels. At each corner, the two beads that start there must move to one or both of the other corners of a single face of three consecutive corners.</p>
@@ -235,7 +264,7 @@
         <p>Start with 01, 23, and 45. The pair 01 cannot go to 34. Its two beads at B would have to land at A and C, outside any allowed face through B. So 01 goes forward to 12 or back to 50. Once one pair goes forward, the next cannot go back into that same place. All three go the same way.</p>
         <p><strong>Try crossing the arrows.</strong> With no crossing, the turn is a rigid rotation. The second step takes the pairing straight back to the first. With two or more crossings, the beads at the corner between them go to opposite vertices. No face contains both.</p>
         <p><strong>Every move beyond a rigid rotation has exactly one crossing.</strong> It makes one side stay put and reverse its beads. The other five sides move around it in order. Five steps later, only the beads on the stationary side have traded places.</p>
-        <p>Agreement between the four drawings makes one nonrigid turn enough to force the other three. We still need to explain why the original switches should require such a turn. The <a href="#four-rings">overlap calculation</a> gives a second route that dispenses with the face rule.</p>
+        <p>Agreement between the four drawings makes one nonrigid turn enough to force the other three. A <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Economy.md">cost comparison</a> favors the crossing, which takes 17 presses against 20 for a rigid rotation. Both are legal. The <a href="#four-rings">overlap calculation</a> gives a second route that dispenses with the face rule.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreePairs.md">Read the hand proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/SquareFlip.md">A cube and four arrows ↗</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/ShortTests.md">Switch tests ↗</a></div>
       </div>
       <aside class="side">
@@ -692,10 +721,11 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>What makes a third pairing necessary?</h2>
-    <p>Moving one old pairing to the other can be as simple as rotating the hexagon. That rotation swaps the two pairings forever. Our hand proof asks for a turn that reaches a third pairing on the second step.</p>
-    <p>Can the original switches require a turn that reaches a third pairing while respecting the faces? A useful test is whether the turn and rigid motions can produce even one individual side swap. A rigid rotation cannot. The five-step turn can.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/ShortTests.md">The switch argument ↗</a></div>
+    <h2>Can three short strings distinguish two switches?</h2>
+    <p>Take three four-bead strings. Label their gaps S v G, F u T, and J w L. The outside switches exchange beads inside pairs. Each middle switch separates a pair.</p>
+    <p>Can we construct those middle switches on a common space using the symmetries of nine points? A group of 72 coordinate changes would carry the three strings to every point and line comparison we need. The first check groups 4,096 possible sign readings into five cases. One case requires an exchange between two 24-dimensional spaces.</p>
+    <p>Construct that exchange and check that it is independent of how we reach it. A failure would rule out the proposed action early. Success would leave the other cases and the common switch relations to check.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreeStrings.md">The proposed test <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Research plan ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>

@@ -4,7 +4,7 @@
 
 **The goal is to explain why the switches can act differently.** If they all act alike, the presentation collapses and its even subgroup is trivial. The [existing computation](Switches.md) distinguishes two of them on 196,884 coordinates. A construction from small configurations would explain the distinction directly.
 
-[Current question · Why a third pairing?](#the-next-experiment) · [Four octahedra](FifthTurn/Overlaps.md) · [Midpoint triangles](FifthTurn/Cuboctahedron.md)
+[Current question · Three short strings](#the-next-experiment) · [Four octahedra](FifthTurn/Overlaps.md) · [Midpoint triangles](FifthTurn/Cuboctahedron.md)
 
 ## The next overlap
 
@@ -23,6 +23,18 @@
 The [change on 56 directions](FullSwitches/README.md) comes from an existing half-turn. In the [worked example](FullSwitches/ExactPaths.md) we choose compatible signs on the two paths, compute their relative change on all three copies of dimension 49,152, and check it against the turn. The [two-return argument](FullSwitches/TwoTests.md) then determines the turn up to an existing half-turn, assuming the specified signed lifts, the mirror, and a family of mixed-triangle comparisons. There is also an [angle formulation](FullSwitches/Angles.md).
 
 ### The next experiment
+
+**Construct one point exchange on a common space.** The [two-turn generation proof](FifthTurn/TwoTurns.md) uses two kinds of bead pairing. [One split](FifthTurn/OneSplit.md) explains why a search confined to line pairs must stall. Every such movement fixes the same involution. A point switch changes it. An action on a common object is still missing from this proposed construction.
+
+1. **Check the old moves first.** Use the [three-string criterion](FifthTurn/ThreeStrings.md) with twelve line operators, the three block exchanges, and 72 coordinate symmetries. Check the comparison between the two commutators before seeking a point operator. Reject an action that fails the three double-transposition trace tests.
+2. **Start where the signs change.** The [binary calculation](FifthTurn/ThreeStrings.txt) reduces 4,096 readings to five orbits. At a representative of the orbit of 2,048, compare the stabilizer actions on the two proposed spaces of dimension 24. A discrepancy rules out that candidate. Otherwise construct an intertwiner, verify independence of transport, and use it to constrain the remaining blocks.
+3. **Demand the whole action.** Check the square, braid, commutation with the order-eight stabilizer, and agreement across all three strings. A successful example with distinct outer switches proves noncollapse. Another description of the known pair-preserving subgroup alone would leave the central problem untouched.
+
+This plan follows a strategic and adversarial review. The construction should explain why the original eighteen switches can act differently. The [existing large witness](Switches.md) remains an independent benchmark.
+
+### Earlier question about a third pairing
+
+**Outcome.** A [four-bead correction](FifthTurn/Economy.md) constructs the desired turn. Rigid rotation is legal too. Extending the same agreement rule to all six rims actually forces rigidity under the face and row tests.
 
 **Can a third pairing be forced?** [Three pairs](FifthTurn/ThreePairs.md) derives the partial return on one drawing from the face and pairing rules. Under the earlier overlap tests, [two neighbors suffice](FifthTurn/ShortTests.md#two-neighbors-suffice) with no face rule. The two pairings have a literal meaning in the old switch group. A turn that sends one line switch to the other and then to a third conjugate takes the two rows of sides to successive pairings.
 

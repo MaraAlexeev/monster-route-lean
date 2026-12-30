@@ -1,0 +1,9 @@
+H n->G m->T h->L Q->n P->h R->m S->Q F->P J->R G->S T->F L->J
+tau n->n m->m h->h Q->R P->Q R->P S->F F->J J->S G->T T->L L->G
+72 ordered pairs. The three strings are disjoint, and tau cycles them.
+Orbit size, proposed z-positive dimension per reading, w bit
+1 852 0
+253 64 0
+506 64 0
+1288 0 0
+2048 24 1

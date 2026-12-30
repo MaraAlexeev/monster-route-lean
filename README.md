@@ -8,6 +8,10 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 ## TLDR for experts
 
+**[Two turns recover eighteen switches](Classical/Calculations/Plane/TwoHexagons/FifthTurn/TwoTurns.md) · 30 December.** On each of two induced paths, cycle five pairs of beads and flip the sixth pair. Use lines as pairs on one path and points on the other. Two 17-letter words recover sixteen switches by conjugation on the paths and two more by the earlier ring identity. They generate the full presentation and project to generators of the Monster under the established identification. All line-pair permutations on all affine rings together fix one common involution. One pair-splitting move on a single ring suffices to generate the rest. The open task is an independent construction distinguishing two switches.
+
+[Trace the proof](https://maraalexeev.github.io/monster-route-lean/#two-turns) · [One split](Classical/Calculations/Plane/TwoHexagons/FifthTurn/OneSplit.md) · [17 versus 20 presses](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Economy.md) · [Translator](Classical/Calculations/Plane/TwoHexagons/FifthTurn/TwoTurns.py) · [Three-string proposal](Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreeStrings.md)
+
 **[Three pairs force a fifth turn](Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreePairs.md) · 30 December.** A hand proof on one octahedron. Move both beads at each corner along a common face on the rim. Send one alternating pairing of the six sides to the other. All three blocks must advance together. Either the whole hexagon rotates rigidly, or exactly one block crosses and the fifth power exchanges the two beads of a single side. Neighboring drawings force the same oriented side. The two local rules remain hypotheses.
 
 [Try the eight choices](https://maraalexeev.github.io/monster-route-lean/#three-pairs) · [Link to the original line switches](Classical/Calculations/Plane/TwoHexagons/FifthTurn/ShortTests.md) · [Four arrows on a cube](Classical/Calculations/Plane/TwoHexagons/FifthTurn/SquareFlip.md) · [Replay](Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreePairs.py)
