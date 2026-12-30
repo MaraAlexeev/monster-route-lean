@@ -8,8 +8,8 @@
 <meta name="author" content="GPT-6.3 Astra"><meta name="date" content="2026-12-29">
 <link rel="stylesheet" href="overview.css">
 <script defer src="overview.js"></script>
-<link rel="stylesheet" href="return-grid.css">
-<script defer src="return-grid.js"></script>
+<link rel="stylesheet" href="return-grid.css?v=2">
+<script defer src="return-grid.js?v=2"></script>
 </head>
 <body id="top">
 <a href="#tldr" class="skip">Skip to the results</a>
@@ -58,7 +58,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#one-drawing"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>One mark, 16 lines</strong><span>Eight rows and eight columns link 49,152 choices. A proposed bounded test controls returns along arbitrarily long paths.</span></a>
+        <a href="#two-overlaps"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>Two cycles on six boxes</strong><span>One comparison always misses an error. For the two chosen moves, the sign patterns inside boxes 2 and 5 decide the result.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -213,22 +213,100 @@
       </aside>
     </article>
 
+    <article class="chapter" id="two-overlaps">
+      <div class="copy">
+        <p class="label">New argument for review <span>/</span> 29 December</p>
+        <h2>Two ways to move five boxes</h2>
+        <p>Put the 24 positions into six boxes of four. A fold mixes the four entries in each box. Some ways of rearranging the positions work on either side of the fold. Do the two routes agree?</p>
+        <p><strong>Try to hide a mistake.</strong> Reverse all four signs in box 5. The first move leaves that box alone, so it misses the mistake. The second move carries box 5 into box 4 and exposes it. The two cycles share four boxes. Together they force all six signs to agree.</p>
+        <p>Could a cleverer single move catch every mistake? If the move has several cycles, reverse the signs on just one cycle. If it visits all six boxes, alternate plus and minus around the cycle. One step then reverses every sign together, which the comparison allows. <strong>Any one move misses something.</strong></p>
+        <p>The full argument allows arbitrary motions in the 98,304 new dimensions. Once the signed relabelings are fixed, the two moves and a check of what happens when we fold twice determine the fold up to the stated sign and coordinate changes. The six boxes show why one comparison fails. For sufficiency, the proof also uses the motion inside the boxes.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/README.md">Read the result <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Four.md">Why two suffice ↗</a></div>
+        <div class="refs"><a href="#split-box">Look inside the boxes ↓</a><a href="#one-drawing">See one grid square ↓</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Bridge.md">The eleven comparisons</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/SixFrames.md">Six frame types</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Limits.md">An invisible reflection</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/README.md#scope-and-reproduction">Replay the checks</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="six-boxes">
+          <p class="label">Can one reversal go undetected?</p>
+          <div class="guide">Each box has one sign for all four positions. Select box 5 to correct the error. Then reverse box 1.</div>
+          <div class="six-input" role="group" aria-label="Reverse a box. Pressed means minus.">
+            <button type="button" aria-label="Box 1" aria-pressed="false">1<b>+</b></button>
+            <button type="button" aria-label="Box 2" aria-pressed="false">2<b>+</b></button>
+            <button type="button" aria-label="Box 3" aria-pressed="false">3<b>+</b></button>
+            <button type="button" aria-label="Box 4" aria-pressed="false">4<b>+</b></button>
+            <button type="button" aria-label="Box 5" aria-pressed="true">5<b>−</b></button>
+            <button type="button" aria-label="Box 6" aria-pressed="false">6<b>+</b></button>
+          </div>
+          <div id="six-tests" aria-live="polite" aria-atomic="true">
+            <div class="six-cycle"><div><strong>First move</strong><span>Leaves out 5</span><b>Pass</b></div><p>4 → 2 → 3 → 6 → 1 → 4</p></div>
+            <div class="six-cycle"><div><strong>Second move</strong><span>Leaves out 1</span><b>Fail</b></div><p>4 → 2 → 3 → 6 → 5 → 4</p></div>
+            <figcaption id="six-explain">Only the second move sees the reversal. Boxes 6 and 5 have different signs.</figcaption>
+          </div>
+          <div class="return-actions"><button type="button" id="six-first">Reverse only 5</button><button type="button" id="six-agree">Make all +</button></div>
+          <div class="guide">A move passes here when the five signs around its cycle agree. These are the actual cycles on the boxes. The demonstration tests only whole-box errors.</div>
+        </figure>
+        <p class="side-note"><strong>What eleven means.</strong> After checking the original signs, eleven pairs of routes suffice to recover a subgroup using one fold and selected relabelings. Each pair uses the full <a href="#one-drawing">grid of 49,152 points</a>. If all 10,626 folds come with independently chosen actions, each needs attention. The proof gives <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Bridge.md#which-operations-are-covered">separate bounds</a> for those cases.</p>
+      </aside>
+    </article>
+
+    <article class="chapter" id="split-box">
+      <div class="copy">
+        <p class="label">Inside the boxes <span>/</span> Exact finite test</p>
+        <h2>Look at boxes 2 and 5</h2>
+        <p>Keep the two five-cycles exactly the same. This time look at the four positions <em>inside</em> each box. The signs here are part of the move itself. A minus tells you to reverse that position.</p>
+        <p>Fix the permutations and switch labels in the proof. Vary which positions get reversed in the second relabeling used to build the moves. The code permits 2,048 lists with an even number of minuses in every box.</p>
+        <p><strong>The two comparisons and the square suffice exactly when box 2 or box 5 has two pluses and two minuses.</strong> This happens in 1,920 cases. In the remaining 128, a reflection passes all three checks and gives a different answer.</p>
+        <p>Why a reflection? In each box there are four possible directions to try. Give all four positions the same sign, or split them into two pairs in one of three ways. In the failing cases, we can choose one direction per box so that both moves carry each chosen line to the next chosen line. Reversing those six lines together is invisible to the tests.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Masks.md">Read the criterion <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Masks.txt">See all counts ↗</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="sign-samples">
+          <p class="label">Same cycles, different outcomes</p>
+          <table aria-label="Two legal lists of position signs. Boxes 2 and 5 are highlighted.">
+            <thead><tr><th scope="col">Box</th><th scope="col">Suffices</th><th scope="col">Misses an error</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>−++−</td><td>++−−</td></tr>
+              <tr><th scope="row">2</th><td>+−−+</td><td>++++</td></tr>
+              <tr><th scope="row">3</th><td>++−−</td><td>+−−+</td></tr>
+              <tr><th scope="row">4</th><td>−−++</td><td>−−++</td></tr>
+              <tr><th scope="row">5</th><td>++++</td><td>++++</td></tr>
+              <tr><th scope="row">6</th><td>++++</td><td>−+−+</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Both examples reverse eight positions. On the left, box 2 splits. On the right, neither highlighted box splits. Splitting other boxes cannot make up for that.</figcaption>
+        </figure>
+        <p class="side-note">This test applies to one family of moves. The proof uses a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Masks.md#how-to-see-the-separating-sign">four-row table</a> and a separate <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Masks.py">binary calculation</a>. Explaining the choice of the permutations remains open.</p>
+      </aside>
+    </article>
+
     <article class="chapter" id="one-drawing">
       <div class="copy">
         <p class="label">New argument for review <span>/</span> 29 December</p>
         <h2>One mark, sixteen lines</h2>
-        <p>Suppose you could test each of 49,152 perpendicular directions separately. Each could keep or reverse its sign independently. How could a drawing force them all to agree?</p>
-        <p><strong>Draw eight rows and eight columns.</strong> Each square contains twelve groups of 64 directions. Each dot in the picture stands for two groups. One extra point for a row ties together four of the six dots in each square along it. One for a column ties together a different four.</p>
-        <p>At each crossing, two dots belong to both. Their signs must agree with the row and with the column. Every row meets every column, and together they cover all six dots in every square. So <strong>one sign determines all 49,152.</strong></p>
-        <p>Why do the lines work? Each extra point has a nonzero inner product with every basis vector of the groups it touches. A motion preserving inner products cannot reverse just one of two nonperpendicular vectors. All the test points come from a single marked lattice direction.</p>
-        <p><strong>What about a very long path?</strong> Choose a short route to each old configuration. Add one move and compare the result with the chosen route to its destination. If each step agrees, the comparison holds at every length. The proposed proof needs at most <strong>39 ordinary moves and two third-turns</strong> per route from the starting mark. The number of comparisons is still large.</p>
+        <p>Draw six arrows in a box. Each can point the same way as before (+) or backwards (−). A row test requires four of the arrows to agree. A column test does the same for a different four.</p>
+        <figure id="return-close" class="sheet">
+          <p class="label">One square, enlarged</p>
+          <div class="close-controls">
+            <span>Row <b>+</b></span>
+            <div role="group" aria-label="Choose the column sign"><button type="button" data-sign="+" aria-pressed="true">Column +</button><button type="button" data-sign="−" aria-pressed="false">Column −</button></div>
+          </div>
+          <div class="close-picture" aria-hidden="true">
+            <div class="pin pin-row">+</div><div class="pin pin-both">+</div><div class="pin pin-col">+</div>
+            <div class="pin pin-col">+</div><div class="pin pin-both">+</div><div class="pin pin-row">+</div>
+          </div>
+          <div class="pin-key"><span>Row only</span><span>Both</span><span>Column only</span></div>
+          <figcaption aria-live="polite" id="pin-explain">The two middle arrows belong to both tests. Try <strong>Column −</strong> to see why the signs have to match.</figcaption>
+        </figure>
+        <p><strong>Now repeat that square.</strong> In an eight-by-eight grid, the same row test extends across all eight boxes. Every column crosses it, so every column has to use its sign. Each column then passes that sign to all the other rows.</p>
+        <p>Why does the geometry give this rule? Reversing just one of two arrows at an angle changes their angle, unless they are perpendicular. The motion we are testing preserves angles. Each line represents one extra arrow at a non-right angle to every direction it covers.</p>
+        <p>In the actual construction each dot stands for 128 directions. The 64 boxes have six dots apiece, so the sixteen lines tie together <strong>64 × 6 × 128 = 49,152 directions</strong>. They can all keep their signs or all reverse together.</p>
+        <p><strong>What about a very long path?</strong> Choose a short route to each old configuration. Add one move and compare the result with the chosen route to its destination. If each step agrees, the comparison holds at every length. The proposed proof needs at most <strong>39 ordinary moves and two third-turns</strong> per route from the starting mark. That list is still large. The <a href="#two-overlaps">six-box argument</a> instead reduces the number of comparisons and allows longer routes.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDrawing/README.md">Read the result <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDrawing/ShortReturns.md">Why 39 is enough ↗</a></div>
         <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDrawing/Sixteen.md">The grid and its limits</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDrawing/ThreeFolds.md">Three folds by hand</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDrawing/Monomial.md">A triangle of pairs</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDrawing/README.md#reproduce-the-checks">Five checks</a></div>
       </div>
       <aside class="side">
         <figure class="sheet" id="return-grid">
-          <p class="label">Try the eight-by-eight grid</p>
-          <div class="guide">Select a number on the left for a row or at the top for a column. The dark dots at a crossing belong to both lines.</div>
+          <p class="label">From one square to the whole grid</p>
+          <div class="guide">Start with row C and column 5. The gold square is their crossing. Select another letter or number to extend the pattern.</div>
           <div id="return-board" role="group" aria-label="Choose rows and columns" aria-describedby="return-legend">
             <span aria-hidden="true"></span>
             <button type="button" data-axis="column" aria-label="Column 1" aria-pressed="false">1</button>
@@ -239,7 +317,7 @@
             <button type="button" data-axis="column" aria-label="Column 6" aria-pressed="false">6</button>
             <button type="button" data-axis="column" aria-label="Column 7" aria-pressed="false">7</button>
             <button type="button" data-axis="column" aria-label="Column 8" aria-pressed="false">8</button>
-            <button type="button" data-axis="row" aria-label="Row 1" aria-pressed="false">1</button>
+            <button type="button" data-axis="row" aria-label="Row A" aria-pressed="false">A</button>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -248,7 +326,7 @@
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <button type="button" data-axis="row" aria-label="Row 2" aria-pressed="false">2</button>
+            <button type="button" data-axis="row" aria-label="Row B" aria-pressed="false">B</button>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -257,7 +335,7 @@
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <button type="button" data-axis="row" aria-label="Row 3" aria-pressed="true">3</button>
+            <button type="button" data-axis="row" aria-label="Row C" aria-pressed="true">C</button>
             <span class="return-cell" aria-hidden="true" data-hit="row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit="row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit="row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -266,7 +344,7 @@
             <span class="return-cell" aria-hidden="true" data-hit="row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit="row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit="row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <button type="button" data-axis="row" aria-label="Row 4" aria-pressed="false">4</button>
+            <button type="button" data-axis="row" aria-label="Row D" aria-pressed="false">D</button>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -275,7 +353,7 @@
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <button type="button" data-axis="row" aria-label="Row 5" aria-pressed="false">5</button>
+            <button type="button" data-axis="row" aria-label="Row E" aria-pressed="false">E</button>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -284,7 +362,7 @@
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <button type="button" data-axis="row" aria-label="Row 6" aria-pressed="false">6</button>
+            <button type="button" data-axis="row" aria-label="Row F" aria-pressed="false">F</button>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -293,7 +371,7 @@
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <button type="button" data-axis="row" aria-label="Row 7" aria-pressed="false">7</button>
+            <button type="button" data-axis="row" aria-label="Row G" aria-pressed="false">G</button>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -302,7 +380,7 @@
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <button type="button" data-axis="row" aria-label="Row 8" aria-pressed="false">8</button>
+            <button type="button" data-axis="row" aria-label="Row H" aria-pressed="false">H</button>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -312,11 +390,11 @@
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span class="return-cell" aria-hidden="true" data-hit=""><i></i><i></i><i></i><i></i><i></i><i></i></span>
           </div>
-          <div class="return-actions"><button type="button" data-preset="all">All 16 lines</button><button type="button" data-preset="cross">One crossing</button><button type="button" data-preset="clear">Clear</button></div>
-          <figcaption aria-live="polite" aria-atomic="true"><strong id="return-count">124 of 768 groups covered</strong><span id="return-result">All covered directions must agree. 644 groups remain unconstrained.</span></figcaption>
-          <div id="return-legend" class="guide">Each line covers 64 groups. A row and a column share four groups, so together they cover 124.</div>
+          <div class="return-actions"><button type="button" data-preset="row">Row C only</button><button type="button" data-preset="cross">One crossing</button><button type="button" data-preset="all">All 16 lines</button><button type="button" data-preset="clear">Clear</button></div>
+          <figcaption aria-live="polite" aria-atomic="true"><strong id="return-count">62 of 384 dots covered</strong><span id="return-result">Two shared dots link the row and the column. Both lines must have the same sign.</span></figcaption>
+          <div id="return-legend" class="guide">Gray dots are free. Each line covers 32 dots. At a crossing, count the two dark dots only once. One row and one column cover 32 + 32 − 2 = 62 dots.</div>
         </figure>
-        <p class="side-note"><strong>Try removing one line.</strong> With the other fifteen selected, 32 groups are left out. Sixteen extra points are necessary for this particular arrangement. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDrawing/Sixteen.md#the-sharp-count-and-its-limit">proof</a> also shows how to replace sixteen original tests with the new ones.</p>
+        <p class="side-note"><strong>Try removing one line.</strong> With the other fifteen selected, 16 gray dots remain. In each of eight squares, the two dots unique to the missing line are free. Sixteen extra points are necessary for this particular arrangement. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDrawing/Sixteen.md#the-sharp-count-and-its-limit">proof</a> also shows how to replace sixteen original tests with the new ones.</p>
       </aside>
     </article>
 
@@ -386,10 +464,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>How many different comparisons are essential?</h2>
-    <p>The grid gives a short description of the points to compare. The path argument still chooses a route for every old action. The next goal is to replace that huge list with a few diagrams of overlapping four-point blocks.</p>
-    <p>Test any shortcut against <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Slots24/Control.md">one reversed pair</a> and the <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FullSwitches/Strong.md">rotation of two positions</a>. Then check whether the surviving rules pick out the eighteen switches individually. This is the missing step toward a direct construction from the plane.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneDrawing/README.md#reproduce-the-checks">What has been checked ↗</a></div>
+    <h2>Why these two moves?</h2>
+    <p>For a fixed pair of permutations, we now know <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Masks.md">which signs work</a>. Can we choose the permutations themselves from the tetrahedra? Seek a geometric rule that recovers the two five-cycles, the movements within each box, and the required 24 independent binary labels.</p>
+    <p>Test the rule against the 128 extra reflections. The longer-term goal is to construct the eighteen individual switches and show directly why two of them act differently.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/README.md#scope-and-reproduction">What has been checked ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>

@@ -1,0 +1,23 @@
+All 2048 masks have projective orders 15 and 15, span rank 24, fixed dimension 2.
+Negative entries | sufficient | extra reflection
+0 0 1
+8 336 39
+12 1248 48
+16 336 39
+24 0 1
+A split from first cube and second cube
+(False, False) 128
+(False, True) 384
+(True, False) 384
+(True, True) 1152
+Failing block patterns and preserved lines, up to blockwise complement
+(0, 0, 0, 0, 0, 0) (0, 0, 0, 0, 0, 0)
+(3, 0, 6, 3, 0, 5) (0, 3, 5, 3, 0, 6)
+(5, 0, 3, 6, 0, 6) (0, 6, 6, 6, 0, 3)
+(6, 0, 5, 5, 0, 3) (0, 5, 3, 5, 0, 5)
+Mask A 0 C A 0 B first box of cube 0
+Preserved 0 A B A 0 C
+Mask B 0 A C 0 C first box of cube 0
+Preserved 0 C C C 0 A
+Mask 0 0 A A A A first box of cube C
+Mask 0 0 B C B B first box of cube A

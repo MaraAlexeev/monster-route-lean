@@ -1,0 +1,4 @@
+Old rays and merged vertices 98280 49912
+Edges, tree edges, remaining equations, rank 294840 49911 244929 60
+Edges, tree edges, remaining equations, rank 294840 49911 244929 60
+Zero discrepancy accepted. One changed edge sign rejected.

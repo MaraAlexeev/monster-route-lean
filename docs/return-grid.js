@@ -11,6 +11,19 @@
   const active = b => b.getAttribute("aria-pressed") === "true";
   const toggle = (b, on) => b.setAttribute("aria-pressed", String(on));
 
+  const detail = document.getElementById("return-close");
+  const signButtons = [...detail.querySelectorAll("[data-sign]")];
+  signButtons.forEach(button => button.addEventListener("click", () => {
+    signButtons.forEach(other => toggle(other, other === button));
+    const sign = button.dataset.sign;
+    const conflict = sign === "−";
+    detail.classList.toggle("conflict", conflict);
+    detail.querySelectorAll(".pin-col").forEach(pin => pin.textContent = sign);
+    detail.querySelectorAll(".pin-both").forEach(pin => pin.textContent = conflict ? "+/−" : "+");
+    document.getElementById("pin-explain").textContent = conflict ?
+      "Conflict. Each middle arrow would have to keep its direction for the row and reverse for the column. Try Column +." :
+      "It works. Each middle arrow now has one sign. Starting the row with − would force the column to use − too.";
+  }));
   function render() {
     const cols = lines.slice(0, 8).map(active);
     const rows = lines.slice(8).map(active);
@@ -20,22 +33,61 @@
     cells.forEach((cell, index) => {
       const row = rows[Math.floor(index / 8)], col = cols[index % 8];
       cell.dataset.hit = row && col ? "both" : row ? "row" : col ? "col" : "";
-      // Each cell represents two cosets, each with the same six blocks.
-      hits += row && col ? 12 : row || col ? 8 : 0;
+      hits += row && col ? 6 : row || col ? 4 : 0;
     });
-    readout.textContent = hits.toLocaleString("en-US") + " of 768 groups covered";
-    if (r + c === 16) result.textContent = "Every group is covered. All 49,152 directions must have the same sign.";
-    else if (r && c) result.textContent = "All covered directions must agree. " + (768 - hits) + " groups remain unconstrained.";
-    else if (r || c) result.textContent = "Parallel lines share no groups. Select a " + (r ? "column" : "row") + " to connect them.";
-    else result.textContent = "Choose a row or column. Each line reaches 64 groups.";
+    readout.textContent = hits + " of 384 dots covered";
+    if (r + c === 16) result.textContent = "All 49,152 directions must have the same sign. Select a letter on the left to remove a row.";
+    else if (r + c === 15) result.textContent = "Look along the missing line. In each of its eight squares, two dots are still free.";
+    else if (r === 1 && c === 1) result.textContent = "Two shared dots link the row and the column. Both lines must have the same sign.";
+    else if (r && c) result.textContent = "Every selected row crosses every selected column. All colored dots must agree. " + (384 - hits) + " gray dots remain free.";
+    else if (r || c) result.textContent = (r + c > 1 ? "Parallel lines share no dots. " : "Four dots in each of eight squares must agree. ") + (r ? "Pick a number to add a column." : "Pick a letter to add a row.");
+    else result.textContent = "Select a letter at left for a row or a number above for a column.";
   }
   lines.forEach(b => b.addEventListener("click", () => {toggle(b, !active(b)); render();}));
   for (const button of root.querySelectorAll("[data-preset]")) {
     button.addEventListener("click", () => {
       const mode = button.dataset.preset;
-      lines.forEach((b,i) => toggle(b, mode === "all" || (mode === "cross" && (i===4 || i===10))));
+      lines.forEach((b,i) => toggle(b, mode === "all" || (mode === "row" && i===10) || (mode === "cross" && (i===4 || i===10))));
       render();
     });
   }
+  render();
+})();
+
+// The two induced five-cycles in Overlap/Direct.py.
+(() => {
+  "use strict";
+  const boxes = [...document.querySelectorAll("#six-boxes .six-input button")];
+  const cards = [...document.querySelectorAll(".six-cycle")];
+  const cycles = [[4,2,3,6,1], [4,2,3,6,5]];
+  const sign = i => boxes[i-1].getAttribute("aria-pressed") === "true" ? "−" : "+";
+  const set = (button, on) => button.setAttribute("aria-pressed", String(on));
+  function render() {
+    boxes.forEach((b,i) => b.querySelector("b").textContent = sign(i+1));
+    const errors = cycles.map((cycle, i) => {
+      const card = cards[i];
+      const j = cycle.findIndex((x,k) => sign(x) !== sign(cycle[(k+1)%5]));
+      card.dataset.ok = String(j === -1);
+      card.querySelector("b").textContent = j === -1 ? "Pass" : "Fail";
+      const trail = card.querySelector("p");
+      trail.replaceChildren();
+      [...cycle,4].forEach((x,k) => {
+        if (k) trail.append(" → ");
+        const mark = document.createElement("span");
+        mark.textContent = x + sign(x);
+        mark.classList.toggle("minus", sign(x) === "−");
+        trail.append(mark);
+      });
+      return j === -1 ? "" : "Boxes " + cycle[j] + " and " + cycle[(j+1)%5] + " have different signs.";
+    });
+    let msg;
+    if (!errors[0] && !errors[1]) msg = "Both pass. All six signs agree. Try reversing box 1 or box 5.";
+    else if (errors[0] && errors[1]) msg = "Both moves detect a change. " + errors[0] + " Try reversing only box 5.";
+    else msg = (errors[0] ? "Only the first move sees the reversal. " : "Only the second move sees the reversal. ") + (errors[0] || errors[1]);
+    document.getElementById("six-explain").textContent = msg;
+  }
+  boxes.forEach((button, i) => button.addEventListener("click", () => {set(button, sign(i+1) === "+"); render();}));
+  document.getElementById("six-first").addEventListener("click", () => {boxes.forEach((b,i) => set(b,i===4)); render();});
+  document.getElementById("six-agree").addEventListener("click", () => {boxes.forEach(b => set(b,false)); render();});
   render();
 })();

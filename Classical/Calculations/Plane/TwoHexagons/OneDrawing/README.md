@@ -40,6 +40,10 @@ The [proof](ShortReturns.md) specifies the routes and verifies that the referenc
 
 One route costs at most $15+23+1$ and the other at most $16+23$. The initial turn and one further turn are counted separately. The numbers are upper bounds. If legal coordinate sign changes are allowed between folds, the first line has an elementary [three-fold proof](ThreeFolds.md), and two do not suffice.
 
+## A separate bound on the number of comparisons
+
+[Two cycles on six boxes](../Overlap/README.md) give a way to use fewer routes at the cost of allowing longer words. That argument distinguishes the generated subgroup from a list of independently supplied motions.
+
 ## What remains open
 
 The 24-coordinate geometry, the display rotations on the common part, and the comparison rule are hypotheses. A single mark generates the test points, but the drawing alone has not yet been shown to force the angle condition. The conclusion recovers the action up to the [specified changes of coordinates](../Slots24/Partners.md#5-the-remaining-sign-in-the-first-factor). The individual eighteen switches and their relations still require a separate argument. This is not a proof of the existence or simplicity of the Monster from a grid.

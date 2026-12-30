@@ -1,0 +1,8 @@
+Orders of ba and b²a 15 15
+Pair orbit sizes [240, 36]
+Words of length ≤3 on the two averages give 30 rows of rank 24.
+Their a,b differences have rank 22. The common fixed space has basis m,sm.
+Two cycles on blocks (4 2 3 6 1) and (4 2 3 6 5)
+Block sign lists passing first, second, both [4, 4, 2]
+The block reflection commutes with the fold and both unsigned moves.
+Both signed moves detect the block reflection, even up to sign.

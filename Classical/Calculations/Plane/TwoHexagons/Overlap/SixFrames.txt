@@ -1,0 +1,21 @@
+Frame 2 colors [2, 12] size 3542 generators 4
+Neighbor orbit representatives and sizes [(13, 1), (14, 1), (21, 480), (49, 180), (145, 2880)]
+Frame 3 colors [3, 5, 18] size 48576 generators 4
+Neighbor orbit representatives and sizes [(13, 35), (14, 35), (133, 1792), (385, 1680)]
+Frame 4 colors [4, 6, 13, 15] size 1457280 generators 3
+Neighbor orbit representatives and sizes [(13, 56), (14, 56), (21, 1792), (28, 896), (49, 672), (145, 7), (146, 7), (157, 56)]
+Frame 7 colors [7, 8, 9, 10, 11, 17, 19] size 4145152 generators 2
+Neighbor orbit representatives and sizes [(13, 21), (14, 21), (25, 630), (26, 630), (152, 1120), (153, 1120)]
+Frame 14 colors [14, 16] size 2637824 generators 2
+Neighbor orbit representatives and sizes [(13, 1760), (21, 495), (22, 495), (161, 792)]
+Nonbase neighbor relations 27 stabilizer transports 15
+Base 1 orbit 24 generators 2 nontree edges 25 retain loops (0, 1)
+Base 2 orbit 23 generators 2 nontree edges 24 retain loops (0, 2)
+Base 3 orbit 22 generators 2 nontree edges 23 retain loops (0, 2, 3)
+Base 4 orbit 21 generators 3 nontree edges 43 retain loops (1, 2)
+Base 5 orbit 20 generators 2 nontree edges 21 retain loops (0, 1, 2)
+Base 6 orbit 3 generators 3 nontree edges 7 retain loops (0, 1, 2, 3)
+Base 7 orbit 1 generators 4 nontree edges 4 retain loops (0, 1, 2, 3)
+Base 9 orbit 16 generators 4 nontree edges 49 retain loops ()
+Permutation relators 196 sign relators 23
+Positive octad monomial stabilizer generators 4

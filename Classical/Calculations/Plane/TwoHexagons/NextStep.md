@@ -22,11 +22,15 @@ The [change on 56 directions](FullSwitches/README.md) comes from an existing hal
 
 ### The next experiment
 
-**Can we replace a list indexed by every old action with a few drawings?** The [grid argument](OneDrawing/README.md) now bounds the length of every route by 39 ordinary moves and two third-turns. It is the number of comparisons that remains large. Decreasing 39 by another move would leave this problem intact.
+**What selects the two moves?** The [new proof proposal](Overlap/README.md) reduces one fold to two overlaps and a square after signed relabelings are calibrated. It gives eleven grid comparisons for a generated subgroup. The old [39-move bound](OneDrawing/README.md) and this comparison count apply to different lists. A [reflection](Overlap/Limits.md) rules out silently extending the check to untouched independent folds.
 
-1. Use one frame per [permutation orbit](OneDrawing/FrameRadius.md), and classify the possible folds out of each representative under its stabilizer. Prove that relabeling preserves the proposed comparison on the unknown lifts. The 19 frame orbits alone do not imply 19 tests.
-2. Try to generate the relations acting trivially on the old marks from this list and the signed relabeling relations. Keep track of whether the list generates the kernel as a group or only after taking conjugates. A scalar action on one subspace need not survive arbitrary conjugation. Test every shortcut against [one reversed pair](Slots24/Control.md), [the two-position rotation](FullSwitches/Strong.md), and [the reflection missed by a deficient input list](OneDrawing/Sixteen.md#sharp-even-for-all-two-turn-returns).
-3. If this works, choose the eighteen individual switches, verify the relations, and distinguish two switches. Use the [matrix witness](Switches.md) as a control. Identifying the whole generated group up to conjugacy cannot pick the individual generators.
+The [split test](Overlap/Masks.md) settles the first variation. With the two permutations and switch labels fixed, 1,920 of the 2,048 allowed output sign lists determine the fold, and 128 have an extra reflection. There is a criterion on two blocks for this particular family.
+
+1. Now vary the permutations within the boxes while preserving the same two five-cycles. Require signed relabelings before and after the fold. Can the three pairings of the four positions in each box predict the good permutations? Compare the [binary ranks](Overlap/Direct.py) and the pair orbits. An unsuccessful sufficient test alone does not establish a second solution.
+2. Seek an incidence argument for the 24-dimensional span of the two averaged labels. The [six invariant lines](Overlap/Masks.md#the-error-if-both-tests-on-boxes-fail) and the [one-move and missing-square examples](Overlap/Four.md#why-a-single-probe-cannot-suffice-here) give controls.
+3. If a geometric choice emerges, use the resulting calibrated operations to construct and check the eighteen individual switches. Compare against the [matrix witness](Switches.md). Identifying a generated group up to conjugacy cannot identify the individual generators.
+
+The [six coordinate types](Overlap/SixFrames.md) and [old sign checks](Overlap/Old.md) give alternatives to enumerating all old actions. The direct ordering check still uses the binary sign rule. Try to replace it by a short geometric condition without presuming that the new motions already agree.
 
 [Reduction of the 11-move comparisons](TwoMarks/Tests.md) · [Counterexample to using just one opening](TwoMarks/Balanced.md) · [Why different drawings meet the angle bounds](TwoMarks/MixedBounds.md)
 
