@@ -1,0 +1,10 @@
+The 144 four-pair choices through two specified blocks give all 2,048 block-even words by differences.
+The two rows commute on 24 coordinate vectors. The return acts on all 120 starting rays as g.
+1 aaa aaa aaa gives a
+2 bbb ddd bbb gives d
+3 bee cuu bee gives c
+4 bee euu bee gives e
+5 abb Bbc abb gives bBc
+4 cards leave 4 normalized assignments out of 64
+5 cards leave 2 normalized assignments out of 64
+All 1,120 starting triangle rows in the six-bit model have combined rank 5.

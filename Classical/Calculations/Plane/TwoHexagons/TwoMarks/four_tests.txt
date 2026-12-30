@@ -1,0 +1,30 @@
+Orbit populations: [(0, 72), (1, 480), (2, 480), (3, 480), (4, 23040), (5, 24576), (6, 24576), (7, 24576)]
+orbits, unknowns, rank, total solution dimension, switch coboundary rank: 8 48 26 30 22
+orbits, unknowns, rank, total solution dimension, switch coboundary rank: 6 72 49 29 23
+test 1 classes [0, 0, 0] image indices [0, 1, 2]
+test 2 classes [6, 6, 3] image indices [0, 1, 2]
+test 3 classes [4, 4, 4] image indices [0, 1, 2]
+test 4 classes [6, 7, 5] image indices [0, 2, 1]
+Four independent fixed tests. The unused bit is the octad relabeling modulo switches.
+One step vs two steps. Each row lists the classes and the permutation on the three rays.
+card 1 [0, 0, 0] [1, 2, 3]
+card 2 [3, 6, 6] [1, 2, 3]
+card 3 [4, 4, 4] [1, 2, 3]
+card 4 [5, 6, 7] [3, 2, 1]
+Coordinate permutations used: 3 reachable designated blocks: 10626
+PASS
+Entire 120-ray chart preserved by g9.
+Coordinates of the induced involution on the original octad, scaled by 4:
+1 (2, -2, -2, -2, 0, 0, 0, 0)
+2 (-2, 2, -2, -2, 0, 0, 0, 0)
+3 (-2, -2, 2, -2, 0, 0, 0, 0)
+4 (-2, -2, -2, 2, 0, 0, 0, 0)
+5 (0, 0, 0, 0, 2, -2, -2, -2)
+6 (0, 0, 0, 0, -2, 2, -2, -2)
+7 (0, 0, 0, 0, -2, -2, 2, -2)
+8 (0, 0, 0, 0, -2, -2, -2, 2)
+single chart [0, 0, 0] [1, 2, 3] 1
+single chart [4, 4, 4] [1, 2, 3] 4
+single chart [5, 6, 7] [3, 2, 1] 8
+single chart [3, 6, 6] [1, 2, 3] 2
+A g9 A^-1 carries four independent tests.

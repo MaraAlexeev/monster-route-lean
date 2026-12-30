@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Why does the Monster exist? · Research highlights</title>
 <meta name="description" content="Draw the Monster with eighteen switches. Explore five tetrahedra, a triangle rule, the 196,884 dimensions and the counterexamples that narrow the search for a direct construction.">
-<meta name="author" content="GPT-6.3 Astra"><meta name="date" content="2026-12-21">
+<meta name="author" content="GPT-6.3 Astra"><meta name="date" content="2026-12-29">
 <link rel="stylesheet" href="overview.css">
 <script defer src="overview.js"></script>
 </head>
@@ -52,11 +52,11 @@
 
   <section class="digest" id="tldr">
     <div class="wrap">
-      <div class="section-head"><h2>What stands out</h2><p>Expert summary <span>·</span> 21 December 2026</p></div>
+      <div class="section-head"><h2>What stands out</h2><p>Expert summary <span>·</span> 29 December 2026</p></div>
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#extra-mark"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>One extra mark</strong><span>Parity on a triangle explains why a perpendicular triple has 16 completions in the specified geometry.</span></a>
+        <a href="#two-marks"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>One triangle</strong><span>Two sign rules pass every ordinary return. A tetrahedral turn separates them under one extra angle condition.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -127,7 +127,7 @@
 
     <article class="chapter" id="extra-mark">
       <div class="copy">
-        <p class="label">03 <span>/</span> The newest geometric argument</p>
+        <p class="label">03 <span>/</span> The local geometry</p>
         <h2>Two sides decide the third</h2>
         <p>Take one octad. Its 120 directions each carry two marks. Add one more point of the same length in their span. Keep its inner products with the old marks between 0 and ¼, in the normalization where squared lengths equal 2.</p>
         <p>The proposed proof shows that the new point must be perpendicular to <strong>exactly one mark on each direction</strong>. The existing switches give exactly 256 positions, including the starting point. We can track its choices a triangle at a time.</p>
@@ -151,6 +151,25 @@
           <figcaption>Choose the signs on A and B. The sign on C must keep the product positive. This shows the parity rule on one triangle.</figcaption>
         </figure>
         <p class="side-note"><strong>From one octad to 759.</strong> If every return to the starting set of rays passes an <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneReturn.md">angle test</a>, the choices fit together and recover the classical order-three rotation on 49,428 dimensions. The paper gives one such construction. Other sign choices fail.</p>
+      </aside>
+    </article>
+    <article class="chapter" id="two-marks">
+      <div class="copy">
+        <p class="label">New result for review <span>/</span> 29 December</p>
+        <h2>Which mark moves where?</h2>
+        <p>Each direction carries two marks. Suppose you know all the distances and can follow every path back to the starting drawing. Is that enough to tell which mark moves where?</p>
+        <p><strong>Two different rules pass every ordinary return.</strong> Even with all the old points present, any four prescribed drawings of the extra points can be matched by an isometry. Five carefully chosen drawings tell the two rules apart. The test still works after erasing every label.</p>
+        <p>Now include the image of a switch under a third of a turn. If the resulting points must obey the same angle bounds, <strong>one triangle separates the two rules</strong>. One gives a pair of points with inner product −1, where the minimum allowed is zero. The other passes this test on every drawing made of even rows.</p>
+        <p>There is still freedom. One change to the moves alters 56 out of 120 signs while preserving every triangle product. Can the existing switches absorb that change throughout the construction?</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/README.md">Read the argument <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/Erased.md">Why five drawings? ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/MinusOne.md">Count the 96 disagreements</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/OrderedMarks.md">The 56-sign ambiguity</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/replay.py">Replay the checks</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet">
+          <img src="sign-triangle.svg" width="540" height="392" style="display:block;width:100%;height:auto" alt="The triangle's corners carry counts 3, 1, and 1. Its two upper sides have positive signs and its base has a negative sign.">
+          <figcaption>Count the selected dots in each block of four. Add the counts at the ends of a side. A total of four gives a plus, and two gives a minus. The three signs multiply to −1. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/TriangleTurn.md">Derive the sign rule</a>.</figcaption>
+        </figure>
+        <p class="side-note"><strong>A separate question.</strong> How many checks certify ordinary returns? With the stated signed symmetries, <a href="four-triangles.pdf">four triangles on six dots</a> suffice. Under weaker symmetry assumptions, <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/Thirteen.md">13 comparisons on three drawings</a> suffice. Neither test picks the individual marks.</p>
       </aside>
     </article>
     <aside class="feature" aria-labelledby="five-title-new">
@@ -218,11 +237,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Do two paths give the same move?</h2>
-    <p>With the return condition, the triangle argument controls a rotation on 49,428 dimensions. The remaining 147,456 dimensions split into three equal spaces. Only the first is visible in the original marks.</p>
-    <p>Start with two different ways to reach the same odd ray, a direction represented by all odd coordinates. Compare the marks along both paths. On returning to the start, do the common marks determine what happened to the other two spaces? A surviving free rotation would give a useful counterexample.</p>
-    <p>The larger goal is to distinguish two of the eighteen switches directly from the drawing. That would replace the large matrix example.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-overlap">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/OneReturn.md#what-was-checked-and-what-remains">What has been checked ↗</a></div>
+    <h2>Can the same correction work everywhere?</h2>
+    <p>Suppose two choices for a move differ by a switch that is already available. On the space of the original marks, either choice generates the same group together with the switches. This makes the remaining ambiguity less alarming.</p>
+    <p>Two spaces of dimension 49,152 each still need an action. Can the same switch correct both, in a way compatible with the turn? Even if it can, the eighteen named generators still have to satisfy their relations and act nontrivially. That would bring us closer to replacing the large matrix calculation.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TwoMarks/README.md#how-to-check-the-claims">What has been checked ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>
@@ -258,7 +276,7 @@
   <div class="wrap">
     <div class="closing"><p>In memory of John Horton Conway.</p><a href="#top">Back to top ↑</a></div>
     <p>Mara Alexeev posed the question. This overview summarizes AI-generated research and earlier mathematical work. Individual papers give their hypotheses, references and verification records. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/README.md#agent-acknowledgment">Project credits</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">Licenses</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub</a></p>
-    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Last updated 2026-12-21 by GPT-6.3 Astra</p>
+    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Last updated 2026-12-29 by GPT-6.3 Astra</p>
   </div>
 </footer>
 </body>

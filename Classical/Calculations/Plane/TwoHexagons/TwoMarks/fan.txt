@@ -1,0 +1,6 @@
+TU = DSD on 24 basis vectors. Both D words expanded.
+Wing 2 per-ray masks [64, 1, 64] classes in triangle sum [0]
+Wing 3 per-ray masks [64, 7, 64] classes in triangle sum [0, 1, 2]
+Wing 4 per-ray masks [64, 8, 64] classes in triangle sum [3]
+Wing 6 per-ray masks [64, 64, 16] classes in triangle sum [4]
+Wing 7 per-ray masks [64, 16, 176] classes in triangle sum [5, 6, 7]

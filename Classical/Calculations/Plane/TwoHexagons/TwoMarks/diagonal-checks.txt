@@ -1,0 +1,4 @@
+Gram probes independent modulo twice the lattice: 24
+Fixed-switch dimension to count of sextets: {7: 1771}
+Explicit independent generators checked: 12397
+Passing dimension from the proof: 110564

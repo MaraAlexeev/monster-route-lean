@@ -1,0 +1,6 @@
+Both rows fixed. The switch exchanges the two marks on 4(e5-e6).
+Circled counts [3, 1, 1, 1, 1, 1] projector trace 3.5
+Squared projection to the first octad: {0: 2160, 8: 61440, 16: 34560, 32: 120}
+Old neighbors of an edge mark at inner product 1/16: 94208
+Old neighbors of a chart mark at inner product 1/16: 69120
+The 80,000 degree threshold separates the old points with any five charts.

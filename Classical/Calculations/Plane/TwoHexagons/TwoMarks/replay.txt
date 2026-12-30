@@ -1,0 +1,15 @@
+TriangleTurn assertions passed, matches transcript
+erased assertions passed, matches transcript
+OrderedMarks assertions passed, matches transcript
+fan assertions passed, matches transcript
+one_return assertions passed, matches transcript
+thirteen assertions passed, matches transcript
+independent assertions passed, matches transcript
+balanced assertions passed, matches transcript
+challenge assertions passed, matches transcript
+counter assertions passed, matches transcript
+four_tests assertions passed, matches transcript
+ThreeMoves assertions passed, matches transcript
+MagicSquare assertions passed, matches transcript
+Pentagram assertions passed, matches transcript
+SharedDiagonals assertions passed, matches transcript

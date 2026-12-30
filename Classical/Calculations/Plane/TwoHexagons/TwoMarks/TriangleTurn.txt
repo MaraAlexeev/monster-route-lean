@@ -1,0 +1,7 @@
+Third-turn sign convention passed on all 64^3 entries and the edge axes.
+Model 0, explicit switch on 3+13: inner product -1
+Model 0 triangle bit after turning the switch and after two ordinary moves 1 0
+Distances to 256-mark orbit {32: 3, 56: 120, 64: 132, 96: 1}
+Model 1 triangle bit after turning the switch and after two ordinary moves 0 0
+Distances to 256-mark orbit {0: 1, 56: 120, 64: 135}
+Checked 120 directions and both sign lists on all 1120 triangles.

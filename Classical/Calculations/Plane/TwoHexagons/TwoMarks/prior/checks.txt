@@ -1,0 +1,38 @@
+test_moments.py
+Pairs of distinct charts: 401856 [((0, 40), 40320), ((0, 48), 26880), ((1, 48), 161280), ((3, 56), 139776), ((12, 64), 33600)]
+Independent triangle discrepancies: 4480
+Witness charts: [(1, 2, 3, 9), (4, 10, 11, 12), (7, 15, 20, 21), (8, 13, 18, 22), (6, 16, 17, 23), (5, 14, 19, 24)] [(6, 7, 8, 9), (5, 10, 11, 12), (1, 13, 17, 21), (2, 16, 20, 22), (3, 15, 18, 23), (4, 14, 19, 24)]
+Shared ray: (-1, -1, -1, 1, 1, -1, -1, -1, -3, -1, -1, -1, 1, -1, 1, 1, 1, 1, -1, 1, 1, 1, 1, -1)
+Actual return flips two signs. Dot product 31/16. OneReturn fails.
+Counter({(3, 1, 'Counter({2: 3, 0: 1})', 'Counter({0: 4, 1: 4})'): 139776, (12, 16, 'Counter({6: 12, 8: 3, 0: 1})', 'Counter({8: 1632, 6: 1024, 10: 1024, 4: 192, 12: 192, 0: 16, 16: 16})'): 33600}) CacheInfo(hits=173362, misses=14, maxsize=None, currsize=14)
+full moment 6720
+escape.py
+Distinct auxiliary incidences of degree one: 44800
+Independently maskable vulnerable occurrences: 8960
+Independent disagreements on shared triangles: 4480
+Witness distinguished blocks: [(1, 2, 3, 9), (6, 7, 8, 9)]
+Passed all 4,480 prescribed squares on 537600 chart-ray tests.
+Same check applies to all six block choices.
+Passed all 30 expanded witness squares on 120 original rays each.
+Shared root triangle changes exactly one sign.
+FAILED alternate six-move return. Two flipped rays, inner product 31/16.
+FAILED eight-move return using split auxiliaries only. Same two flipped rays.
+Different words for a common diagonal need not agree in this model.
+triangle_check.py
+Pairs of distinct charts: 401856 [((0, 40), 40320), ((0, 48), 26880), ((1, 48), 161280), ((3, 56), 139776), ((12, 64), 33600)]
+Independent triangle discrepancies: 4480
+Witness charts: [(1, 2, 3, 9), (4, 10, 11, 12), (7, 15, 20, 21), (8, 13, 18, 22), (6, 16, 17, 23), (5, 14, 19, 24)] [(6, 7, 8, 9), (5, 10, 11, 12), (1, 13, 17, 21), (2, 16, 20, 22), (3, 15, 18, 23), (4, 14, 19, 24)]
+Shared ray: (-1, -1, -1, 1, 1, -1, -1, -1, -3, -1, -1, -1, 1, -1, 1, 1, 1, 1, -1, 1, 1, 1, 1, -1)
+Actual return flips two signs. Dot product 31/16. OneReturn fails.
+Triangle equations: 1120 rank 112 independent sign bits 8
+One triangle orbit inside O. Sign subgroup size 512 . Coordinate octads through 123: 21.
+Distinct odd rays by number of flipped blocks: [(0, 24), (2, 7168), (4, 2240)]
+Each repeated nonanchor odd ray has a common dependent triangle with an anchor.
+local_checks.py
+Every 3-set off the starting octad extends to 2, 7, or 15 octads meeting it in four.
+Checked the two four-coordinate reflection rules.
+One full chart gives 6 x 1120 ordered triples.
+One altered lift at 4(e9-e10) passes every return of length <=4 and fails g,h,q,h,g.
+routes.py
+Verified 280 four-move swaps and routes for all 2,024 coordinate triples.
+Shortener, 4,000 samples with fixed seed across all five shapes: [(((2, 2, 2), 1), 18), (((2, 2, 2), 3), 8), (((2, 2, 2), 5), 670), (((2, 2, 2), 7), 350), (((2, 2, 4), 1), 1), (((2, 2, 4), 3), 5), (((2, 2, 4), 5), 96), (((2, 2, 4), 7), 103), (((2, 3, 3), 2), 14), (((2, 3, 3), 4), 32), (((2, 3, 3), 6), 559), (((2, 3, 3), 8), 1142), (((2, 3, 3), 10), 546), (((3, 3, 4), 2), 2), (((3, 3, 4), 4), 1), (((3, 3, 4), 6), 4), (((3, 3, 4), 8), 11), (((3, 3, 4), 10), 12), (((4, 4, 4), 0), 12), (((4, 4, 4), 4), 414)]

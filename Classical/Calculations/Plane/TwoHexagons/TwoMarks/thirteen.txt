@@ -1,0 +1,17 @@
+orbits, unknowns, rank, total solution dimension, switch coboundary rank: 15 72 49 38 23
+38 dimensions of allowable functions = 15 type constants + 23 further switch dimensions.
+Optional stronger template: 4320 triples, 144 choices for fixed blocks, differences span dimension 11.
+0 1-2 1-3 2-3 (1,)
+0 1-3 1-5 3-5 (4,)
+0 1+3 1-5 3+5 (0, 1, 5)
+1239 1-4 1-5 4-5 (5,)
+1239 1-5 1-7 5-7 (12,)
+1239 1-5 +----+++ ++++---- (7, 11, 12)
+1279 1-3 1-4 3-4 (8,)
+1279 1-7 1-8 7-8 (3,)
+1279 1-3 1-5 3-5 (7, 8, 13)
+1279 3-5 3-7 5-7 (6, 7, 13)
+1279 3-5 3-8 5-8 (9, 10, 13)
+1279 1+2 1+3 2-3 (7,)
+1279 1-3 +--+-+-+ ++--+-+- (14,)
+Rank 13. Free columns: 2, and 9+10.

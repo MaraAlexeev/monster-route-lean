@@ -1,0 +1,15 @@
+five-dot witness
+wing 2 comparison bit 0
+wing 3 comparison bit 0
+wing 4 comparison bit 0
+wing 6 comparison bit 0
+wing 7 comparison bit 0
+ten-step witness
+wing 2 comparison bit 0
+wing 3 comparison bit 0
+wing 4 comparison bit 0
+wing 6 comparison bit 0
+wing 7 comparison bit 0
+The altered ten-step sextet is absent from all 896 first moves.
+All 32 changed input rays are odd.
+Both counterexamples fail a return test in their original replays.
