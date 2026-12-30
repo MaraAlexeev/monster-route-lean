@@ -22,11 +22,11 @@ The [change on 56 directions](FullSwitches/README.md) comes from an existing hal
 
 ### The next experiment
 
-**How local can the partner rule be?** The [24-position argument](Slots24/README.md) recovers the action on the two unmarked spaces from the old drawings, the prescribed common turn, the half-turns, and comparisons on paths. The [last step needs only two returns](Slots24/TwoGenerators.md). The earlier [kernel test](Slots24/KernelExchange.md#a-finite-hypothesis) could still involve an enormous number of paths.
+**Can we replace a list indexed by every old action with a few drawings?** The [grid argument](OneDrawing/README.md) now bounds the length of every route by 39 ordinary moves and two third-turns. It is the number of comparisons that remains large. Decreasing 39 by another move would leave this problem intact.
 
-1. Begin with one mirror return. Replace the full kernel list by short loops inside one partition and between two different partitions whose distinguished blocks meet in three positions. Prove that the loops and their conjugates generate every word acting trivially on the old marks, or exhibit a word they miss. A bound from enumerating all old group elements is already available.
-2. Keep the [eight-position comparison](Slots24/Descent.md) separate. Test every proposal against [the single reversed pair](Slots24/Control.md) and [the rotation of two positions](FullSwitches/Strong.md). Failure on either rules out the proposed shortcut.
-3. For a surviving rule, choose specific lifts of the eighteen named switches. Verify their relations and exhibit two distinct switches. Conjugacy of the entire group does not prove a relation for the chosen words. Use the [matrix witness](Switches.md) as an independent control.
+1. Use one frame per [permutation orbit](OneDrawing/FrameRadius.md), and classify the possible folds out of each representative under its stabilizer. Prove that relabeling preserves the proposed comparison on the unknown lifts. The 19 frame orbits alone do not imply 19 tests.
+2. Try to generate the relations acting trivially on the old marks from this list and the signed relabeling relations. Keep track of whether the list generates the kernel as a group or only after taking conjugates. A scalar action on one subspace need not survive arbitrary conjugation. Test every shortcut against [one reversed pair](Slots24/Control.md), [the two-position rotation](FullSwitches/Strong.md), and [the reflection missed by a deficient input list](OneDrawing/Sixteen.md#sharp-even-for-all-two-turn-returns).
+3. If this works, choose the eighteen individual switches, verify the relations, and distinguish two switches. Use the [matrix witness](Switches.md) as a control. Identifying the whole generated group up to conjugacy cannot pick the individual generators.
 
 [Reduction of the 11-move comparisons](TwoMarks/Tests.md) · [Counterexample to using just one opening](TwoMarks/Balanced.md) · [Why different drawings meet the angle bounds](TwoMarks/MixedBounds.md)
 

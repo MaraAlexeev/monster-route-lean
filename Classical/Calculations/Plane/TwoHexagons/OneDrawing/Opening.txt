@@ -1,0 +1,2 @@
+Octad traces: 1 empty, 28 pairs, 35 tetrads modulo complement
+All 64 sign rows realized. All 2016 cross products zero.

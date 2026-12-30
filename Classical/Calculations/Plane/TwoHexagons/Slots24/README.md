@@ -45,7 +45,7 @@ If the old bilinear signs are already given, skip the first test and the sign re
 
 ## Where the argument stops
 
-The dimension, the old geometry, and part of the turn are inputs. The proof still needs compatibility on many paths. It does not yet construct the eighteen named switches from a small drawing, verify their individual relations, or prove finiteness and simplicity. Group conjugacy alone cannot identify a particular word in the generators. The [next experiment](../NextStep.md#the-next-experiment) asks how much of the path hypothesis can be removed.
+The dimension, the old geometry, and part of the turn are inputs. The proof still needs compatibility on many paths. It does not yet construct the eighteen named switches from a small drawing, verify their individual relations, or prove finiteness and simplicity. Group conjugacy alone cannot identify a particular word in the generators. The [eight-by-eight grid](../OneDrawing/README.md) now bounds the length of the required paths. The [next experiment](../NextStep.md#the-next-experiment) concerns their number.
 
 ## Reproduce the checks
 

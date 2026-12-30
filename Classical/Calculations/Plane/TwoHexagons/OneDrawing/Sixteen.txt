@@ -1,0 +1,8 @@
+P ['1.2.3.10', '6.15.18.24', '5.13.20.23', '8.14.17.21', '4.9.11.12', '7.16.19.22']
+Crossings [6, 9, 10, 22] [1, 1, 0, 0, 1, 1]
+Crossings [6, 9, 14, 23] [0, 1, 1, 1, 1, 0]
+Dimensions of L, A, B, L+A, L+B, L+A+B are 4 4 4 8 8 11
+Opening: 56 even rays and one 4 by 16 odd rectangle
+Label grid: 8 by 8 with 2 labels per cell
+768 tiles. 16 bridges. 16 private deletions.
+Connected basis size 49152
