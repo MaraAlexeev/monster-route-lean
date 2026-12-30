@@ -2,6 +2,8 @@
 
 [Try the beads](https://maraalexeev.github.io/monster-route-lean/#fifth-turn) · [Two ways to test the fold](Alignment.md) · [A central edge](Edge.md) · [Counterexample](Counterexample.md) · [Earlier marking problem](../Spokes/README.md)
 
+**[A rook board and two tetrahedra](TwoDrawings.md)** recover every entry of the 24-card translation from two horizontal readings, conditional on commutation. The [forward proof](Forward.md) reduces the last comparison to ten short inputs with local checks. It includes a [reflection argument](EightCards.md), a [Fourier calculation](DoublyOdd.md), and a counterexample obtained by changing the signs at the blank card.
+
 **[Three strings on one space](FromThreeStrings.md)** starts with the nine-point plane and constructs a nonabelian action. [One point](OnePoint.md) gives the local argument. [The small cube](Latin.md) fails at the next point. Run [the action](ThreeStringAction.py) with `--full` for the standalone verification.
 
 **[Two turns recover all eighteen switches](TwoTurns.md)** by changing from line pairs to point pairs. [One split](OneSplit.md) explains the obstruction to staying with line pairs. The [17-press argument](Economy.md) distinguishes the crossing from a rigid rotation. [Three strings](ThreeStrings.md) records the original criterion.

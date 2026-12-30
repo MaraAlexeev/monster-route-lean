@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="three-pairs.css">
 <script defer src="three-pairs.js"></script>
 <link rel="stylesheet" href="three-strings.css">
+<link rel="stylesheet" href="two-drawings.css">
+<script defer src="two-drawings.js"></script>
 <script defer src="three-strings.js"></script>
 <link rel="stylesheet" href="two-turns.css">
 <script defer src="two-turns.js"></script>
@@ -42,7 +44,7 @@
       <p class="label">Finite groups <span>·</span> Conway’s crayon test</p>
       <h1 id="question">Why does the<br><em>Monster</em> exist?</h1>
       <p class="lead">Can a drawing that fits on one sheet explain the largest sporadic simple group?</p>
-      <p>The drawing should let us compute with the group, see why it is finite and simple, and count its elements. Eighteen switches fit on the sheet. A construction from nine points now separates the switches. Its hardest step still takes a large calculation.</p>
+      <p>The drawing should let us compute with the group, see why it is finite and simple, and count its elements. Eighteen switches fit on the sheet. A construction from nine points now separates the switches. Two small drawings explain a key choice. Verifying the full construction still takes computation.</p>
       <div class="actions"><a class="button" href="#tldr">See the findings <span>↓</span></a><a href="switches.html#drawing">Try the switches <span>↗</span></a></div>
     </div>
     <figure class="exhibit">
@@ -74,7 +76,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. The group argument uses a change of generators and an identification theorem.</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#three-strings"><span class="eyebrow">03 &nbsp; Latest result</span><strong>Three strings of beads</strong><span>Mark 24 sets of lines in a nine-point plane. A rule on six changing lines gives an action distinguishing the switches.</span></a>
+        <a href="#two-drawings"><span class="eyebrow">03 &nbsp; Latest result</span><strong>Two tetrahedra</strong><span>A rook board and two tetrahedra determine the 24-card rule. Ten final comparisons remain in the computer-assisted proof.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -229,15 +231,52 @@
       </aside>
     </article>
 
+    <article class="chapter" id="two-drawings">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> Neighboring switches</p>
+        <h2>A rook board and two tetrahedra</h2>
+        <p>In the <a href="#three-strings">nine-point construction</a>, moving one step changes six lines. We used a rule for moving 24 cards with them. Could some other rule work?</p>
+        <p><strong>Keep the point switch and the other moves fixed.</strong> If pressing two neighboring points in either order gives the same result, two drawings determine every entry of the card rule. Mark the shared line alone. Then mark all three parallels.</p>
+        <p><strong>One line gives a rook board.</strong> Sixteen cards meet the changing lines. Arrange them on a 4 × 4 board. A rook has six destinations. The subsets of those six with an odd number of squares give 32 choices. Complementary choices pair up, leaving exactly two paths to each of the sixteen cards in the calculation.</p>
+        <p><strong>Three parallels give two tetrahedra.</strong> The eight remaining cards split into two sets of four. Within one set, each route in the calculation is an edge. Count +1 if the two selected vertices agree on whether they touch the edge, and −1 if they disagree. Divide the total by eight.</p>
+        <p><strong>Does the rule work?</strong> Yes, for the specified construction. We can now prove commutation by hand on one 156-dimensional piece. The full proof uses local checks and ten final comparisons, down from 107. A change of signs shows why the six lines alone leave a choice.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/TwoDrawings.md">Why the rule is forced <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Forward.md">Why the rule works ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/EightCards.md">The reflection proof</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/DoublyOdd.md">The Fourier calculation</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Forward.txt">Exact replay</a><a href="#next-test">What remains</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="edge-count">
+          <p class="eyebrow">Compare two vertices</p>
+          <div class="choices" role="group" aria-label="Choose a vertex pair">
+            <button type="button" aria-pressed="false">A and A</button>
+            <button type="button" aria-pressed="true">A and B</button>
+            <button type="button" aria-pressed="false">A and E</button>
+          </div>
+          <svg viewBox="0 0 360 224" role="img" aria-label="A and B agree on two edges and disagree on four."></svg>
+          <figcaption aria-live="polite" aria-atomic="true"><output>(2 − 4) ÷ 8 = −¼</output><p class="explain">AB touches both vertices. CD touches neither. The other four edges touch just one.</p></figcaption>
+        </figure>
+        <p class="side-note">D is the fourth vertex, drawn inside the triangle ABC. Each vertex stands for one card. E is on the other tetrahedron.</p>
+        <figure id="rook-steps">
+          <svg viewBox="0 0 128 128" role="img" aria-label="A rook in the second row and second column can move to three other squares in each.">
+            <rect width="128" height="128" fill="#f4f2e9"/>
+            <path fill="#d4e7df" d="M32 0H64V128H32Z M0 32H128V64H0Z"/>
+            <path stroke="#8da69d" fill="none" d="M0.5 0.5H127.5V127.5H0.5Z M32 0V128M64 0V128M96 0V128 M0 32H128M0 64H128M0 96H128"/>
+            <g fill="#006960"><circle cx="16" cy="48" r="5"/><circle cx="80" cy="48" r="5"/><circle cx="112" cy="48" r="5"/><circle cx="48" cy="16" r="5"/><circle cx="48" cy="80" r="5"/><circle cx="48" cy="112" r="5"/></g>
+            <path fill="#172f39" d="M37 37h5v4h4v-4h4v4h4v-4h5v8l-4 4v7h4v4H37v-4h4v-7l-4-4z"/>
+          </svg>
+          <figcaption><strong>Six destinations.</strong> The rook can reach three squares along its row and three along its column. The starting square is excluded.</figcaption>
+        </figure>
+      </aside>
+    </article>
+
     <article class="chapter" id="three-strings">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> A direct construction</p>
+        <p class="label">Three strings <span>/</span> A direct construction</p>
         <h2>Three strings on one space</h2>
         <p>Put four beads on a string and label the three gaps. A press exchanges the beads beside its gap. Make three such strings. Can we carry out all nine exchanges on the same object and still add the switches elsewhere in the plane?</p>
         <p><strong>A small cube almost works.</strong> Give each string one axis of a 4 × 4 × 4 cube. The common line can select one cell in every row in 576 ways. All fail at the next point. Two planes that would have to cut out equally many cells cut out zero and four.</p>
         <p><strong>Keep the twelve lines together.</strong> Draw nine points in three rows of three, with arithmetic modulo three. Mark sets of lines on 24 cards. There’s one blank, eight single lines missing the origin, four parallel classes, eight bundles through other points, and three ways to pair the four lines through the origin.</p>
         <p>When the origin moves one place, six lines change status. The rule for moving the 24 coordinates depends on how the cards meet those six lines. Eight coordinates move together by a reflection. The other sixteen combine with signs given by the parity of the overlap.</p>
-        <p><strong>The result.</strong> The construction gives all eighteen switches on 196,884 dimensions without assuming that the Monster exists. Two exact checks verify that neighboring point switches commute. Showing why this works by hand is still open. The identification with the Monster uses the separate group argument.</p>
+        <p><strong>The result.</strong> The construction gives all eighteen switches on 196,884 dimensions without assuming that the Monster exists. The <a href="#two-drawings">new argument</a> explains part of the comparison by hand. The full check still uses a computer. The identification with the Monster uses the separate group argument.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/FromThreeStrings.md">Read the construction <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreeStringAction.py">Compute with the switches ↗</a></div>
         <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Latin.md">Why the cube fails</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/ThreeStringFull.txt">Full check</a><a href="#two-turns">How two turns generate all eighteen</a></div>
       </div>
@@ -780,10 +819,10 @@
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
     <h2>Why do the two orders agree?</h2>
-    <p>Choose two neighboring points. Press their switches in either order. The results agree on all 196,884 basis directions. Symmetry reduces the calculation to 107 cases. A second check uses just six shared signs to separate the answers.</p>
-    <p>One sign choice shows how much still needs explaining. Reverse the blank card on the way into the translation and on the way out, keeping the point rule fixed. The coordinate symmetries still work. Now the point switches disagree in 32 entries on a single input. In <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/FromThreeStrings.md#one-coefficient-selects-the-sign">one worked example</a>, two contributions of −1/64 must match one of −1/32. The change gives +1/32 instead.</p>
-    <p>The next goal is a short argument on the six lines that explains the cancellation for every input and pinpoints why that one change spoils it.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/FromThreeStrings.md#the-decisive-comparison">The comparison <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Research plan ↗</a></div>
+    <p>A braid and a half-turn reduce the old 107 cases to 27 short inputs. A reflection argument, a Fourier calculation, and further local checks bring that down to ten. The remaining task is to understand what those ten have in common.</p>
+    <p><strong>Start with the shared signs.</strong> Five lines miss both points, and there is one more shared sign on their common line. Together they sort the calculation into four kinds of readings. For the simplest reading the six signs are all positive. Just two of the ten inputs belong there. Can one geometric argument handle both?</p>
+    <p><strong>Check the sign choice.</strong> Reverse the exchanges involving the blank card on the symmetric matrices. The same lines, affine moves, and local braids survive, but now one coefficient is 1/16 in one order and −5/64 in the other. A geometric explanation should say what distinguishes those two outcomes.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Forward.md#the-ten-remaining-inputs">See the ten inputs <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Research plan ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>
