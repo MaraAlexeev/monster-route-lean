@@ -1,0 +1,35 @@
+14 switches. Pairs of (rows, blanks) after each round.
+(62,120) (118,272) (240,642) (516,1662) (1174,4102) (2690,10062) (6218,24816) (14894,64180) (9700,23068) (14004,29940) (18952,33306) (23590,28450) (27071,18892) (29318,12220) (30692,6986) (31401,2940) (31639,392) (31669,28) (31671,0)
+31671 distinct conjugates in the model.
+A B C m* u v w n*  ->  J F L m w* G n B*
+A^(TJwLuFBGvC) = S
+Dual m^W = L^(wn), A^W = C.
+GFTJL flips 32, rows 100 100 0, X commutes
+GFTJL flips 48, rows 318 417 417, X braids
+GFTJL ring 2 with X 00,01,10,11 0 0 1 0
+GFTLJ ring 4 with X 00,01,10,11 0 0 0 0
+GFJTL ring 8 with X 00,01,10,11 0 0 1 1
+GFJLT ring 8 with X 00,01,10,11 0 0 1 1
+GFLTJ ring 8 with X 00,01,10,11 0 0 0 0
+GFLJT ring 4 with X 00,01,10,11 0 0 0 0
+GTFJL ring 8 with X 00,01,10,11 0 0 1 1
+GTFLJ ring 8 with X 00,01,10,11 0 0 0 0
+GTJFL ring 16 with X 00,01,10,11 0 0 2 2
+GTJLF ring 4 with X 00,01,10,11 0 0 0 0
+GTLFJ ring 32 with X 00,01,10,11 0 0 4 4
+GTLJF ring 8 with X 00,01,10,11 0 0 1 1
+GJFTL ring 16 with X 00,01,10,11 0 0 2 2
+GJFLT ring 32 with X 00,01,10,11 0 0 4 4
+GJTFL ring 8 with X 00,01,10,11 0 0 2 2
+GJTLF ring 8 with X 00,01,10,11 0 0 0 0
+GJLFT ring 8 with X 00,01,10,11 0 0 0 0
+GJLTF ring 4 with X 00,01,10,11 0 0 0 0
+GLFTJ ring 8 with X 00,01,10,11 0 0 2 2
+GLFJT ring 16 with X 00,01,10,11 0 0 2 2
+GLTFJ ring 16 with X 00,01,10,11 0 0 2 2
+GLTJF ring 8 with X 00,01,10,11 0 0 1 1
+GLJFT ring 8 with X 00,01,10,11 0 0 1 1
+GLJTF flips 32, rows 101 101 0, X commutes
+GLJTF flips 33, rows 322 467 467, X braids
+GLJTF ring 2 with X 00,01,10,11 0 0 1 0
+1536 total 0 0 28 26

@@ -8,6 +8,10 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 ## TLDR for experts
 
+**[One edge, one face, and a fifth turn](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Octahedron.md) · 30 December.** The six ring points and the two alternating triples give the octahedron graph. Mark a ring edge S and cut the twelve-bead string at the three corners of either face on S. Reverse the order of the pieces. The two choices give inverse turns whose fifth power is S. A separate test with seven points selects the same turn for a prescribed cycle. Deriving the test from compatibility across rings remains open.
+
+[Try all eight faces](https://maraalexeev.github.io/monster-route-lean/#octahedron-turn) · [Seven-point proof](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Seven.md) · [Counterexample for arbitrary cycles](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Octahedron.md#where-it-breaks) · [Replay](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Octahedron.py)
+
 **[Why five turns can leave one swap](Classical/Calculations/Plane/TwoHexagons/FifthTurn/README.md) · 30 December.** Open the twelve-switch ring at S. Cycle five inner pairs, move every bead, and minimize the number of adjacent swaps. The sharp cost on the path is 37. The fifth power exchanges the ends and restores every other bead. The [earlier ring calculation](Classical/Calculations/Plane/TwoHexagons/OneComparison.md#what-the-calculation-proves) identifies the end swap as S. Two compatible alignments in the existing model select the same return if each must determine the fold independently. The extra requirements still need a geometric derivation.
 
 [Try the beads](https://maraalexeev.github.io/monster-route-lean/#fifth-turn) · [Two alignments](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Alignment.md) · [The central edge](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Edge.md) · [Why a change of exchange matters](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Counterexample.md) · [Checks](Classical/Calculations/Plane/TwoHexagons/FifthTurn/README.md#replay)

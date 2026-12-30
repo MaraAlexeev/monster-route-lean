@@ -2,6 +2,8 @@
 
 [Try the beads](https://maraalexeev.github.io/monster-route-lean/#fifth-turn) · [Two ways to test the fold](Alignment.md) · [A central edge](Edge.md) · [Counterexample](Counterexample.md) · [Earlier marking problem](../Spokes/README.md)
 
+**[Follow-up · The octahedron](Octahedron.md)** gives a direct construction from a triangular face. [Seven point switches](Seven.md) recognize the same movement under a different assumption.
+
 **The short answer.** Five turns restore the five pairs in the middle of a string. The two ends change places each time. After an odd number of turns they are still exchanged. Why should the ends move, and why should the pairs return right side up?
 
 We found two rules that do this. The first fits on a sheet of paper. The second uses the tetrahedra and the existing Monster model. Both are proposed arguments for review. Neither rule has been derived from incidence alone.

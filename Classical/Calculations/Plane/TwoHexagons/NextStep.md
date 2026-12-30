@@ -22,11 +22,13 @@ The [change on 56 directions](FullSwitches/README.md) comes from an existing hal
 
 ### The next experiment
 
-**Why require the meeting at the ends?** The [twelve-bead argument](FifthTurn/README.md) gives the end swap after five turns under a closing condition and a minimum-length rule. The [two-alignment proof](FifthTurn/Alignment.md) recovers the same return in the known model under a different assumption. Neither premise yet follows from the original incidence rules.
+**Can overlap force the rule?** [One marked edge and a triangular face](FifthTurn/Octahedron.md) construct the turn. The [seven-point test](FifthTurn/Seven.md) recognizes it among the 64 lifts of a specified side cycle. Neither gives a reason that every local drawing must pass the test.
 
-1. Try to derive just one contact. For the displayed cycle on the five inside pairs, transport the edge C by a proposed turn. Does it meet the edge v in one bead? The 16-swap and 37-swap words have opposite answers. A rule about the inside pairs alone cannot work.
-2. Seek a reason for preserving the gaps between the pairs, or for minimizing crossings. The 37-swap movement followed by a reversal in one pair still passes the contact test. Its fifth power reverses all five pairs and exchanges the ends.
-3. Test whether the two frames associated to a [central edge](FifthTurn/Edge.md) come from two equivalent incidence drawings. Specify what must stay fixed in the identification. If the exchange can change, [the extra action can move to it](FifthTurn/Counterexample.md).
+1. Keep the two alternating triples on $m,n$. Draw two rings by omitting matchings that differ by a transposition. They share four sides. Mark a common side and write down which flags of the overlap survive a step in both drawings. Compare the two possible directions before comparing individual beads. A point alone cannot be the transported object, since its two flags can separate.
+2. Seek a consistency condition only on shared data. Derive the commutations with the six point switches first. The two surviving movements differ just on the jump across the marked side. Check whether agreement on one more drawing implies the seventh commutation. State the condition before inspecting the desired word.
+3. Test the controls. The plain turn fixes the ends. Flipping the pair at the jump passes the six commutations but fails the seventh. Testing only against lines and the exterior point cannot separate the movements, since the six pair swaps commute with those switches. Any proposal must also explain why the five sides move in their prescribed order.
+
+The goal is a rule that selects and relates actual movements. The noncollapse and group identification questions require separate arguments. See [the earlier alignments](FifthTurn/Alignment.md) for what is currently known in the established model.
 
 [Earlier question about the markings](Spokes/README.md) · [Exact switch words](Spokes/Words.md) · [Full-space limitation](Spokes/Braid.md)
 
