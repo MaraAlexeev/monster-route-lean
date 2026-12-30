@@ -2,6 +2,8 @@
 
 [Try the drawing](https://maraalexeev.github.io/monster-route-lean/#two-overlaps) · [Proof for one fold](Four.md) · [How the comparisons fit together](Bridge.md) · [Counterexamples](Limits.md)
 
+**Follow-up.** [A pentagon and a swap](../Selection/README.md) give a smaller pair by movement count. [Two local agreements](../Selection/Pins.md) select the unsigned movements used below.
+
 **Proposed classical argument for review.** In the 24-position construction, one fold acts on six blocks of four. Some operations are signed relabelings both before and after that fold. We can therefore compare two routes. Relabel and then fold, or fold and then use the corresponding new labels. Once the signed relabelings have been calibrated, **two well-chosen overlaps and the square of the fold suffice** to determine its extension to the new space, up to the stated changes of signs and coordinates. One overlap always leaves an error undetected.
 
 ## Draw it

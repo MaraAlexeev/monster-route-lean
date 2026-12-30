@@ -10,6 +10,8 @@
 <script defer src="overview.js"></script>
 <link rel="stylesheet" href="return-grid.css?v=2">
 <script defer src="return-grid.js?v=2"></script>
+<link rel="stylesheet" href="pentagon.css">
+<script defer src="pentagon.js"></script>
 </head>
 <body id="top">
 <a href="#tldr" class="skip">Skip to the results</a>
@@ -58,7 +60,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#two-overlaps"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>Two cycles on six boxes</strong><span>One comparison always misses an error. For the two chosen moves, the sign patterns inside boxes 2 and 5 decide the result.</span></a>
+        <a href="#pentagon-swap"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>A pentagon and one swap</strong><span>Minimize how many tetrahedra move, then how many vertices. One pair of cycle lengths wins. Two arrangements still work.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -213,9 +215,49 @@
       </aside>
     </article>
 
+    <article class="chapter" id="pentagon-swap">
+      <div class="copy">
+        <p class="label">Latest argument for review <span>/</span> 29 December</p>
+        <h2>A pentagon and one swap</h2>
+        <p>How little can we move and still detect a mistake? Arrange six tetrahedra as shown. <strong>Turn the five around the rim one step. Swap the center with one corner.</strong> These are two separate tests of the same fold, which mixes the four entries on each tetrahedron.</p>
+        <p>Count a tetrahedron each time it changes places. All six must be connected. A six-cycle alone misses <a href="#two-overlaps">an alternating sign error</a>, so both moves must change places and share at least one tetrahedron. That costs at least seven changes of place. A triangle and a square could do that too. To break the tie, count the vertices that move, too.</p>
+        <p>A marking picks one vertex on each tetrahedron. We allow <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/Pins.md#what-the-marking-rule-supplies">64 markings</a>, with any three choices determining the rest. To preserve them, the triangle and square must move at least 38 vertices. The turn moves 20 and the swap moves 16, for a total of <strong>36</strong>.</p>
+        <p><strong>Look inside one tetrahedron that stays in place during the swap.</strong> Two of its vertices exchange places. Give them opposite signs. Now repeat the swap. Each vertex visits both signs and returns with its sign reversed. Equal signs would cancel, leaving a reflection that no test in this pair detects.</p>
+        <p>With opposite signs, the two comparisons and a check of folding twice determine the fold on the extra 98,304 dimensions, up to the stated choices of sign and coordinates. This proposal assumes the earlier <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Bridge.md">calibration</a>. Two arrangements attain the minimum. Only one preserves the same choice of a marked vertex on every tetrahedron.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/README.md">Read the drawing rule <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/Minimum.md">Why 36 is minimal ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/Proof.md">Why opposite signs work</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/Check.txt">Exact checks</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/Pins.md">How to recover the earlier pair</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="rim-demo">
+          <div class="rim-keys"><span>→ Turn the rim</span><span>↕ Swap 5 and 6</span></div>
+          <svg viewBox="0 0 350 222" role="img" aria-label="Each numbered circle is one tetrahedron. The turn sends 4 to 2, 2 to 3, 3 to 6, 6 to 1, and 1 back to 4. The swap exchanges 5 and 6.">
+            <defs><marker id="rim-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#006960"/></marker></defs>
+            <g fill="none" stroke="#006960" stroke-width="2.7" marker-end="url(#rim-tip)"><path d="M200 34 L282 75"/><path d="M297 113 L271 169"/><path d="M230 196 L122 196"/><path d="M80 171 L54 115"/><path d="M66 75 L148 34"/></g>
+            <path d="M175 50 V89 M168 58 L175 49 L182 58 M168 81 L175 90 L182 81" fill="none" stroke="#a33e22" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#172f39" font-size="20" font-weight="650" text-anchor="middle"><g transform="translate(175 21)"><circle r="19" stroke="#a33e22" stroke-width="2" fill="#fffefa"/><text y="7">6</text></g><g transform="translate(309 88)"><circle r="19" stroke="#006960" stroke-width="2" fill="#fffefa"/><text y="7">1</text></g><g transform="translate(258 196)"><circle r="19" stroke="#006960" stroke-width="2" fill="#fffefa"/><text y="7">4</text></g><g transform="translate(92 196)"><circle r="19" stroke="#006960" stroke-width="2" fill="#fffefa"/><text y="7">2</text></g><g transform="translate(41 88)"><circle r="19" stroke="#006960" stroke-width="2" fill="#fffefa"/><text y="7">3</text></g><g transform="translate(175 118)"><circle r="19" stroke="#a33e22" stroke-width="2" fill="#fffefa"/><text y="7">5</text></g></g>
+          </svg>
+          <p class="rim-note">Each circle is one tetrahedron.</p>
+          <div class="rim-trace">
+            <p class="label">Inside tetrahedron 4</p>
+            <p>Track a plus sign from vertex A to B and back. At each stop, multiply by the sign there.</p>
+            <div class="rim-buttons" role="group" aria-label="Choose signs on A and B">
+              <button type="button" aria-pressed="true">Opposite signs</button><button type="button" aria-pressed="false">Equal signs</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <div class="rim-track">
+                <span>Start at A<b>+</b></span><span>× <strong id="rim-b">−</strong><i>→</i></span><span>At B<b id="rim-mid">−</b></span><span>× +<i>→</i></span><span>Back at A<b id="rim-end">−</b></span>
+              </div>
+              <figcaption id="rim-answer">B is negative and A is positive. The two swaps reverse the starting sign. Starting at B gives the same reversal.</figcaption>
+            </div>
+          </div>
+        </figure>
+        <p class="side-note">The same choice applies in all four stationary tetrahedra. Of the 32 allowed sign patterns confined to them, 16 reverse the traveling pair, and 16 leave it unchanged.</p>
+      </aside>
+    </article>
+
     <article class="chapter" id="two-overlaps">
       <div class="copy">
-        <p class="label">New argument for review <span>/</span> 29 December</p>
+        <p class="label">Earlier construction <span>/</span> 29 December</p>
         <h2>Two ways to move five boxes</h2>
         <p>Put the 24 positions into six boxes of four. A fold mixes the four entries in each box. Some ways of rearranging the positions work on either side of the fold. Do the two routes agree?</p>
         <p><strong>Try to hide a mistake.</strong> Reverse all four signs in box 5. The first move leaves that box alone, so it misses the mistake. The second move carries box 5 into box 4 and exposes it. The two cycles share four boxes. Together they force all six signs to agree.</p>
@@ -464,10 +506,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Why these two moves?</h2>
-    <p>For a fixed pair of permutations, we now know <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/Masks.md">which signs work</a>. Can we choose the permutations themselves from the tetrahedra? Seek a geometric rule that recovers the two five-cycles, the movements within each box, and the required 24 independent binary labels.</p>
-    <p>Test the rule against the 128 extra reflections. The longer-term goal is to construct the eighteen individual switches and show directly why two of them act differently.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Overlap/README.md#scope-and-reproduction">What has been checked ↗</a></div>
+    <h2>Can the original switches tell the two arrangements apart?</h2>
+    <p>Watch the turn carry tetrahedron 4 to tetrahedron 2. Two vertices of each stay put under the exchange. Does the turn carry a stationary vertex to another stationary vertex? A <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/Minimum.md">short argument</a> shows that this happens exactly when the movements share a marking.</p>
+    <p>Try to derive that single fact from the original switches. If both arrangements also satisfy those relations, use both as controls and look for a construction independent of the marking. The larger goal is to see directly why two of the eighteen switches act differently.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/README.md#reproduce-the-checks">What has been checked ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>

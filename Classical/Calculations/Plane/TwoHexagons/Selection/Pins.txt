@@ -1,0 +1,18 @@
+Lifts of each cycle 192 192
+Order 5 against 5, 10, 15: 2 4 12
+Order 10 against 5, 10, 15: 4 12 32
+Order 15 against 5, 10, 15: 12 32 88
+All classes 198
+Order-15 classes transitive on both kinds of pairs 84
+Surviving classes after order, first leg, distinct pins, next pin [88, 6, 4, 1]
+Classes dropping first leg, distinct pins, or next pin [16, 2, 4]
+Pins of the second lift in normalized field coordinates (3, 3, 1, 1, 1, 3)
+Original pins 4 6 12 14 20 22
+Original pins 3 8 9 16 19 21
+Original positions for 0, 1, w, w^2 in each box
+1 4 2 1 3
+2 6 5 7 8
+3 12 9 11 10
+4 14 16 13 15
+5 20 19 18 17
+6 22 24 23 21

@@ -1,0 +1,9 @@
+64 markings recover all 4096 legal sets in the earlier coordinates.
+Minimum unsigned vertex counts over single cycles of lengths 2,3,4,5: 16 18 20 20
+Normalized exchanges 8 with common marking 4 without 4
+Two orbits. Local test on the arrow 4 to 2 agrees in all eight cases.
+For each normalized exchange, 32 legal stationary masks, 16 full and 16 reflections.
+Before fold translations the sign rank is 6 with a common marking and 11 without.
+128 positive cases. Cut ranks 4 then 6. Sign rank 11. Label rank 24. Fixed-label dimension 2.
+128 negative cases. Common sign lines checked in all six boxes.
+For common origins the two successful through-origin sign choices give inverse signed swaps.
