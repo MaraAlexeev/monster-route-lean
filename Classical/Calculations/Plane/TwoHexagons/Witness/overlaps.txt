@@ -1,0 +1,9 @@
+576 survive phase tests, 552 survive both.
+All 98280 labels are exactly the small orbit in Directions.
+Three shears and the fixed octad test passed.
+27 switch words, each with eight fixed names. Orbits of size 759 and 2024.
+On names, the three parallel Klein groups have six orbits of four.
+18 retained words. Octads avoiding the deleted name 506. Triple orbits 253 and 1771.
+White 28 pairs, one block of trace -8. Board 15 groups of eight, 30 blocks of trace 8.
+Mixed 128 pairs, both labels odd. All 31 nonzero even readings distinct.
+Transitivity on all 31 blocks by products of conjugates of centered pairs.
