@@ -1,0 +1,15 @@
+Lengths of R, G, H, F: 31 84 88 64
+R^5 S   156 letters   156 after cancellation   even   identity
+z   26 letters   26 after cancellation   even   nonidentity
+z^2   52 letters   52 after cancellation   even   identity
+G test   2764 letters   2764 after cancellation   even   identity
+H test times z   2886 letters   2838 after cancellation   even   identity
+corrected H test   15772 letters   14292 after cancellation   even   identity
+R^2   62 letters   62 after cancellation   even   nonidentity
+F   64 letters   64 after cancellation   even   nonidentity
+F^2   128 letters   126 after cancellation   even   identity
+G^2   168 letters   168 after cancellation   even   nonidentity
+G^4   336 letters   336 after cancellation   even   identity
+H^2   176 letters   172 after cancellation   even   nonidentity
+H^4   352 letters   344 after cancellation   even   identity
+S   1 letters   1 after cancellation   odd   nonidentity

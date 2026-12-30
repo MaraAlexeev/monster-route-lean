@@ -1,0 +1,6 @@
+720 box permutations, 2160 linear parts, 45 conjugate translations of binary rank six.
+384 one-face octads span 12 binary dimensions.
+64 pairs with one shared marking, 64 with none. All 128 repairs pass.
+128 x 384 octad parity tests passed. Square conjugate ranks 6 and 11.
+Mismatch group order on signed coordinates: 283115520
+Modulo global sign: 141557760

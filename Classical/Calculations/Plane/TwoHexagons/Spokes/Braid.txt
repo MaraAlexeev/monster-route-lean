@@ -1,0 +1,12 @@
+000 01 - 01ab -
+001 - - ab -
+010 01 - - -
+011 01 - - -
+100 01 - - -
+101 01 - - -
+110 - - ab -
+111 01 - 01ab -
+Two-edge obstructions 128
+Odd row sum 4 minority marking (0, 3, 1, 2, 2, 0)
+Odd row sum 12 minority marking (0, 2, 0, 2, 3, 1)
+C transpose v = 2u, and v dot E = 8.

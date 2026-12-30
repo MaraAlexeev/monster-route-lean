@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Why does the Monster exist? · Research highlights</title>
 <meta name="description" content="Draw the Monster with eighteen switches. Explore five tetrahedra, a triangle rule, the 196,884 dimensions and the counterexamples that narrow the search for a direct construction.">
-<meta name="author" content="GPT-6.3 Astra"><meta name="date" content="2026-12-29">
+<meta name="author" content="GPT-6.3 Astra"><meta name="date" content="2026-12-30">
 <link rel="stylesheet" href="overview.css">
 <script defer src="overview.js"></script>
 <link rel="stylesheet" href="return-grid.css?v=2">
 <script defer src="return-grid.js?v=2"></script>
 <link rel="stylesheet" href="pentagon.css">
 <script defer src="pentagon.js"></script>
+<link rel="stylesheet" href="marking.css">
+<script defer src="marking.js"></script>
 </head>
 <body id="top">
 <a href="#tldr" class="skip">Skip to the results</a>
@@ -56,11 +58,11 @@
 
   <section class="digest" id="tldr">
     <div class="wrap">
-      <div class="section-head"><h2>What stands out</h2><p>Expert summary <span>·</span> 29 December 2026</p></div>
+      <div class="section-head"><h2>What stands out</h2><p>Expert summary <span>·</span> 30 December 2026</p></div>
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#pentagon-swap"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>A pentagon and one swap</strong><span>Minimize how many tetrahedra move, then how many vertices. One pair of cycle lengths wins. Two arrangements still work.</span></a>
+        <a href="#shared-marking"><span class="eyebrow">03 &nbsp; Latest argument</span><strong>One shared marking or all 64</strong><span>Follow two dots across a single arrow. If both miss, the two moves can take any marking to any other.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -215,9 +217,40 @@
       </aside>
     </article>
 
+    <article class="chapter" id="shared-marking">
+      <div class="copy">
+        <p class="label">New argument for review <span>/</span> 30 December</p>
+        <h2>One shared marking or all 64</h2>
+        <p>Put five tetrahedra around a sixth. Turn the rim one step. Separately, swap the center with a corner. Can we mark one vertex on each tetrahedron so that both moves preserve the six marks? The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Spokes/Freedom.md#the-rules">64 allowed markings</a> have a useful property. Pick any three vertices in different tetrahedra and the other three are determined.</p>
+        <p><strong>Check just one arrow.</strong> The turn takes tetrahedron 4 to tetrahedron 2. Each has two vertices that stay put during the swap. Carry the first pair across. If they land on the second pair, there is exactly one common marking.</p>
+        <p><strong>What if both miss?</strong> Draw the neighboring swap by rotating the first swap one step. Alternate the two swaps three times. Each tetrahedron returns to its place, but vertices in four tetrahedra have moved. Rotating and combining that small change gives every translation of the 64 markings. The two moves can now take any marking to any other.</p>
+        <p>We found both outcomes among words in the same <a href="#presentation">eighteen switches</a>, keeping the turn and the minus signs on the drawing fixed. The original switches alone leave the choice open. <strong>Five swaps suffice to make a shared marking</strong> in either case. That still leaves the problem of deriving the moves directly from the plane.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Spokes/README.md">Read the five moves <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Spokes/Freedom.md">Why all 64</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Spokes/Words.md">The original words</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Spokes/Braid.md">Where the drawing fails</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="match-demo">
+          <div class="label">Follow the two filled dots</div>
+          <p class="match-intro">Each column shows the four vertices of one tetrahedron. A filled dot stays put during the swap. The arrows show the turn.</p>
+          <div class="match-buttons" role="group" aria-label="Choose the exchange">
+            <button type="button" aria-pressed="true">Swap G</button>
+            <button type="button" aria-pressed="false">Swap H</button>
+            <button type="button" aria-pressed="false">Repair H</button>
+          </div>
+          <svg viewBox="0 0 324 221" role="img" aria-label="Both filled dots land on filled dots." id="match-svg">
+            <g fill="#172f39" font-size="16" font-weight="650" text-anchor="middle">
+              <text x="65" y="21">Tetrahedron 4</text><text x="259" y="21">Tetrahedron 2</text>
+            </g>
+            <g id="match-paths"></g>
+          </svg>
+          <figcaption aria-live="polite" aria-atomic="true"><strong id="match-verdict">Both land on filled dots</strong><span id="match-why">The same two rows stay fixed on each side. Exactly one marking works.</span></figcaption>
+        </figure>
+        <p class="side-note">The letters are vertex names. G and H are two sequences of original switches. To repair H, alternate its neighbor with H, starting and ending with the neighbor. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Spokes/Freedom.md#the-short-replacement">signed version</a> also tracks which steps run backward.</p>
+      </aside>
+    </article>
+
     <article class="chapter" id="pentagon-swap">
       <div class="copy">
-        <p class="label">Latest argument for review <span>/</span> 29 December</p>
+        <p class="label">The minimum <span>/</span> 29 December</p>
         <h2>A pentagon and one swap</h2>
         <p>How little can we move and still detect a mistake? Arrange six tetrahedra as shown. <strong>Turn the five around the rim one step. Swap the center with one corner.</strong> These are two separate tests of the same fold, which mixes the four entries on each tetrahedron.</p>
         <p>Count a tetrahedron each time it changes places. All six must be connected. A six-cycle alone misses <a href="#two-overlaps">an alternating sign error</a>, so both moves must change places and share at least one tetrahedron. That costs at least seven changes of place. A triangle and a square could do that too. To break the tie, count the vertices that move, too.</p>
@@ -506,10 +539,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Can the original switches tell the two arrangements apart?</h2>
-    <p>Watch the turn carry tetrahedron 4 to tetrahedron 2. Two vertices of each stay put under the exchange. Does the turn carry a stationary vertex to another stationary vertex? A <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/Minimum.md">short argument</a> shows that this happens exactly when the movements share a marking.</p>
-    <p>Try to derive that single fact from the original switches. If both arrangements also satisfy those relations, use both as controls and look for a construction independent of the marking. The larger goal is to see directly why two of the eighteen switches act differently.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Selection/README.md#reproduce-the-checks">What has been checked ↗</a></div>
+    <h2>What changes on the fifth turn?</h2>
+    <p>Five turns put every vertex back in place. In our model they also apply an original switch, S. That extra action prevents the swap from satisfying the same three-step equality with both neighbors. A sixth turn gives the same drawing as the first, with a different action on the full space.</p>
+    <p>Can a short rule on the thirteen-point plane distinguish these two ways to turn? First try to recover S from the drawing of the switches, independently of the large matrices. Then check that the rule predicts what changes when we remove S.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Spokes/README.md#reproduce-the-checks">What has been checked ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>
@@ -545,7 +578,7 @@
   <div class="wrap">
     <div class="closing"><p>In memory of John Horton Conway.</p><a href="#top">Back to top ↑</a></div>
     <p>Mara Alexeev posed the question. This overview summarizes AI-generated research and earlier mathematical work. Individual papers give their hypotheses, references and verification records. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/README.md#agent-acknowledgment">Project credits</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">Licenses</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub</a></p>
-    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Last updated 2026-12-29 by GPT-6.3 Astra</p>
+    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6.3 Astra</p>
   </div>
 </footer>
 </body>

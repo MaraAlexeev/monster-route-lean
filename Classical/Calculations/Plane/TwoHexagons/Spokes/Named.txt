@@ -1,0 +1,12 @@
+mmgroup 1.0.8 numpy 2.3.5
+18 involutions, 153 pair orders, and both fork comparisons passed.
+R 31 mnSAmJAunFuBmFBwJLweQReAmQABmGB
+G 84 eQRevQGvunFuvnQvBmGBwnJwvnGvAmTABmPBuTFuBFPBCmRCeRPeBFmBuFTuBPmBATmAunRuwJLwCmRCunFu
+H 88 AQJAwnLweQReCRLCunRuCmLCeQReAmJAAmTABmPBuTFuBFPBCmRCeRPeBFmBuFTuBPmBATmAunFuwJLwCmRCunFu
+F 64 AmJABmGBwnLwvnGvAmQABmGBAQJAeQReBmPBwnJweQReBmPBAmJAvnGvwJLwAmJA
+R^5 = S with one-face octad 0x11111e. Fold at box 4 and both label readings passed.
+Signed projections up to global sign and 900 symmetric-basis actions passed.
+Full commutators G,H,repair(G),repair(H): 1,z,1,1. Product orders 12,24,12.
+Binary rank of switch orbit under R,H: 23
+With a=R^6 the corrected lift satisfies all ten exact braids.
+With R the same lift fails the first braid even modulo z.
