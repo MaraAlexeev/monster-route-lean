@@ -18,6 +18,8 @@
 <script defer src="fifth.js"></script>
 <link rel="stylesheet" href="octahedron-turn.css">
 <script defer src="octahedron-turn.js"></script>
+<link rel="stylesheet" href="four-rings.css">
+<script defer src="four-rings.js"></script>
 </head>
 <body id="top">
 <a href="#tldr" class="skip">Skip to the results</a>
@@ -66,7 +68,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. Can the drawing alone distinguish two switches?</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#octahedron-turn"><span class="eyebrow">03 &nbsp; Latest construction</span><strong>One edge and a face</strong><span>Cut a string at three corners of an octahedron. Reverse the order of the pieces. Five turns leave one swap.</span></a>
+        <a href="#four-rings"><span class="eyebrow">03 &nbsp; Latest result</span><strong>Four octahedra, one swap</strong><span>Of 786 compatible arrangements, just two restore some corners and change others. One is the reverse of the other.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -221,9 +223,43 @@
       </aside>
     </article>
 
+    <article class="chapter" id="four-rings">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> Finite calculation for review</p>
+        <h2>Four octahedra, one swap</h2>
+        <p>Draw a hexagon. Put one bead at each end of every side. Label the beads by the corners where they start. A turn rearranges the six sides and may reverse any pair of beads.</p>
+        <p><strong>Wait until the sides first come home. Does each corner have both its own beads back?</strong> Try the three examples. In one, all six corners do. In another, none do. In the third, four do.</p>
+        <p>Why four? Join alternate corners to make the octahedron. Now interchange A and B, u and w, or both. That gives <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.md#the-drawing">four drawings</a>. Allow a different turn on each, with no prescribed direction or period.</p>
+        <p>Follow the two beads of each corner. Record their positions after one step and again one step before the sides return. The two pairs must be disjoint. At each corner, neighboring drawings must agree on at least one observation. A <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.md#a-pencil-test-for-the-whole-square">pencil test</a> lets you compare them using only the corners and sides they share.</p>
+        <p>There are 786 ways to pass both tests. Ask for a partial return in at least one drawing. <strong>Only two arrangements survive.</strong> They are mirror images. In both, the side joining C to v stays put and its beads exchange ends. The other five sides move one place in order without reversing. This recovers the <a href="#octahedron-turn">face construction</a>.</p>
+        <p>The remaining question is why the original switches would require these tests and a partial return. Ordinary rotation passes both tests and restores every corner.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.md">Proof and six cases <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Cuboctahedron.md">The midpoint triangles ↗</a><a href="#next-test">Next question ↓</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="return-lab" aria-label="Which corners get their beads back?">
+          <div class="rr-title"><strong>Follow the beads</strong><span id="rr-time"></span></div>
+          <div class="bead-actions rr-options" role="group" aria-label="Choose a side period">
+            <button type="button" data-period="6" aria-pressed="false">6 steps</button>
+            <button type="button" data-period="3" aria-pressed="false">3 steps</button>
+            <button type="button" data-period="5" aria-pressed="true">5 steps</button>
+          </div>
+          <p id="rr-rule"></p>
+          <svg id="rr-board" viewBox="0 0 380 387" role="img" aria-label="The six corners with their two neighboring beads"></svg>
+          <div class="bead-actions">
+            <button type="button" id="rr-step">One step</button>
+            <button type="button" id="rr-end">Go to return</button>
+            <button type="button" id="rr-reset">Reset</button>
+          </div>
+          <figcaption aria-live="polite"><strong id="rr-count"></strong> <span id="rr-result"></span></figcaption>
+          <noscript>In the five-step example, only C and v exchange beads. Four corners get both beads back.</noscript>
+        </figure>
+        <p class="side-note">Dark circles are fixed corner labels. Small circles are traveling beads. Their letters name their starting corners. The numbers track the traveling sides. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.txt">Check the counts ↗</a></p>
+      </aside>
+    </article>
+
     <article class="chapter" id="octahedron-turn">
       <div class="copy">
-        <p class="label">Latest construction <span>/</span> For review</p>
+        <p class="label">The construction <span>/</span> For review</p>
         <h2>One edge and a triangular face</h2>
         <p>Draw a hexagon. Connect alternate vertices to make two triangles. These twelve edges form the graph of an octahedron. Only the six labeled dots are vertices.</p>
         <p>Pick the top edge S. Put a bead at each end of every side of the hexagon, two beads at each vertex. Open the ring at S so its two beads become the ends of a string.</p>
@@ -623,10 +659,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Can the same rule work across overlapping drawings?</h2>
-    <p>One octahedron gives a turn. In the affine plane, seven point switches pick the same turn if each must commute with its own image. The missing step is to derive this condition from agreement between neighboring drawings.</p>
-    <p>Start with two hexagons that share a path. Specify exactly which transports should agree on their common part. Test the alternative that fixes both ends and the one that flips a pair. The test must distinguish both while keeping the intended turn.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Seven.md">The seven tests ↗</a></div>
+    <h2>Why should some corners come back and others change?</h2>
+    <p>The <a href="#four-rings">four drawings</a> reduce a choice among 786 arrangements to two mirror images if a single drawing has a partial return. The same two survive if just one side stays in place at the first step, anywhere in the four drawings.</p>
+    <p>Look for a reason in the original point and line switches that requires a stationary side or a partial return. Any proposed explanation should fail on both controls above, the rotation that restores all six corners and the three-step turn that restores none. A separate question is why neighboring drawings should have to share one observation at every corner.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#the-next-experiment">Read the research plan <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.md">The overlap proof ↗</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>

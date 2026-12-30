@@ -2,6 +2,8 @@
 
 [Try all eight faces](https://maraalexeev.github.io/monster-route-lean/#octahedron-turn) · [The seven-point proof](Seven.md) · [Checks](Octahedron.py) · [Transcript](Octahedron.txt)
 
+**[Why this turn?](Overlaps.md)** Two tests on neighboring drawings and one partial return select the face construction. [A second test](Cuboctahedron.md) uses triangles of edge midpoints.
+
 **The construction.** Draw a hexagon. Join alternate vertices to make two triangles. Mark a side S of the hexagon and choose either triangular face of the resulting octahedron containing S. Open a string of twelve beads at S. Cut at the three corners of the face, then **reverse the order of the four pieces, keeping each piece intact**.
 
 Repeat the same turn at the same cut positions five times. Only the ends are exchanged. Choosing the other face gives the inverse turn. Neither the number five nor a minimum number of swaps enters the instructions.

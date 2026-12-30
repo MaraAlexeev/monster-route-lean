@@ -8,7 +8,11 @@ Can a drawing small enough to fit on one sheet explain why the largest sporadic 
 
 ## TLDR for experts
 
-**[One edge, one face, and a fifth turn](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Octahedron.md) · 30 December.** The six ring points and the two alternating triples give the octahedron graph. Mark a ring edge S and cut the twelve-bead string at the three corners of either face on S. Reverse the order of the pieces. The two choices give inverse turns whose fifth power is S. A separate test with seven points selects the same turn for a prescribed cycle. Deriving the test from compatibility across rings remains open.
+**[Four octahedra and one surviving swap](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.md) · 30 December.** Independently rearrange the six rim sides in each drawing, allowing any pair of beads to reverse. Disjointness and agreement on shared paths leave 786 arrangements. If one drawing restores some corners but changes others when the sides first return, exactly two survive. The common side stays in place, its beads exchange ends, and the other five sides cycle without reversals. The second solution reverses all four turns. This is a finite selection theorem. The original switch relations have yet to supply its hypotheses.
+
+[Try three returns](https://maraalexeev.github.io/monster-route-lean/#four-rings) · [The six cases](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.md#what-forces-the-fifth-turn) · [Midpoint triangles](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Cuboctahedron.md) · [Checks](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Overlaps.py)
+
+**[One edge, one face, and a fifth turn](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Octahedron.md) · 30 December.** The six ring points and the two alternating triples give the octahedron graph. Mark a ring edge S and cut the twelve-bead string at the three corners of either face on S. Reverse the order of the pieces. The two choices give inverse turns whose fifth power is S. A separate test with seven points selects the same turn for a prescribed cycle. The new overlap test above gives a different way to select the turn.
 
 [Try all eight faces](https://maraalexeev.github.io/monster-route-lean/#octahedron-turn) · [Seven-point proof](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Seven.md) · [Counterexample for arbitrary cycles](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Octahedron.md#where-it-breaks) · [Replay](Classical/Calculations/Plane/TwoHexagons/FifthTurn/Octahedron.py)
 

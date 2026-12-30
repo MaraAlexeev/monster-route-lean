@@ -1,0 +1,15 @@
+all, first overlap, second overlap, triangle 1536 26 8 2
+dropping second overlap 4
+orientation 1 containment, coverage, both senses, two openings 8 4 2 1
+selected image list with a0,b0,... numbered 0 to 11 (1, 0, 4, 5, 6, 7, 8, 9, 10, 11, 2, 3)
+links on the midpoint graph after two and three turns 6 4
+orientation -1 containment, coverage, both senses, two openings 8 4 2 1
+selected image list with a0,b0,... numbered 0 to 11 (1, 0, 10, 11, 2, 3, 4, 5, 6, 7, 8, 9)
+links on the midpoint graph after two and three turns 6 4
+independent openings, candidates, local, arrows 2816 20 5
+023154/001101 -> 023451/100000
+053124/011010 -> 023451/100000
+023451/100000 -> 023451/100000
+043512/101001 -> 053421/110111
+053421/110111 -> 023451/100000
+unique triple 023451/100000 023451/100000 023451/100000

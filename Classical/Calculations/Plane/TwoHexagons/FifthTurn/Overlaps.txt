@@ -1,0 +1,18 @@
+vBuAwC locally disjoint 5880 within paths 724
+vBwAuC locally disjoint 5880 within paths 724
+adjacent pairs 354 by restored points in first [(0, 50), (4, 24), (6, 280)]
+pairs for S, in destination/source-flip notation
+123405/000001 123405/000001
+123405/011001 123405/001101
+123405/001101 123405/011001
+401235/000001 401235/000001
+401235/001101 401235/000111
+401235/000111 401235/001101
+squares by common cycle type, with possible counts of restored points
+(1, 5) 2 [4]
+(2, 4) 16 [6]
+(3, 3) 512 [0, 6]
+(6,) 256 [6]
+123405/000001 123405/000001 123405/000001 123405/000001
+401235/000001 401235/000001 401235/000001 401235/000001
+controls passed

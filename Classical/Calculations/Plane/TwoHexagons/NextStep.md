@@ -4,6 +4,8 @@
 
 **The goal is to explain why the switches can act differently.** If they all act alike, the presentation collapses and its even subgroup is trivial. The [existing computation](Switches.md) distinguishes two of them on 196,884 coordinates. A construction from small configurations would explain the distinction directly.
 
+[Current question · Why a partial return?](#the-next-experiment) · [Four octahedra](FifthTurn/Overlaps.md) · [Midpoint triangles](FifthTurn/Cuboctahedron.md)
+
 ## The next overlap
 
 [Where can the fourth mark go?](FourthMark.md) recovers the three [mirror conditions](TwoMirrors.md#the-rule-on-one-sheet) from an optimum. Three independent copies share their edge quartets. Any two octad rows on the same support in different copies admit a perpendicular choice. The largest guaranteed number of edges available for a fourth perpendicular mark is 16. At equality, one alignment of coordinate signs gives the classical third-turn on the 49,428 common directions.
@@ -22,11 +24,11 @@ The [change on 56 directions](FullSwitches/README.md) comes from an existing hal
 
 ### The next experiment
 
-**Can overlap force the rule?** [One marked edge and a triangular face](FifthTurn/Octahedron.md) construct the turn. The [seven-point test](FifthTurn/Seven.md) recognizes it among the 64 lifts of a specified side cycle. Neither gives a reason that every local drawing must pass the test.
+**What forces a partial return?** [Four octahedra](FifthTurn/Overlaps.md) answers the previous selection question conditionally. Take the first and last positive steps before the sides return. Require disjoint observations within each drawing and one common observation at every point across each neighboring pair. Of 786 compatible squares, just two have even one stationary side anywhere. These are also exactly the squares that restore some but not all corners in one drawing. The [six-case argument](FifthTurn/Overlaps.md#what-forces-the-fifth-turn) explains why the inner reversals disappear.
 
-1. Keep the two alternating triples on $m,n$. Draw two rings by omitting matchings that differ by a transposition. They share four sides. Mark a common side and write down which flags of the overlap survive a step in both drawings. Compare the two possible directions before comparing individual beads. A point alone cannot be the transported object, since its two flags can separate.
-2. Seek a consistency condition only on shared data. Derive the commutations with the six point switches first. The two surviving movements differ just on the jump across the marked side. Check whether agreement on one more drawing implies the seventh commutation. State the condition before inspecting the desired word.
-3. Test the controls. The plain turn fixes the ends. Flipping the pair at the jump passes the six commutations but fails the seventh. Testing only against lines and the exterior point cannot separate the movements, since the six pair swaps commute with those switches. Any proposal must also explain why the five sides move in their prescribed order.
+1. Work on two neighboring rings first. Seek a reason in the old switches, independent of the selected turn, that one side stays in place. Alternatively, try to force the first side return to restore a point switch and change another one in the same ring. Do not name S or prescribe a period. Either result under the tests suffices.
+2. Check both controls. A one-place rotation passes the overlaps and restores every point. Advancing two places and reversing only the pair leaving slot 3 on every drawing passes the overlaps and restores none. Slots start at zero. An argument that admits either example cannot prove selection.
+3. Justify the two tests themselves. Track the two six-bead paths before asking for agreement. The [midpoint argument](FifthTurn/Cuboctahedron.md) offers a separate source of candidate constraints, but arbitrary compositions do not stay on that graph. A useful negative result would be a realization with a natural choice of turns that violates disjointness or agreement.
 
 The goal is a rule that selects and relates actual movements. The noncollapse and group identification questions require separate arguments. See [the earlier alignments](FifthTurn/Alignment.md) for what is currently known in the established model.
 
