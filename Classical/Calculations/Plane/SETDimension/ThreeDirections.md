@@ -139,4 +139,4 @@ This is impossible in the stated characteristics. Therefore $\dim D\ge23$. The 2
 
 **Why the field matters.** In characteristic three the last equality reads $0=0$. The [ternary quotient](Sharp.md#realization-over-three-elements) actually realizes the smaller dimension. The argument also explains why the third direction matters. One chosen crossing gives only a two-line decomposition. Summing the three uses the same fixed lines throughout.
 
-**Scope.** The conclusion gives a dimension bound. It does not classify the representation, force a fixed scalar, derive rule R from incidence, or supply the same proof for the eighteen switches. The [two-point calculation](../TwoHexagons/Witness/TwoPoints.md) treats that last distinction.
+**Scope.** The conclusion gives a dimension bound. It does not classify the representation, force a fixed scalar, derive rule R from incidence, or supply the same proof for the eighteen switches. In the smaller drawing, [two points](../TwoHexagons/Witness/TwoPoints.md) give 196,882. [A third point](../TwoHexagons/Witness/ThreePoints.md) gives the last dimension by a different argument over the complex numbers.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Why does the Monster exist? · Research highlights</title>
 <meta name="description" content="Draw the Monster with eighteen switches. Explore five tetrahedra, a triangle rule, the 196,884 dimensions and the counterexamples that narrow the search for a direct construction.">
-<meta name="author" content="GPT-6.3 Astra"><meta name="date" content="2026-12-30">
+<meta name="author" content="GPT-6.3 Astra and GPT-6"><meta name="date" content="2026-12-30">
 <link rel="stylesheet" href="overview.css">
 <script defer src="overview.js"></script>
 <link rel="stylesheet" href="return-grid.css?v=2">
@@ -46,7 +46,7 @@
       <p class="label">Finite groups <span>·</span> Conway’s crayon test</p>
       <h1 id="question">Why does the<br><em>Monster</em> exist?</h1>
       <p class="lead">Can a drawing that fits on one sheet explain the largest sporadic simple group?</p>
-      <p>The drawing should let us compute with the group, see why it is finite and simple, and count its elements. Eighteen switches fit on the sheet. A construction from nine points now separates the switches. A related drawing with 26 switches gives a proposed explanation for the lower bound of 196,883 dimensions. The last step uses only three rows of dots.</p>
+      <p>The drawing should let us compute with the group, see why it is finite and simple, and count its elements. Eighteen switches fit on the sheet. A construction from nine points now separates the switches. Why should the smallest complex action distinguishing two switches need 196,883 dimensions? The last step in a proposed answer uses three points on one line.</p>
       <div class="actions"><a class="button" href="#tldr">See the findings <span>↓</span></a><a href="switches.html#drawing">Try the switches <span>↗</span></a></div>
     </div>
     <figure class="exhibit">
@@ -78,7 +78,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>One extra relation gives the Monster as the even subgroup. The group argument uses a change of generators and an identification theorem.</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#last-299"><span class="eyebrow">03 &nbsp; Latest result</span><strong>The last 299</strong><span>On the 13-point plane, 276 pairs and three directions force the complex dimension up to at least 196,883. The smaller drawing comes within one.</span></a>
+        <a href="#three-points"><span class="eyebrow">03 &nbsp; Latest result</span><strong>Why 196,883?</strong><span>Three collinear points in the 18-switch drawing force the final dimension. With one fewer, the same squared projection would be at most ⅛ and at least ¼.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -86,9 +86,54 @@
   </section>
 
   <div class="wrap findings">
+    <article class="chapter" id="three-points">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> 18 switches</p>
+        <h2>Why one fewer dimension is impossible</h2>
+        <p>Draw three points on one line. Choose one as the reference point. Each of the other two gives a way to split the same small part of the representation. The two splittings have to agree on how much of a particular vector lies in a particular subspace.</p>
+        <p><strong>Where the small space comes from.</strong> Two families of sign patterns require 98,280 and 98,304 dimensions. The 276 pairs of 24 cards require another 276. If 196,882 were enough, that would leave exactly 22.</p>
+        <p>In those 22 dimensions, each splitting would give fifteen lines and a seven-dimensional remainder. Take a unit vector on one of the first fifteen lines. Project it onto the span of the second fifteen. Call the squared length of that projection <em>q</em>.</p>
+        <p><strong>Count positions.</strong> The vector uses just eight pair coordinates. The switch at the third point sorts them into four rows of two. The exchanges within the rows give <strong>q ≤ ⅛</strong>.</p>
+        <p><strong>Measure an angle.</strong> Two operations from the drawing act like reflections. Their product cubed is the identity. This forces at least half the vector’s length into the second span. Squaring gives <strong>q ≥ ¼</strong>.</p>
+        <p>The two bounds are incompatible. The remainder needs at least 23 dimensions. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/FromThreeStrings.md">explicit construction</a> reaches <strong>196,883</strong> after removing one fixed line.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/ThreePoints.md">Read the angle proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/SixLabels.md">Second proof using six labels ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Guide.md#draw-the-group">The 18 switches</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/TwoPoints.md">Two-point reduction</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/third_point.py">Check the eight positions</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/third_point.txt">Output</a><a href="#next-test">Next question ↓</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet">
+          <p class="eyebrow">One projection, two bounds</p>
+          <svg viewBox="0 0 400 500" width="100%" role="img" aria-label="Three points i, j, and k on one line. Four pairs of coordinates give the upper bound of one eighth. A six-node diagram gives the lower bound of one quarter. The intervals for the squared projection are separated." fill="#172f39" font-size="18" text-anchor="middle">
+            <path d="M35 68H365" stroke="#83958f" stroke-width="2"/>
+            <g fill="#006960"><circle cx="66" cy="68" r="9"/><circle cx="334" cy="68" r="9"/></g>
+            <circle cx="200" cy="68" r="9" fill="#a33e22"/><circle cx="200" cy="68" r="16" stroke="#a33e22" fill="none" stroke-width="2"/>
+            <g font-family="Georgia,serif" font-size="25" font-style="italic"><text x="66" y="43">i</text><text x="200" y="39">j</text><text x="334" y="43">k</text></g>
+            <text x="200" y="109" fill="#a33e22">reference point</text>
+            <path d="M16 131H384 M200 150V350 M16 371H384" stroke="#c8d4cd"/>
+            <text x="96" y="168" font-weight="600">Eight positions</text><text x="302" y="168" font-weight="600">Two reflections</text>
+            <path d="M60 200H132 M60 230H132 M60 260H132 M60 290H132" fill="none" stroke="#00736c" stroke-width="2"/>
+            <g stroke="#006960" stroke-width="3" fill="#fff"><circle cx="60" cy="200" r="7"/><circle cx="132" cy="200" r="7"/></g>
+            <g fill="#006960"><circle cx="60" cy="230" r="8"/><circle cx="132" cy="230" r="8"/><circle cx="60" cy="260" r="8"/><circle cx="132" cy="260" r="8"/><circle cx="60" cy="290" r="8"/><circle cx="132" cy="290" r="8"/></g>
+            <path d="M230 258H374 M302 258V211" stroke="#526469" stroke-width="2.6"/>
+            <g fill="#172f39"><circle cx="266" cy="258" r="7"/><circle cx="302" cy="258" r="7"/><circle cx="338" cy="258" r="7"/><circle cx="302" cy="211" r="7"/></g>
+            <g fill="#a33e22"><circle cx="230" cy="258" r="8"/><circle cx="374" cy="258" r="8"/></g>
+            <text x="302" y="295" font-size="20">XYX = YXY</text>
+            <g font-family="Georgia,serif" font-size="31"><text x="96" y="342" fill="#006960">q ≤ ⅛</text><text x="302" y="342" fill="#a33e22">q ≥ ¼</text></g>
+            <text x="200" y="406">Allowed squared lengths</text>
+            <path d="M28 440H372" stroke="#acb6b3" stroke-width="2"/>
+            <path d="M28 440H71" stroke="#006960" stroke-width="9"/><path d="M114 440H372" stroke="#a33e22" stroke-width="9"/>
+            <circle cx="71" cy="440" r="6.5" fill="#006960"/><circle cx="114" cy="440" r="6.5" fill="#a33e22"/>
+            <g font-size="21"><text x="28" y="475">0</text><text x="71" y="475">⅛</text><text x="114" y="475">¼</text><text x="372" y="475">1</text></g>
+          </svg>
+          <figcaption>The hollow pair lies in a block of 28 positions. Each solid pair lies in a different block of eight. At right, the six nodes are switches in the E₆ diagram. Its braid relation gives the second bound.</figcaption>
+        </figure>
+        <p class="side-note"><strong>What the proof uses.</strong> The earlier sign counts and the finite subgroup on thirteen switches take computer checks. That subgroup gives a common inner product for both measurements. The second argument compares six labels directly.</p>
+        <p class="side-note">The <a href="https://doi.org/10.1080/00927879408825189">minimum for the Monster</a> is classical. These proposed proofs start with the switch rules and avoid both group identification and the large graph. They await human review.</p>
+      </aside>
+    </article>
+
     <article class="chapter" id="last-299">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> A lower bound from the drawing</p>
+        <p class="label">26 switches <span>/</span> A second drawing</p>
         <h2>Where do the last 299 dimensions come from?</h2>
         <p>Start with all 13 points and 13 lines of the projective plane. For a point on a line, press the line switch and the three other point switches on it. Repeat that sequence three times. Require the same operation for each of the four lines through the chosen point. How small a complex vector space can carry a nontrivial action of the even words?</p>
         <p><strong>First, 196,584.</strong> Count the sign patterns that the switches carry into one another. Two large families already require 98,280 and 98,304 independent directions.</p>
@@ -96,7 +141,7 @@
         <p><strong>Finally, 23.</strong> Earlier work accounted for 22 more. Suppose those were enough. Look at the three ways to draw a line through the center, taking one dot from each row. Each gives the same coefficient a value of one. Counting by rows instead gives two contributions of three quarters. The same sum would have to be both 3 and 1½.</p>
         <p>That contradiction gives a proposed lower bound of <strong>196,883</strong>. It disappears in arithmetic modulo three, where an example in 196,882 dimensions actually exists.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/SETDimension/ThreeDirections.md">Read the three-direction proof <span>↗</span></a></div>
-        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/SETDimension/README.md">Drawing and return rule</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/SETDimension/Pairs.md">Why pairs?</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/TwoPoints.md">18-switch proof</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/SETDimension/README.md">Drawing and return rule</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/SETDimension/Pairs.md">Why pairs?</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/ThreePoints.md">18-switch proof</a></div>
       </div>
       <aside class="side">
         <figure class="sheet">
@@ -133,7 +178,7 @@
           </svg>
           <figcaption>The circles mark the same dot. Changing the direction keeps the space being measured fixed. That is what makes the two counts comparable.</figcaption>
         </figure>
-        <p class="side-note"><strong>Which drawing?</strong> This proof needs the complete projective plane and its return rule. In the 18-switch problem, two points recover 298 of the 299 dimensions locally. The earlier argument reaching 196,883 there uses a much larger graph.</p>
+        <p class="side-note"><strong>Which drawing?</strong> This proof needs the complete projective plane and its return rule. In the smaller <a href="#three-points">18-switch drawing</a>, three points on one line give the same complex lower bound by a different argument.</p>
         <p class="side-note">The numerical minimum for the Monster is <a href="https://doi.org/10.1080/00927879408825189">classical</a>. The proposed contribution is a derivation from elementary relations before identifying the group. The earlier sign counts use a computer. The final step is by hand.</p>
       </aside>
     </article>
@@ -907,10 +952,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Can the smaller drawing force the last dimension?</h2>
-    <p>With 18 switches, we can now account for 196,882 dimensions by looking at two points. If that is enough, projection from one residual space to another and back must keep seven directions at one quarter strength and kill fifteen. Can a third point meet the same test with both of the first two?</p>
-    <p><strong>The test.</strong> In each 22-dimensional space, compare the two required sets of fifteen lines. The 26-switch argument uses three complete rows. In the smaller drawing one row is missing a dot. Any substitute must follow from the available switches.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/TwoPoints.md">The two-point proof <span>↗</span></a><a href="#four-dot-rule">Earlier work on signs ↑</a></div>
+    <h2>What does the extra dimension do?</h2>
+    <p>The count requires 23 directions. In the example they come from assigning numbers to 24 cards with total zero. Changing the reference point splits the cards into groups of eight and sixteen.</p>
+    <p>Write 2 on the eight cards and −1 on the sixteen. The sum is zero. This assignment gives a direction common to the two descriptions. Can we recover that line directly from the switches, and eventually recover the cards themselves?</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Read the research plan <span>↗</span></a><a href="#three-points">Back to the proof ↑</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>
@@ -946,7 +991,7 @@
   <div class="wrap">
     <div class="closing"><p>In memory of John Horton Conway.</p><a href="#top">Back to top ↑</a></div>
     <p>Mara Alexeev posed the question. This overview summarizes AI-generated research and earlier mathematical work. Individual papers give their hypotheses, references and verification records. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/README.md#agent-acknowledgment">Project credits</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">Licenses</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub</a></p>
-    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, diagrams, and research question)</p>
+    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, diagrams, and equality question)</p>
   </div>
 </footer>
 </body>
