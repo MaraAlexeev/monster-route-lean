@@ -100,7 +100,7 @@ These are the two [far involutions](Boundary.md#the-involution-and-the-charts) o
 | Only $\beta$ | $bz$ | $x\ A\ a\ M\ v\ C\ d$ | $AMC\subseteq PC\subseteq D_3$ |
 | Only $\alpha$ | $cz$ | $x\ A\ a\ C\ v\ M\ d$ | $ACM\subseteq DM\subseteq D_3$ |
 
-For example, if only $\beta$ fixes $z$, then $z^d=cz$ and $b^d=bc$. So $(bz)^d=bz$. More precisely the [far row](EdgeCommuting.md#the-two-unique-middles) puts $bz$ in $C(d)$, using uniqueness of the far middle to exclude adjacency. Because $\alpha$ moves $z$, the pair $a,z$ is [marked in the link of $b$](FarNeighbors.md#the-switches-that-attain-it). The sign change to $bz$ preserves the marked row. Reversing the roles at the edge $b,c$ gives the second line.
+For example, if only $\beta$ fixes $z$, then $z^d=cz$ and $b^d=bc$. So $(bz)^d=bz$. More precisely the [far row](EdgeCommuting.md#the-two-unique-middles) puts $bz$ in $C(d)$, using uniqueness of the far middle to exclude adjacency. Because $\alpha$ moves $z$, the pair $a,z$ is [marked](FarNeighbors.md#the-switches-that-attain-it) in the link of $b$. The sign change to $bz$ preserves the marked row. Reversing the roles at the edge $b,c$ gives the second line.
 
 ## Why seven dots and six partners suffice
 
