@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="overview.css">
 <link rel="stylesheet" href="card-lists.css">
 <script defer src="card-lists.js"></script>
+<script defer src="four-paths.js"></script>
 <script defer src="overview.js"></script>
 <link rel="stylesheet" href="return-grid.css?v=2">
 <script defer src="return-grid.js?v=2"></script>
@@ -50,7 +51,7 @@
       <p class="lead">What could you learn about a puzzle if you knew the rules for its moves, but had never seen the pieces?</p>
       <p>For a square, you can see the four corners that a rotation moves. For the Monster, we know an enormous collection of symmetries. It is much harder to see a simple object whose shape explains them.</p>
       <p>Start with six dots on two lines and draw the nine joins. Put a new dot on three of the joins. Where could it go? This small choice changes which symmetries are possible.</p>
-      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#cards">See the 24 cards <span>↓</span></a></div>
+      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#one-motion">See the latest result <span>↓</span></a></div>
     </div>
     <figure class="exhibit">
       <svg viewBox="0 0 448 368" width="100%" role="img" aria-label="Points A, B, and C lie on one line. Points u, w, and v lie on another. Of the nine joins, A to v, B to w, and C to u meet at the new point e.">
@@ -74,7 +75,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>The eighteenth move is the first genuinely new one after fifteen in this drawing. Of 84 proposed placements, only six keep distinct moves.</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#cards"><span class="eyebrow">03 &nbsp; Latest result</span><strong>24 hidden coordinates</strong><span>At the proposed minimum of 196,883 dimensions, eight overlapping lists and two squares recover the 24 positions behind the final 23 dimensions.</span></a>
+        <a href="#one-motion"><span class="eyebrow">03 &nbsp; Latest result</span><strong>One motion, 276 pairs</strong><span>At the proposed minimum, one 24-dimensional rule fixes the action on 299 dimensions. A single orbit recovers the 98,280 shortest Leech directions.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -115,7 +116,7 @@
     </article>
     <article class="chapter" id="cards">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> The pieces of the puzzle</p>
+        <p class="label">The 24 cards <span>/</span> The pieces of the puzzle</p>
         <h2>Can we recover the 24 cards?</h2>
         <p>One way to study the moves is to let them act on lists of numbers. Each move must mix the numbers by a linear rule. How short could the lists be if two moves have to act differently? Our <a href="#three-points">proposed answer</a> over the complex numbers is 196,883 entries.</p>
         <p>Look at just one part of such a list. The rules single out 299 entries. Of these, 276 have labels that behave like pairs of cards, one for each way to pick two of 24. That leaves 23 entries. Could they describe the <em>same</em> 24 cards? Write one number on each card and require the total to be zero. Once you choose 23 numbers, the last one is determined.</p>
@@ -123,7 +124,7 @@
         <p><strong>Try all eight lists.</strong> Any two share four cards. Card 11 is always in. Cards 0, 2, and 8 never appear. How can we recover three positions that none of the lists singles out?</p>
         <p>Each missing card has two possible assignments. A calculation with the 23 coordinates shows that at most one card could have different answers. Two squares of moves show that a disagreement on one card would force another. So all the assignments agree.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/RecoverCards.md">Read the reconstruction <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/SharedLine.md">The shared line ↗</a></div>
-        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/recover_cards.py">Reproduce the checks</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/recover_cards.txt">Output</a><a href="#next-test">Next question ↓</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/recover_cards.py">Reproduce the checks</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/recover_cards.txt">Output</a><a href="#one-motion">How the pairs move ↓</a></div>
       </div>
       <aside class="side">
         <figure class="sheet" id="card-lists">
@@ -136,6 +137,44 @@
         </figure>
         <p class="side-note"><strong>What the proof recovers.</strong> At a chosen point, certain sequences of moves permute these 24 coordinates exactly as they permute the names on the pairs. Other moves change the coordinate system. The Monster as a whole does not act by shuffling just these cards.</p>
         <p class="side-note">This proposed proof uses finite calculations and awaits human review. The eight lists above come from the binary labels in the <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/recover_cards.py">checker</a>.</p>
+      </aside>
+    </article>
+
+    <article class="chapter" id="one-motion">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> One rule for all 276 pairs</p>
+        <h2>Can an edge move on its own?</h2>
+        <p>Mark the four corners of a square. If you know where the corners go, you know where every edge and diagonal goes. Could we run that argument backwards, starting with the edges and no picture of the square?</p>
+        <p>Here we started with 276 directions. We <a href="#cards">recovered 24 cards</a> from the way those directions overlap. But each direction also carries a number. The rules might still allow that number to change sign independently.</p>
+        <p><strong>The proposed answer is no.</strong> At the proposed minimum of 196,883 complex dimensions, one change of 24 coordinates determines all 276 pair coordinates and the 23 independent card values. The change can mix several cards together. All 84 ways of comparing three viewpoints give consistent answers.</p>
+        <p><strong>The surprising part.</strong> Four short sequences of moves single out one direction, the difference between cards 10 and 11. Applying the 54 moves in this family recovers all <strong>98,280 directions</strong> to the nearest neighbors in the Leech lattice, counting opposite directions once. The binary labels already use the Golay code. What the calculation recovers is the geometry and the way every one of these moves acts on it.</p>
+        <p>These moves have only finitely many effects on this 299-dimensional part of the puzzle. Explaining why the whole puzzle is finite by the same elementary method is still open.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/OneMotion.md">Read the argument <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/SignedPairs.md">What fixes the signs? ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/one_motion.py">Coordinate check</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/shell_transport.py">Lattice check</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/shell_transport.txt">Full output</a><a href="#next-test">Next question ↓</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="four-paths">
+          <p class="eyebrow">Four ways through a third point</p>
+          <p style="font:1.15rem/1.44 var(--serif);margin:1em 0">The two lists overlap on four cards. Each step gives <strong>+3/4</strong> for a match and <strong>−1/4</strong> otherwise. Multiply across each row, then add the four results.</p>
+          <div class="card-choices" role="group" aria-label="Choose which steps match card A" hidden>
+            <button type="button" aria-pressed="true">Neither step</button>
+            <button type="button" aria-pressed="false">Second only</button>
+            <button type="button" aria-pressed="false">Both steps</button>
+          </div>
+          <table style="width:100%;margin:1.1em auto;font-variant-numeric:tabular-nums;border-spacing:0 6px;font-size:clamp(.92rem,2vw,1.05rem)" aria-label="Contributions of four common cards">
+            <thead><tr><th>Card</th><th>Step 1</th><th>Step 2</th><th>Product</th></tr></thead>
+            <tbody>
+              <tr style="background:#fff"><th scope="row">A</th><td>−1/4</td><td>−1/4</td><td>+1/16</td></tr>
+              <tr><th scope="row">B</th><td>−1/4</td><td>−1/4</td><td>+1/16</td></tr>
+              <tr style="background:#fff"><th scope="row">C</th><td>−1/4</td><td>−1/4</td><td>+1/16</td></tr>
+              <tr><th scope="row">D</th><td>−1/4</td><td>−1/4</td><td>+1/16</td></tr>
+            </tbody>
+          </table>
+          <output aria-live="polite" aria-atomic="true" style="display:block;font:1.25rem/1.38 var(--serif);min-height:4.2em">Total 4/16 = 1/4. Four equal contributions add up.</output>
+          <figcaption>Change which steps match card A. With no match, the quarter you get is enough to predict all 256 entries on the other sixteen cards using the switch symmetries.</figcaption>
+        </figure>
+        <p class="side-note"><strong>How do we know the prediction works?</strong> The proof checks the larger table independently. The last 7,680 entries must vanish. One move keeps a row and a column in place but reverses just one sign. Their entry must equal its own negative. Symmetry carries this zero to all the others.</p>
+        <p class="side-note">This computer-assisted argument is a proposal for independent human review. The illustration shows one calculation in the proof.</p>
       </aside>
     </article>
 
@@ -995,9 +1034,9 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>What happens when we change the reference point?</h2>
-    <p>At each point the proposed proof recovers 24 coordinates with total zero. The 276 pair directions give just enough room for every off-diagonal entry of a symmetric 24-by-24 matrix. Do the switch rules force these two parts to transform together?</p>
-    <p>Start with two points. Recover one change of coordinates from their shared eight cards. Then go around a triangle and check that the three changes agree with a single choice of signs. This would explain a rule currently supplied by the explicit construction.</p>
+    <h2>When a line comes back, which way does its arrow point?</h2>
+    <p>Draw an arrow along a line. If a sequence of moves brings the line back to its original position, it might still reverse the arrow. In the complex representation it could even multiply the vector by another number.</p>
+    <p>We can now track all 98,280 line labels. The next test is to follow an actual vector around a closed path and see whether the switches determine the multiplier. A proof would tell us how much of the larger action we can recover from the same small drawing.</p>
     <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Read the research plan <span>↗</span></a><a href="#cards">Back to the cards ↑</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
@@ -1034,7 +1073,7 @@
   <div class="wrap">
     <div class="closing"><p>In memory of John Horton Conway.</p><a href="#top">Back to top ↑</a></div>
     <p>Mara Alexeev posed the question. This overview summarizes AI-generated research and earlier mathematical work. Individual papers give their hypotheses, references and verification records. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/README.md#agent-acknowledgment">Project credits</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">Licenses</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub</a></p>
-    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, and 24-card reconstruction)</p>
+    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, and Leech directions)</p>
   </div>
 </footer>
 </body>

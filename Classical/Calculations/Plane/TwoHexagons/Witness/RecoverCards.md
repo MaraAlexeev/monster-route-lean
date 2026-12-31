@@ -139,7 +139,7 @@ The common line lies in the kernel of all seven dual differences on $O_N$, since
 
 The same reasoning holds for the dual line. The seven directions and their duals are the differences on the eight-set. Their common complement with the shared line removed is exactly the sum-zero space on the sixteen, as claimed. For two octads with intersection four the squared length of each pattern is 48 and their dot product is 12, giving the coefficient $1/4$ also derived [without the cards](SharedLine.md#4-a-check-on-the-answer-before-recovering-the-cards).
 
-**What remains.** This recovers the diagonal coordinates at each point and the action of the stated words. Determining the full transformations between different points on the common 299-space, including the other 276 pair directions, is a separate question. The proof uses finite enumeration of the earlier sign labels. The two squares give a short last step. A one-page proof of the whole construction remains a goal.
+**Next.** The [signed pair calculation](SignedPairs.md) and [change of coordinates](OneMotion.md) extend this reconstruction to the 276 pair directions. They also connect the switch labels with the shortest directions in the Leech lattice. The proof uses finite enumeration of the earlier sign labels. The two squares give a short last step. A one-page proof of the whole construction remains a goal.
 
 ## Replay
 
