@@ -1,18 +1,18 @@
-# From directions to vectors
+# Can the drawing itself give a finite list?
 
-[One motion](Witness/OneMotion.md) · [Signs on pairs](Witness/SignedPairs.md) · [The explicit construction](FifthTurn/FromThreeStrings.md) · [Why eighteen switches?](Eighteenth.md)
+[Return signs](Witness/ReturnSign.md) · [Proposed uniqueness](Witness/Rigidity.md) · [What the construction supplies](FifthTurn/FromThreeStrings.md) · [Why eighteen switches?](Eighteenth.md)
 
-**What the proposed reconstruction gives.** Work at the complex minimum, with the affine correction and the comparison. We now have a common 24-space for all nine viewpoints. Its trace-zero symmetric square gives the action of 54 words on the 299-space. A unique correspondence matches their permutations of the short labels to the shortest Leech directions. The image on the 299-space is finite. This answers the earlier change-of-coordinates question, subject to review of the reductions and calculations.
+**Where we are.** At the proposed complex minimum, six moves can restore every label and still reverse 49,152 vectors. We now have a proposed general rule for the 54 moves on the 98,280 short vectors. Together with the 299 card and pair coordinates, this gives a finite action on the positive space. A separate comparison using four corners would fix all eighteen switches on the full space up to a simultaneous change of basis and common sign. Both proofs need human review.
 
-## What can a closed walk do to a vector?
+## Can we explain finiteness with the same picture?
 
-Following the name of a line cannot tell us what happened to a chosen vector on that line. A word can return the line while multiplying the vector by a scalar. The next goal is to determine exactly those scalars from the drawing.
+A unique rule can still generate infinitely many motions. The older [graph argument](Guide.md#why-the-graph-ends) uses a large calculation. The target here is a shorter explanation.
 
-1. **Start with the four words.** Take the label with star bits 11 and 12 from [§5](Witness/OneMotion.md#5-a-finite-geometry-with-98280-directions). Compare each stabilizing word on its original short line with its recovered card action. Resolve the signs on fixed lines using the fork and three-vector rules. Keep the two actions distinct.
-2. **Try to make two answers disagree.** Transport a choice of vector along a tree of short labels. Compare two candidate actions by the ratios on remaining edges. Ask which ratios survive the braid, commuting, and star relations. Allow changes of basis on the lines. A loop with a forced minus sign in both actions is evidence for the rule, whereas a loop with different ratios would expose a gap.
-3. **Test what this buys.** If the ratios are forced, compare with the known finite example and try to prove finiteness of this action on the short vectors directly. If they are not, find a small missing comparison involving one point switch. Even a complete answer for the 54 words would leave the 98,304-dimensional part and the passage to individual switches.
+1. **Check the comparison first.** Verify the stabilizers in the [return proof](Witness/ReturnSign.md#3-first-solve-the-problem-at-one-point), the partner scales in [the uniqueness proof](Witness/Rigidity.md#3-a-sign-finds-the-other-member-of-a-pair), and the square at its end. Try to construct two different actions with the same positive part. Identify the first relation that stops the construction.
+2. **Test the remaining 98,304 dimensions.** For the 54 moves, a loop invisible on the positive space acts on the negative space by an operator commuting with the line and star group. Indeed the short action is faithful on the conjugation action on that group. The twelve commuting line switches split this space into $2^{12}$ sign spaces. The stars toggle their bits independently, so the sign spaces have equal dimension $98{,}304/4096=24$. An operator commuting with all lines and stars is determined by its restriction to just one of those 24-dimensional spaces. Start with the two halves associated to a single point in [§4](Witness/Rigidity.md#4-extend-the-comparison-using-one-point). Can a loop do more than change a common sign?
+3. **Add an individual point.** Seek a finite spanning set or a discrete lattice with a positive definite form preserved by the 54 moves and the individual point switches. A lattice alone or a real norm alone would be insufficient. A finite spanning set would prove finiteness of the matrix image. A separate kernel argument would still be needed for the abstract presentation.
 
-The shorter proof to seek in parallel is a geometric explanation of the 7,680 zero entries in [the transfer calculation](Witness/OneMotion.md). One sign reversal explains a representative. Can one recognize its orbit directly on the four shared cards, without enumerating matrix entries?
+For the crayon test, try to replace the elimination of 10,275 scalars by one geometric rule for reducing a closed walk. A successful rule must explain why the extra twelve-step walk works and why the shorter tests leave seven binary choices in that calculation.
 
 ## Earlier question about the extra direction
 
@@ -228,4 +228,4 @@ Two more checks reproduce the new findings. Run `python3 -B bit_test.py` for the
 
 The [twist script](test_twist.py) builds the outer twist from adjacent exchanges. It checks the formula on all 13,824 triples in the symmetric group on four letters. On 720 triples satisfying the stated involution and commutation hypotheses, the three equivalent tests agree, including 120 failures. The counts check conventions and the two controls. None of these scripts establishes universal closure or constructs the graph.
 
-*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension, coordinate changes, and the question about vectors)*
+*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimensions, return signs, and the finiteness question)*

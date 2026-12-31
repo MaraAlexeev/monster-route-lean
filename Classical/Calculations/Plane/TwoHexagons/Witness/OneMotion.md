@@ -156,7 +156,7 @@ $$
 
 These matrices distinguish the directions. Those from $e_i+e_j$ and $e_i-e_j$ alone span $U$. Their differences give the off-diagonal units, and differences of their sums for pairs with a common card give the diagonal differences. Hence a word in the 54 moves acts trivially on $U$ exactly when its permutation of the labels is trivial. This proves the finite-image assertion.
 
-The remaining issue is the action on the original short **vectors**. A permutation of their lines leaves scalar factors to determine. The other 98,304 dimensions and the individual point switches also remain outside this argument. See the [next question](../NextStep.md).
+**Follow-up.** The [return rule](ReturnSign.md) now proposes to determine the factors on the original short vectors. A [four-corner argument](Rigidity.md) uses that information to compare the individual switches on all 196,883 dimensions. See the [next question](../NextStep.md).
 
 ## Reproduce the calculation
 

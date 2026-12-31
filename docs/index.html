@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="card-lists.css">
 <script defer src="card-lists.js"></script>
 <script defer src="four-paths.js"></script>
+<link rel="stylesheet" href="arrow-return.css">
+<script defer src="arrow-return.js"></script>
 <script defer src="overview.js"></script>
 <link rel="stylesheet" href="return-grid.css?v=2">
 <script defer src="return-grid.js?v=2"></script>
@@ -51,7 +53,7 @@
       <p class="lead">What could you learn about a puzzle if you knew the rules for its moves, but had never seen the pieces?</p>
       <p>For a square, you can see the four corners that a rotation moves. For the Monster, we know an enormous collection of symmetries. It is much harder to see a simple object whose shape explains them.</p>
       <p>Start with six dots on two lines and draw the nine joins. Put a new dot on three of the joins. Where could it go? This small choice changes which symmetries are possible.</p>
-      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#one-motion">See the latest result <span>↓</span></a></div>
+      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#return-sign">See the latest result <span>↓</span></a></div>
     </div>
     <figure class="exhibit">
       <svg viewBox="0 0 448 368" width="100%" role="img" aria-label="Points A, B, and C lie on one line. Points u, w, and v lie on another. Of the nine joins, A to v, B to w, and C to u meet at the new point e.">
@@ -75,7 +77,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>The eighteenth move is the first genuinely new one after fifteen in this drawing. Of 84 proposed placements, only six keep distinct moves.</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#one-motion"><span class="eyebrow">03 &nbsp; Latest result</span><strong>One motion, 276 pairs</strong><span>At the proposed minimum, one 24-dimensional rule fixes the action on 299 dimensions. A single orbit recovers the 98,280 shortest Leech directions.</span></a>
+        <a href="#return-sign"><span class="eyebrow">03 &nbsp; Latest result</span><strong>49,152 arrows reverse</strong><span>Six moves return every label. The signs on the vectors may determine the entire 196,883-dimensional action up to a basis change and common sign.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -140,9 +142,45 @@
       </aside>
     </article>
 
+    <article class="chapter" id="return-sign">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> Six moves and four signs</p>
+        <h2>When the line returns, which way does the arrow point?</h2>
+        <p>Draw an arrow on a strip of paper. Give the strip a half turn on the table. The strip covers the same place, but the arrow points the other way.</p>
+        <p>We found a sequence of six moves that restores all <a href="#one-motion">24 card coordinates</a> and every one of the 98,280 line labels. Put an arrow on each of the original lines and repeat the sequence. <strong>Exactly 49,152 arrows reverse.</strong></p>
+        <p>Each move combines four switches. Cancellations reduce the entire sequence to four line switches numbered 2, 4, 5, and 8. On a given arrow each contributes a plus or a minus. Count the minuses. An odd count reverses the arrow.</p>
+        <p><strong>What about a longer walk?</strong> At the proposed minimum, we find a rule for every walk made from these 54 moves. Carry two sets of twelve marks. When a line crosses its matching star, count a reversal. Include the signs from the switch relations. If the label comes back, that count fixes the arrow.</p>
+        <p><strong>The larger claim.</strong> Using this rule, we propose that any two complex actions of the eighteen switches and their comparison in 196,883 dimensions that distinguish two switches agree up to a change of coordinates and reversing the sign of every generator together. A square with four corners gives the last step. The proof uses earlier computer-assisted arguments and awaits human review.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/ReturnSign.md">Read the return rule <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/Rigidity.md">Why the full action may be unique ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/vector_return.py">Exact calculation</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/vector_return.txt">Replay</a><a href="#next-test">Next question</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="arrow-demo">
+          <p class="eyebrow">One walk &nbsp; · &nbsp; X Y X T Y T</p>
+          <p class="arrow-help">Pick a sign for each of the four surviving switches. Each choice selects a different set of starting lines.</p>
+          <div class="card-choices" role="group" aria-label="Choose which switches give a minus sign" hidden>
+            <button type="button" aria-pressed="false" aria-label="Minus at switch 2">2 <b>+</b></button>
+            <button type="button" aria-pressed="false" aria-label="Minus at switch 4">4 <b>+</b></button>
+            <button type="button" aria-pressed="true" aria-label="Minus at switch 5">5 <b>−</b></button>
+            <button type="button" aria-pressed="false" aria-label="Minus at switch 8">8 <b>+</b></button>
+          </div>
+          <svg aria-hidden="true" viewBox="0 0 320 146" width="320" height="146">
+            <g fill="currentColor" font-size="14"><text x="4" y="31">Start</text><text x="4" y="111">Return</text></g>
+            <g stroke="currentColor" stroke-opacity=".36" stroke-width="1.1"><path d="M73 26h239M73 106h239"/><path d="M192 14v104" stroke-dasharray="3 4"/></g>
+            <g fill="var(--teal)" stroke="var(--teal)"><circle cx="192" cy="26" r="4"/><path d="M192 26h88" stroke-width="4"/><path d="M278 19l14 7-14 7Z"/></g>
+            <g id="returned-arrow" fill="var(--rust)" stroke="var(--rust)" transform="translate(384 0) scale(-1 1)"><circle cx="192" cy="106" r="4"/><path d="M192 106h88" stroke-width="4"/><path d="M278 99l14 7-14 7Z"/></g>
+            <text id="arrow-product" x="192" y="71" font-size="16" text-anchor="middle" fill="currentColor">+ × + × − × + = −</text>
+          </svg>
+          <output id="arrow-verdict" aria-live="polite">One minus. The arrow reverses on all 6,656 lines with these signs.</output>
+          <figcaption>Try changing one sign, then a second. All 16 patterns occur in the original calculation. The drawing compares an arrow with itself at the end of the walk.</figcaption>
+        </figure>
+        <p class="side-note"><strong>Which arrows?</strong> Each line label has two roles. It names a direction in the 24-card picture and a separate one-dimensional space in the full representation. The arrows are vectors in those separate spaces. The six moves restore the entire card picture.</p>
+      </aside>
+    </article>
+
     <article class="chapter" id="one-motion">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> One rule for all 276 pairs</p>
+        <p class="label">The 24 cards <span>/</span> One rule for all 276 pairs</p>
         <h2>Can an edge move on its own?</h2>
         <p>Mark the four corners of a square. If you know where the corners go, you know where every edge and diagonal goes. Could we run that argument backwards, starting with the edges and no picture of the square?</p>
         <p>Here we started with 276 directions. We <a href="#cards">recovered 24 cards</a> from the way those directions overlap. But each direction also carries a number. The rules might still allow that number to change sign independently.</p>
@@ -1034,9 +1072,9 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>When a line comes back, which way does its arrow point?</h2>
-    <p>Draw an arrow along a line. If a sequence of moves brings the line back to its original position, it might still reverse the arrow. In the complex representation it could even multiply the vector by another number.</p>
-    <p>We can now track all 98,280 line labels. The next test is to follow an actual vector around a closed path and see whether the switches determine the multiplier. A proof would tell us how much of the larger action we can recover from the same small drawing.</p>
+    <h2>Why should the moves run out of new positions?</h2>
+    <p>A single rotation through an irrational fraction of a turn gives infinitely many positions. Even a unique rule for the switches would leave us with the problem of explaining finiteness.</p>
+    <p>The 54 moves have a finite action on the 299 card and pair coordinates and the 98,280 short vectors, according to the proposed proof. If a sequence leaves all of these unchanged, what can it still do to the remaining 98,304 dimensions? Then we must add the individual point switches. The aim is to see the reason directly in the drawing, without the earlier large graph computation.</p>
     <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Read the research plan <span>↗</span></a><a href="#cards">Back to the cards ↑</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
@@ -1073,7 +1111,7 @@
   <div class="wrap">
     <div class="closing"><p>In memory of John Horton Conway.</p><a href="#top">Back to top ↑</a></div>
     <p>Mara Alexeev posed the question. This overview summarizes AI-generated research and earlier mathematical work. Individual papers give their hypotheses, references and verification records. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/README.md#agent-acknowledgment">Project credits</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">Licenses</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub</a></p>
-    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, and Leech directions)</p>
+    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, Leech directions, and vector returns)</p>
   </div>
 </footer>
 </body>
