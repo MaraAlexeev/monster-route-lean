@@ -152,6 +152,7 @@ We need a small fact about the graph on the possible middles. In each of the fol
 $$
 \sum_k\langle d_i,d_k\rangle\langle d_k,d_j\rangle=0.
 $$
+
 There are 324 nonzero terms, one per common neighboring square, each equal to $1/9$ or $-1/9$. In one of the 162 positive terms choose the sign of $d_k$ to make both inner products positive. This gives a representative adjacent to both specified middles.
 
 Now draw $t$–$p$–$s$ and work from $p$ toward $r$ on both sides. On the first side the path is $p$–$t$–$d$–$r$, where we can choose any $d$ in $O(t,r)$. On the second, exchange $t$ for $s$. We have already proved $r=r'$.
