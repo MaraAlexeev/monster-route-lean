@@ -1,10 +1,10 @@
 # What the drawing explains and what remains
 
-[Try the square](https://maraalexeev.github.io/monster-route-lean/#four-step) · [Erase a triangle](https://maraalexeev.github.io/monster-route-lean/#triangle-shortcut) · [Try the halfway test](https://maraalexeev.github.io/monster-route-lean/#three-scores) · [Try the mark](https://maraalexeev.github.io/monster-route-lean/#angle-gap) · [The angle proof](FifthTurn/FiniteByDistance.md) · [The diagram](Guide.md#draw-the-group) · [Long proof guide](Guide.md) · [What to check](#the-first-independent-audit)
+[Try seven triangles](https://maraalexeev.github.io/monster-route-lean/#triangle-routes) · [Try the square](https://maraalexeev.github.io/monster-route-lean/#four-step) · [Erase a triangle](https://maraalexeev.github.io/monster-route-lean/#triangle-shortcut) · [Try the halfway test](https://maraalexeev.github.io/monster-route-lean/#three-scores) · [Try the mark](https://maraalexeev.github.io/monster-route-lean/#angle-gap) · [The angle proof](FifthTurn/FiniteByDistance.md) · [The diagram](Guide.md#draw-the-group) · [Long proof guide](Guide.md) · [What to check](#the-first-independent-audit)
 
 ## Project assessment
 
-**The short version.** The definition fits on a sheet of paper. We can calculate with it. The [angle proof](FifthTurn/FiniteByDistance.md) gives a short geometric explanation for finiteness of the real model. The [halfway test](ThreeScores.md) now connects the model to the abstract presentation. Two further arguments recover the order. Their main ideas fit on a page. Checking their inputs still takes a great deal more. The [triangle argument](TriangleShortcut.md) gives local edits for a return with three uses of the last switch. The [four-step argument](FourStep.md) gives a geometric shortening rule for ordinary paths and a general replacement for two braid steps. We now want a small repertoire of moves on the original switches.
+**The short version.** The definition fits on a sheet of paper. We can calculate with it. The [angle proof](FifthTurn/FiniteByDistance.md) gives a short geometric explanation for finiteness of the real model. The [halfway test](ThreeScores.md) now connects the model to the abstract presentation. Two further arguments recover the order. Their main ideas fit on a page. Checking their inputs still takes a great deal more. The [triangle argument](TriangleShortcut.md) gives local edits for a return with three uses of the last switch. The [four-step argument](FourStep.md) gives a geometric shortening rule for ordinary paths and a general replacement for two braid steps. The [triangle presentation](TriangleRoutes.md) reduces ordinary path changes to one braid, edge transport, and multiplication in the old subgroup. A [second argument](RouteChoices.md) counts path classes. The remaining challenge is to control length and find the required moves efficiently.
 
 ### What the reader can do with a crayon
 
@@ -37,13 +37,11 @@ Yes for the stabilizer test, subject to the earlier inputs. We computed the scor
 
 ### What to attack next
 
-**Can the original switches carry out the replacement without a large lookup?** The [seven-dot argument](FourStep.md) establishes diameter three in the ordinary graph, subject to the local calculations. It also certifies the substitution of one two-braid route for another from the same starting point when the final marks agree. This allows a finite search in the old group. A person with a pencil would prefer a handful of recognizable moves.
+**Can we keep two braid steps throughout?** The [triangle rule](TriangleRoutes.md) permits longer intermediate paths. The [six-circle calculation](SixCircles.md) limits the number of occurrences of one old letter, with the other fourteen free.
 
-1. Fix opposite corners $i,k$. Draw the possible middle points $j$ of two braid steps from $i$ to $k$. Use the [score test](FourStep.md#an-optional-test-for-a-proposed-new-middle) to recognize candidates, or use certified braid edges directly.
-2. Join two choices if they themselves braid. Two [triangle edits](TriangleShortcut.md) then exchange the routes via a common third side. Also allow the [four-bead swap](#four-beads) below and its relabelings. **Does this connect every pair of choices?** Start with the two order-four diagonals of [the worked square](FourStep.md#a-square-where-the-four-bead-move-cannot-start), then test pairs with no common ordinary middle.
-3. If the answer is yes, find a uniform bound and explicit switch words for the edits. If the answer is no, exhibit two components and the simplest extra move that joins them. Connectivity under arbitrary endpoint replacements would say nothing about this restriction.
-
-The distinction matters even for short words. One step of the last switch uses two ordinary edges, and the old letters determine the direction. Shortening ordinary paths settles the finiteness question without giving a short list of identities in those letters.
+1. Fix endpoints $i,k$ and form the graph of possible middles of two braid steps. Join middles that are one braid step apart. [The commuting cases](BraidSlides.md) have a proposed solution. The four-bead swap below adds no new edges to this graph.
+2. Start with the [square with two order-four diagonals](FourStep.md#a-square-where-the-four-bead-move-cannot-start). Fix one diagonal. First find a path between the other two corners in this graph, or an invariant separating them. Then test whether the full set of middles is connected.
+3. Record the word in the old switches at each change. Distinguish the number of changes, the old word lengths, and the work required to find them.
 
 ### Four beads
 
@@ -289,4 +287,4 @@ Two more checks reproduce the new findings. Run `python3 -B bit_test.py` for the
 
 The [twist script](test_twist.py) builds the outer twist from adjacent exchanges. It checks the formula on all 13,824 triples in the symmetric group on four letters. On 720 triples satisfying the stated involution and commutation hypotheses, the three equivalent tests agree, including 120 failures. The counts check conventions and the two controls. None of these scripts establishes universal closure or constructs the graph.
 
-*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6 (project assessment, return signs, the stabilizer, and the two proposed order calculations) · Last updated 2026-12-31 by GPT-6 (triangle shortcut, four-bead test, and the question about restricted moves)*
+*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6 (project assessment, return signs, the stabilizer, and the two proposed order calculations) · Last updated 2026-12-31 by GPT-6 (triangle shortcut, four-bead test, triangle presentation, and the question about restricted moves)*

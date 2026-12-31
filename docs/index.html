@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="arrow-return.css">
 <script defer src="arrow-return.js"></script>
 <link rel="stylesheet" href="angle-gap.css">
+<link rel="stylesheet" href="triangle-routes.css">
+<script defer src="triangle-routes.js"></script>
 <link rel="stylesheet" href="four-step.css">
 <script defer src="four-step.js"></script>
 <link rel="stylesheet" href="triangle-shortcut.css">
@@ -61,7 +63,7 @@
       <p class="lead">What could you learn about a puzzle if you knew the rules for its moves, but had never seen the pieces?</p>
       <p>For a square, you can see the four corners that a rotation moves. For the Monster, we know an enormous collection of symmetries. It is much harder to see a simple object whose shape explains them.</p>
       <p>Start with six dots on two lines and draw the nine joins. Put a new dot on three of the joins. Where could it go? This small choice changes which symmetries are possible.</p>
-      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#four-step">See the latest result <span>↓</span></a></div>
+      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#triangle-routes">See the latest result <span>↓</span></a></div>
     </div>
     <figure class="exhibit">
       <svg viewBox="0 0 448 368" width="100%" role="img" aria-label="Points A, B, and C lie on one line. Points u, w, and v lie on another. Of the nine joins, A to v, B to w, and C to u meet at the new point e.">
@@ -85,7 +87,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>The eighteenth move is the first genuinely new one after fifteen in this drawing. Of 84 proposed placements, only six keep distinct moves.</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#four-step"><span class="eyebrow">03 &nbsp; Latest result</span><strong>Seven dots and a detour</strong><span>A local argument shortens four ordinary edges to three. It explains finiteness and certifies a change of route when the last switch is used four times.</span></a>
+        <a href="#triangle-routes"><span class="eyebrow">03 &nbsp; Latest result</span><strong>One triangle move</strong><span>One orbit of triangles fills every loop in the ordinary switch graph. A triangle of the other kind takes exactly seven moves. Try it yourself.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -176,9 +178,42 @@
         <p class="side-note">Conway used the isolation of special marks, called axes, in his finiteness proof. See <a href="https://arxiv.org/pdf/2508.01037#page=9">Höhn and Seysen, Theorem 2.7</a>. Here we give a distance bound and check the multiplication directly in the three-string coordinates. The argument awaits independent human review.</p>
       </aside>
     </article>
+    <article class="chapter" id="triangle-routes">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> Paths in the switch graph</p>
+        <h2>One triangle move for every shortcut</h2>
+        <p>Draw a route around two sides of a triangle. Take the third side instead. You may also go the other way, making the route longer, and erase or insert a step out and straight back.</p>
+        <p><strong>Can these moves turn any route into any other route with the same ends?</strong> A ring of triangles with a hole in the middle shows what can go wrong. The pencil can go around the hole but can’t cross it.</p>
+        <p>In the graph of the eighteen switches, the proposed proof rules out every such obstruction. Draw each use of the last switch as two ordinary edges. Even if we allow just the triangles obtained by moving the three parallel rows together, the answer is yes.</p>
+        <p><strong>Why it works.</strong> Imagine making a separate copy of a dot for every way to reach it that the triangle moves can’t reconcile. The key is a single line, <em>F</em>, joining <em>B</em> to <em>u</em> in the original drawing. Every switch used to exchange two rows fixes this line. That pins down which copy the exchange reaches. Repeating the argument rules out extra copies everywhere.</p>
+        <p>In symbols the triangle move is a single braid, <strong>λqλ = qλq</strong>. Here λ and q swap two different pairs of rows. The proof still uses the group of the first seventeen switches and its action along an edge. Finding the right moves efficiently remains open.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TriangleRoutes.md">Read the proposed proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/TriangleRoutes.md#a-sharp-example">Why exactly seven? ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/RouteChoices.md">A second proof by counting</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SixCircles.md">Six uses of one switch</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/BraidSlides.md">Keeping two steps</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/triangle_routes.txt">Checks</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="triangle-pencil">
+          <p class="eyebrow">Erase the outer loop <span data-count>0 / 7</span></p>
+          <svg viewBox="0 0 362 292" role="img" aria-label="Seven triangular faces filling the outer loop z, x, y, z. The active path is teal." aria-describedby="route-trace">
+            <path class="used" d=""/>
+            <path class="network" d="M181 31L26 259H336Z M26 259L124 154L181 31L238 154L336 259 M26 259L181 211L336 259 M124 154L181 211L238 154Z"/>
+            <path class="next" d="M26 259L181 211L336 259Z"/>
+            <path class="route" d="M181 31L26 259L336 259Z"/>
+            <circle data-start cx="181" cy="31" r="8"/><text x="181" y="18">z</text>
+            <circle cx="26" cy="259" r="7"/><text x="14" y="282">x</text>
+            <circle cx="336" cy="259" r="7"/><text x="348" y="282">y</text>
+            <circle cx="124" cy="154" r="7"/><text x="140" y="141">u</text>
+            <circle cx="238" cy="154" r="7"/><text x="222" y="141">w</text>
+            <circle cx="181" cy="211" r="7"/><text x="181" y="237">d</text>
+          </svg>
+          <output id="route-trace" aria-live="polite" aria-atomic="true"><span class="trace">z → x → y → z</span><span data-note>Trace the teal loop from z. First replace the bottom edge x–y by x–d–y around the shaded triangle.</span></output>
+          <div class="switch-buttons" hidden><button type="button" data-prev disabled>← Back</button><button type="button" data-next>Move 1 →</button></div>
+          <figcaption>The outer triangle is the one kind we’re <em>not</em> allowed to use. Every small face is allowed. These are two different relations among switches. The lengths drawn on the page have no significance.</figcaption>
+        </figure>
+      </aside>
+    </article>
     <article class="chapter" id="four-step">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> A change of route</p>
+        <p class="label">Four steps <span>/</span> A change of route</p>
         <h2>How to get past a square</h2>
         <p>Go around a square in four steps. If you can take a diagonal, you can save a step. In the example here, <strong>neither diagonal is allowed.</strong> Try changing the first two steps so they go through A. You have saved nothing yet. Now look at the new diagonal.</p>
         <p>That square comes from the eighteen switches. Each side represents one use of the last switch, with the old switches setting the direction. We asked whether we could always change two steps to help erase a four-step return.</p>
@@ -243,7 +278,7 @@
         <p>In the last case of the proof, two rules rearrange the same collection of dots. A detour needs one dot that stays put under one rule and moves under the other.</p>
         <p>Choose seven dots whose switches together do nothing. Apply the first rule to all seven. The switches at their new positions now give the switch <em>b</em>. Apply the second rule to the original seven and the answer is <em>c</em>. Since <em>b</em> and <em>c</em> differ, the two rules send at least one dot to different places.</p>
         <p>There’s a catch. Both rules might move that dot. In that case, choose six particular partners that the first rule fixes. If the second rule fixed all six too, the dot would have to go to the same place. So the second rule moves at least one of those partners. That partner gives the detour.</p>
-        <p><strong>What remains difficult?</strong> Finding the local coordinates and converting the detour into the original letters still require substantial calculations. We do not know whether the smallest swaps alone can carry out every replacement.</p>
+        <p><strong>What remains difficult?</strong> Finding the local coordinates and converting the detour into the original letters still require substantial calculations. The <a href="#triangle-routes">triangle argument</a> now gives a single rule for ordinary paths, with room to lengthen them.</p>
         <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FourStep.md#why-seven-dots-and-six-partners-suffice">Why six suffice</a><a href="#next-test">The next experiment</a><a href="#triangle-shortcut">Three steps instead ↓</a></div>
       </div>
       <aside class="side">
@@ -1358,9 +1393,9 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Can we make the detour with just the small moves?</h2>
-    <p>Fix the start and the end of a two-step route. Make a dot for every possible middle stop. Join two dots if we can change one route into the other using a pair of triangles or the swap on four beads.</p>
-    <p>Can we travel between any two dots in this new diagram? If so, we could build the changes of route out of a few familiar moves. If the diagram splits, finding two separated routes would tell us where a new rule is needed.</p>
+    <h2>Can we keep the route at two steps?</h2>
+    <p>The triangle rule lets the route grow. Try a tighter problem. Count each use of the last switch as one step. Fix two endpoints and make a dot for each possible middle stop on a two-step route. Join two dots when they are a single step apart.</p>
+    <p>The proposed argument connects these dots for the three commuting cases. The four-bead swap adds no new edges. The first hard test is the square above, where the products on both diagonals have order four. Can we change one middle stop at a time to reach every other choice?</p>
     <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Project overview and plan <span>↗</span></a><a href="#four-step">Back to the square ↑</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
@@ -1397,7 +1432,7 @@
   <div class="wrap">
     <div class="closing"><p>In memory of John Horton Conway.</p><a href="#top">Back to top ↑</a></div>
     <p>Mara Alexeev posed the question. This overview summarizes AI-generated research and earlier mathematical work. Individual papers give their hypotheses, references and verification records. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/README.md#agent-acknowledgment">Project credits</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">Licenses</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub</a></p>
-    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, Leech directions, vector returns, the angle test, the halfway test, and the two order calculations) · Last updated 2026-12-31 by GPT-6 (triangle shortcut, four-step proof, interactive drawings, and the question about small moves)</p>
+    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, Leech directions, vector returns, the angle test, the halfway test, and the two order calculations) · Last updated 2026-12-31 by GPT-6 (triangle shortcut, four-step proof, triangle moves, interactive drawings, and the question about fixed-length paths)</p>
   </div>
 </footer>
 </body>
