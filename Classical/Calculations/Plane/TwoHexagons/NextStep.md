@@ -1,10 +1,10 @@
 # What the drawing explains and what remains
 
-[Erase a triangle](https://maraalexeev.github.io/monster-route-lean/#triangle-shortcut) · [Try the halfway test](https://maraalexeev.github.io/monster-route-lean/#three-scores) · [Try the mark](https://maraalexeev.github.io/monster-route-lean/#angle-gap) · [The angle proof](FifthTurn/FiniteByDistance.md) · [The diagram](Guide.md#draw-the-group) · [Long proof guide](Guide.md) · [What to check](#the-first-independent-audit)
+[Try the square](https://maraalexeev.github.io/monster-route-lean/#four-step) · [Erase a triangle](https://maraalexeev.github.io/monster-route-lean/#triangle-shortcut) · [Try the halfway test](https://maraalexeev.github.io/monster-route-lean/#three-scores) · [Try the mark](https://maraalexeev.github.io/monster-route-lean/#angle-gap) · [The angle proof](FifthTurn/FiniteByDistance.md) · [The diagram](Guide.md#draw-the-group) · [Long proof guide](Guide.md) · [What to check](#the-first-independent-audit)
 
 ## Project assessment
 
-**The short version.** The definition fits on a sheet of paper. We can calculate with it. The [angle proof](FifthTurn/FiniteByDistance.md) gives a short geometric explanation for finiteness of the real model. The [halfway test](ThreeScores.md) now connects the model to the abstract presentation. Two further arguments recover the order. Their main ideas fit on a page. Checking their inputs still takes a great deal more. The [triangle argument](TriangleShortcut.md) gives local edits for a return with three uses of the last switch. The next goal is to understand four uses, where a path can have no immediate shortcut.
+**The short version.** The definition fits on a sheet of paper. We can calculate with it. The [angle proof](FifthTurn/FiniteByDistance.md) gives a short geometric explanation for finiteness of the real model. The [halfway test](ThreeScores.md) now connects the model to the abstract presentation. Two further arguments recover the order. Their main ideas fit on a page. Checking their inputs still takes a great deal more. The [triangle argument](TriangleShortcut.md) gives local edits for a return with three uses of the last switch. The [four-step argument](FourStep.md) gives a geometric shortening rule for ordinary paths and a general replacement for two braid steps. We now want a small repertoire of moves on the original switches.
 
 ### What the reader can do with a crayon
 
@@ -37,11 +37,15 @@ Yes for the stabilizer test, subject to the earlier inputs. We computed the scor
 
 ### What to attack next
 
-**Can a change of route expose a shortcut in every four-step return?** Count uses of the last switch $e$. The other seventeen can change the direction of the next step. They cost zero in this count.
+**Can the original switches carry out the replacement without a large lookup?** The [seven-dot argument](FourStep.md) establishes diameter three in the ordinary graph, subject to the local calculations. It also certifies the substitution of one two-braid route for another from the same starting point when the final marks agree. This allows a finite search in the old group. A person with a pencil would prefer a handful of recognizable moves.
 
-* With two uses, the [ordered braid stabilizer](ThreeScores.md#a-local-return-with-two-uses-of-the-last-switch) lets us slide the two copies together and cancel.
-* With three, [split one side near the opposite corner](TriangleShortcut.md). The two ends coincide by local separation. Ordinary triangle edits give the replacement. Even a single braid diagonal across a four-step return now suffices to cut it into two triangles.
-* With four, a diagonal may be missing on both sides. Here is a control example for any proposed proof.
+1. Fix opposite corners $i,k$. Draw the possible middle points $j$ of two braid steps from $i$ to $k$. Use the [score test](FourStep.md#an-optional-test-for-a-proposed-new-middle) to recognize candidates, or use certified braid edges directly.
+2. Join two choices if they themselves braid. Two [triangle edits](TriangleShortcut.md) then exchange the routes via a common third side. Also allow the [four-bead swap](#four-beads) below and its relabelings. **Does this connect every pair of choices?** Start with the two order-four diagonals of [the worked square](FourStep.md#a-square-where-the-four-bead-move-cannot-start), then test pairs with no common ordinary middle.
+3. If the answer is yes, find a uniform bound and explicit switch words for the edits. If the answer is no, exhibit two components and the simplest extra move that joins them. Connectivity under arbitrary endpoint replacements would say nothing about this restriction.
+
+The distinction matters even for short words. One step of the last switch uses two ordinary edges, and the old letters determine the direction. Shortening ordinary paths settles the finiteness question without giving a short list of identities in those letters.
+
+### Four beads
 
 **Draw four beads.** The join $Q$, the new point $e$, and the completed horizontal $t$ act in this subgroup as adjacent transpositions $(12),(23),(34)$ respectively. The commuting outer swaps are distinct, and the only proper quotients of this four-letter group identify them. The [old seven](AffineInverse.md#identifying-the-extra-line-from-the-central-cube) put $t$ in the old subgroup modulo the odd center. Put $X=Qt$. Then $(eX)^4=1$. Every two-step diagonal looks, after translation, like $eXe$. It sends $t$ to the distinct commuting label $Q$, ruling out both a backtrack and a braid diagonal.
 
@@ -58,10 +62,6 @@ $$
 $$
 
 The third equality uses $eQe=QeQ$. The next uses $etete=t$. A sideways change creates a shorter route.
-
-**Experiment.** Fix two opposite marks of a four-step path. Draw all ways to travel between them in two braid steps. Connect two choices of middle if one is obtained from the other by a move like the four-bead identity, or if the middles themselves admit a braid step. Determine which choices can be reached from one another. First test whether both paths even lie in the same abstract neighborhood, since equal marks alone do not establish this. Keep the two ends of the return separate until there is a local reason to identify them.
-
-**What would count as progress?** Prove that every such pair is connected by verified local edits, or exhibit a pair that cannot be linked by these particular moves. A failure would identify a missing geometric rule. A success would still leave the question of a terminating reduction for arbitrary returns. An exhaustive search in the full group would bypass the question.
 
 ### The first independent audit
 
@@ -289,4 +289,4 @@ Two more checks reproduce the new findings. Run `python3 -B bit_test.py` for the
 
 The [twist script](test_twist.py) builds the outer twist from adjacent exchanges. It checks the formula on all 13,824 triples in the symmetric group on four letters. On 720 triples satisfying the stated involution and commutation hypotheses, the three equivalent tests agree, including 120 failures. The counts check conventions and the two controls. None of these scripts establishes universal closure or constructs the graph.
 
-*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6 (project assessment, return signs, the stabilizer, and the two proposed order calculations) · Last updated 2026-12-31 by GPT-6 (triangle shortcut and four-bead test)*
+*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6 (project assessment, return signs, the stabilizer, and the two proposed order calculations) · Last updated 2026-12-31 by GPT-6 (triangle shortcut, four-bead test, and the question about restricted moves)*
