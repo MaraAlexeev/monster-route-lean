@@ -141,7 +141,7 @@ This contradiction proves the bound of 496. We have made no assumption about how
 
 ## How to erase the triangle
 
-A **change of middle** replaces $u$–$a$–$v$ by $u$–$b$–$v$ when $a,b$ are adjacent common neighbors. Insert $b$ in the first edge, then remove $a$ from the last two edges. This costs two triangle edits.
+A **change of middle** replaces $u\to a\to v$ by $u\to b\to v$ when $a,b$ are adjacent common neighbors. Insert $b$ in the first edge, then remove $a$ from the last two edges. This costs two triangle edits.
 
 We need a small fact about the graph on the possible middles. In each of the following three cases any two middles are joined within that graph by at most two edges, hence a replacement costs at most four edits.
 
@@ -155,11 +155,11 @@ $$
 
 There are 324 nonzero terms, one per common neighboring square, each equal to $1/9$ or $-1/9$. In one of the 162 positive terms choose the sign of $d_k$ to make both inner products positive. This gives a representative adjacent to both specified middles.
 
-Now draw $t$–$p$–$s$ and work from $p$ toward $r$ on both sides. On the first side the path is $p$–$t$–$d$–$r$, where we can choose any $d$ in $O(t,r)$. On the second, exchange $t$ for $s$. We have already proved $r=r'$.
+Now draw $t\to p\to s$ and work from $p$ toward $r$ on both sides. On the first side the path is $p\to t\to d\to r$, where we can choose any $d$ in $O(t,r)$. On the second, exchange $t$ for $s$. We have already proved $r=r'$.
 
 **Score 80.** Choose $d=p$. Erase the backtrack. Both sides now use the edge from $p$ to $r$.
 
-**Score 23 or 8.** Choose $d$ adjacent to $p$. There are 255 or 22 choices respectively. Cut off the triangle at $t$, leaving $p$–$d$–$r$. Do the same at $s$. Change one middle to the other in at most four more edits, and erase the retraced edges. Total at most six.
+**Score 23 or 8.** Choose $d$ adjacent to $p$. There are 255 or 22 choices respectively. Cut off the triangle at $t$, leaving $p\to d\to r$. Do the same at $s$. Change one middle to the other in at most four more edits, and erase the retraced edges. Total at most six.
 
 **Score $-4$.** Here $p$ is an opposite circle $tW$. The far pair $p,r$ has a unique middle $q$. To reach it, choose an old contact $d$ of the positive circle $W$. In the [four-letter calculation](TwelveLetters.md#a-smaller-counting-problem) fixing $d$ we have
 
@@ -174,11 +174,11 @@ There is a vertex $z$ adjacent to $p,d,q$. Apply the [28-quartet calculation](Ed
 
 | Route from $p$ toward $r$ | Operation | Cost at most |
 |---|---|---:|
-| $p$–$t$–$d$–$r$ | Start | 0 |
-| $p$–$z$–$d$–$r$ | Change the middle for $p,d$ | 4 |
-| $p$–$q$–$z$–$d$–$r$ | Insert $q$ in the first edge | 1 |
-| $p$–$q$–$r$–$d$–$r$ | Change the middle for $q,d$ | 4 |
-| $p$–$q$–$r$ | Delete the backtrack | 0 |
+| $p\to t\to d\to r$ | Start | 0 |
+| $p\to z\to d\to r$ | Change the middle for $p,d$ | 4 |
+| $p\to q\to z\to d\to r$ | Insert $q$ in the first edge | 1 |
+| $p\to q\to r\to d\to r$ | Change the middle for $q,d$ | 4 |
+| $p\to q\to r$ | Delete the backtrack | 0 |
 
 The other side reaches the very same $q$ by uniqueness. This costs at most nine edits per side. Hence 18 suffice in all cases. We do not know the best bound.
 
@@ -199,7 +199,7 @@ Read expressions in $T$ and $\lambda$ from right to left. An intervening $T$ blo
 1. If they retrace, $\lambda u\lambda$ belongs to $T$. Equivalently $u$ stabilizes the edge at both ends, a subgroup normalized by $\lambda$.
 2. If the endpoints are adjacent, $\lambda u\lambda=a\lambda b$ with $a,b$ in $T$, by the definition of ordinary adjacency. To find $b$, match the terminal mark to that of $T\lambda b$ among the neighbors of $T$. Local separation suffices. Then $\lambda u\lambda b^{-1}\lambda$ is in $T$. Identify it there to obtain $a$.
 
-These moves also run backwards. To insert a prescribed third vertex on an edge, insert the backtrack through that vertex at the initial end, then compress the two edges with adjacent endpoints. Translating by the suffix of the word applies the tests at any vertex. Thus the final path of length zero gives a word in $T$. One can use finite search for all the old subgroup lookups because the [real action is faithful on $T$](OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood). This is an existence algorithm. The proof provides no small bound on these searches or on the number of original relations needed to justify a lookup.
+These moves also run backwards. To insert a prescribed third vertex on an edge, insert the backtrack through that vertex at the initial end, then compress the two edges with adjacent endpoints. Translating by the suffix of the word applies the tests at any vertex. Thus the final path of length zero gives a word in $T$. One can use finite search for all the old subgroup lookups because the [real action is faithful](OneDot.md#3-all-nontrivial-quotients-preserve-a-neighborhood) on $T$. This is an existence algorithm. The proof provides no small bound on these searches or on the number of original relations needed to justify a lookup.
 
 To return to the original group, correct parity if necessary with the [old word](FiveDots.md#recheck-the-color-count) $\delta=(\mathtt{nwLJuT})^5 S$. This removes the last possible discrepancy, since the central kernel has order two and $\delta$ is odd.
 
