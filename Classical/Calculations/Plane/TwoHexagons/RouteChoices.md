@@ -94,7 +94,6 @@ Two bounds connect the groups. All densities below are relative to $N$.
 
 $$
 (\delta-t)^2s\le c^2(1-s)t(1-t).
-
 $$
 
 Indeed the edge count divided by $nN$ is at least $\delta s$ and at most $st+c\sqrt{s(1-s)t(1-t)}$. The displayed inequality already fails at $.029,.14$, and the margin increases with $s$ or decreasing $t$.
@@ -103,7 +102,6 @@ Indeed the edge count divided by $nN$ is at least $\delta s$ and at most $st+c\s
 
 $$
 (1-m)ab'-R\sqrt{a(1-a)b'(1-b')}.
-
 $$
 
 This exceeds the deletion budget $\epsilon b'$ at both pairs of thresholds by [exact arithmetic](pentagon_edits.py). Divide by $ab'$ to see monotonicity.
