@@ -1,0 +1,7 @@
+Exterior braid-edge score 2
+Eigenvalue 24192
+Squared norms, cross term 169/19 7735/19 -61/38
+Mean intersection, mean square, shift 23205/19 331854705/209 819
+Total of (g+4)^2, packet size contribution, packet count 422682624 3024 139776
+Orbit size, exterior counts 97239461142009186000 30434513446055706624 91569524834304000
+Even group order 808017424794512875886459904961710757005754368000000000

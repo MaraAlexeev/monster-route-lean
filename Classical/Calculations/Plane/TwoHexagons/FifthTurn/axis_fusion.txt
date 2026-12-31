@@ -1,0 +1,30 @@
+24 positions from 1 + 8 + 4 + 8 + 3: 0 2 4 7 16 32 56 128 219 256 365 448 1024 1108 1185 1290 2048 2146 2188 2321 3145 3519 3575 3582
+Direct construction: 98280 short + 4096 x 24 tensor + 300 symmetric.
+Spatial split 8 + 16. Affine relations on 24 positions passed.
+Rank of short labels: 24
+Code weights: [(0, 1), (8, 759), (12, 2576), (16, 759), (24, 1)] Offset identity and edge tests passed.
+759 orthogonal involutions on 64 labels each.
+98,280 rays, transport by 26 maps. Absolute inner products: [(0, 46575), (8, 47104), (16, 4600), (32, 1)]
+Reading triples, ordered 16777216 unordered 2798251 representatives 17
+Readings 0 0 0 tested 5 876 876 triples 1 OK
+Readings 0 1 1 tested 876 48 48 triples 2048 OK
+Readings 0 2 2 tested 876 88 88 triples 506 OK
+Readings 0 15 15 tested 876 24 24 triples 1288 OK
+Readings 0 146 146 tested 876 88 88 triples 253 OK
+Readings 1 2 3 tested 48 88 48 triples 518144 OK
+Readings 1 14 15 tested 48 48 24 triples 1318912 OK
+Readings 1 146 147 tested 48 88 48 triples 259072 OK
+Readings 2 4 6 tested 88 88 88 triples 17710 OK
+Readings 2 13 15 tested 88 88 24 triples 70840 OK
+Readings 2 85 87 tested 88 24 24 triples 212520 OK
+Readings 2 144 146 tested 88 88 88 triples 3795 OK
+Readings 2 292 294 tested 88 88 24 triples 85008 OK
+Readings 2 1021 1023 tested 88 88 88 triples 17710 OK
+Readings 15 119 120 tested 24 24 24 triples 170016 OK
+Readings 15 497 510 tested 24 24 88 triples 106260 OK
+Readings 15 1523 1532 tested 24 88 88 triples 14168 OK
+All cubic checks passed.
+Horizontal mark: 47,104 negative shorts, 4,600 partners, covariance verified.
+All 17 old switches fix the mark. The 18th moves it with cosine 13/256.
+26 binary linear maps transport the rays.
+Reflection exchanges 2,300 pairs. Every zero-sum triple has a signed real dependence.

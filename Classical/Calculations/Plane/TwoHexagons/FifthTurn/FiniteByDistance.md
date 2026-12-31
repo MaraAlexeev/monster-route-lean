@@ -207,7 +207,7 @@ $$
 
 For this calculation the mark is scaled by 32 to clear the projector denominator, then translated to the origin with the scaled affine matrix. Conjugating a point switch in this way preserves the angle. The script accounts for both scales by using the translated squared length.
 
-This is the matrix counterpart of the [earlier one-dot construction](../OneDot.md). The relation between axes and involutions is classical, see [Höhn and Seysen, §2](https://arxiv.org/pdf/2508.01037#page=7). What remains for the shorter route is to control **all** words fixing this mark using the defining relations.
+This is the matrix counterpart of the [earlier one-dot construction](../OneDot.md). The relation between axes and involutions is classical, see [Höhn and Seysen, §2](https://arxiv.org/pdf/2508.01037#page=7). The [three-measurement argument](../ThreeScores.md) tackles **all** words fixing this mark with an additional bound from the graph.
 
 ## Replay and limits
 
@@ -221,4 +221,4 @@ python3 -B finite_cubic.py
 
 The relation check is separate. To repeat it, run **python3 -B ThreeStringAction.py --full**. The angle estimate only needs the matrix formulas and the invariances above. It does not require the [proposed uniqueness theorem](../Witness/Rigidity.md). If that theorem holds, it transfers finiteness to every complex action at the stated minimum, because taking a quotient, changing basis, and adjoining a common scalar sign preserve finiteness.
 
-**Next question.** Can two words move every mark in the same way without the elementary switch relations identifying those words, apart from the expected central ambiguity? See [the project assessment](../NextStep.md). The current proof answers the finiteness question for the real motions. The [older graph approach](../Guide.md#why-the-graph-ends) tackles the abstract group, simplicity, and order with additional inputs.
+**Follow-up.** [Three measurements](../ThreeScores.md) proposes a proof of faithfulness on even words using the local graph and one family of pentagons. [Counting by dimension](../LinkOrder.md) and [counting by intersections](../FarMoments.md) address the order. See [the project assessment](../NextStep.md) for the remaining work.

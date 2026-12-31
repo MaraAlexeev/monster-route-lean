@@ -1,0 +1,9 @@
+24 positions from 1 + 8 + 4 + 8 + 3: 0 2 4 7 16 32 56 128 219 256 365 448 1024 1108 1185 1290 2048 2146 2188 2321 3145 3519 3575 3582
+Direct construction: 98280 short + 4096 x 24 tensor + 300 symmetric.
+Spatial split 8 + 16. Affine relations on 24 positions passed.
+The row interchange sends the mark of h to the mark of m.
+Edge 80, braid 23.
+BPwnJuTvQA (8, -16)
+BPwnJwuTvGnBwnPvGQAQTmJASBC (-1, 23)
+CRAunvwPLnAmwPCLCwJTFnBFGmAmCmLRATRLmSuvnvwnLAvGnAmQvSC (-4, 80)
+Affine translation sends h to m.

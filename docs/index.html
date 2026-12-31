@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="arrow-return.css">
 <script defer src="arrow-return.js"></script>
 <link rel="stylesheet" href="angle-gap.css">
+<link rel="stylesheet" href="three-scores.css">
+<script defer src="three-scores.js"></script>
 <script defer src="angle-gap.js"></script>
 <script defer src="overview.js"></script>
 <link rel="stylesheet" href="return-grid.css?v=2">
@@ -55,7 +57,7 @@
       <p class="lead">What could you learn about a puzzle if you knew the rules for its moves, but had never seen the pieces?</p>
       <p>For a square, you can see the four corners that a rotation moves. For the Monster, we know an enormous collection of symmetries. It is much harder to see a simple object whose shape explains them.</p>
       <p>Start with six dots on two lines and draw the nine joins. Put a new dot on three of the joins. Where could it go? This small choice changes which symmetries are possible.</p>
-      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#angle-gap">See the latest result <span>↓</span></a></div>
+      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#three-scores">See the latest result <span>↓</span></a></div>
     </div>
     <figure class="exhibit">
       <svg viewBox="0 0 448 368" width="100%" role="img" aria-label="Points A, B, and C lie on one line. Points u, w, and v lie on another. Of the nine joins, A to v, B to w, and C to u meet at the new point e.">
@@ -79,7 +81,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>The eighteenth move is the first genuinely new one after fifteen in this drawing. Of 84 proposed placements, only six keep distinct moves.</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#angle-gap"><span class="eyebrow">03 &nbsp; Latest result</span><strong>A gap of 70.53°</strong><span>Special marks stay put or move through a definite angle. Only finitely many positions fit. This gives a direct finiteness argument for the real matrices.</span></a>
+        <a href="#three-scores"><span class="eyebrow">03 &nbsp; Latest result</span><strong>More than half</strong><span>Three measurements distinguish every position of one mark. Two proposed calculations then recover the order of the Monster.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -120,7 +122,7 @@
     </article>
     <article class="chapter" id="angle-gap">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> Finiteness in the matrix model</p>
+        <p class="label">The angle test <span>/</span> Finiteness in the matrix model</p>
         <h2>Why do the switches run out of positions?</h2>
         <p>Put a dot on a ball. A rotation can put it in a new place every time, forever. But if you keep going, eventually two of those dots will be very close together.</p>
         <p><strong>The eighteen switches have special marks that can’t move just a little.</strong> For any two positions of these marks, either the dots coincide or the angle between them, measured from the center, is at least arccos(⅓), about 70.53°. That leaves room for only finitely many dots. The same reasoning works on a sphere in 196,884 dimensions.</p>
@@ -128,7 +130,7 @@
         <p><strong>Where does the gap come from?</strong> The switches preserve a multiplication. A mark doubles when squared. Multiplying by that mark shrinks every direction perpendicular to it to at most half its length. These two facts force the cosine <i>t</i> of the angle to satisfy</p>
         <p class="gap-equation">4<i>t</i> ≤ 1 + 3<i>t</i>²</p>
         <p>So <i>t</i> is either 1 or at most ⅓. The hard part was verifying the multiplication. Symmetry reduced 16,777,216 ordered triples of twelve-bit readings to 17 cases.</p>
-        <p><strong>What this proves.</strong> The proposed argument shows that the real matrices generate a finite group. Two words in the drawing might still give the same matrix. Proving exactly when this happens is the <a href="#next-test">next challenge</a>.</p>
+        <p><strong>What this proves.</strong> The proposed argument shows that the real matrices generate a finite group. The next argument checks <a href="#three-scores">which positions the matrices distinguish</a>.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/FiniteByDistance.md">Read the angle proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Project overview and next steps ↗</a></div>
         <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/PointByHand.md">The cancellations</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/finite_cubic.py">Exact checker</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/finite_cubic.txt">All 17 cases</a></div>
       </div>
@@ -168,6 +170,69 @@
           <figcaption>The open ring marks the start. The shaded cap excludes any different position inside it. Passing this test alone does not guarantee that an angle occurs. Choose <strong>Switch e</strong> for an actual move.</figcaption>
         </figure>
         <p class="side-note">Conway used the isolation of special marks, called axes, in his finiteness proof. See <a href="https://arxiv.org/pdf/2508.01037#page=9">Höhn and Seysen, Theorem 2.7</a>. Here we give a distance bound and check the multiplication directly in the three-string coordinates. The argument awaits independent human review.</p>
+      </aside>
+    </article>
+    <article class="chapter" id="three-scores">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> Three measurements</p>
+        <h2>Why counting halfway is enough</h2>
+        <p>Suppose the drawing allows twelve positions, and we represent each by a dot on a sphere. Could two different positions land on the same dot?</p>
+        <p>Every move is reversible. Any dot can be moved to any other dot in this collection. So if two positions land on one dot, at least two must land on <em>every</em> dot. With twelve positions, finding even seven different dots would rule that out.</p>
+        <p><strong>Now try it with the switches.</strong> Seventeen leave a particular mark alone. The eighteenth moves it. We count positions by treating two sequences as equivalent when the drawing’s rules let us change one into the other by an initial sequence of the seventeen old moves. The matrices give us the dots.</p>
+        <p>For a nearby position, measure the inner product of its centered mark with the starting mark. Three kinds of two-step path give scores of −1, 8, and −4. Subtract two and square. The weights are 9, 36, and 36. Other dots can only add to the sum, and symmetry tells us the average weight. That gives a lower bound on the number of dots.</p>
+        <p>A separate count of five-sided paths bounds the number of positions from above. <strong>Two copies of the dots would exceed that bound.</strong> So every sequence bringing the mark home equals a sequence using just the old switches. The argument also shows that the matrices distinguish all elements represented by even words.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/ThreeScores.md">Read the proof <span>↗</span></a><a href="#exact-marks">How to count them all ↓</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/three_scores.txt">Exact arithmetic</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/three_local.py">Switch sequences</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/three_local.txt">Measured scores</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet score-plot" id="half-plot">
+          <p class="eyebrow">Would two copies fit?</p>
+          <fieldset hidden>
+            <legend>Try leaving out one measurement.</legend>
+            <label><input type="checkbox" checked>Six <b>Score −1</b></label>
+            <label><input type="checkbox" checked>Marked four <b>Score 8</b></label>
+            <label><input type="checkbox" checked>Far four <b>Score −4</b></label>
+          </fieldset>
+          <div class="limits-bar">All positions, upper bound <strong>2.915 <i>r</i></strong></div>
+          <div class="score-ruler" aria-hidden="true">
+            <div class="score-track"><i></i></div>
+            <div class="score-track"><span></span><span></span></div>
+            <div class="score-line"></div>
+          </div>
+          <div class="limits-bar">Two copies, lower bound <strong id="two-copies">3.003 r</strong></div>
+          <output aria-live="polite">Two copies exceed the limit. Every dot represents exactly one position.</output>
+          <figcaption>The dashed line marks the limit. Each green segment represents one copy of the lower bound. The unit <i>r</i> is the number of endpoints of type six. A six means the two endpoint switches, taken together, have order six. Values shown are rounded. The test uses exact integers.</figcaption>
+        </figure>
+        <p class="side-note">The two four-turn cases both have product of order four. They differ in whether its square gives the middle switch. Even changing the number we subtract cannot make any two of these three rows suffice for this bound.</p>
+      </aside>
+    </article>
+    <article class="chapter" id="exact-marks">
+      <div class="copy">
+        <p class="label">Two ways to count <span>/</span> Proposed proofs</p>
+        <h2>How many different places can the mark go?</h2>
+        <p class="count-result">97,239,461,142,009,186,000</p>
+        <p><strong>Use the dimension.</strong> Replace each centered vector by the symmetric matrix of all pairwise products of its coordinates. Those matrices have a fixed amount of room. The nearby positions force a lower bound on the number of independent directions. The bound fills the space exactly. One more pair of the specified type would exceed its dimension, and this fixes the count.</p>
+        <p><strong>Use the geometry.</strong> Follow three edges and look at the two turns. For two turns of the far kind, the endpoint score comes from counting common members of two sets of 69,615 points. A sum of squares gives 819 common members in the remaining case. With the path results, that leaves just two scores outside the two-step neighborhood, 2 and −4. The polynomial (<i>g</i> − 2)(<i>g</i> + 4) erases both, so we can count the whole graph from the inside.</p>
+        <p>Multiply the number of positions by the number of moves fixing one position to recover the known order of the Monster. Both derivations use substantial earlier local results. They share inputs, and both need human review.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/LinkOrder.md">By dimension ↗</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FarMoments.md">By intersections ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/AxisFusion.md">Why two cards switch</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/link_order.txt">Dimension check</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/far_moments.txt">Intersection check</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet">
+          <p class="eyebrow">The middle triangle</p>
+          <svg viewBox="0 0 332 225" width="332" height="225" style="width:100%;height:auto" role="img" aria-label="Path s to t to p to j. The central edge t p forms a triangle with t p’s product. Exchanging s for s t or j for p j preserves the endpoint score.">
+            <g stroke="#006960" stroke-width="3" fill="none"><path d="M26 132H306"/><path d="M118 132L166 49L214 132" stroke-width="2"/></g>
+            <path d="M118 132L53 193L26 132M214 132L279 193L306 132" fill="none" stroke="#a33e22" stroke-width="2" stroke-dasharray="5 4"/>
+            <g stroke="#006960" stroke-width="2" fill="#fcfbf6"><circle cx="118" cy="132" r="7"/><circle cx="214" cy="132" r="7"/><circle cx="166" cy="49" r="7"/></g>
+            <g fill="#a33e22"><circle cx="26" cy="132" r="7"/><circle cx="306" cy="132" r="7"/><circle cx="53" cy="193" r="5"/><circle cx="279" cy="193" r="5"/></g>
+            <g fill="#172f39" font-size="23" font-family="Georgia,serif" font-style="italic" text-anchor="middle">
+              <text x="26" y="113">s</text><text x="118" y="114">t</text><text x="214" y="114">p</text><text x="306" y="113">j</text>
+              <text x="166" y="30">tp</text><text x="53" y="216">st</text><text x="279" y="216">pj</text>
+            </g>
+          </svg>
+          <figcaption>Read the horizontal path from <i>s</i> to <i>j</i>. Pressing <i>p</i> exchanges the left endpoint with <i>st</i>. Pressing <i>t</i> exchanges the right endpoint with <i>pj</i>. All four choices of endpoints have the same score.</figcaption>
+        </figure>
+        <p class="side-note">The order is classical. The question is how simply the drawing can explain it. The halfway test supplies the separate argument that links the marks to the abstract group. <a href="#next-test">What remains ↓</a></p>
       </aside>
     </article>
     <article class="chapter" id="cards">
@@ -1126,11 +1191,10 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>What brings one mark home?</h2>
-    <p>Seventeen switches fix the mark for the missing horizontal line. Switch <i>e</i> moves it. Suppose a long sequence uses <i>e</i> several times and still brings that mark home. Can we use the rules of the drawing to rewrite the sequence using only the first seventeen switches?</p>
-    <p>A proof would connect the finite list of positions with a count of the abstract group, using the earlier results about the seventeen switches. The first test is to remove two occurrences of <i>e</i> with any sequence of old moves in between. Longer returns would still need a shortening argument.</p>
-    <p>There is a second test. Every mark in the orbit represents the same number of abstract positions. If we can show there are more than half as many marks as positions, that number must be one. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#can-three-local-measurements-replace-an-orbit-count">Three local measurements</a> might put us over halfway.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Project overview and plan <span>↗</span></a><a href="#angle-gap">Back to the angle test ↑</a></div>
+    <h2>Can one drawing replace the pentagon count?</h2>
+    <p>Counting marks is one task. Showing that no two abstract positions share a mark is another. The current argument connects the two with a bound obtained from many overlapping pentagons.</p>
+    <p>With two uses of the last switch, the middle sequence can be expressed using fourteen switches that commute with it. Then the two copies slide together and cancel. The next test is three uses. Draw the three steps as a triangle. Can the rules turn two sides into the third, and can those edits shorten longer paths?</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Project overview and plan <span>↗</span></a><a href="#three-scores">Back to the halfway test ↑</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>
@@ -1166,7 +1230,7 @@
   <div class="wrap">
     <div class="closing"><p>In memory of John Horton Conway.</p><a href="#top">Back to top ↑</a></div>
     <p>Mara Alexeev posed the question. This overview summarizes AI-generated research and earlier mathematical work. Individual papers give their hypotheses, references and verification records. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/README.md#agent-acknowledgment">Project credits</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">Licenses</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub</a></p>
-    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, Leech directions, vector returns, and the angle test)</p>
+    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, Leech directions, vector returns, the angle test, the halfway test, and the two order calculations)</p>
   </div>
 </footer>
 </body>

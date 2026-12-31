@@ -1,10 +1,10 @@
 # What the drawing explains and what remains
 
-[Try the mark](https://maraalexeev.github.io/monster-route-lean/#angle-gap) · [The angle proof](FifthTurn/FiniteByDistance.md) · [The diagram](Guide.md#draw-the-group) · [Long proof guide](Guide.md) · [What to check](#the-first-independent-audit)
+[Try the halfway test](https://maraalexeev.github.io/monster-route-lean/#three-scores) · [Try the mark](https://maraalexeev.github.io/monster-route-lean/#angle-gap) · [The angle proof](FifthTurn/FiniteByDistance.md) · [The diagram](Guide.md#draw-the-group) · [Long proof guide](Guide.md) · [What to check](#the-first-independent-audit)
 
 ## Project assessment
 
-**The short version.** The definition fits on a sheet of paper. We can calculate with it. We now have a short geometric reason for finiteness of the **matrix group**, with a longer verification of its hypotheses. The proposal for finiteness of the **abstract group**, simplicity, and the exact order still takes substantial work. The next high-value step is to connect those two parts of the investigation without repeating the large count.
+**The short version.** The definition fits on a sheet of paper. We can calculate with it. The [angle proof](FifthTurn/FiniteByDistance.md) gives a short geometric explanation for finiteness of the real model. The [halfway test](ThreeScores.md) now connects the model to the abstract presentation. Two further arguments recover the order. Their main ideas fit on a page. Checking their inputs still takes a great deal more. The next goal is to replace the most expensive geometric input with an explicit rule for simplifying words.
 
 ### What the reader can do with a crayon
 
@@ -17,10 +17,11 @@ Why choose this drawing? In this particular family, adding the last dot gives th
 | Question | Current answer | Important dependency |
 |---|---|---|
 | Which group does this describe? | The proposed [change of generators](Completion.md) takes the even group to the Monster. | This identification uses Ivanov’s classical theorem. |
-| Can one compute a move? | The [three-string construction](FifthTurn/FromThreeStrings.md) supplies an explicit rational action and a calculator modulo three. | A nonabelian example shows the drawing does something. Deciding equality of abstract words needs a kernel argument. |
+| Can one compute a move? | The [three-string construction](FifthTurn/FromThreeStrings.md) supplies an explicit rational action and a calculator modulo three. The real action is proposed to be faithful on even words. | Faithfulness here uses the real model. The modular calculator is a separate tool. |
 | How much does the drawing force? | The proposed complex minimum is [196,883](Witness/ThreePoints.md). The [24 cards](Witness/OneMotion.md), [return signs](Witness/ReturnSign.md), and [rigidity proof](Witness/Rigidity.md) aim to recover the entire action there. | The comparison is part of the presentation. Uniqueness allows a basis change and a simultaneous sign. The calculations need human review. |
 | Why are there finitely many matrix motions? | Distinct positions of special marks have cosine at most $1/3$. Their images span. [The proof](FifthTurn/FiniteByDistance.md) covers all eighteen switches, including the tensor part. | Direct verification of a multiplication in this model, independent of the uniqueness and large graph arguments. The isolation idea goes back to Conway. |
-| Is there a proof of the abstract claims? | [One dot](OneDot.md), [the diameter argument](CrossSupport.md), and [nine positions](NineRows.md) give a proposed route to finiteness, simplicity, and the order. [Five marks](Guide.md#count-the-dots-and-try-a-word) give a word test with those results. | Several substantial local computations and a separate noncollapse witness. This route needs independent scrutiny. |
+| Can two abstract positions share a mark? | The proposed [three-measurement proof](ThreeScores.md) rules this out. It gives faithfulness on even words and simplicity. | Local separation, the old subgroup, and one pentagon family. |
+| How many positions? | [Counting by dimension](LinkOrder.md) and [counting by intersections](FarMoments.md) agree on 97,239,461,142,009,186,000. Multiply by the stabilizer order to obtain the classical group order. | Both use local geometry. The first uses [a card reflection](AxisFusion.md) and a rank bound, the second uses additional path geometry. Neither needs [the final nine-row calculation](NineRows.md). |
 
 The classical arguments here are research proposals. The separate Lean result about routes to Moonshine does not verify these switch proofs.
 
@@ -28,45 +29,27 @@ The classical arguments here are research proposals. The separate Lean result ab
 
 Complete the two rows to an affine plane. The third parallel row has a switch $h$. A [specific mark](FifthTurn/FiniteByDistance.md#7-one-mark-identifies-a-switch) and the matrix for $h$ determine one another. The first seventeen switches fix the mark. The eighteenth moves it through an angle with cosine $13/256$. These are exact calculations in the real model.
 
-**Target.** Suppose a word in all eighteen switches brings that mark back. Can the drawing’s relations turn it into a word in the first seventeen?
-
-Here is why a positive answer would matter. Let $\widehat G$ be the group of all words before taking even words, and $\widehat T$ the subgroup generated by the first seventeen. The orbit map from cosets of $\widehat T$ onto positions of the mark is well defined. The target says it is injective. Since the position set is finite, a proof would establish finite index. Together with the [earlier finiteness argument for the old subgroup](TwoStepsEnough.md#6-the-stabilizer-and-its-simple-quotient) and the [central factor](OneDot.md), this would give abstract finiteness. It would also put the entire matrix kernel inside the old subgroup, where one can test it separately.
-
-### A first test for a shorter proof
-
-Use column vectors and write $a$ for the mark. For an old word $w\in\widehat T$, a return $ewe\,a=a$ is equivalent to $w$ fixing $ea$. By the two-way recovery, that is equivalent to $w$ commuting with $ehe$ in the matrix model. Since $ehe=heh$ by the braid and $w$ commutes with $h$, it is equivalent to $w$ commuting with $e$ in the model. Consequently $ewe$ acts exactly like $w$.
-
-The task is to lift the equality to the drawing. Try to describe the old words fixing $ea$ by generators that visibly commute with $e$ or reduce using a local braid. Then seek a shortening rule for longer returns. A certificate only for words with two occurrences of $e$ will not suffice. The [existing local separation estimates](OneDot.md#6-every-nontrivial-quotient-separates-the-ball-of-radius-two) are controls for any such shortcut. The objective is to remove dependencies from the old proof.
+**Result of the proposed shortcut.** A word returns the mark exactly when it equals some word in the first seventeen switches. [The proof](ThreeScores.md) counts abstract positions and real marks separately. Three scores measured in one neighborhood give more than half the upper bound on positions, and every mark occurs equally often. [Removing any one score fails](ThreeScores.md#three-measurements-give-more-than-half) for the same bound, even after changing the shift.
 
 ### Can three local measurements replace an orbit count?
 
-**A proposed shortcut for the kernel, conditional on the tests below.** The [pentagon bound](OneOrbit.md#why-there-is-room-for-exactly-one-copy) already gives a finite upper bound on the number of abstract positions. To prove that no two positions have the same mark, it would suffice to find **more than half** that many different marks. Transitivity gives every mark the same number of preimages. Even two preimages apiece would exceed the bound.
+Yes for the stabilizer test, subject to the earlier inputs. We computed the scores $-1,8,-4$ by [decomposing the neighboring marks](ThreeScores.md#why-the-neighbors-fill-the-fixed-space) and again by [applying concrete words](ThreeScores.md#a-second-check-with-actual-words). The new route does not require the [large ternary orbit](OneOrbit.md). It still uses [one family of pentagons](NineMarks.md) to bound the number of abstract positions. An exact count of marks, by itself, cannot distinguish several abstract positions represented by one mark.
 
-Here is a way to get the lower bound without listing the orbit. Let $Y$ be the finite orbit of our mark under the matrices. Center each mark at the fixed matrix $I/24$ and rescale it to $v_b=\sqrt{384}(b-I/24)$. Then $\|v_b\|^2=752$. Write $g_b=\langle v_a,v_b\rangle$. Assume the action on the 196,883-dimensional complement of $I$ is irreducible. The average vector vanishes. The average of $v_b v_b^{\mathsf T}$ is symmetric and commutes with every switch, so its eigenspaces are invariant. It is therefore scalar, and its trace is 752. Consequently
+### What to attack next
 
-$$
-\sum_{b\in Y}(g_b-2)^2=|Y|\left(4+\frac{752^2}{196883}\right).
-$$
+**Can the drawing itself give a short rule for removing the last switch?** Let $e$ be the eighteenth switch. When $ewe$ brings the mark home and $w$ is an old word, [the local proof](ThreeScores.md#a-local-return-with-two-uses-of-the-last-switch) gives $ewe=w$. It uses separation at one braid. The open task is to show the edits on the drawing.
 
-Take only three rows of [the two-step count](OneDot.md). Denote the numbers of endpoints in the six, marked, and far rows by $r,m,f$, respectively. **Test whether** these endpoints all give distinct marks with scores $-1,8,-4$, respectively. The shift by two makes the last two squared contributions equal. Keeping just these three rows would give
-
-$$
-|Y|\ge\frac{9r+36(m+f)}{4+752^2/196883}
-=\frac{231812522574443656704000}{2399}
->1.50r.
-$$
-
-The pentagon upper bound is less than $2.92r$. That leaves room for one preimage per mark.
-
-**What to verify first.** Match the missing horizontal to the vertex label in [the separation argument](OneDot.md#6-every-nontrivial-quotient-separates-the-ball-of-radius-two), including the passage through the odd center. Use recovery of the switch from the mark to test injectivity on the two-step ball. Compute one actual matrix inner product per row, verify it is constant there, and check irreducibility independently of the global count. The [nine-position table](NineSpectrum.md#nine-numbers) suggests the three scores. Importing that table as proof would defeat the purpose. Even a successful test would retain the pentagon bound and require a separate check of the kernel inside the old subgroup.
+1. **Two uses are understood at the subgroup level.** By [the ordered braid stabilizer](TwelveLetters.md#a-smaller-counting-problem), the middle word can be written in the fourteen switches visibly commuting with $e$. In that alphabet, slide $e$ through and cancel $ee$. Find a short way to recognize and rewrite this case in the seventeen-letter alphabet.
+2. **Try three uses.** Draw a new edge for the braid relation between vertex labels at distance two. Build a right coset by reading a word from right to left and prepending one letter at a time. An old letter leaves that coset unchanged. Prepending $e$ gives one step of this type, since the two cosets are $Tg$ and $Teg$. A closed path of three such steps is a triangle. Fix its first edge and classify possible third marks under those fourteen switches. For each type, look for an explicit elementary replacement of two sides by the third. Start with the triangle formed by the [three colors](ThreeColors.md#where-the-colors-come-from).
+3. **Test the limit of the rule.** Even a solution for triangles leaves longer closed paths. Find either a way to expose a backtrack or a triangle in a longer word, or an example where those edits fail. Proving that the resulting reductions terminate on every return could replace the pentagon bound.
 
 ### The first independent audit
 
-1. Check the [five trilinear rules](FifthTurn/FiniteByDistance.md#1-a-multiplication-from-five-rules) against the signed exchange in the actual matrix construction. Start with the two directions attached to the same pair of cards. Interchanging their signs is an easy normalization error.
-2. Reproduce the [17-orbit computation](FifthTurn/finite_cubic.py) and compare one three-octad block with the [three tetrads](FifthTurn/PointByHand.md#three-nonzero-even-short-readings). The symmetry reduction and the hand calculation share the same input but use different arguments.
-3. Check the [angle estimate](FifthTurn/FiniteByDistance.md#the-part-that-fits-on-a-page) and [recovery of the mark](FifthTurn/FiniteByDistance.md#7-one-mark-identifies-a-switch). Distinguish equality of matrices from equality of abstract words at each step.
+1. Recheck the two-step separation and the one-family upper bound, especially the closing edge in [Nine marks](NineMarks.md). Verify that the odd central involution disappears and the missing horizontal really acts by the matrix used in the [mark recovery](FifthTurn/FiniteByDistance.md#7-one-mark-identifies-a-switch).
+2. In [the dimension count](LinkOrder.md), test whether a pair of score 80 could fail to be in the drawn link. The proof uses the local fourth-degree test. Check the signs in [the card reflection](AxisFusion.md) and the cancellation of opposite switches. The four rank bounds are reproducible with [rational arithmetic](link_order.py).
+3. Independently of that route, try to find an exterior pair missed by [the two far turns](FarMoments.md). Verify that the endpoint exchanges preserve the two ingredients of the intersection count.
 
-**Stop rule.** If a suggested simplification already assumes the graph’s diameter, the full group order, or faithfulness of the action, it has assumed the difficult step. Record the dependence and change the approach.
+**Stop rule.** A shortcut that starts by assuming injectivity, the full order, or a global orbit classification has missed the difficult step. Record the dependence and change the approach.
 
 ## Earlier question about the real motions
 
@@ -286,4 +269,4 @@ Two more checks reproduce the new findings. Run `python3 -B bit_test.py` for the
 
 The [twist script](test_twist.py) builds the outer twist from adjacent exchanges. It checks the formula on all 13,824 triples in the symmetric group on four letters. On 720 triples satisfying the stated involution and commutation hypotheses, the three equivalent tests agree, including 120 failures. The counts check conventions and the two controls. None of these scripts establishes universal closure or constructs the graph.
 
-*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (project assessment, return signs, and the stabilizer question)*
+*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (project assessment, return signs, the stabilizer, and the two proposed order calculations)*
