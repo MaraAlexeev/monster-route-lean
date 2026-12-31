@@ -90,16 +90,23 @@ At any joint $v$ retain ordinary edges in $H=S(x)\cap S(v)$ if they form genuine
 
 Two bounds connect the groups. All densities below are relative to $N$.
 
-1. A set of density at least $.029$ expands in one retained step to density greater than $.14$. Call the actual starting density $s$. If its neighbors have density $t\le .14$, the ordinary mixing inequality gives
-   $$
-   (\delta-t)^2s\le c^2(1-s)t(1-t).
-   $$
-   Indeed the edge count divided by $nN$ is at least $\delta s$ and at most $st+c\sqrt{s(1-s)t(1-t)}$. The displayed inequality already fails at $.029,.14$, and the margin increases with $s$ or decreasing $t$.
-2. Sets of densities at least $.14,.021$ either meet or have a retained edge. The same holds at $.055,.055$. For disjoint sets of densities $a,b'$ use the [spectral interval](Outside.md#how-many-vertices-can-there-be) $[-.001,c]$ off constants. Subtract its midpoint $m=(c-.001)/2$ from the averaging operator, leaving norm at most $R=(c+.001)/2$ there. The centered indicators have covariance $-ab'$. The ordinary edge count divided by $nN$ is at least
-   $$
-   (1-m)ab'-R\sqrt{a(1-a)b'(1-b')}.
-   $$
-   This exceeds the deletion budget $\epsilon b'$ at both pairs of thresholds by [exact arithmetic](pentagon_edits.py). Divide by $ab'$ to see monotonicity.
+**Growth.** A set of density at least $.029$ expands in one retained step to density greater than $.14$. Call the actual starting density $s$. If its neighbors have density $t\le .14$, the ordinary mixing inequality gives
+
+$$
+(\delta-t)^2s\le c^2(1-s)t(1-t).
+
+$$
+
+Indeed the edge count divided by $nN$ is at least $\delta s$ and at most $st+c\sqrt{s(1-s)t(1-t)}$. The displayed inequality already fails at $.029,.14$, and the margin increases with $s$ or decreasing $t$.
+
+**Joining two sets.** Sets of densities at least $.14,.021$ either meet or have a retained edge. The same holds at $.055,.055$. For disjoint sets of densities $a,b'$ use the [spectral interval](Outside.md#how-many-vertices-can-there-be) $[-.001,c]$ off constants. Subtract its midpoint $m=(c-.001)/2$ from the averaging operator, leaving norm at most $R=(c+.001)/2$ there. The centered indicators have covariance $-ab'$. The ordinary edge count divided by $nN$ is at least
+
+$$
+(1-m)ab'-R\sqrt{a(1-a)b'(1-b')}.
+
+$$
+
+This exceeds the deletion budget $\epsilon b'$ at both pairs of thresholds by [exact arithmetic](pentagon_edits.py). Divide by $ab'$ to see monotonicity.
 
 From the first triple we can therefore reach all but fewer than $.021N$ choices of the next group within two changes. Otherwise the missing choices would connect to the one-step neighbors. More than $.055N$ remain reachable. Work backwards from the last triple as well. The two resulting middle sets meet or connect by one change. Count eight advances and two pentagons for each change, giving $8+2(2+1+2)=18$.
 
@@ -107,15 +114,14 @@ From the first triple we can therefore reach all but fewer than $.021N$ choices 
 
 For a four-braid loop we can instead choose the [31,671-way splits](OneDot.md#4-the-braid-has-exactly-31671-middles) after choosing the apices. This saves all but one change of apex.
 
-First, the normalized braid averaging operator on the whole graph has spectrum off constants in $[-.001,.048]$. To see this, use the [local tables and summation](Outside.md#operators-in-one-link) with the braid rather than the six. In the even space take $B/b$ and in the odd space take $+B_s/b$. The nonconstant eigenvalues lie between $-.001$ and $1/28$. Each braid has 31,671 middles, so summing the normalized link forms and dividing by $n$ gives precisely normalized braid averaging. For a mean-zero unit vector the contribution of the link means is at most $c^2$. Thus the upper bound is $c^2+1/28<.048$ and the lower bound remains $-.001$.
+First, the normalized braid averaging operator on the whole graph has spectrum off constants in $[-.001,.048]$. To see this, use the [local tables and summation](Outside.md#operators-in-one-link) using the positive sign for the braid. In the even space take $B/b$ and in the odd space take $+B_s/b$. The nonconstant eigenvalues lie between $-.001$ and $1/28$. Each braid has 31,671 middles, so summing the normalized link forms and dividing by $n$ gives precisely normalized braid averaging. For a mean-zero unit vector the contribution of the link means is at most $c^2$. Thus the upper bound is $c^2+1/28<.048$ and the lower bound remains $-.001$.
 
 For a braid $i,j$ let $Y(h)$ be the fraction of its ordinary middles $p$ with $h\in S(p)$, for uniform $h$. The mean is $\rho$. The pairwise covariances come from intersections of six-lists. For a relation with normalized averaging operator $P_J$, the intersection fraction $|S(u)\cap S(v)|/N$ on a pair in that relation equals the quadratic form of $P_J$ on a six-list indicator, in uniform measure. Indeed it is constant by pair transitivity, and averaging over the pair and then their common apices gives that form. Thus the centered covariance is bounded by the corresponding spectral bounds times $\rho(1-\rho)$.
 
 Each middle has 3,510 ordinary neighbors and 28,160 braid neighbors among the other middles. Consequently
 
 $$
-\operatorname{Var}Y\le \rho(1-\rho)D,\qquad
-D=\frac{1+3510c+28160\cdot.048}{31671}.
+\mathrm{Var}(Y)\le \rho(1-\rho)D,\qquad D=\frac{1+3510c+28160\cdot.048}{31671}.
 $$
 
 Inside $S(i)\cap S(j)$ a hub fails if no middle works on both edges. Either $Y<.05$ or at least a fraction $.05$ of the middles give a repeated middle on one of the two pentagons. For each chosen $p$ the latter defect excludes at most $2\cdot3\,968\,056\,b=\epsilon r$ apices, by choosing the repeated middle and then one six continuation. Chebyshev and averaging bound the number of failures divided by $r$ by

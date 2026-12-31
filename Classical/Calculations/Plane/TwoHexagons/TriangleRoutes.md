@@ -80,7 +80,7 @@ $$
 \lambda q\lambda=q\lambda q.
 $$
 
-Here the right side of the middle rule is a **specified element of $K$**. It suffices to give the rule on generators of $D$. In the [two-dot calculation](ChangingDots.md#the-same-subgroup-in-all-three-rows) and [one-dot construction](OneFixed.md#which-switches-survive), these can be taken to be $m,n,u,v,w$ and the nine joins. Indeed the ten surviving old generators with $m$ generate the old point stabilizer, and adjoining $Q$ supplies the red squares through $m$. In these coordinates $\lambda$ exchanges $m$ with the [old central element $t$](AffineInverse.md#identifying-the-extra-line-from-the-central-cube), fixes $n,u,v,w$, and acts on the array by
+Here the right side of the middle rule is a **specified element of $K$**. It suffices to give the rule on generators of $D$. In the [two-dot calculation](ChangingDots.md#the-same-subgroup-in-all-three-rows) and [one-dot construction](OneFixed.md#which-switches-survive), these can be taken to be $m,n,u,v,w$ and the nine joins. Indeed the ten surviving old generators with $m$ generate the old point stabilizer, and adjoining $Q$ supplies the red squares through $m$. In these coordinates $\lambda$ exchanges $m$ with the [old central element](AffineInverse.md#identifying-the-extra-line-from-the-central-cube) $t$, fixes $n,u,v,w$, and acts on the array by
 
 $$
 (T\ R)(G\ S)(J\ P),\qquad F,Q,L\ \text{fixed}.
@@ -100,7 +100,7 @@ $$
 This uses just the displayed rules.
 * To go the other way around a triangle, first insert a backtrack through the desired third vertex. Every direction is available by the action of $K$. Compress the last two sides as above.
 
-Thus a word projecting to the identity reduces to a word of $K$ by erasing its loop. The remaining word is the identity in $K$. This proves the relative presentation. The [substitution $e=\lambda A\lambda$](TriangleShortcut.md#what-this-changes-in-a-word) brings the original switches into this alphabet. The [odd central word](FiveDots.md#recheck-the-color-count) restores parity when working before the quotient.
+Thus a word projecting to the identity reduces to a word of $K$ by erasing its loop. The remaining word is the identity in $K$. This proves the relative presentation. The [substitution](TriangleShortcut.md#what-this-changes-in-a-word) $e=\lambda A\lambda$ brings the original switches into this alphabet. The [odd central word](FiveDots.md#recheck-the-color-count) restores parity when working before the quotient.
 
 ## A sharp example
 
