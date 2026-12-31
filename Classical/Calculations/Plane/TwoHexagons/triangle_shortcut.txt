@@ -1,0 +1,17 @@
+Old-dot mean square and cross product: 11472/391 -1040/391
+Gram relation: (-1081, 7020, 3537, -1376)
+old                80  -1        775/2
+opposite old       -1  80      5839/32
+circle             23  -4  122449/1376
+opposite circle    -4  23     3551/172
+marked              8  -1      1735/86
+opposite marked    -1   8   -3587/1376
+2160               -1  -1    -8855/344
+5040                2   2   -3749/1376
+With no usable points: at most 440 exceptions, giving mean below 3.
+No opposite old dots. Lower bound: 1095191/2209 rounded up: 496
+With opposite old dots and at most 495 choices:
+Two-step walks at most 1087605 < 1088100
+Required mean 23, upper bound 703208/31671 < 23
+Triangle edits in the three cases: 0 6 18
+Four-bead example: both diagonals exchange t and Q. All 24 orders pass.

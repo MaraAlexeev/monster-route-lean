@@ -1,0 +1,7 @@
+28431 blocks. Intersection size and count: 0/1920 12/22400 24/3150 36/960 120/1.
+230400 flags give 240 components.
+Opposite witness 31 390 822
+The two images of s are 3873 and 7164. The switch A exchanges them.
+31671 conjugate labels agree. Both words have even length.
+ePwnuFRuvLeuPwnvGLnSvwnuRe = FvGSvnunwLPFwunuwFLRnuwn
+With only pair rules, the coefficient of e starting at h ends at 15. Every old word leaves it at zero.
