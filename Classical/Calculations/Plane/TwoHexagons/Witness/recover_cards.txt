@@ -1,0 +1,29 @@
+576 survive phase tests, 552 survive both.
+All 98280 labels are exactly the small orbit in Directions.
+Three shears and the fixed octad test passed.
+27 switch words, each with eight fixed names. Orbits of size 759 and 2024.
+On names, the three parallel Klein groups have six orbits of four.
+18 retained words. Octads avoiding the deleted name 506. Triple orbits 253 and 1771.
+White 28 pairs, one block of trace -8. Board 15 groups of eight, 30 blocks of trace 8.
+Mixed 128 pairs, both labels odd. All 31 nonzero even readings distinct.
+Transitivity on all 31 blocks by products of conjugates of centered pairs.
+Order 523 1046 354 intersections 6 and 2+2+2, signed six 6I-J+2D, transfer all ones
+Order 523 354 1046 intersections 6 and 2+2+2, signed six 6I-J+2D, transfer all ones
+Order 1046 523 354 intersections 6 and 2+2+2, signed six 6I-J+2D, transfer all ones
+Order 1046 354 523 intersections 6 and 2+2+2, signed six 6I-J+2D, transfer all ones
+Order 354 523 1046 intersections 6 and 2+2+2, signed six 6I-J+2D, transfer all ones
+Order 354 1046 523 intersections 6 and 2+2+2, signed six 6I-J+2D, transfer all ones
+Three board pairs give 0, 6, 12, or 18. Required table:
+36 52/3 -36
+40 80/3 -16
+48 136/3 24
+Collinear and triangular triples, all 12 orders. Only equal eigenvalues survive.
+Eight octads. All eight signed 28-by-28 corners match centered pairs.
+Every two share four cards. Every three share a short label. Missing [0, 2, 8]
+Nine local words per octad. Connected braid graph, Klein triple, orbits 1, 7, 16.
+Known transitions per word 14 -> 17. Known off-diagonal pairings [108, 156, 190]
+Candidates at each missing card form two connected classes of 12.
+Each class covers all 20 old labels. All four cross intersections have size 6.
+Square (2, 4) (7, 8) [0, 14, 2, 15]
+Square (2, 4) (6, 11) [2, 15, 8, 17]
+All checks passed.

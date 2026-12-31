@@ -13,6 +13,8 @@ We need one action in which two of the eighteen switches act differently. A conn
 
 **Scope.** These proposed arguments bound the size of an action. They leave open the length of a rule for computing with it. A large action could still have a one-page description. The two-point argument uses the same affine completion as the first row. The [angle proof](ThreePoints.md) and [six-label proof](SixLabels.md) give the final dimension without the large graph. The [projective proof](../../SETDimension/ThreeDirections.md) concerns a different drawing. The last row uses substantial earlier results, including noncollapse. Noncollapse enters the third row through the separate construction. We make no claim of new minimum degrees for the known Monster.
 
+**[What equality forces](RecoverCards.md).** At 196,883 the last 23 directions admit the sum-zero coordinates of the 24 pair labels’ underlying cards. The [shared line](SharedLine.md) has entries 2 on eight and −1 on sixteen. [Checks](recover_cards.py) · [Output](recover_cards.txt)
+
 ## The trace of a small matrix
 
 Assume the graph results of [Nine spectrum](../NineSpectrum.md), specifically the nine orbitals with their displayed neighbor matrix, the involution labeling, and the product of adjacent labels being a label. Use also the rank-22 commutator calculation in [Commuting turns](../Commuting.md). The [guide](../Guide.md) lists the earlier inputs. The proof here works with the switch graph directly.
