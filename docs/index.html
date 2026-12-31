@@ -12,6 +12,8 @@
 <script defer src="four-paths.js"></script>
 <link rel="stylesheet" href="arrow-return.css">
 <script defer src="arrow-return.js"></script>
+<link rel="stylesheet" href="angle-gap.css">
+<script defer src="angle-gap.js"></script>
 <script defer src="overview.js"></script>
 <link rel="stylesheet" href="return-grid.css?v=2">
 <script defer src="return-grid.js?v=2"></script>
@@ -53,7 +55,7 @@
       <p class="lead">What could you learn about a puzzle if you knew the rules for its moves, but had never seen the pieces?</p>
       <p>For a square, you can see the four corners that a rotation moves. For the Monster, we know an enormous collection of symmetries. It is much harder to see a simple object whose shape explains them.</p>
       <p>Start with six dots on two lines and draw the nine joins. Put a new dot on three of the joins. Where could it go? This small choice changes which symmetries are possible.</p>
-      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#return-sign">See the latest result <span>↓</span></a></div>
+      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#angle-gap">See the latest result <span>↓</span></a></div>
     </div>
     <figure class="exhibit">
       <svg viewBox="0 0 448 368" width="100%" role="img" aria-label="Points A, B, and C lie on one line. Points u, w, and v lie on another. Of the nine joins, A to v, B to w, and C to u meet at the new point e.">
@@ -77,7 +79,7 @@
       <div class="shortlist">
         <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>The eighteenth move is the first genuinely new one after fifteen in this drawing. Of 84 proposed placements, only six keep distinct moves.</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#return-sign"><span class="eyebrow">03 &nbsp; Latest result</span><strong>49,152 arrows reverse</strong><span>Six moves return every label. The signs on the vectors may determine the entire 196,883-dimensional action up to a basis change and common sign.</span></a>
+        <a href="#angle-gap"><span class="eyebrow">03 &nbsp; Latest result</span><strong>A gap of 70.53°</strong><span>Special marks stay put or move through a definite angle. Only finitely many positions fit. This gives a direct finiteness argument for the real matrices.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -116,6 +118,58 @@
         <p class="side-note"><strong>Why just six?</strong> If a cross has exactly one circled arm, the <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Eighteenth.md">switch relations force collapse</a>. The center does not count. The six survivors differ only by relabeling. <a href="#cards">What do the switches move? ↓</a></p>
       </aside>
     </article>
+    <article class="chapter" id="angle-gap">
+      <div class="copy">
+        <p class="label">Latest result <span>/</span> Finiteness in the matrix model</p>
+        <h2>Why do the switches run out of positions?</h2>
+        <p>Put a dot on a ball. A rotation can put it in a new place every time, forever. But if you keep going, eventually two of those dots will be very close together.</p>
+        <p><strong>The eighteen switches have special marks that can’t move just a little.</strong> For any two positions of these marks, either the dots coincide or the angle between them, measured from the center, is at least arccos(⅓), about 70.53°. That leaves room for only finitely many dots. The same reasoning works on a sphere in 196,884 dimensions.</p>
+        <p>The first seventeen switches all fix one particular mark. The eighteenth, <i>e</i>, moves it through about 87.09°. To detect every motion we use a whole collection of marks. Each consists of an axis in the 24-card picture, recorded by its projection matrix, together with one of two signs on its short vector. Their sums, differences, and images under the switches span the whole space. Once you know where those marks went, you know the entire motion.</p>
+        <p><strong>Where does the gap come from?</strong> The switches preserve a multiplication. A mark doubles when squared. Multiplying by that mark shrinks every direction perpendicular to it to at most half its length. These two facts force the cosine <i>t</i> of the angle to satisfy</p>
+        <p class="gap-equation">4<i>t</i> ≤ 1 + 3<i>t</i>²</p>
+        <p>So <i>t</i> is either 1 or at most ⅓. The hard part was verifying the multiplication. Symmetry reduced 16,777,216 ordered triples of twelve-bit readings to 17 cases.</p>
+        <p><strong>What this proves.</strong> The proposed argument shows that the real matrices generate a finite group. Two words in the drawing might still give the same matrix. Proving exactly when this happens is the <a href="#next-test">next challenge</a>.</p>
+        <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/FiniteByDistance.md">Read the angle proof <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Project overview and next steps ↗</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/PointByHand.md">The cancellations</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/finite_cubic.py">Exact checker</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FifthTurn/finite_cubic.txt">All 17 cases</a></div>
+      </div>
+      <aside class="side">
+        <figure class="sheet" id="gap-figure">
+          <p class="eyebrow">Two positions on one sphere</p>
+          <svg viewBox="0 0 324 274" width="324" height="274" role="img" aria-label="A section through the center. The open ring is fixed. Distinct marks in the shaded cap are too close to it.">
+            <circle cx="162" cy="137" r="108" fill="#fcfbf6" stroke="#c3cfca" stroke-width="1.5"/>
+            <path d="M198 35.177 A108 108 0 0 1 198 238.823 Z" fill="#f8dfd3"/>
+            <path d="M198 35.177 A108 108 0 0 1 198 238.823" fill="none" stroke="var(--rust)" stroke-width="3"/>
+            <path d="M198 35.177 V238.823" stroke="var(--rust)" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <path d="M162 137 H270" stroke="var(--ink)" stroke-width="1.5"/>
+            <g fill="var(--ink)" font-size="13">
+              <text x="162" y="157" text-anchor="middle">Center</text>
+              <text x="280" y="141">Fixed</text>
+            </g>
+            <text x="225" y="186" font-size="13" text-anchor="middle" fill="var(--rust)">Too</text>
+            <text x="225" y="201" font-size="13" text-anchor="middle" fill="var(--rust)">close</text>
+            <circle cx="270" cy="137" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+            <g id="gap-probe" transform="rotate(-45 162 137)" stroke="var(--rust)" fill="var(--rust)">
+              <path d="M162 137 H264" stroke-width="2.2"/>
+              <circle cx="270" cy="137" r="5"/>
+            </g>
+            <circle cx="162" cy="137" r="3" fill="var(--ink)"/>
+          </svg>
+          <div class="gap-tools" hidden>
+            <label for="gap-angle">Move the solid dot <strong id="gap-value">45°</strong></label>
+            <input id="gap-angle" type="range" min="0" max="180" value="45" step="1">
+            <div class="card-choices" role="group" aria-label="Try a comparison angle">
+              <button type="button" data-deg="0">0°</button>
+              <button type="button" data-deg="45">45°</button>
+              <button type="button" data-deg="71">71°</button>
+              <button type="button" data-deg="87" data-switch>Switch e</button>
+            </div>
+          </div>
+          <output id="gap-answer" aria-live="polite">45° is too close. Its cosine is 0.707, between ⅓ and 1.</output>
+          <figcaption>The open ring marks the start. The shaded cap excludes any different position inside it. Passing this test alone does not guarantee that an angle occurs. Choose <strong>Switch e</strong> for an actual move.</figcaption>
+        </figure>
+        <p class="side-note">Conway used the isolation of special marks, called axes, in his finiteness proof. See <a href="https://arxiv.org/pdf/2508.01037#page=9">Höhn and Seysen, Theorem 2.7</a>. Here we give a distance bound and check the multiplication directly in the three-string coordinates. The argument awaits independent human review.</p>
+      </aside>
+    </article>
     <article class="chapter" id="cards">
       <div class="copy">
         <p class="label">The 24 cards <span>/</span> The pieces of the puzzle</p>
@@ -144,7 +198,7 @@
 
     <article class="chapter" id="return-sign">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> Six moves and four signs</p>
+        <p class="label">Vectors <span>/</span> Six moves and four signs</p>
         <h2>When the line returns, which way does the arrow point?</h2>
         <p>Draw an arrow on a strip of paper. Give the strip a half turn on the table. The strip covers the same place, but the arrow points the other way.</p>
         <p>We found a sequence of six moves that restores all <a href="#one-motion">24 card coordinates</a> and every one of the 98,280 line labels. Put an arrow on each of the original lines and repeat the sequence. <strong>Exactly 49,152 arrows reverse.</strong></p>
@@ -186,7 +240,7 @@
         <p>Here we started with 276 directions. We <a href="#cards">recovered 24 cards</a> from the way those directions overlap. But each direction also carries a number. The rules might still allow that number to change sign independently.</p>
         <p><strong>The proposed answer is no.</strong> At the proposed minimum of 196,883 complex dimensions, one change of 24 coordinates determines all 276 pair coordinates and the 23 independent card values. The change can mix several cards together. All 84 ways of comparing three viewpoints give consistent answers.</p>
         <p><strong>The surprising part.</strong> Four short sequences of moves single out one direction, the difference between cards 10 and 11. Applying the 54 moves in this family recovers all <strong>98,280 directions</strong> to the nearest neighbors in the Leech lattice, counting opposite directions once. The binary labels already use the Golay code. What the calculation recovers is the geometry and the way every one of these moves acts on it.</p>
-        <p>These moves have only finitely many effects on this 299-dimensional part of the puzzle. Explaining why the whole puzzle is finite by the same elementary method is still open.</p>
+        <p>These moves have only finitely many effects on this 299-dimensional part of the puzzle. The <a href="#angle-gap">angle proof</a> treats all eighteen switches in the full matrix model.</p>
         <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/OneMotion.md">Read the argument <span>↗</span></a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/SignedPairs.md">What fixes the signs? ↗</a></div>
         <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/one_motion.py">Coordinate check</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/shell_transport.py">Lattice check</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Witness/shell_transport.txt">Full output</a><a href="#next-test">Next question ↓</a></div>
       </div>
@@ -1072,10 +1126,11 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Why should the moves run out of new positions?</h2>
-    <p>A single rotation through an irrational fraction of a turn gives infinitely many positions. Even a unique rule for the switches would leave us with the problem of explaining finiteness.</p>
-    <p>The 54 moves have a finite action on the 299 card and pair coordinates and the 98,280 short vectors, according to the proposed proof. If a sequence leaves all of these unchanged, what can it still do to the remaining 98,304 dimensions? Then we must add the individual point switches. The aim is to see the reason directly in the drawing, without the earlier large graph computation.</p>
-    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Read the research plan <span>↗</span></a><a href="#cards">Back to the cards ↑</a></div>
+    <h2>What brings one mark home?</h2>
+    <p>Seventeen switches fix the mark for the missing horizontal line. Switch <i>e</i> moves it. Suppose a long sequence uses <i>e</i> several times and still brings that mark home. Can we use the rules of the drawing to rewrite the sequence using only the first seventeen switches?</p>
+    <p>A proof would connect the finite list of positions with a count of the abstract group, using the earlier results about the seventeen switches. The first test is to remove two occurrences of <i>e</i> with any sequence of old moves in between. Longer returns would still need a shortening argument.</p>
+    <p>There is a second test. Every mark in the orbit represents the same number of abstract positions. If we can show there are more than half as many marks as positions, that number must be one. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md#can-three-local-measurements-replace-an-orbit-count">Three local measurements</a> might put us over halfway.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Project overview and plan <span>↗</span></a><a href="#angle-gap">Back to the angle test ↑</a></div>
   </section>
   <section class="wrap archive" aria-label="Previous interactive articles">
     <details>
@@ -1111,7 +1166,7 @@
   <div class="wrap">
     <div class="closing"><p>In memory of John Horton Conway.</p><a href="#top">Back to top ↑</a></div>
     <p>Mara Alexeev posed the question. This overview summarizes AI-generated research and earlier mathematical work. Individual papers give their hypotheses, references and verification records. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/README.md#agent-acknowledgment">Project credits</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">Licenses</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub</a></p>
-    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, Leech directions, and vector returns)</p>
+    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, Leech directions, vector returns, and the angle test)</p>
   </div>
 </footer>
 </body>

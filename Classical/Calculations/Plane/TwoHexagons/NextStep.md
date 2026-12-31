@@ -1,18 +1,76 @@
-# Can the drawing itself give a finite list?
+# What the drawing explains and what remains
 
-[Return signs](Witness/ReturnSign.md) · [Proposed uniqueness](Witness/Rigidity.md) · [What the construction supplies](FifthTurn/FromThreeStrings.md) · [Why eighteen switches?](Eighteenth.md)
+[Try the mark](https://maraalexeev.github.io/monster-route-lean/#angle-gap) · [The angle proof](FifthTurn/FiniteByDistance.md) · [The diagram](Guide.md#draw-the-group) · [Long proof guide](Guide.md) · [What to check](#the-first-independent-audit)
 
-**Where we are.** At the proposed complex minimum, six moves can restore every label and still reverse 49,152 vectors. We now have a proposed general rule for the 54 moves on the 98,280 short vectors. Together with the 299 card and pair coordinates, this gives a finite action on the positive space. A separate comparison using four corners would fix all eighteen switches on the full space up to a simultaneous change of basis and common sign. Both proofs need human review.
+## Project assessment
 
-## Can we explain finiteness with the same picture?
+**The short version.** The definition fits on a sheet of paper. We can calculate with it. We now have a short geometric reason for finiteness of the **matrix group**, with a longer verification of its hypotheses. The proposal for finiteness of the **abstract group**, simplicity, and the exact order still takes substantial work. The next high-value step is to connect those two parts of the investigation without repeating the large count.
 
-A unique rule can still generate infinitely many motions. The older [graph argument](Guide.md#why-the-graph-ends) uses a large calculation. The target here is a shorter explanation.
+### What the reader can do with a crayon
 
-1. **Check the comparison first.** Verify the stabilizers in the [return proof](Witness/ReturnSign.md#3-first-solve-the-problem-at-one-point), the partner scales in [the uniqueness proof](Witness/Rigidity.md#3-a-sign-finds-the-other-member-of-a-pair), and the square at its end. Try to construct two different actions with the same positive part. Identify the first relation that stops the construction.
-2. **Test the remaining 98,304 dimensions.** For the 54 moves, a loop invisible on the positive space acts on the negative space by an operator commuting with the line and star group. Indeed the short action is faithful on the conjugation action on that group. The twelve commuting line switches split this space into $2^{12}$ sign spaces. The stars toggle their bits independently, so the sign spaces have equal dimension $98{,}304/4096=24$. An operator commuting with all lines and stars is determined by its restriction to just one of those 24-dimensional spaces. Start with the two halves associated to a single point in [§4](Witness/Rigidity.md#4-extend-the-comparison-using-one-point). Can a loop do more than change a common sign?
-3. **Add an individual point.** Seek a finite spanning set or a discrete lattice with a positive definite form preserved by the 54 moves and the individual point switches. A lattice alone or a real norm alone would be insufficient. A finite spanning set would prove finiteness of the matrix image. A separate kernel argument would still be needed for the abstract presentation.
+Draw two rows of three dots. Join each top dot to each bottom dot. Place one more dot on three joins forming a matching, so each original dot occurs once. The seven dots and eleven lines are switches. Each undoes itself. Incident switches satisfy $aba=bab$. Other pairs commute. Press a row line and its three dots, then repeat twice more. Require the two rows to give the same result. Take the even words.
 
-For the crayon test, try to replace the elimination of 10,275 scalars by one geometric rule for reducing a closed walk. A successful rule must explain why the extra twelve-step walk works and why the shorter tests leave seven binary choices in that calculation.
+Why choose this drawing? In this particular family, adding the last dot gives the first genuinely new operation after fifteen switches. Of 84 ways to choose three joins, only the six matchings avoid collapse. See [what the eighteenth changes](Eighteenth.md). The number of generators alone has no special status.
+
+### Where the evidence stands
+
+| Question | Current answer | Important dependency |
+|---|---|---|
+| Which group does this describe? | The proposed [change of generators](Completion.md) takes the even group to the Monster. | This identification uses Ivanov’s classical theorem. |
+| Can one compute a move? | The [three-string construction](FifthTurn/FromThreeStrings.md) supplies an explicit rational action and a calculator modulo three. | A nonabelian example shows the drawing does something. Deciding equality of abstract words needs a kernel argument. |
+| How much does the drawing force? | The proposed complex minimum is [196,883](Witness/ThreePoints.md). The [24 cards](Witness/OneMotion.md), [return signs](Witness/ReturnSign.md), and [rigidity proof](Witness/Rigidity.md) aim to recover the entire action there. | The comparison is part of the presentation. Uniqueness allows a basis change and a simultaneous sign. The calculations need human review. |
+| Why are there finitely many matrix motions? | Distinct positions of special marks have cosine at most $1/3$. Their images span. [The proof](FifthTurn/FiniteByDistance.md) covers all eighteen switches, including the tensor part. | Direct verification of a multiplication in this model, independent of the uniqueness and large graph arguments. The isolation idea goes back to Conway. |
+| Is there a proof of the abstract claims? | [One dot](OneDot.md), [the diameter argument](CrossSupport.md), and [nine positions](NineRows.md) give a proposed route to finiteness, simplicity, and the order. [Five marks](Guide.md#count-the-dots-and-try-a-word) give a word test with those results. | Several substantial local computations and a separate noncollapse witness. This route needs independent scrutiny. |
+
+The classical arguments here are research proposals. The separate Lean result about routes to Moonshine does not verify these switch proofs.
+
+## One mark and seventeen switches
+
+Complete the two rows to an affine plane. The third parallel row has a switch $h$. A [specific mark](FifthTurn/FiniteByDistance.md#7-one-mark-identifies-a-switch) and the matrix for $h$ determine one another. The first seventeen switches fix the mark. The eighteenth moves it through an angle with cosine $13/256$. These are exact calculations in the real model.
+
+**Target.** Suppose a word in all eighteen switches brings that mark back. Can the drawing’s relations turn it into a word in the first seventeen?
+
+Here is why a positive answer would matter. Let $\widehat G$ be the group of all words before taking even words, and $\widehat T$ the subgroup generated by the first seventeen. The orbit map from cosets of $\widehat T$ onto positions of the mark is well defined. The target says it is injective. Since the position set is finite, a proof would establish finite index. Together with the [earlier finiteness argument for the old subgroup](TwoStepsEnough.md#6-the-stabilizer-and-its-simple-quotient) and the [central factor](OneDot.md), this would give abstract finiteness. It would also put the entire matrix kernel inside the old subgroup, where one can test it separately.
+
+### A first test for a shorter proof
+
+Use column vectors and write $a$ for the mark. For an old word $w\in\widehat T$, a return $ewe\,a=a$ is equivalent to $w$ fixing $ea$. By the two-way recovery, that is equivalent to $w$ commuting with $ehe$ in the matrix model. Since $ehe=heh$ by the braid and $w$ commutes with $h$, it is equivalent to $w$ commuting with $e$ in the model. Consequently $ewe$ acts exactly like $w$.
+
+The task is to lift the equality to the drawing. Try to describe the old words fixing $ea$ by generators that visibly commute with $e$ or reduce using a local braid. Then seek a shortening rule for longer returns. A certificate only for words with two occurrences of $e$ will not suffice. The [existing local separation estimates](OneDot.md#6-every-nontrivial-quotient-separates-the-ball-of-radius-two) are controls for any such shortcut. The objective is to remove dependencies from the old proof.
+
+### Can three local measurements replace an orbit count?
+
+**A proposed shortcut for the kernel, conditional on the tests below.** The [pentagon bound](OneOrbit.md#why-there-is-room-for-exactly-one-copy) already gives a finite upper bound on the number of abstract positions. To prove that no two positions have the same mark, it would suffice to find **more than half** that many different marks. Transitivity gives every mark the same number of preimages. Even two preimages apiece would exceed the bound.
+
+Here is a way to get the lower bound without listing the orbit. Let $Y$ be the finite orbit of our mark under the matrices. Center each mark at the fixed matrix $I/24$ and rescale it to $v_b=\sqrt{384}(b-I/24)$. Then $\|v_b\|^2=752$. Write $g_b=\langle v_a,v_b\rangle$. Assume the action on the 196,883-dimensional complement of $I$ is irreducible. The average vector vanishes. The average of $v_b v_b^{\mathsf T}$ is symmetric and commutes with every switch, so its eigenspaces are invariant. It is therefore scalar, and its trace is 752. Consequently
+
+$$
+\sum_{b\in Y}(g_b-2)^2=|Y|\left(4+\frac{752^2}{196883}\right).
+$$
+
+Take only three rows of [the two-step count](OneDot.md). Denote the numbers of endpoints in the six, marked, and far rows by $r,m,f$, respectively. **Test whether** these endpoints all give distinct marks with scores $-1,8,-4$, respectively. The shift by two makes the last two squared contributions equal. Keeping just these three rows would give
+
+$$
+|Y|\ge\frac{9r+36(m+f)}{4+752^2/196883}
+=\frac{231812522574443656704000}{2399}
+>1.50r.
+$$
+
+The pentagon upper bound is less than $2.92r$. That leaves room for one preimage per mark.
+
+**What to verify first.** Match the missing horizontal to the vertex label in [the separation argument](OneDot.md#6-every-nontrivial-quotient-separates-the-ball-of-radius-two), including the passage through the odd center. Use recovery of the switch from the mark to test injectivity on the two-step ball. Compute one actual matrix inner product per row, verify it is constant there, and check irreducibility independently of the global count. The [nine-position table](NineSpectrum.md#nine-numbers) suggests the three scores. Importing that table as proof would defeat the purpose. Even a successful test would retain the pentagon bound and require a separate check of the kernel inside the old subgroup.
+
+### The first independent audit
+
+1. Check the [five trilinear rules](FifthTurn/FiniteByDistance.md#1-a-multiplication-from-five-rules) against the signed exchange in the actual matrix construction. Start with the two directions attached to the same pair of cards. Interchanging their signs is an easy normalization error.
+2. Reproduce the [17-orbit computation](FifthTurn/finite_cubic.py) and compare one three-octad block with the [three tetrads](FifthTurn/PointByHand.md#three-nonzero-even-short-readings). The symmetry reduction and the hand calculation share the same input but use different arguments.
+3. Check the [angle estimate](FifthTurn/FiniteByDistance.md#the-part-that-fits-on-a-page) and [recovery of the mark](FifthTurn/FiniteByDistance.md#7-one-mark-identifies-a-switch). Distinguish equality of matrices from equality of abstract words at each step.
+
+**Stop rule.** If a suggested simplification already assumes the graph’s diameter, the full group order, or faithfulness of the action, it has assumed the difficult step. Record the dependence and change the approach.
+
+## Earlier question about the real motions
+
+The [finite-image proof](FifthTurn/FiniteByDistance.md) supplies the requested finite spanning set. Its [two-sign calculation](FifthTurn/FiniteByDistance.md#6-if-everything-on-the-positive-side-returns) answers the earlier question about motions fixing all the matrices and short vectors. Only a common sign on the remaining 98,304 coordinates is possible in this model.
 
 ## Earlier question about the extra direction
 
@@ -228,4 +286,4 @@ Two more checks reproduce the new findings. Run `python3 -B bit_test.py` for the
 
 The [twist script](test_twist.py) builds the outer twist from adjacent exchanges. It checks the formula on all 13,824 triples in the symmetric group on four letters. On 720 triples satisfying the stated involution and commutation hypotheses, the three equivalent tests agree, including 120 failures. The counts check conventions and the two controls. None of these scripts establishes universal closure or constructs the graph.
 
-*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (dimensions, return signs, and the finiteness question)*
+*AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Last updated 2026-12-30 by GPT-6 (project assessment, return signs, and the stabilizer question)*
