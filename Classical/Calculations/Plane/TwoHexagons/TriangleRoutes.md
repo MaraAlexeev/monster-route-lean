@@ -10,6 +10,8 @@ For a ring of triangles with a hole in the middle, the answer can be no. In the 
 
 The conclusion has a precise cost in algebra. Given the group of the first seventeen switches, we need a row swap, its action on the stabilizer of one edge, and **one braid**. Recognizing and factoring elements of that stabilizer is real work. This is a relative presentation. It does not give a short proof of the order or simplicity of the group.
 
+**Prior work.** [Ivanov, §3.9](https://old.math.nsc.ru/conference/g2/g2s2/exptext/A.%20A.%20Ivanov-%281999%29-Y-groups%20via%20transitive%20extension.pdf#page=20) discusses triangulability in the Monster graph, citing Aschbacher and Segev, and earlier work on generation by long triangles. The focus here is the explicit change of routes in the switch generators and its cost. We make no claim of priority for generation by triangles.
+
 ## The drawing
 
 ~~~text

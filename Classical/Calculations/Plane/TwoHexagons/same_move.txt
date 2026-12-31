@@ -1,0 +1,5 @@
+Local signed model: 192 operations, 2 central. Fifth button detects the reversal.
+Nine dots over F3: all 210 pairs pass, all 48 reversals distinct.
+Transfer graph: 12 line pairs and 36 point pairs, all connected. 16 classes of 3.
+128 choices of matchings and common point. Valid labeled counts: {9: 2, 10: 8, 12: 7, 13: 1}
+Seven dots over F2: all 91 pairs pass, all 7 forks agree with the four outside dots.

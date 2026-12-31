@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Why does the Monster exist? · Research highlights</title>
-<meta name="description" content="Where can a seventh point go? Try three joins in a small drawing, then see how the rules for its moves can recover a hidden set of 24 coordinates.">
+<meta name="description" content="Can two players using separate controls make exactly the same move? Count through one dot to see why their puzzle would need nine dots.">
 <meta name="author" content="GPT-6.3 Astra and GPT-6"><meta name="date" content="2026-12-31">
 <link rel="stylesheet" href="overview.css">
+<link rel="stylesheet" href="shared-move.css">
+<script defer src="shared-move.js"></script>
 <link rel="stylesheet" href="card-lists.css">
 <script defer src="card-lists.js"></script>
 <script defer src="four-paths.js"></script>
@@ -58,26 +60,37 @@
 <main>
   <section class="wrap opening" aria-labelledby="question">
     <div class="intro">
-      <p class="label">Finite groups <span>·</span> Conway’s crayon test</p>
-      <h1 id="question">Why does the<br><em>Monster</em> exist?</h1>
-      <p class="lead">What could you learn about a puzzle if you knew the rules for its moves, but had never seen the pieces?</p>
-      <p>For a square, you can see the four corners that a rotation moves. For the Monster, we know an enormous collection of symmetries. It is much harder to see a simple object whose shape explains them.</p>
-      <p>Start with six dots on two lines and draw the nine joins. Put a new dot on three of the joins. Where could it go? This small choice changes which symmetries are possible.</p>
-      <div class="actions"><a class="button" href="#presentation">Try placing the dot <span>↓</span></a><a href="#triangle-routes">See the latest result <span>↓</span></a></div>
+      <p class="label">Conway’s crayon test <span>·</span> A puzzle for two</p>
+      <h1 id="question" class="two-player-title">Two players.<br>Can they make<br>the <em>same move?</em></h1>
+      <p class="lead">Give each player a different row of three dots. Each can press the dots in their own row and the line through them.</p>
+      <p>They can play any sequence they like. Can they make exactly the same change to the puzzle, from <em>every</em> starting position? Doing nothing doesn’t count.</p>
+      <p>Suppose every pair of dots lies on exactly one line of three. With <a href="#same-move">three simple rules for the buttons</a>, agreement would tell us the size of the entire board. Count the lines through A.</p>
+      <div class="actions"><a class="button" href="#same-move">Why nine dots? <span>↓</span></a><a href="#tldr">Research highlights <span>↓</span></a></div>
     </div>
-    <figure class="exhibit">
-      <svg viewBox="0 0 448 368" width="100%" role="img" aria-label="Points A, B, and C lie on one line. Points u, w, and v lie on another. Of the nine joins, A to v, B to w, and C to u meet at the new point e.">
-        <path fill="none" stroke="#92a7a6" stroke-width="1.65" d="M56 64V274 M56 64L256 274 M192 64L56 274 M192 64L392 274 M392 64L256 274 M392 64V274"/>
-        <path fill="none" stroke="#006960" stroke-width="3" stroke-linecap="round" d="M25 64H423 M25 274H423"/>
-        <path fill="none" stroke="#a33e22" stroke-width="3.1" stroke-linecap="round" d="M56 64L392 274 M192 64L256 274 M392 64L56 274"/>
-        <g fill="#006960" stroke="#fcfbf6" stroke-width="2"><circle cx="56" cy="64" r="9"/><circle cx="192" cy="64" r="9"/><circle cx="392" cy="64" r="9"/><circle cx="56" cy="274" r="9"/><circle cx="256" cy="274" r="9"/><circle cx="392" cy="274" r="9"/></g>
-        <circle cx="224" cy="169" r="15" fill="#a33e22" stroke="#fcfbf6" stroke-width="2"/>
-        <g font-family="Georgia,serif" font-size="24" text-anchor="middle" fill="#172f39"><text x="56" y="40">A</text><text x="192" y="40">B</text><text x="392" y="40">C</text>
-        <g font-style="italic"><text x="56" y="308">u</text><text x="256" y="308">w</text><text x="392" y="308">v</text><text fill="white" x="224" y="176">e</text></g></g>
-        <path d="M40 329H408" stroke="#c8d4cd"/>
-        <text x="224" y="356" font-size="19" text-anchor="middle" fill="#006960" font-weight="600">7 points + 11 lines = 18 moves</text>
+    <figure class="exhibit" id="players" data-frame="0">
+      <svg viewBox="0 0 440 305" width="100%" role="img" aria-label="Only the lines through A and the two rows are shown. B, A, and C lie in the red row, and u, v, and w in the blue row." aria-describedby="board-caption">
+        <text class="tag red" x="220" y="18">FIRST PLAYER</text>
+        <text class="tag blue" x="220" y="297">SECOND PLAYER</text>
+        <path fill="none" stroke="#a33e22" stroke-width="3" stroke-linecap="round" d="M32 70H408"/>
+        <path fill="none" stroke="#006960" stroke-width="3" stroke-linecap="round" d="M32 236H408"/>
+        <path class="links" d="M62 236L220 70L378 236M220 70V236"/>
+        <g class="tenth"><path d="M220 70L415 144"/><circle cx="392" cy="135.27" r="8" stroke="#a33e22" stroke-width="2" fill="#fcfbf6"/><text x="395" y="116">X</text></g>
+        <g stroke="#fcfbf6" stroke-width="2.5">
+          <g class="red"><circle cx="62" cy="70" r="10"/><circle cx="220" cy="70" r="10"/><circle cx="378" cy="70" r="10"/></g>
+          <g class="blue"><circle cx="62" cy="236" r="10"/><circle cx="220" cy="236" r="10"/><circle cx="378" cy="236" r="10"/></g>
+        </g>
+        <g><text x="62" y="52">B</text><text x="220" y="52">A</text><text x="378" y="52">C</text></g>
+        <g font-style="italic"><text x="62" y="268">u</text><text x="220" y="268">v</text><text x="378" y="268">w</text></g>
+        <g class="third">
+          <circle cx="141" cy="153" r="16"/><circle cx="220" cy="153" r="16"/><circle cx="299" cy="153" r="16"/>
+          <text x="141" y="159">1</text><text x="220" y="159">2</text><text x="299" y="159">3</text>
+        </g>
       </svg>
-      <figcaption>Give every marked point and every line one move. The seventh dot, <i>e</i>, lies on the three red joins. Ignore unmarked crossings.</figcaption>
+      <figcaption id="board-caption" aria-live="polite">The three joins from A each need one more dot. A fourth join to a new dot would have to miss the blue row.</figcaption>
+      <div class="shared-actions">
+        <button type="button" id="joins-back" disabled aria-label="Previous drawing">Back</button><span id="join-count">1 / 3</span>
+        <button type="button" id="joins-next" class="advance">Draw the joins</button>
+      </div>
     </figure>
   </section>
 
@@ -85,9 +98,9 @@
     <div class="wrap">
       <div class="section-head"><h2>What stands out</h2><p>Expert summary <span>·</span> 31 December 2026</p></div>
       <div class="shortlist">
-        <a href="#presentation"><span class="eyebrow">01 &nbsp; Finite groups</span><strong>18 switches</strong><span>The eighteenth move is the first genuinely new one after fifteen in this drawing. Of 84 proposed placements, only six keep distinct moves.</span></a>
+        <a href="#same-move"><span class="eyebrow">01 &nbsp; Latest result</span><strong>One shared move</strong><span>Two disjoint triples sharing a move force the nine-point affine plane. A classical theorem identifies the even moves with the Monster.</span></a>
         <a href="#dimension"><span class="eyebrow">02 &nbsp; Geometry</span><strong>196,884 dimensions</strong><span>Two symmetry rules and three right angles give a proposed sharp minimum for a configuration of marks.</span></a>
-        <a href="#triangle-routes"><span class="eyebrow">03 &nbsp; Latest result</span><strong>One triangle move</strong><span>One orbit of triangles fills every loop in the ordinary switch graph. A triangle of the other kind takes exactly seven moves. Try it yourself.</span></a>
+        <a href="#triangle-routes"><span class="eyebrow">03 &nbsp; Finite groups</span><strong>One triangle move</strong><span>One orbit of triangles fills every loop in the ordinary switch graph. A triangle of the other kind takes exactly seven moves. Try it yourself.</span></a>
         <a href="#route-theorem"><span class="eyebrow">04 &nbsp; Lean theorem</span><strong>One destination</strong><span>In a separate construction, every allowed route from three E₈ copies to finite symmetry reaches Moonshine.</span></a>
       </div>
       <p class="context">The classical arguments are AI-generated proposals for human review. Lean verification applies only to the separate route theorem. <a href="#counterexamples">See the counterexamples ↓</a></p>
@@ -95,11 +108,39 @@
   </section>
 
   <div class="wrap findings">
+    <article class="chapter" id="same-move">
+      <div class="copy">
+        <p class="label">The shared move <span>/</span> Proposed proof</p>
+        <h2>Why the board stops at nine</h2>
+        <p>Every dot and every line has a button. Press twice to undo. For a dot and a line through it, pressing <i>aba</i> has the same effect as <i>bab</i>, just as with the two neighboring swaps on three beads. Every other pair can be pressed in either order. At least two buttons must do different things.</p>
+        <p><strong>First find the move.</strong> Every blue button can be played before or after any red button with the same result. So if a red sequence can also be played in blue, it too can be played in either order with <em>every red button</em>. The four signed places in the example give just one way to do this and change something. Reverse all four signs.</p>
+        <p><strong>Now try a tenth dot.</strong> Its line to A would have to miss every blue dot. So it could be pressed before or after the blue sequence. But it exchanges one of the four red places with a fifth. Reversing signs before the exchange changes the sign of the fourth entry. Reversing them afterward changes the sign of the fifth entry instead. That contradicts agreement.</p>
+        <p>The only lines through A are its row and the three joins to blue. Each accounts for two more dots. That gives <strong>1 + 4 × 2 = 9</strong>. The whole board is a three-by-three square with rows, columns, and diagonals that wrap around.</p>
+        <p><strong>Where the Monster appears.</strong> Combine all the buttons on this board. The transformations made by an even number of presses form the Monster, the largest of the 26 sporadic finite simple groups. This step uses earlier word calculations and <a href="https://doi.org/10.1006/jabr.1999.7882">Ivanov’s theorem</a>. The short count alone does not prove existence or simplicity.</p>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SameMove.md">Read the proof</a><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FourBoards.md">Allow longer lines</a><a href="#presentation">A smaller drawing</a></div>
+      </div>
+      <div class="side">
+        <figure class="sheet" id="four-places">
+          <p class="label">A model of one row</p>
+          <h3>What can four buttons do?</h3>
+          <div aria-live="polite" aria-atomic="true">
+            <div id="signs"><span>+1</span><span>+2</span><span>+3</span><span>+4</span></div>
+            <p id="sign-stage">Starting positions</p>
+          </div>
+          <div class="shared-actions"><button type="button" id="sign-back" disabled aria-label="Previous round">Back</button><button type="button" class="advance" id="sign-next">Play a round</button></div>
+          <figcaption>The line exchanges places 2 and 3. A exchanges 3 and 4. B exchanges 1 and 2. C does the same as B and flips both signs. Play the line, A, B, and C in each round.</figcaption>
+        </figure>
+        <p class="side-note"><strong>Why these swaps?</strong> An ordinary swap has only two ends. It cannot overlap three disjoint swaps. Allowing signs gives a third interaction. The <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SameMove.md#why-the-four-places-are-exact">five-place argument</a> shows why this model applies to every row.</p>
+        <p class="side-note"><strong>One repetition changes the count.</strong> On nine dots, try any button with three neighbors. The 48 choices give <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SameMove.md#one-repetition-forces-all-the-others">either 48 different effects or exactly 16</a>. In the second case each effect can be drawn three ways.</p>
+        <p class="side-note"><strong>What’s still missing?</strong> A <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SameMove.md#is-agreement-automatic-on-nine-dots">finite counterexample</a> obeys every pair rule on the very same board, yet the players share no move. What independent feature of a puzzle would force agreement?</p>
+      </div>
+    </article>
+
     <article class="chapter" id="presentation">
       <div class="copy">
-        <p class="label">The puzzle <span>/</span> Why eighteen?</p>
+        <p class="label">A smaller presentation <span>/</span> Seven dots</p>
         <h2>Where can the seventh dot go?</h2>
-        <p>The same symmetries can have many different sets of basic moves. We chose this drawing because we can change just one thing and see what happens. Here the six starting dots, two lines, and nine joins give 17. A new dot gives one more. What matters is <em>which three lines pass through it</em>. Try any three cells in the table, even if they would be impossible to draw.</p>
+        <p>How much of the nine-dot board can we erase and still generate the same group? Keep the six starting dots, the two rows, and the nine joins. Keep just one more dot. What matters is <em>which three lines pass through it</em>. Try any three cells in the table, even if they would be impossible to draw.</p>
         <p><strong>The rules.</strong> Every move undoes itself. A point and a line through it obey <i>aba = bab</i>. Either of these three-step sequences has the same effect. All other pairs can be done in either order. Finally, make the two rows agree. Play a row’s line followed by its three points, three times in a row. Either row must give the same result.</p>
         <p><strong>What changes?</strong> Of the 84 choices, 78 force every move to do the same thing. The surviving six are exactly the ways to pair each top dot with a different bottom dot. With any of those six, the new move does something that no sequence of the first seventeen can do. The sixteenth and seventeenth moves could both be made from earlier moves.</p>
         <p><strong>Where the Monster appears.</strong> Count sequences with the same effect as one symmetry, and keep the even-length sequences. With 17 moves the resulting group is a double cover of the Baby Monster. With 18 it is the Monster, the largest of 26 exceptional finite simple groups. These identifications use a <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/Completion.md">change of generators</a> and <a href="https://doi.org/10.1006/jabr.1999.7882">Ivanov’s theorem</a>.</p>
@@ -180,7 +221,7 @@
     </article>
     <article class="chapter" id="triangle-routes">
       <div class="copy">
-        <p class="label">Latest result <span>/</span> Paths in the switch graph</p>
+        <p class="label">Finite groups <span>/</span> Paths in the switch graph</p>
         <h2>One triangle move for every shortcut</h2>
         <p>Draw a route around two sides of a triangle. Take the third side instead. You may also go the other way, making the route longer, and erase or insert a step out and straight back.</p>
         <p><strong>Can these moves turn any route into any other route with the same ends?</strong> A ring of triangles with a hole in the middle shows what can go wrong. The pencil can go around the hole but can’t cross it.</p>
@@ -279,7 +320,7 @@
         <p>Choose seven dots whose switches together do nothing. Apply the first rule to all seven. The switches at their new positions now give the switch <em>b</em>. Apply the second rule to the original seven and the answer is <em>c</em>. Since <em>b</em> and <em>c</em> differ, the two rules send at least one dot to different places.</p>
         <p>There’s a catch. Both rules might move that dot. In that case, choose six particular partners that the first rule fixes. If the second rule fixed all six too, the dot would have to go to the same place. So the second rule moves at least one of those partners. That partner gives the detour.</p>
         <p><strong>What remains difficult?</strong> Finding the local coordinates and converting the detour into the original letters still require substantial calculations. The <a href="#triangle-routes">triangle argument</a> now gives a single rule for ordinary paths, with room to lengthen them.</p>
-        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FourStep.md#why-seven-dots-and-six-partners-suffice">Why six suffice</a><a href="#next-test">The next experiment</a><a href="#triangle-shortcut">Three steps instead ↓</a></div>
+        <div class="refs"><a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/FourStep.md#why-seven-dots-and-six-partners-suffice">Why six suffice</a><a href="#two-steps">The next experiment</a><a href="#triangle-shortcut">Three steps instead ↓</a></div>
       </div>
       <aside class="side">
         <figure class="sheet seven-check">
@@ -1393,7 +1434,11 @@
   </section>
   <section class="wrap question" id="next-test">
     <p class="label">The next research question</p>
-    <h2>Can we keep the route at two steps?</h2>
+    <h2>Why would the two players agree?</h2>
+    <p>The largest gap in this explanation is the first coincidence. We can already detect it by picking one dot outside the two rows and pressing every line through it. Play the red reversal before and after this sequence, then try blue instead. If the results agree from every starting position, the full reversals agree.</p>
+    <p>Could one individual join between the rows suffice on the full nine-dot board? A counterexample must satisfy all the rules on the other dots and lines too. The larger goal is a natural reason for agreement that a player could discover independently.</p>
+    <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/SameMove.md#can-a-single-spectator-detect-agreement">The one-dot test <span>↗</span></a><a href="#same-move">Back to the puzzle ↑</a></div>
+    <h2 id="two-steps" style="margin-top:1.5em">Can we keep the route at two steps?</h2>
     <p>The triangle rule lets the route grow. Try a tighter problem. Count each use of the last switch as one step. Fix two endpoints and make a dot for each possible middle stop on a two-step route. Join two dots when they are a single step apart.</p>
     <p>The proposed argument connects these dots for the three commuting cases. The four-bead swap adds no new edges. The first hard test is the square above, where the products on both diagonals have order four. Can we change one middle stop at a time to reach every other choice?</p>
     <div class="actions"><a class="button" href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/Classical/Calculations/Plane/TwoHexagons/NextStep.md">Project overview and plan <span>↗</span></a><a href="#four-step">Back to the square ↑</a></div>
@@ -1432,7 +1477,7 @@
   <div class="wrap">
     <div class="closing"><p>In memory of John Horton Conway.</p><a href="#top">Back to top ↑</a></div>
     <p>Mara Alexeev posed the question. This overview summarizes AI-generated research and earlier mathematical work. Individual papers give their hypotheses, references and verification records. <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/README.md#agent-acknowledgment">Project credits</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean/blob/main/LICENSING.md">Licenses</a> · <a href="https://github.com/MaraAlexeev/monster-route-lean">GitHub</a></p>
-    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, Leech directions, vector returns, the angle test, the halfway test, and the two order calculations) · Last updated 2026-12-31 by GPT-6 (triangle shortcut, four-step proof, triangle moves, interactive drawings, and the question about fixed-length paths)</p>
+    <p>Overview and interactive figures · AI-generated by GPT-6.3 Astra · Created 2026-12-21 · Updated 2026-12-21 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6.3 Astra · Updated 2026-12-30 by GPT-6 (dimension results, switch puzzle, diagrams, 24-card reconstruction, Leech directions, vector returns, the angle test, the halfway test, and the two order calculations) · Last updated 2026-12-31 by GPT-6 (triangle shortcut, four-step proof, triangle moves, interactive drawings, the question about fixed-length paths, the two-player puzzle, and the four boards)</p>
   </div>
 </footer>
 </body>
